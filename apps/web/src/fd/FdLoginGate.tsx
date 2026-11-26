@@ -30,6 +30,15 @@ function FdAccountChecking() {
 
 function FdLoginScreen() {
   const account = useFdAccount();
+  // The saved login still exists and the app keeps retrying in the
+  // background, so reconnecting comes first: typing the password again would
+  // only start a new session.
+  const reconnecting = account.state.status === "credentials_unavailable";
+  const stateMessage =
+    account.state.status === "credentials_unavailable" ||
+    account.state.status === "revocation_pending"
+      ? account.state.message
+      : null;
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -101,28 +110,23 @@ function FdLoginScreen() {
               </Button>
             </div>
           </div>
-          {(validationError ??
-          account.error ??
-          (account.state.status === "credentials_unavailable" ? account.state.message : null)) ? (
-            <p className="text-sm leading-5 text-destructive" role="alert">
-              {validationError ??
-                account.error ??
-                (account.state.status === "credentials_unavailable" ? account.state.message : null)}
+          {(validationError ?? account.error ?? stateMessage) ? (
+            <p
+              className={
+                reconnecting && !validationError && !account.error
+                  ? "text-sm leading-5 text-muted-foreground"
+                  : "text-sm leading-5 text-destructive"
+              }
+              role={reconnecting && !validationError && !account.error ? "status" : "alert"}
+            >
+              {validationError ?? account.error ?? stateMessage}
             </p>
           ) : null}
-          <Button className="w-full" size="lg" type="submit" disabled={account.busy !== null}>
-            {account.busy === "login" ? (
-              <LoaderCircleIcon className="animate-spin" />
-            ) : (
-              <LogInIcon />
-            )}
-            登录
-          </Button>
-          {account.state.status === "credentials_unavailable" ? (
+          {reconnecting ? (
             <Button
               className="w-full"
+              size="lg"
               type="button"
-              variant="outline"
               disabled={account.busy !== null}
               onClick={() => void account.reload()}
             >
@@ -131,9 +135,23 @@ function FdLoginScreen() {
               ) : (
                 <RotateCcwIcon />
               )}
-              刷新账号状态
+              立即重新连接
             </Button>
           ) : null}
+          <Button
+            className="w-full"
+            size="lg"
+            type="submit"
+            variant={reconnecting ? "outline" : "default"}
+            disabled={account.busy !== null}
+          >
+            {account.busy === "login" ? (
+              <LoaderCircleIcon className="animate-spin" />
+            ) : (
+              <LogInIcon />
+            )}
+            {reconnecting ? "使用账号密码登录" : "登录"}
+          </Button>
         </form>
       </section>
     </main>

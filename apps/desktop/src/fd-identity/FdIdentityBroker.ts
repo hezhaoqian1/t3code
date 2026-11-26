@@ -31,8 +31,16 @@ import {
 
 const REVOCATION_MESSAGE = "远程退出尚未完成，请联网后重试。当前设备已停止访问企业 AI。";
 const STORAGE_MESSAGE = "系统安全存储不可用，请解锁系统凭据后重试。";
-const VALIDATION_MESSAGE = "暂时无法验证企业账号，请检查网络后重试。";
+const VALIDATION_MESSAGE = "正在连接企业账号，网络恢复后会自动进入，无需重新登录。";
 const DEFAULT_REFRESH_INTERVAL_MS = 30_000;
+/**
+ * Refresh while five minutes of the 15-minute access token remain, as Codex,
+ * MSAL and t3code do. Refreshing in its last 30 seconds left one attempt
+ * before expiry, so a single dropped request used to end the session.
+ */
+export const FD_REFRESH_AHEAD_SECONDS = 300;
+/** Extra checks after a check could not reach the service; the regular interval continues after them. */
+export const FD_RETRY_DELAYS_MS: readonly number[] = [2_000, 5_000, 10_000, 20_000];
 
 export interface FdCredentialPublisher {
   set(credentials: Omit<FdServerRuntimeCredentialProjection, "newApiOrigin">): Promise<void>;
@@ -50,6 +58,9 @@ export class FdIdentityBroker {
   #refreshFlight: Promise<FdAccountReloadResult> | undefined;
   #refreshTimer: ReturnType<typeof setInterval> | undefined;
   readonly #refreshIntervalMs: number;
+  readonly #retryDelaysMs: readonly number[];
+  #retryTimer: ReturnType<typeof setTimeout> | undefined;
+  #retryAttempt = 0;
   #generation = 0;
   #disposed = false;
   #disposeFlight: Promise<void> | undefined;
@@ -59,11 +70,13 @@ export class FdIdentityBroker {
     client: NewApiClient;
     publisher: FdCredentialPublisher;
     refreshIntervalMs?: number;
+    retryDelaysMs?: readonly number[];
   }) {
     this.#vault = options.vault;
     this.#client = options.client;
     this.#publisher = options.publisher;
     this.#refreshIntervalMs = options.refreshIntervalMs ?? DEFAULT_REFRESH_INTERVAL_MS;
+    this.#retryDelaysMs = options.retryDelaysMs ?? FD_RETRY_DELAYS_MS;
   }
 
   initialize(): Promise<void> {
@@ -144,12 +157,14 @@ export class FdIdentityBroker {
     this.#disposed = true;
     if (this.#refreshTimer) clearInterval(this.#refreshTimer);
     this.#refreshTimer = undefined;
+    this.#cancelRetry();
     this.#disposeFlight = this.#drainOperations();
     return this.#disposeFlight;
   }
 
   login(input: FdAccountLoginInput): Promise<FdAccountLoginResult> {
     return this.#serialize(async () => {
+      this.#cancelRetry();
       let previousPendingRevocations = [...this.#vaultState.pendingRevocations];
       const previousActive = this.#vaultState.active;
       if (previousActive) {
@@ -237,6 +252,7 @@ export class FdIdentityBroker {
 
   logout(): Promise<FdAccountLogoutResult> {
     return this.#serialize(async () => {
+      this.#cancelRetry();
       const active = this.#vaultState.active;
       if (!active) {
         if (this.#vaultState.pendingRevocations.length > 0) {
@@ -391,29 +407,39 @@ export class FdIdentityBroker {
     const active = this.#vaultState.active;
     if (!active) return;
     try {
-      const validated = await this.#client.validate(active);
-      const validatedState = { ...this.#vaultState, active: validated };
-      await this.#vault.save(validatedState);
-      this.#vaultState = validatedState;
+      let current = active;
+      // @effect-diagnostics globalDate:off
+      if (current.accessExpiresAt <= Math.floor(Date.now() / 1_000) + FD_REFRESH_AHEAD_SECONDS) {
+        current = await this.#client.refresh(current);
+        // The gateway has already retired the old refresh cookie. Store the
+        // new one before any other request can fail; otherwise the next check
+        // presents the retired cookie again. Codex hit the same bug
+        // (openai/codex#62688).
+        await this.#saveActive(current);
+      }
+      const validated = await this.#client.validate(current);
+      await this.#saveActive(validated);
       await this.#publishProjection(validated);
+      this.#cancelRetry();
       this.#setState(this.#authenticatedState(validated));
     } catch (error) {
-      // A periodic check that cannot reach the service says nothing about the
-      // account, and the gateway still checks every request. Keep a session
-      // that was already validated while its token is valid; the next check
-      // runs on the refresh interval. Startup stays strict: stored
-      // credentials are never published without a successful validation.
-      // @effect-diagnostics globalDate:off
-      const stillValid = active.accessExpiresAt > Math.floor(Date.now() / 1_000) + 60;
-      if (
-        reason !== "bootstrap" &&
-        error instanceof NewApiClientError &&
-        error.code === "service_unavailable" &&
-        stillValid &&
-        this.#state.status === "authenticated"
-      ) {
+      if (error instanceof NewApiClientError && error.code === "service_unavailable") {
+        // Not reaching the service says nothing about the account: the
+        // network dropped, the laptop just woke up, or the VPN is
+        // reconnecting. Codex, AppAuth and MSAL keep the session and retry;
+        // only a definite answer from the gateway signs the employee out.
+        // An employee who was signed in stays signed in, even after the
+        // access token expires, because the gateway still checks every
+        // request. Startup stays strict: stored credentials are never
+        // published before one check succeeds, so the app shows that it is
+        // reconnecting and enters by itself once a retry succeeds.
+        this.#scheduleRetry();
+        if (reason !== "bootstrap" && this.#state.status === "authenticated") return;
+        await this.#clearProjection(`${reason}-validation-failed`);
+        this.#setState({ status: "credentials_unavailable", message: VALIDATION_MESSAGE });
         return;
       }
+      this.#cancelRetry();
       await this.#clearProjection(`${reason}-validation-failed`);
       if (error instanceof NewApiClientError && error.code === "account_unavailable") {
         try {
@@ -421,12 +447,16 @@ export class FdIdentityBroker {
             active: null,
             pendingRevocations: enqueuePendingRevocation(
               this.#vaultState.pendingRevocations,
-              toPendingRevocation(active),
+              toPendingRevocation(this.#vaultState.active ?? active),
             ),
           };
           await this.#vault.save(pendingState);
           this.#vaultState = pendingState;
-          this.#setRevocationPending();
+          this.#setState({
+            status: "revocation_pending",
+            message: error.message,
+            retryAllowed: true,
+          });
         } catch {
           this.#setState({ status: "credentials_unavailable", message: STORAGE_MESSAGE });
         }
@@ -437,6 +467,35 @@ export class FdIdentityBroker {
         message: VALIDATION_MESSAGE,
       });
     }
+  }
+
+  async #saveActive(credentials: StoredFdCredentials): Promise<void> {
+    const nextState = { ...this.#vaultState, active: credentials };
+    await this.#vault.save(nextState);
+    this.#vaultState = nextState;
+  }
+
+  /** Checks again soon after a check could not reach the service, backing off. */
+  #scheduleRetry(): void {
+    if (this.#disposed || this.#retryTimer) return;
+    // After the last quick retry the regular interval keeps checking.
+    const delay = this.#retryDelaysMs[this.#retryAttempt];
+    if (delay === undefined) return;
+    this.#retryAttempt += 1;
+    // @effect-diagnostics globalTimers:off
+    this.#retryTimer = setTimeout(() => {
+      this.#retryTimer = undefined;
+      if (!this.#disposed && this.#vaultState.active) {
+        void this.reload().catch(() => undefined);
+      }
+    }, delay);
+    this.#retryTimer.unref?.();
+  }
+
+  #cancelRetry(): void {
+    if (this.#retryTimer) clearTimeout(this.#retryTimer);
+    this.#retryTimer = undefined;
+    this.#retryAttempt = 0;
   }
 
   #authenticatedState(

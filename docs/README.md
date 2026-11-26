@@ -4,6 +4,7 @@
 
 - [安装与首次使用](./user/install.md)
 - [桌面端更新](./user/updating.md)
+- [保持登录](./user/staying-signed-in.md)
 - [桌面端文件分析](./user/file-analysis.md)
 - [输入框：排队与引导](./user/composer.md)
 - [任务通知](./user/notifications.md)

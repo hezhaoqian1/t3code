@@ -215,8 +215,15 @@ runtime projection from the identity broker; it is not a second identity authori
   completed logout cleanup.
 - The renderer receives only profile, capability, expiry, and recoverable status projections.
 - Tokens never enter URLs, SQLite events, logs, command history, model context, or crash reports.
-- Refresh is single-flight. A failed refresh pauses new model turns and prompts login; it does not
-  silently downgrade to anonymous or local-unmanaged mode.
+- Refresh is single-flight and runs only in Electron main. It starts while five minutes of the access
+  token remain, and the rotated refresh cookie is saved before any other request. Only a definite
+  rejection from New API (401/403, a disabled account, a changed identity) prompts login. A refresh
+  that cannot reach the service keeps the signed-in session, even past access-token expiry, and
+  retries after 2, 5, 10 and 20 seconds and then on the 30-second interval. At startup, stored
+  credentials are still published only after one successful check; until then the login screen
+  offers reconnecting first. It never silently downgrades to anonymous or local-unmanaged mode.
+  New API accepts the previous refresh token for the whole login (Gateway 0.0.31.2), so a refresh
+  whose response was lost during sleep or a VPN drop no longer revokes the session.
 - User disablement or group changes invalidate cached policy and active FD Skill selections.
 - Sign-out aborts active enterprise turns, clears in-memory credentials and policy, removes safe
   storage credentials, and locks protected history.
