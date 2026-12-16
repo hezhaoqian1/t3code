@@ -38,3 +38,6 @@ node_modules/
 *.log
 .env*
 !.env.example
+
+# Staged dws binary for the 钉钉 connector (scripts/stage-dingtalk-cli.ts)
+apps/desktop/.connectors/

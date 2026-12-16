@@ -8,6 +8,7 @@ import { contextBridge, ipcRenderer } from "electron";
 
 import {
   parseFdConnectorActionResult,
+  parseFdConnectorId,
   parseFdConnectorSetEnabledInput,
   parseFdConnectorState,
 } from "./connectors/ConnectorPreloadCodec.ts";
@@ -69,28 +70,27 @@ contextBridge.exposeInMainWorld("desktopBridge", {
   },
   getFdUsageSummary: () =>
     ipcRenderer.invoke(IpcChannels.FD_USAGE_GET_SUMMARY_CHANNEL).then(parseFdUsageSummary),
-  getFeishuConnectorState: () =>
-    ipcRenderer.invoke(IpcChannels.FEISHU_CONNECTOR_GET_STATE_CHANNEL).then(parseFdConnectorState),
-  refreshFeishuConnector: () =>
+  getConnectorState: (id) =>
     ipcRenderer
-      .invoke(IpcChannels.FEISHU_CONNECTOR_REFRESH_CHANNEL)
-      .then(parseFdConnectorActionResult),
-  connectFeishuConnector: () =>
+      .invoke(IpcChannels.CONNECTOR_GET_STATE_CHANNEL, { id: parseFdConnectorId(id) })
+      .then(parseFdConnectorState),
+  refreshConnector: (id) =>
     ipcRenderer
-      .invoke(IpcChannels.FEISHU_CONNECTOR_CONNECT_CHANNEL)
+      .invoke(IpcChannels.CONNECTOR_REFRESH_CHANNEL, { id: parseFdConnectorId(id) })
       .then(parseFdConnectorActionResult),
-  disconnectFeishuConnector: () =>
+  connectConnector: (id) =>
     ipcRenderer
-      .invoke(IpcChannels.FEISHU_CONNECTOR_DISCONNECT_CHANNEL)
+      .invoke(IpcChannels.CONNECTOR_CONNECT_CHANNEL, { id: parseFdConnectorId(id) })
       .then(parseFdConnectorActionResult),
-  setFeishuConnectorEnabled: (input) =>
+  disconnectConnector: (id) =>
     ipcRenderer
-      .invoke(
-        IpcChannels.FEISHU_CONNECTOR_SET_ENABLED_CHANNEL,
-        parseFdConnectorSetEnabledInput(input),
-      )
+      .invoke(IpcChannels.CONNECTOR_DISCONNECT_CHANNEL, { id: parseFdConnectorId(id) })
       .then(parseFdConnectorActionResult),
-  onFeishuConnectorState: (listener) => {
+  setConnectorEnabled: (input) =>
+    ipcRenderer
+      .invoke(IpcChannels.CONNECTOR_SET_ENABLED_CHANNEL, parseFdConnectorSetEnabledInput(input))
+      .then(parseFdConnectorActionResult),
+  onConnectorState: (listener) => {
     const wrappedListener = (_event: Electron.IpcRendererEvent, raw: unknown) => {
       try {
         listener(parseFdConnectorState(raw));
@@ -98,12 +98,9 @@ contextBridge.exposeInMainWorld("desktopBridge", {
         // Ignore malformed connector broadcasts at the renderer boundary.
       }
     };
-    ipcRenderer.on(IpcChannels.FEISHU_CONNECTOR_STATE_CHANGED_CHANNEL, wrappedListener);
+    ipcRenderer.on(IpcChannels.CONNECTOR_STATE_CHANGED_CHANNEL, wrappedListener);
     return () =>
-      ipcRenderer.removeListener(
-        IpcChannels.FEISHU_CONNECTOR_STATE_CHANGED_CHANNEL,
-        wrappedListener,
-      );
+      ipcRenderer.removeListener(IpcChannels.CONNECTOR_STATE_CHANGED_CHANNEL, wrappedListener);
   },
   getClientSettings: () => ipcRenderer.invoke(IpcChannels.GET_CLIENT_SETTINGS_CHANNEL),
   setClientSettings: (settings) =>

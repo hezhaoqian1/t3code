@@ -4,8 +4,16 @@ import { TrimmedNonEmptyString } from "../baseSchemas.ts";
 
 const strict = { parseOptions: { onExcessProperty: "error" as const } };
 
-export const FdConnectorId = Schema.Literal("feishu");
+export const FD_CONNECTOR_IDS = ["feishu", "dingtalk"] as const;
+export const FdConnectorId = Schema.Literals(FD_CONNECTOR_IDS);
 export type FdConnectorId = typeof FdConnectorId.Type;
+
+export const FD_CONNECTOR_DISPLAY_NAMES = {
+  feishu: "飞书",
+  dingtalk: "钉钉",
+} as const satisfies Record<FdConnectorId, string>;
+export const FdConnectorDisplayName = Schema.Literals(["飞书", "钉钉"]);
+export type FdConnectorDisplayName = typeof FdConnectorDisplayName.Type;
 
 export const FdConnectorInstallState = Schema.Literals([
   "not_installed",
@@ -29,6 +37,7 @@ export const FdConnectorPath = TrimmedNonEmptyString.check(Schema.isMaxLength(4_
 const ConnectorMessage = TrimmedNonEmptyString.check(Schema.isMaxLength(800));
 const ConnectorVersion = TrimmedNonEmptyString.check(Schema.isMaxLength(128));
 const ConnectorSkillName = TrimmedNonEmptyString.check(Schema.isMaxLength(128));
+const ConnectorAccountLabel = TrimmedNonEmptyString.check(Schema.isMaxLength(200));
 
 export const FdConnectorAuthAction = Schema.Struct({
   verificationUrl: Schema.String.check(Schema.isMaxLength(2_048)),
@@ -38,11 +47,13 @@ export type FdConnectorAuthAction = typeof FdConnectorAuthAction.Type;
 
 export const FdConnectorState = Schema.Struct({
   id: FdConnectorId,
-  displayName: Schema.Literal("飞书"),
+  displayName: FdConnectorDisplayName,
   enabled: Schema.Boolean,
   busy: Schema.Boolean,
   installState: FdConnectorInstallState,
   authState: FdConnectorAuthState,
+  /** Who the CLI is signed in as, e.g. "示例公司 · 张三". */
+  accountLabel: Schema.NullOr(ConnectorAccountLabel),
   cliVersion: Schema.NullOr(ConnectorVersion),
   installedCliPath: Schema.NullOr(FdConnectorPath),
   skillsRoot: Schema.NullOr(FdConnectorPath),
@@ -59,18 +70,24 @@ export const FdConnectorActionResult = Schema.Struct({
 }).annotate(strict);
 export type FdConnectorActionResult = typeof FdConnectorActionResult.Type;
 
+export const FdConnectorTarget = Schema.Struct({
+  id: FdConnectorId,
+}).annotate(strict);
+export type FdConnectorTarget = typeof FdConnectorTarget.Type;
+
 export const FdConnectorSetEnabledInput = Schema.Struct({
+  id: FdConnectorId,
   enabled: Schema.Boolean,
 }).annotate(strict);
 export type FdConnectorSetEnabledInput = typeof FdConnectorSetEnabledInput.Type;
 
-export const FdConnectorGetStatePayload = Schema.Void;
+export const FdConnectorGetStatePayload = FdConnectorTarget;
 export const FdConnectorGetStateResponse = FdConnectorState;
-export const FdConnectorRefreshPayload = Schema.Void;
+export const FdConnectorRefreshPayload = FdConnectorTarget;
 export const FdConnectorRefreshResponse = FdConnectorActionResult;
-export const FdConnectorConnectPayload = Schema.Void;
+export const FdConnectorConnectPayload = FdConnectorTarget;
 export const FdConnectorConnectResponse = FdConnectorActionResult;
-export const FdConnectorDisconnectPayload = Schema.Void;
+export const FdConnectorDisconnectPayload = FdConnectorTarget;
 export const FdConnectorDisconnectResponse = FdConnectorActionResult;
 export const FdConnectorSetEnabledPayload = FdConnectorSetEnabledInput;
 export const FdConnectorSetEnabledResponse = FdConnectorActionResult;

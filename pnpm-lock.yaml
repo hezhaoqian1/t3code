@@ -124,6 +124,9 @@ importers:
       cross-env:
         specifier: ^10.1.0
         version: 10.1.0
+      dingtalk-workspace-cli:
+        specifier: 1.0.72
+        version: 1.0.72
       electron-builder:
         specifier: 26.15.6
         version: 26.15.6(electron-builder-squirrel-windows@26.15.6)
@@ -3152,6 +3155,11 @@ packages:
   diff@9.0.0:
     resolution: {integrity: sha512-svtcdpS8CgJyqAjEQIXdb3OjhFVVYjzGAPO8WGCmRbrml64SPw/jJD4GoE98aR7r25A0XcgrK3F02yw9R/vhQw==}
     engines: {node: '>=0.3.1'}
+
+  dingtalk-workspace-cli@1.0.72:
+    resolution: {integrity: sha512-cjF8ilntEInGZdQwfr3KwOSdjjCcteX5U1lFUXDvel12fSYqXqtZK2E5UCZKhijifKFvS+nLejaXmqRv5XXFIg==}
+    engines: {node: '>=16.7.0'}
+    hasBin: true
 
   dir-compare@4.2.0:
     resolution: {integrity: sha512-2xMCmOoMrdQIPHdsTawECdNPwlVFB9zGcz3kuhmBO6U3oU+UQjsue0i8ayLKpgBcm+hcXPMVSGUN9d+pvJ6+VQ==}
@@ -7733,6 +7741,8 @@ snapshots:
   diff@8.0.3: {}
 
   diff@9.0.0: {}
+
+  dingtalk-workspace-cli@1.0.72: {}
 
   dir-compare@4.2.0:
     dependencies:

@@ -1,10 +1,24 @@
+// Type-only imports: the preload runs sandboxed and may require nothing but
+// "electron", so a runtime import of @t3tools/contracts (and with it Effect)
+// would stop window.desktopBridge from ever being exposed.
 import type {
   FdConnectorActionResult,
   FdConnectorAuthState,
+  FdConnectorId,
   FdConnectorInstallState,
   FdConnectorSetEnabledInput,
   FdConnectorState,
 } from "@t3tools/contracts";
+
+/** Mirrors FD_CONNECTOR_DISPLAY_NAMES in contracts (kept equal by a unit test). */
+export const PRELOAD_CONNECTOR_DISPLAY_NAMES = {
+  feishu: "飞书",
+  dingtalk: "钉钉",
+} as const satisfies Record<FdConnectorId, string>;
+const FD_CONNECTOR_IDS = Object.keys(
+  PRELOAD_CONNECTOR_DISPLAY_NAMES,
+) as ReadonlyArray<FdConnectorId>;
+const FD_CONNECTOR_DISPLAY_NAMES = PRELOAD_CONNECTOR_DISPLAY_NAMES;
 
 const installStates = new Set<FdConnectorInstallState>([
   "not_installed",
@@ -71,6 +85,13 @@ function parseAuthAction(input: unknown): FdConnectorState["authAction"] {
   };
 }
 
+export function parseFdConnectorId(input: unknown): FdConnectorId {
+  if (typeof input !== "string" || !(FD_CONNECTOR_IDS as ReadonlyArray<string>).includes(input)) {
+    throw new TypeError("Connector IPC payload is invalid");
+  }
+  return input as FdConnectorId;
+}
+
 export function parseFdConnectorState(input: unknown): FdConnectorState {
   const value = record(input);
   exactKeys(value, [
@@ -80,6 +101,7 @@ export function parseFdConnectorState(input: unknown): FdConnectorState {
     "busy",
     "installState",
     "authState",
+    "accountLabel",
     "cliVersion",
     "installedCliPath",
     "skillsRoot",
@@ -89,7 +111,8 @@ export function parseFdConnectorState(input: unknown): FdConnectorState {
     "message",
     "authAction",
   ]);
-  if (value.id !== "feishu" || value.displayName !== "飞书") {
+  const id = parseFdConnectorId(value.id);
+  if (value.displayName !== FD_CONNECTOR_DISPLAY_NAMES[id]) {
     throw new TypeError("Connector IPC payload is invalid");
   }
   if (typeof value.enabled !== "boolean" || typeof value.busy !== "boolean") {
@@ -105,12 +128,13 @@ export function parseFdConnectorState(input: unknown): FdConnectorState {
     throw new TypeError("Connector IPC payload is invalid");
   }
   return {
-    id: "feishu",
-    displayName: "飞书",
+    id,
+    displayName: FD_CONNECTOR_DISPLAY_NAMES[id],
     enabled: value.enabled,
     busy: value.busy,
     installState: value.installState as FdConnectorInstallState,
     authState: value.authState as FdConnectorAuthState,
+    accountLabel: nullableBoundedString(value.accountLabel, 200),
     cliVersion: nullableBoundedString(value.cliVersion, 128),
     installedCliPath: nullableBoundedString(value.installedCliPath, 4_096),
     skillsRoot: nullableBoundedString(value.skillsRoot, 4_096),
@@ -130,9 +154,11 @@ export function parseFdConnectorActionResult(input: unknown): FdConnectorActionR
   return { state: parseFdConnectorState(value.state) };
 }
 
-export function parseFdConnectorSetEnabledInput(input: FdConnectorSetEnabledInput) {
+export function parseFdConnectorSetEnabledInput(
+  input: FdConnectorSetEnabledInput,
+): FdConnectorSetEnabledInput {
   const value = record(input);
-  exactKeys(value, ["enabled"]);
+  exactKeys(value, ["id", "enabled"]);
   if (typeof value.enabled !== "boolean") throw new TypeError("Connector IPC payload is invalid");
-  return { enabled: value.enabled };
+  return { id: parseFdConnectorId(value.id), enabled: value.enabled };
 }

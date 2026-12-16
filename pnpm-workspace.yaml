@@ -12,6 +12,9 @@ allowBuilds:
   browser-tabs-lock: false
   bufferutil: false
   core-js: false
+  # Its postinstall unpacks dws and writes Skills into ~/.agents; the desktop build
+  # stages the binary from the package's checksummed assets instead.
+  dingtalk-workspace-cli: false
   electron: true
   electron-winstaller: false
   esbuild: true

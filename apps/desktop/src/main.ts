@@ -47,6 +47,7 @@ import * as DesktopState from "./app/DesktopState.ts";
 import * as DesktopTelemetryPublisher from "./telemetry/DesktopTelemetryPublisher.ts";
 import * as FdCredentialPublisher from "./fd-identity/FdCredentialPublisher.ts";
 import * as FdIdentity from "./fd-identity/FdIdentity.ts";
+import * as DingtalkConnector from "./connectors/DingtalkConnector.ts";
 import * as FeishuConnector from "./connectors/FeishuConnector.ts";
 import * as DesktopUpdates from "./updates/DesktopUpdates.ts";
 import * as MacInternalUpdater from "./updates/MacInternalUpdater.ts";
@@ -127,6 +128,7 @@ const desktopApplicationLayer = Layer.mergeAll(
   DesktopShellEnvironment.layer,
   FdIdentity.layer,
   FeishuConnector.layer,
+  DingtalkConnector.layer,
 ).pipe(
   Layer.provideMerge(DesktopUpdates.layer),
   Layer.provideMerge(MacInternalUpdater.layer),

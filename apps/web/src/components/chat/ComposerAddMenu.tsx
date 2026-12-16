@@ -16,7 +16,9 @@ import { Menu, MenuItem, MenuPopup, MenuSeparator, MenuTrigger } from "../ui/men
 
 export type ComposerConnectorState = {
   readonly available: boolean;
-  readonly status: "checking" | "connected" | "disconnected";
+  /** Display names of connected connectors, e.g. ["飞书", "钉钉"]. */
+  readonly connectedNames: ReadonlyArray<string>;
+  readonly checking: boolean;
 };
 
 export const ComposerAddMenu = memo(function ComposerAddMenu(props: {
@@ -35,13 +37,14 @@ export const ComposerAddMenu = memo(function ComposerAddMenu(props: {
   readonly onOpenConnectors: () => void;
   readonly onOpenPresentation: () => void;
 }) {
-  const connectorDescription = props.connectorState.available
-    ? props.connectorState.status === "connected"
-      ? "飞书已连接，Agent 自动可用"
-      : props.connectorState.status === "checking"
-        ? "正在同步飞书连接状态…"
-        : "飞书未连接，点击前往连接"
-    : "连接器仅在桌面端可用";
+  const { available, connectedNames, checking } = props.connectorState;
+  const connectorDescription = !available
+    ? "连接器仅在桌面端可用"
+    : connectedNames.length > 0
+      ? `${connectedNames.join("、")}已连接，任务里可直接使用`
+      : checking
+        ? "正在同步连接器状态…"
+        : "飞书、钉钉未连接，点击前往连接";
 
   return (
     <Menu>
@@ -137,7 +140,7 @@ export const ComposerAddMenu = memo(function ComposerAddMenu(props: {
           <span className="min-w-0 flex-1">
             <span className="flex items-center gap-2">
               <span>连接器</span>
-              {props.connectorState.status === "connected" ? (
+              {connectedNames.length > 0 ? (
                 <span className="rounded-full bg-emerald-500/12 px-1.5 py-0.5 text-[10px] font-medium text-emerald-700 dark:text-emerald-300">
                   已连接
                 </span>

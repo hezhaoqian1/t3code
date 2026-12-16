@@ -61,7 +61,7 @@ import { FdAccountProvider } from "../fd/FdAccountProvider";
 import { FdLoginGate } from "../fd/FdLoginGate";
 import { BootSplashScreen } from "../components/BootSplash";
 import { WindowDragStrip } from "../components/WindowDragStrip";
-import { FeishuConnectorProvider } from "../state/feishuConnector";
+import { ConnectorProvider } from "../state/connectors";
 
 export const Route = createRootRoute({
   beforeLoad: async () => {
@@ -87,9 +87,9 @@ function RootRouteView() {
   return (
     <FdAccountProvider>
       <FdLoginGate>
-        <FeishuConnectorProvider>
+        <ConnectorProvider>
           <AuthenticatedRootRouteView />
-        </FeishuConnectorProvider>
+        </ConnectorProvider>
       </FdLoginGate>
     </FdAccountProvider>
   );

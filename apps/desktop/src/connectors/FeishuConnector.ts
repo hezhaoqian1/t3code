@@ -1,34 +1,36 @@
 // @effect-diagnostics nodeBuiltinImport:off
-import * as NodeChildProcess from "node:child_process";
 import * as NodeFSP from "node:fs/promises";
 import * as NodePath from "node:path";
 
-import type { FdConnectorActionResult, FdConnectorState } from "@t3tools/contracts";
+import type { FdConnectorState } from "@t3tools/contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
-import * as Scope from "effect/Scope";
 
 import * as DesktopEnvironment from "../app/DesktopEnvironment.ts";
 import * as DesktopBackendPool from "../backend/DesktopBackendPool.ts";
 import * as ElectronShell from "../electron/ElectronShell.ts";
+import {
+  CONNECTOR_STATE_VERSION,
+  type CommandResult,
+  type ConnectorService,
+  type PersistedConnectorState,
+  fileExists,
+  firstHttpUrl,
+  isAbortError,
+  listSkillNames,
+  parseJsonObject,
+  readPersistedState,
+  runCommand,
+  sanitizeMessage,
+  syncBundledSkills,
+  writePersistedState,
+} from "./ConnectorRuntime.ts";
 import { resolveFeishuConnectorResources } from "./FeishuConnectorResources.ts";
 
 const CONNECTOR_ID = "feishu" as const;
 const DISPLAY_NAME = "飞书" as const;
-const STATE_VERSION = 1;
-
-interface PersistedFeishuConnectorState {
-  readonly version: 1;
-  readonly enabled: boolean;
-  readonly lastError: string | null;
-}
-
-interface CommandResult {
-  readonly code: number;
-  readonly stdout: string;
-  readonly stderr: string;
-}
+const SKILL_PREFIX = "lark-";
 
 interface CliError {
   readonly type?: string;
@@ -37,24 +39,14 @@ interface CliError {
   readonly hint?: string;
 }
 
-export class FeishuConnector extends Context.Service<
-  FeishuConnector,
-  {
-    readonly paths: {
-      readonly root: string;
-      readonly skillsRoot: string;
-      readonly binDir: string;
-    };
-    readonly getState: Effect.Effect<FdConnectorState>;
-    readonly refresh: Effect.Effect<FdConnectorActionResult>;
-    readonly connect: Effect.Effect<FdConnectorActionResult>;
-    readonly disconnect: Effect.Effect<FdConnectorActionResult>;
-    readonly setEnabled: (enabled: boolean) => Effect.Effect<FdConnectorActionResult>;
-    readonly subscribe: (
-      listener: (state: FdConnectorState) => Effect.Effect<void>,
-    ) => Effect.Effect<void, never, Scope.Scope>;
-  }
->()("@t3tools/desktop/connectors/FeishuConnector") {}
+interface AuthSnapshot {
+  readonly authState: FdConnectorState["authState"];
+  readonly accountLabel: string | null;
+}
+
+export class FeishuConnector extends Context.Service<FeishuConnector, ConnectorService>()(
+  "@t3tools/desktop/connectors/FeishuConnector",
+) {}
 
 function emptyState(input: {
   readonly enabled: boolean;
@@ -69,6 +61,7 @@ function emptyState(input: {
     busy: input.busy ?? false,
     installState: "not_installed",
     authState: "unknown",
+    accountLabel: null,
     cliVersion: null,
     installedCliPath: null,
     skillsRoot: null,
@@ -78,150 +71,6 @@ function emptyState(input: {
     message: input.message ?? null,
     authAction: null,
   };
-}
-
-function sanitizeMessage(value: unknown): string {
-  const raw = value instanceof Error ? value.message : String(value ?? "Unknown error");
-  return (
-    raw
-      .replace(/[\r\n\t]+/g, " ")
-      .replace(/\s+/g, " ")
-      .trim()
-      .slice(0, 760) || "Unknown error"
-  );
-}
-
-async function fileExists(path: string): Promise<boolean> {
-  try {
-    await NodeFSP.access(path);
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-async function readPersistedState(path: string): Promise<PersistedFeishuConnectorState> {
-  try {
-    const parsed = JSON.parse(
-      await NodeFSP.readFile(path, "utf8"),
-    ) as Partial<PersistedFeishuConnectorState>;
-    return {
-      version: STATE_VERSION,
-      enabled: parsed.enabled !== false,
-      lastError: typeof parsed.lastError === "string" ? parsed.lastError.slice(0, 760) : null,
-    };
-  } catch {
-    return { version: STATE_VERSION, enabled: false, lastError: null };
-  }
-}
-
-async function writePersistedState(
-  path: string,
-  state: PersistedFeishuConnectorState,
-): Promise<void> {
-  await NodeFSP.mkdir(NodePath.dirname(path), { recursive: true, mode: 0o700 });
-  await NodeFSP.writeFile(path, JSON.stringify(state, null, 2), {
-    encoding: "utf8",
-    mode: 0o600,
-  });
-}
-
-async function runCommand(
-  command: string,
-  args: ReadonlyArray<string>,
-  options: {
-    readonly cwd: string;
-    readonly env?: NodeJS.ProcessEnv;
-    readonly timeoutMs: number;
-    readonly signal?: AbortSignal;
-  },
-): Promise<CommandResult> {
-  return await new Promise((resolve, reject) => {
-    const timeoutSignal = AbortSignal.timeout(options.timeoutMs);
-    const signal = options.signal
-      ? AbortSignal.any([timeoutSignal, options.signal])
-      : timeoutSignal;
-    const child = NodeChildProcess.spawn(command, [...args], {
-      cwd: options.cwd,
-      env: options.env ?? process.env,
-      stdio: ["ignore", "pipe", "pipe"],
-      signal,
-    });
-    const chunks: Buffer[] = [];
-    const errorChunks: Buffer[] = [];
-    child.stdout.on("data", (chunk: Buffer) => chunks.push(chunk));
-    child.stderr.on("data", (chunk: Buffer) => errorChunks.push(chunk));
-    child.on("error", (error) => {
-      reject(signal.aborted ? new Error(`${command} timed out`) : error);
-    });
-    child.on("close", (code) => {
-      resolve({
-        code: code ?? 1,
-        stdout: Buffer.concat(chunks).toString("utf8"),
-        stderr: Buffer.concat(errorChunks).toString("utf8"),
-      });
-    });
-  });
-}
-
-async function runCommandWithOutputTap(
-  command: string,
-  args: ReadonlyArray<string>,
-  options: {
-    readonly cwd: string;
-    readonly env?: NodeJS.ProcessEnv;
-    readonly timeoutMs: number;
-    readonly signal?: AbortSignal;
-    readonly onOutput: (chunk: string) => void | Promise<void>;
-  },
-): Promise<CommandResult> {
-  return await new Promise((resolve, reject) => {
-    const timeoutSignal = AbortSignal.timeout(options.timeoutMs);
-    const signal = options.signal
-      ? AbortSignal.any([timeoutSignal, options.signal])
-      : timeoutSignal;
-    const child = NodeChildProcess.spawn(command, [...args], {
-      cwd: options.cwd,
-      env: options.env ?? process.env,
-      stdio: ["ignore", "pipe", "pipe"],
-      signal,
-    });
-    const chunks: Buffer[] = [];
-    const errorChunks: Buffer[] = [];
-    const tap = (chunk: Buffer) => {
-      const text = chunk.toString("utf8");
-      void Promise.resolve(options.onOutput(text)).catch(() => undefined);
-    };
-    child.stdout.on("data", (chunk: Buffer) => {
-      chunks.push(chunk);
-      tap(chunk);
-    });
-    child.stderr.on("data", (chunk: Buffer) => {
-      errorChunks.push(chunk);
-      tap(chunk);
-    });
-    child.on("error", (error) => {
-      reject(signal.aborted ? new Error(`${command} timed out`) : error);
-    });
-    child.on("close", (code) => {
-      resolve({
-        code: code ?? 1,
-        stdout: Buffer.concat(chunks).toString("utf8"),
-        stderr: Buffer.concat(errorChunks).toString("utf8"),
-      });
-    });
-  });
-}
-
-function parseJsonObject(output: string): Record<string, unknown> | null {
-  try {
-    const parsed = JSON.parse(output);
-    return typeof parsed === "object" && parsed !== null && !Array.isArray(parsed)
-      ? (parsed as Record<string, unknown>)
-      : null;
-  } catch {
-    return null;
-  }
 }
 
 function parseCliError(result: CommandResult): CliError | null {
@@ -240,47 +89,9 @@ function cliFailureMessage(result: CommandResult, fallback: string): string {
   return fallback;
 }
 
-function isAbortError(error: unknown): boolean {
-  return (
-    error instanceof Error &&
-    (error.name === "AbortError" || /aborted|cancelled/i.test(error.message))
-  );
-}
-
-function firstHttpUrl(output: string): string | null {
-  return output.match(/https?:\/\/[^\s"'<>]+/)?.[0] ?? null;
-}
-
-async function listSkillNames(skillsRoot: string): Promise<ReadonlyArray<string>> {
-  try {
-    const entries = await NodeFSP.readdir(skillsRoot, { withFileTypes: true });
-    const names: string[] = [];
-    for (const entry of entries) {
-      if (!entry.isDirectory() || !entry.name.startsWith("lark-")) continue;
-      if (await fileExists(NodePath.join(skillsRoot, entry.name, "SKILL.md"))) {
-        names.push(entry.name);
-      }
-    }
-    return names.sort((left, right) => left.localeCompare(right));
-  } catch {
-    return [];
-  }
-}
-
-async function syncBundledOfficialSkills(input: {
-  readonly sourceRoot: string;
-  readonly skillsRoot: string;
-}): Promise<void> {
-  const names = await listSkillNames(input.sourceRoot);
-  if (names.length === 0) throw new Error("安装包缺少飞书官方 Skills，请重新安装 FD AI。");
-  await NodeFSP.mkdir(input.skillsRoot, { recursive: true, mode: 0o700 });
-  for (const name of names) {
-    await NodeFSP.cp(NodePath.join(input.sourceRoot, name), NodePath.join(input.skillsRoot, name), {
-      recursive: true,
-      force: true,
-      errorOnExist: false,
-    });
-  }
+function feishuAccountLabel(user: Record<string, unknown> | undefined): string | null {
+  const name = user?.userName ?? user?.user_name ?? user?.name;
+  return typeof name === "string" && name.trim().length > 0 ? name.trim().slice(0, 200) : null;
 }
 
 async function migrateLegacyConfigIfNeeded(input: {
@@ -326,9 +137,13 @@ export const make = Effect.fn("feishuConnector.make")(function* () {
   let cancelRequested = false;
 
   const persisted = () => readPersistedState(statePath);
-  const persistPatch = async (patch: Partial<PersistedFeishuConnectorState>) => {
+  const persistPatch = async (patch: Partial<PersistedConnectorState>) => {
     const current = await persisted();
-    await writePersistedState(statePath, { ...current, ...patch, version: STATE_VERSION });
+    await writePersistedState(statePath, {
+      ...current,
+      ...patch,
+      version: CONNECTOR_STATE_VERSION,
+    });
   };
 
   const restartAgentRuntime = async () => {
@@ -336,6 +151,14 @@ export const make = Effect.fn("feishuConnector.make")(function* () {
       primaryBackend.stop().pipe(Effect.andThen(primaryBackend.start)),
     );
   };
+
+  const syncSkills = () =>
+    syncBundledSkills({
+      sourceRoot: resources.skillsSourceRoot,
+      skillsRoot,
+      prefix: SKILL_PREFIX,
+      missingMessage: "安装包缺少飞书官方 Skills，请重新安装 FD AI。",
+    });
 
   const larkCliPath = async () =>
     (await fileExists(resources.cliPath)) ? resources.cliPath : null;
@@ -353,13 +176,13 @@ export const make = Effect.fn("feishuConnector.make")(function* () {
       : null;
   };
 
-  const readAuthState = async (cliPath: string): Promise<FdConnectorState["authState"]> => {
+  const readAuth = async (cliPath: string): Promise<AuthSnapshot> => {
     const config = await runCommand(cliPath, ["config", "show"], {
       cwd: root,
       env: commandEnvironment,
       timeoutMs: 10_000,
     });
-    if (config.code !== 0) return "not_configured";
+    if (config.code !== 0) return { authState: "not_configured", accountLabel: null };
     const statusResult = await runCommand(cliPath, ["auth", "status", "--json", "--verify"], {
       cwd: root,
       env: commandEnvironment,
@@ -371,24 +194,28 @@ export const make = Effect.fn("feishuConnector.make")(function* () {
         error?.subtype === "not_configured" ||
         /not configured|not authenticated|not logged in/i.test(cliFailureMessage(statusResult, ""))
       ) {
-        return "not_authenticated";
+        return { authState: "not_authenticated", accountLabel: null };
       }
-      return "failed";
+      return { authState: "failed", accountLabel: null };
     }
     const parsed = parseJsonObject(statusResult.stdout);
     const identities = parsed?.identities;
-    if (typeof identities !== "object" || identities === null) return "not_authenticated";
-    const user = (identities as { user?: { status?: unknown; available?: unknown } }).user;
-    if (user?.status === "ready" || user?.status === "needs_refresh" || user?.available === true) {
-      return "authenticated";
+    if (typeof identities !== "object" || identities === null) {
+      return { authState: "not_authenticated", accountLabel: null };
     }
-    return "not_authenticated";
+    const user = (identities as { user?: Record<string, unknown> }).user;
+    if (user?.status === "ready" || user?.status === "needs_refresh" || user?.available === true) {
+      return { authState: "authenticated", accountLabel: feishuAccountLabel(user) };
+    }
+    return { authState: "not_authenticated", accountLabel: null };
   };
+
+  const readAuthState = async (cliPath: string) => (await readAuth(cliPath)).authState;
 
   const computeState = async (): Promise<FdConnectorState> => {
     const persistedState = await persisted();
     const cliPath = await larkCliPath();
-    const skillNames = await listSkillNames(skillsRoot);
+    const skillNames = await listSkillNames(skillsRoot, SKILL_PREFIX);
     if (!cliPath) {
       return emptyState({
         enabled: persistedState.enabled,
@@ -398,7 +225,10 @@ export const make = Effect.fn("feishuConnector.make")(function* () {
       });
     }
     const cliVersion = await readCliVersion(cliPath).catch(() => null);
-    const authState = await readAuthState(cliPath).catch(() => "unknown" as const);
+    const auth = await readAuth(cliPath).catch(
+      (): AuthSnapshot => ({ authState: "unknown", accountLabel: null }),
+    );
+    const authState = auth.authState;
     return {
       id: CONNECTOR_ID,
       displayName: DISPLAY_NAME,
@@ -406,6 +236,7 @@ export const make = Effect.fn("feishuConnector.make")(function* () {
       busy,
       installState: busy ? "installing" : "installed",
       authState: busy && busyMessage?.includes("授权") ? "authenticating" : authState,
+      accountLabel: authState === "authenticated" ? auth.accountLabel : null,
       cliVersion,
       installedCliPath: cliPath,
       skillsRoot: skillNames.length > 0 ? skillsRoot : null,
@@ -456,10 +287,7 @@ export const make = Effect.fn("feishuConnector.make")(function* () {
       homeDirectory: environment.homeDirectory,
       configDir,
     });
-    await syncBundledOfficialSkills({
-      sourceRoot: resources.skillsSourceRoot,
-      skillsRoot,
-    });
+    await syncSkills();
     const cliPath = await larkCliPath();
     if (!cliPath) throw new Error("安装包缺少飞书 CLI，请重新安装 FD AI。");
     return cliPath;
@@ -484,7 +312,7 @@ export const make = Effect.fn("feishuConnector.make")(function* () {
   };
 
   const connect = async () =>
-    withBusy("正在准备飞书 CLI 和官方 Skills…", async () => {
+    withBusy("正在准备连接飞书…", async () => {
       const commandController = new AbortController();
       activeCommandController = commandController;
       cancelRequested = false;
@@ -501,7 +329,7 @@ export const make = Effect.fn("feishuConnector.make")(function* () {
           busyMessage = "正在打开飞书应用配置页面…";
           await publish();
           let openedConfigUrl: string | null = null;
-          const configured = await runCommandWithOutputTap(
+          const configured = await runCommand(
             cliPath,
             ["config", "init", "--new", "--lang", "zh"],
             {
@@ -633,10 +461,7 @@ export const make = Effect.fn("feishuConnector.make")(function* () {
     paths: { root, skillsRoot, binDir },
     getState: Effect.tryPromise(() => computeState()).pipe(Effect.orDie),
     refresh: Effect.tryPromise(async () => {
-      await syncBundledOfficialSkills({
-        sourceRoot: resources.skillsSourceRoot,
-        skillsRoot,
-      });
+      await syncSkills();
       await restartAgentRuntime();
       return { state: await publish() };
     }).pipe(Effect.orDie),

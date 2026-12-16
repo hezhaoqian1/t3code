@@ -3,14 +3,13 @@ import {
   ExternalLinkIcon,
   LoaderIcon,
   PlugZapIcon,
-  RefreshCwIcon,
   SearchIcon,
 } from "lucide-react";
 import { useNavigate } from "@tanstack/react-router";
-import { useCallback, useMemo, useState } from "react";
-import type { FdConnectorState } from "@t3tools/contracts";
+import { useCallback, useState, type ReactNode } from "react";
+import type { FdConnectorId, FdConnectorState } from "@t3tools/contracts";
 
-import { isFeishuConnectorConnected, useFeishuConnectorState } from "../../state/feishuConnector";
+import { isConnectorConnected, useConnectorState } from "../../state/connectors";
 import { cn } from "../../lib/utils";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
@@ -21,27 +20,75 @@ import { stackedThreadToast, toastManager } from "../ui/toast";
 
 export type ConnectorSurface = "page" | "settings";
 
-function authLabel(state: FdConnectorState): string {
-  if (state.busy) return state.message ?? "处理中…";
+interface ConnectorDescriptor {
+  readonly id: FdConnectorId;
+  readonly name: string;
+  /**
+   * What an employee can ask for once connected, in everyday words. Cards show this
+   * only until the connector is connected; after that they show just the account.
+   */
+  readonly summary: string;
+  readonly logo: () => ReactNode;
+}
+
+function FeishuConnectorLogo() {
+  return (
+    <span className="relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-gradient-to-br from-cyan-50 via-white to-indigo-50 shadow-sm ring-1 ring-black/5 dark:from-cyan-950/60 dark:via-background dark:to-indigo-950/60">
+      <span className="absolute left-3 top-2.5 size-4 rounded-full bg-cyan-500" />
+      <span className="absolute right-2.5 top-3 size-4 rounded-full bg-blue-600" />
+      <span className="absolute bottom-2.5 left-3.5 size-4 rounded-full bg-emerald-500" />
+      <span className="relative size-4 rotate-45 rounded-sm bg-white/95 shadow-sm" />
+    </span>
+  );
+}
+
+function DingtalkConnectorLogo() {
+  return (
+    <span className="relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-gradient-to-br from-sky-500 to-blue-700 shadow-sm ring-1 ring-black/5">
+      <svg viewBox="0 0 24 24" className="size-5 text-white" aria-hidden>
+        <path
+          fill="currentColor"
+          d="M5 6.5c4.6 1.3 9.3 1.9 14 1.5-1.2 2.4-3 4-5.2 5l2.7.2-6.3 6.3 1.5-4.4-3.6-.4 2.4-1.6C8.3 12 6.2 9.6 5 6.5Z"
+        />
+      </svg>
+    </span>
+  );
+}
+
+const CONNECTORS: ReadonlyArray<ConnectorDescriptor> = [
+  {
+    id: "feishu",
+    name: "飞书",
+    summary: "连接后，FD AI 可以帮你处理飞书文档、表格、日程和消息。",
+    logo: FeishuConnectorLogo,
+  },
+  {
+    id: "dingtalk",
+    name: "钉钉",
+    summary: "连接后，FD AI 可以帮你查审批、处理日程和待办。",
+    logo: DingtalkConnectorLogo,
+  },
+];
+
+function authLabel(descriptor: ConnectorDescriptor, state: FdConnectorState): string {
+  // The progress text itself goes on its own line under the card.
+  if (state.busy) return "处理中…";
   if (!state.enabled) return "未启用";
   if (state.authState === "authenticated") return "已连接";
-  if (state.authState === "not_configured") return "需要创建/绑定飞书应用";
-  if (state.authState === "not_authenticated") return "需要授权飞书账号";
+  if (state.authState === "not_configured") return `需要创建/绑定${descriptor.name}应用`;
+  if (state.authState === "not_authenticated") return `需要授权${descriptor.name}账号`;
   if (state.authState === "failed") return "连接失败";
   return "待检测";
 }
 
-function installLabel(state: FdConnectorState): string {
-  if (state.installState === "installed") {
-    return `CLI ${state.cliVersion ?? "已安装"} · ${state.skillCount} 个官方 Skills`;
-  }
-  if (state.installState === "installing") return "正在安装/同步";
-  if (state.installState === "failed") return "安装失败";
-  return "未安装";
-}
-
-function ConnectorBadge({ state }: { readonly state: FdConnectorState }) {
-  const connected = isFeishuConnectorConnected(state);
+function ConnectorBadge({
+  descriptor,
+  state,
+}: {
+  readonly descriptor: ConnectorDescriptor;
+  readonly state: FdConnectorState;
+}) {
+  const connected = isConnectorConnected(state);
   return (
     <span
       className={cn(
@@ -58,25 +105,15 @@ function ConnectorBadge({ state }: { readonly state: FdConnectorState }) {
       ) : (
         <PlugZapIcon className="size-3" />
       )}
-      {authLabel(state)}
+      {authLabel(descriptor, state)}
     </span>
   );
 }
 
-function FeishuConnectorLogo() {
-  return (
-    <span className="relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-gradient-to-br from-cyan-50 via-white to-indigo-50 shadow-sm ring-1 ring-black/5 dark:from-cyan-950/60 dark:via-background dark:to-indigo-950/60">
-      <span className="absolute left-3 top-2.5 size-4 rounded-full bg-cyan-500" />
-      <span className="absolute right-2.5 top-3 size-4 rounded-full bg-blue-600" />
-      <span className="absolute bottom-2.5 left-3.5 size-4 rounded-full bg-emerald-500" />
-      <span className="relative size-4 rotate-45 rounded-sm bg-white/95 shadow-sm" />
-    </span>
-  );
-}
-
-function useConnectorActions() {
+function useConnectorActions(descriptor: ConnectorDescriptor) {
   const [pendingAction, setPendingAction] = useState<string | null>(null);
   const bridge = typeof window === "undefined" ? undefined : window.desktopBridge;
+  const { id, name } = descriptor;
 
   const runAction = useCallback((label: string, action: () => Promise<unknown>) => {
     setPendingAction(label);
@@ -93,33 +130,38 @@ function useConnectorActions() {
       .finally(() => setPendingAction(null));
   }, []);
 
+  const connectLabel = `连接${name}`;
+  const disconnectLabel = `断开${name}`;
+
   const handleConnect = useCallback(() => {
-    if (!bridge?.connectFeishuConnector) return;
-    runAction("连接飞书", () => bridge.connectFeishuConnector!());
-  }, [bridge, runAction]);
+    if (!bridge?.connectConnector) return;
+    runAction(connectLabel, () => bridge.connectConnector!(id));
+  }, [bridge, connectLabel, id, runAction]);
 
   const handleRefresh = useCallback(() => {
-    if (!bridge?.refreshFeishuConnector) return;
-    runAction("刷新飞书连接器", () => bridge.refreshFeishuConnector!());
-  }, [bridge, runAction]);
+    if (!bridge?.refreshConnector) return;
+    runAction(`刷新${name}连接器`, () => bridge.refreshConnector!(id));
+  }, [bridge, id, name, runAction]);
 
   const handleDisconnect = useCallback(() => {
-    if (!bridge?.disconnectFeishuConnector) return;
-    runAction("断开飞书", () => bridge.disconnectFeishuConnector!());
-  }, [bridge, runAction]);
+    if (!bridge?.disconnectConnector) return;
+    runAction(disconnectLabel, () => bridge.disconnectConnector!(id));
+  }, [bridge, disconnectLabel, id, runAction]);
 
   const handleEnabledChange = useCallback(
     (enabled: boolean) => {
-      if (!bridge?.setFeishuConnectorEnabled) return;
-      runAction(enabled ? "启用飞书连接器" : "停用飞书连接器", () =>
-        bridge.setFeishuConnectorEnabled!({ enabled }),
+      if (!bridge?.setConnectorEnabled) return;
+      runAction(enabled ? `启用${name}连接器` : `停用${name}连接器`, () =>
+        bridge.setConnectorEnabled!({ id, enabled }),
       );
     },
-    [bridge, runAction],
+    [bridge, id, name, runAction],
   );
 
   return {
-    desktopAvailable: Boolean(bridge?.getFeishuConnectorState),
+    desktopAvailable: Boolean(bridge?.getConnectorState),
+    connectLabel,
+    disconnectLabel,
     handleConnect,
     handleDisconnect,
     handleEnabledChange,
@@ -128,24 +170,28 @@ function useConnectorActions() {
   };
 }
 
-function FeishuConnectorControls({
+function ConnectorControls({
+  descriptor,
   state,
   compact = false,
 }: {
+  readonly descriptor: ConnectorDescriptor;
   readonly state: FdConnectorState;
   readonly compact?: boolean;
 }) {
   const {
     desktopAvailable,
+    connectLabel,
+    disconnectLabel,
     handleConnect,
     handleDisconnect,
     handleEnabledChange,
     handleRefresh,
     pendingAction,
-  } = useConnectorActions();
+  } = useConnectorActions(descriptor);
   const busy = state.busy || pendingAction !== null;
   const connected = state.enabled && state.authState === "authenticated";
-  const disconnectBusy = pendingAction === "断开飞书";
+  const disconnectBusy = pendingAction === disconnectLabel;
 
   return (
     <div
@@ -157,7 +203,7 @@ function FeishuConnectorControls({
       <Switch
         checked={state.enabled}
         disabled={!desktopAvailable || busy}
-        aria-label="启用飞书连接器"
+        aria-label={`启用${descriptor.name}连接器`}
         onCheckedChange={handleEnabledChange}
       />
       <Button
@@ -166,7 +212,7 @@ function FeishuConnectorControls({
         disabled={!desktopAvailable || busy}
         onClick={handleConnect}
       >
-        {busy && pendingAction === "连接飞书" ? (
+        {busy && pendingAction === connectLabel ? (
           <LoaderIcon className="size-3 animate-spin" />
         ) : null}
         {connected ? "切换账号" : "连接"}
@@ -192,31 +238,38 @@ function FeishuConnectorControls({
   );
 }
 
-function FeishuStatusDetails({ state }: { readonly state: FdConnectorState }) {
+/** The one line under a connector's name: who is connected, or what connecting is for. */
+function connectorHeadline(descriptor: ConnectorDescriptor, state: FdConnectorState): string {
+  return state.enabled && state.authState === "authenticated" && state.accountLabel
+    ? `当前账号：${state.accountLabel}`
+    : descriptor.summary;
+}
+
+/** Only what needs the employee's attention right now: a sign-in link, progress or an error. */
+function ConnectorStatusDetails({
+  descriptor,
+  state,
+  className,
+}: {
+  readonly descriptor: ConnectorDescriptor;
+  readonly state: FdConnectorState;
+  readonly className?: string;
+}) {
   const desktopAvailable =
-    typeof window !== "undefined" && Boolean(window.desktopBridge?.getFeishuConnectorState);
-  const skillsPreview = useMemo(
-    () => state.installedSkillNames.slice(0, 12).join("、"),
-    [state.installedSkillNames],
-  );
+    typeof window !== "undefined" && Boolean(window.desktopBridge?.getConnectorState);
+  const verificationUrl = state.authAction?.verificationUrl;
+  if (!verificationUrl && !state.message && !state.lastError && desktopAvailable) return null;
 
   return (
-    <div className="space-y-2 text-xs text-muted-foreground">
-      <div>{installLabel(state)}</div>
-      {skillsPreview ? (
-        <div>
-          已同步：{skillsPreview}
-          {state.skillCount > 12 ? "…" : ""}
-        </div>
-      ) : null}
-      {state.authAction?.verificationUrl ? (
+    <div className={cn("space-y-1 text-xs text-muted-foreground", className)}>
+      {verificationUrl ? (
         <a
           className="inline-flex items-center gap-1 text-primary underline-offset-4 hover:underline"
-          href={state.authAction.verificationUrl}
+          href={verificationUrl}
           target="_blank"
           rel="noreferrer"
         >
-          打开飞书授权页面
+          打开{descriptor.name}授权页面
           <ExternalLinkIcon className="size-3" />
         </a>
       ) : null}
@@ -224,16 +277,21 @@ function FeishuStatusDetails({ state }: { readonly state: FdConnectorState }) {
       {state.lastError ? (
         <div className="text-destructive">上次操作未完成：{state.lastError}</div>
       ) : null}
-      {!desktopAvailable ? (
-        <div className="text-muted-foreground">网页版暂不支持本地连接器，请使用 FD AI 桌面端。</div>
-      ) : null}
+      {!desktopAvailable ? <div>网页版暂不支持本地连接器，请使用 FD AI 桌面端。</div> : null}
     </div>
   );
 }
 
-export function FeishuConnectorCard({ surface }: { readonly surface: ConnectorSurface }) {
-  const state = useFeishuConnectorState();
-  const connected = isFeishuConnectorConnected(state);
+export function ConnectorCard({
+  descriptor,
+  surface,
+}: {
+  readonly descriptor: ConnectorDescriptor;
+  readonly surface: ConnectorSurface;
+}) {
+  const state = useConnectorState(descriptor.id);
+  const connected = isConnectorConnected(state);
+  const Logo = descriptor.logo;
 
   if (surface === "settings") {
     return (
@@ -242,17 +300,16 @@ export function FeishuConnectorCard({ surface }: { readonly surface: ConnectorSu
           <div className="min-w-0 flex-1 space-y-1">
             <div className="flex min-h-5 items-center gap-1.5">
               <h3 className="inline-flex items-center gap-2 text-sm font-medium tracking-[-0.005em] text-foreground">
-                飞书
-                <ConnectorBadge state={state} />
+                {descriptor.name}
+                <ConnectorBadge descriptor={descriptor} state={state} />
               </h3>
             </div>
             <p className="max-w-xl text-[13px] leading-[1.45] text-muted-foreground/80">
-              连接员工自己的飞书账号后，FD AI 桌面端 Agent 可通过官方 lark-cli 和官方 lark-* Skills
-              操作文档、表格、知识库、日历、消息、审批等能力。
+              {connectorHeadline(descriptor, state)}
             </p>
-            <FeishuStatusDetails state={state} />
+            <ConnectorStatusDetails descriptor={descriptor} state={state} />
           </div>
-          <FeishuConnectorControls state={state} compact />
+          <ConnectorControls descriptor={descriptor} state={state} compact />
         </div>
       </div>
     );
@@ -262,10 +319,12 @@ export function FeishuConnectorCard({ surface }: { readonly surface: ConnectorSu
     <article className="overflow-hidden rounded-lg border border-border/70 bg-card text-card-foreground shadow-sm">
       <div className="flex flex-col gap-5 p-5 sm:flex-row sm:items-start sm:justify-between sm:p-6">
         <div className="flex min-w-0 gap-4">
-          <FeishuConnectorLogo />
+          <Logo />
           <div className="min-w-0 space-y-2">
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-lg font-semibold tracking-[-0.025em] text-foreground">飞书</h2>
+              <h2 className="text-lg font-semibold tracking-[-0.025em] text-foreground">
+                {descriptor.name}
+              </h2>
               <span
                 className={cn(
                   "size-2 rounded-full",
@@ -273,33 +332,16 @@ export function FeishuConnectorCard({ surface }: { readonly surface: ConnectorSu
                 )}
                 aria-hidden
               />
-              <ConnectorBadge state={state} />
+              <ConnectorBadge descriptor={descriptor} state={state} />
             </div>
             <p className="max-w-2xl text-sm leading-6 text-muted-foreground">
-              连接飞书后，FD AI 可以在桌面端任务中按需调用官方 lark-cli 与 lark-* Skills，
-              用员工自己的飞书授权操作文档、表格、知识库、日历、消息、审批等能力。
+              {connectorHeadline(descriptor, state)}
             </p>
           </div>
         </div>
-        <FeishuConnectorControls state={state} />
+        <ConnectorControls descriptor={descriptor} state={state} />
       </div>
-      <div className="grid gap-3 border-t border-border/70 bg-muted/20 p-5 text-sm sm:grid-cols-3 sm:p-6">
-        <div className="rounded-lg border border-border/60 bg-background/70 p-4">
-          <div className="text-xs font-medium text-muted-foreground">安装状态</div>
-          <div className="mt-1 text-foreground">{installLabel(state)}</div>
-        </div>
-        <div className="rounded-lg border border-border/60 bg-background/70 p-4">
-          <div className="text-xs font-medium text-muted-foreground">账号授权</div>
-          <div className="mt-1 text-foreground">{authLabel(state)}</div>
-        </div>
-        <div className="rounded-lg border border-border/60 bg-background/70 p-4">
-          <div className="text-xs font-medium text-muted-foreground">Agent 使用方式</div>
-          <div className="mt-1 text-foreground">连接后自动可用，无需在 FD Skills 中手动选择</div>
-        </div>
-      </div>
-      <div className="space-y-2 px-5 py-4 sm:px-6">
-        <FeishuStatusDetails state={state} />
-      </div>
+      <ConnectorStatusDetails descriptor={descriptor} state={state} className="px-5 pb-5 sm:px-6" />
     </article>
   );
 }
@@ -322,9 +364,7 @@ export function ConnectorsPage() {
                 连接你的工作应用
               </h1>
               <p className="max-w-2xl text-sm leading-6 text-muted-foreground">
-                连接器负责把外部办公系统接入本地 Agent
-                runtime。启用后，员工在普通任务里描述目标即可， FD AI 会按需调用对应的官方 CLI 和
-                Skills。
+                连接后，在任务里直接说要做什么，FD AI 会用你自己的账号去处理。
               </p>
             </div>
           </header>
@@ -343,58 +383,16 @@ export function ConnectorsPage() {
           </div>
 
           <section className="grid gap-4">
-            <FeishuConnectorCard surface="page" />
+            {CONNECTORS.map((descriptor) => (
+              <ConnectorCard key={descriptor.id} descriptor={descriptor} surface="page" />
+            ))}
             <div className="rounded-lg border border-dashed border-border/80 p-6 text-sm text-muted-foreground">
-              更多连接器会按企业授权逐步出现。当前桌面端先完整支持飞书官方能力。
+              更多连接器会按企业授权逐步出现。
             </div>
           </section>
         </main>
       </ScrollArea>
     </div>
-  );
-}
-
-export function ConnectorsSidebarNav() {
-  const state = useFeishuConnectorState();
-  const connected = isFeishuConnectorConnected(state);
-
-  return (
-    <>
-      <div className="flex h-8 items-center gap-2 rounded-md px-2 py-1.5 text-sm font-medium text-sidebar-muted-foreground hover:bg-sidebar-row-hover hover:text-sidebar-foreground">
-        <SearchIcon className="size-4 shrink-0 text-sidebar-muted-foreground/80" />
-        <Input
-          nativeInput
-          unstyled
-          type="search"
-          readOnly
-          value=""
-          placeholder="搜索连接器"
-          aria-label="搜索连接器"
-          className="min-w-0 flex-1 [&_[data-slot=input]]:h-auto [&_[data-slot=input]]:p-0 [&_[data-slot=input]]:leading-normal [&_[data-slot=input]]:text-sm [&_[data-slot=input]]:font-medium [&_[data-slot=input]]:text-sidebar-foreground [&_[data-slot=input]]:placeholder:text-sidebar-muted-foreground"
-        />
-      </div>
-      <div className="pt-2">
-        <button
-          type="button"
-          className="flex h-12 w-full cursor-default items-center gap-3 rounded-xl bg-sidebar-row-selected px-3 text-left text-sidebar-foreground"
-        >
-          <FeishuConnectorLogo />
-          <span className="min-w-0 flex-1">
-            <span className="block truncate text-sm font-medium">飞书</span>
-            <span className="block truncate text-xs text-sidebar-muted-foreground">
-              {connected ? "已连接" : authLabel(state)}
-            </span>
-          </span>
-          <span
-            className={cn(
-              "size-2 rounded-full",
-              connected ? "bg-emerald-500" : "bg-sidebar-muted-foreground/35",
-            )}
-            aria-hidden
-          />
-        </button>
-      </div>
-    </>
   );
 }
 
@@ -420,29 +418,12 @@ export function ConnectorSettingsPanel() {
             </Button>
           </div>
           <div className="relative space-y-1 overflow-visible text-foreground">
-            <FeishuConnectorCard surface="settings" />
+            {CONNECTORS.map((descriptor) => (
+              <ConnectorCard key={descriptor.id} descriptor={descriptor} surface="settings" />
+            ))}
           </div>
         </section>
       </div>
     </div>
-  );
-}
-
-export function ConnectorRefreshButton() {
-  const state = useFeishuConnectorState();
-  const { desktopAvailable, handleRefresh, pendingAction } = useConnectorActions();
-  const busy = state.busy || pendingAction !== null;
-
-  return (
-    <Button
-      size="icon-xs"
-      variant="ghost"
-      className="size-7"
-      disabled={!desktopAvailable || busy}
-      aria-label="刷新连接器"
-      onClick={handleRefresh}
-    >
-      <RefreshCwIcon className={cn("size-3.5", busy && "animate-spin")} />
-    </Button>
   );
 }

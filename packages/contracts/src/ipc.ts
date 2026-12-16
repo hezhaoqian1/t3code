@@ -107,6 +107,7 @@ import type {
 } from "./fd/account.ts";
 import type {
   FdConnectorActionResult,
+  FdConnectorId,
   FdConnectorSetEnabledInput,
   FdConnectorState,
 } from "./fd/connectors.ts";
@@ -832,14 +833,12 @@ export interface DesktopBridge {
   retryFdAccountRevocation: () => Promise<FdRetryRevocationResult>;
   onFdAccountState: (listener: (state: FdAccountState) => void) => () => void;
   getFdUsageSummary?: () => Promise<FdUsageSummary>;
-  getFeishuConnectorState?: () => Promise<FdConnectorState>;
-  refreshFeishuConnector?: () => Promise<FdConnectorActionResult>;
-  connectFeishuConnector?: () => Promise<FdConnectorActionResult>;
-  disconnectFeishuConnector?: () => Promise<FdConnectorActionResult>;
-  setFeishuConnectorEnabled?: (
-    input: FdConnectorSetEnabledInput,
-  ) => Promise<FdConnectorActionResult>;
-  onFeishuConnectorState?: (listener: (state: FdConnectorState) => void) => () => void;
+  getConnectorState?: (id: FdConnectorId) => Promise<FdConnectorState>;
+  refreshConnector?: (id: FdConnectorId) => Promise<FdConnectorActionResult>;
+  connectConnector?: (id: FdConnectorId) => Promise<FdConnectorActionResult>;
+  disconnectConnector?: (id: FdConnectorId) => Promise<FdConnectorActionResult>;
+  setConnectorEnabled?: (input: FdConnectorSetEnabledInput) => Promise<FdConnectorActionResult>;
+  onConnectorState?: (listener: (state: FdConnectorState) => void) => () => void;
   getClientSettings: () => Promise<ClientSettings | null>;
   setClientSettings: (settings: ClientSettings) => Promise<void>;
   pickFolder: (options?: PickFolderOptions) => Promise<string | null>;

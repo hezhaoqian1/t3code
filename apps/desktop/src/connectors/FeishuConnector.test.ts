@@ -66,7 +66,7 @@ it.layer(NodeServices.layer)("FeishuConnector", (it) => {
       yield* Effect.all([
         fileSystem.writeFileString(
           cliPath,
-          `#!/bin/sh\nprintf '%s|%s\\n' "$LARKSUITE_CLI_CONFIG_DIR" "$*" >> '${commandLog}'\nif [ "$1" = "--version" ]; then echo 'lark-cli version 1.0.86'; exit 0; fi\nif [ "$1 $2" = "config show" ] && [ -f '${notConfiguredMarker}' ]; then exit 3; fi\nif [ "$1 $2" = "config show" ]; then exit 0; fi\nif [ "$1 $2" = "config init" ]; then echo 'https://open.feishu.cn/configure'; if [ -f '${blockConfigMarker}' ]; then exec sleep 30; fi; exit 0; fi\nif [ "$1 $2" = "auth logout" ]; then rm -f '${readyMarker}'; touch '${commandLog}.logout'; if [ -f '${logoutFailureMarker}' ]; then exit 7; fi; exit 0; fi\nif [ "$1 $2 $3" = "auth status --json" ] && [ -f '${readyMarker}' ]; then echo '{"identities":{"user":{"status":"ready"}}}'; exit 0; fi\nif [ "$1 $2 $3" = "auth status --json" ] && [ -f '${commandLog}.logout' ]; then echo '{"ok":false,"error":{"type":"auth","subtype":"not_authenticated","message":"not authenticated"}}'; exit 3; fi\nif [ "$1 $2 $3" = "auth status --json" ]; then echo '{"identities":{"user":{"status":"ready"}}}'; exit 0; fi\nif [ "$1 $2 $3 $4" = "auth login --recommend --no-wait" ]; then echo '{"verification_url":"https://open.feishu.cn/device","device_code":"device-code"}'; exit 0; fi\nif [ "$1 $2 $3" = "auth login --device-code" ]; then if [ -f '${blockLoginMarker}' ]; then exec sleep 30; fi; touch '${readyMarker}'; exit 0; fi\nexit 9\n`,
+          `#!/bin/sh\nprintf '%s|%s\\n' "$LARKSUITE_CLI_CONFIG_DIR" "$*" >> '${commandLog}'\nif [ "$1" = "--version" ]; then echo 'lark-cli version 1.0.86'; exit 0; fi\nif [ "$1 $2" = "config show" ] && [ -f '${notConfiguredMarker}' ]; then exit 3; fi\nif [ "$1 $2" = "config show" ]; then exit 0; fi\nif [ "$1 $2" = "config init" ]; then echo 'https://open.feishu.cn/configure'; if [ -f '${blockConfigMarker}' ]; then exec sleep 30; fi; exit 0; fi\nif [ "$1 $2" = "auth logout" ]; then rm -f '${readyMarker}'; touch '${commandLog}.logout'; if [ -f '${logoutFailureMarker}' ]; then exit 7; fi; exit 0; fi\nif [ "$1 $2 $3" = "auth status --json" ] && [ -f '${readyMarker}' ]; then echo '{"identities":{"user":{"status":"ready","userName":"测试员工"}}}'; exit 0; fi\nif [ "$1 $2 $3" = "auth status --json" ] && [ -f '${commandLog}.logout' ]; then echo '{"ok":false,"error":{"type":"auth","subtype":"not_authenticated","message":"not authenticated"}}'; exit 3; fi\nif [ "$1 $2 $3" = "auth status --json" ]; then echo '{"identities":{"user":{"status":"ready","userName":"测试员工"}}}'; exit 0; fi\nif [ "$1 $2 $3 $4" = "auth login --recommend --no-wait" ]; then echo '{"verification_url":"https://open.feishu.cn/device","device_code":"device-code"}'; exit 0; fi\nif [ "$1 $2 $3" = "auth login --device-code" ]; then if [ -f '${blockLoginMarker}' ]; then exec sleep 30; fi; touch '${readyMarker}'; exit 0; fi\nexit 9\n`,
         ),
         fileSystem.writeFileString(path.join(skillRoot, "SKILL.md"), "---\nname: lark-test\n---\n"),
         fileSystem.writeFileString(
@@ -122,6 +122,7 @@ it.layer(NodeServices.layer)("FeishuConnector", (it) => {
       const commands = yield* fileSystem.readFileString(commandLog);
 
       assert.equal(result.state.authState, "authenticated");
+      assert.equal(result.state.accountLabel, "测试员工");
       assert.equal(result.state.lastError, null);
       assert.equal(result.state.skillCount, 1);
       assert.include(
@@ -158,6 +159,7 @@ it.layer(NodeServices.layer)("FeishuConnector", (it) => {
       const disconnected = yield* connector.disconnect;
       assert.equal(disconnected.state.enabled, false);
       assert.equal(disconnected.state.authState, "not_authenticated");
+      assert.equal(disconnected.state.accountLabel, null);
       const cancelledConnect = yield* Fiber.join(pendingConnect);
       assert.equal(cancelledConnect._tag, "Success");
       if (cancelledConnect._tag === "Success") {
