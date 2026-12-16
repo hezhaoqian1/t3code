@@ -214,6 +214,11 @@ export const SETTINGS_SEARCH_ITEMS = [
     to: "/settings/connectors",
   },
   {
+    id: "dingtalk-connector",
+    title: "钉钉连接器",
+    to: "/settings/connectors",
+  },
+  {
     id: "project-new-thread-workspace",
     title: "空间的新任务工作区",
     to: "/settings/projects",
@@ -280,6 +285,7 @@ const LEGACY_SETTINGS_SEARCH_TITLES: Readonly<Record<SettingsSearchItemId, strin
   projects: "Projects",
   connectors: "Connectors",
   "feishu-connector": "Feishu connector",
+  "dingtalk-connector": "DingTalk connector",
   "project-new-thread-workspace": "Project new-thread workspace",
   "project-scripts": "Project scripts",
   "project-checkouts": "Project checkouts",

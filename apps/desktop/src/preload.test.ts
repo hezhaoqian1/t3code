@@ -18,6 +18,7 @@ const connectedFeishuState = {
   busy: false,
   installState: "installed",
   authState: "authenticated",
+  accountLabel: "示例公司 · 员工",
   cliVersion: "1.0.86",
   installedCliPath: "/tmp/fd/connectors/feishu/lark-cli",
   skillsRoot: "/tmp/fd/connectors/skills/connector-feishu",
@@ -26,6 +27,17 @@ const connectedFeishuState = {
   lastError: null,
   message: null,
   authAction: null,
+} as const;
+
+const connectedDingtalkState = {
+  ...connectedFeishuState,
+  id: "dingtalk",
+  displayName: "钉钉",
+  cliVersion: "v1.0.72",
+  installedCliPath: "/tmp/fd/resources/connectors/dingtalk/bin/dws",
+  skillsRoot: "/tmp/fd/connectors/skills/connector-dingtalk",
+  skillCount: 16,
+  installedSkillNames: ["dingtalk-misc", "dingtalk-shared"],
 } as const;
 
 const mocks = vi.hoisted(() => ({
@@ -246,51 +258,74 @@ describe("FD account preload bridge", () => {
     await expect(mocks.bridge?.getFdUsageSummary?.()).rejects.toBeDefined();
   });
 
-  it("decodes Feishu connector state without widening the renderer contract", async () => {
+  it("decodes connector state without widening the renderer contract", async () => {
     mocks.invoke.mockResolvedValue(connectedFeishuState);
 
-    await expect(mocks.bridge?.getFeishuConnectorState?.()).resolves.toEqual(connectedFeishuState);
-    expect(mocks.invoke).toHaveBeenLastCalledWith(IpcChannels.FEISHU_CONNECTOR_GET_STATE_CHANNEL);
+    await expect(mocks.bridge?.getConnectorState?.("feishu")).resolves.toEqual(
+      connectedFeishuState,
+    );
+    expect(mocks.invoke).toHaveBeenLastCalledWith(IpcChannels.CONNECTOR_GET_STATE_CHANNEL, {
+      id: "feishu",
+    });
+
+    mocks.invoke.mockResolvedValue(connectedDingtalkState);
+    await expect(mocks.bridge?.getConnectorState?.("dingtalk")).resolves.toEqual(
+      connectedDingtalkState,
+    );
+    expect(mocks.invoke).toHaveBeenLastCalledWith(IpcChannels.CONNECTOR_GET_STATE_CHANNEL, {
+      id: "dingtalk",
+    });
 
     mocks.invoke.mockResolvedValue({ ...connectedFeishuState, accessToken: "must-not-cross" });
-    await expect(mocks.bridge?.getFeishuConnectorState?.()).rejects.toBeDefined();
+    await expect(mocks.bridge?.getConnectorState?.("feishu")).rejects.toBeDefined();
+    // A connector id paired with the other connector's name is not a valid state.
+    mocks.invoke.mockResolvedValue({ ...connectedDingtalkState, displayName: "飞书" });
+    await expect(mocks.bridge?.getConnectorState?.("dingtalk")).rejects.toBeDefined();
+    expect(() => mocks.bridge?.getConnectorState?.("wecom" as never)).toThrow();
   });
 
-  it("forwards only schema-valid Feishu connector state events", () => {
+  it("forwards only schema-valid connector state events", () => {
     const listener = vi.fn();
-    const unsubscribe = mocks.bridge?.onFeishuConnectorState?.(listener);
-    const emit = mocks.listeners.get(IpcChannels.FEISHU_CONNECTOR_STATE_CHANGED_CHANNEL);
+    const unsubscribe = mocks.bridge?.onConnectorState?.(listener);
+    const emit = mocks.listeners.get(IpcChannels.CONNECTOR_STATE_CHANGED_CHANNEL);
 
     emit?.({}, connectedFeishuState);
+    emit?.({}, connectedDingtalkState);
     emit?.({}, { ...connectedFeishuState, deviceCode: "must-not-cross" });
+    emit?.({}, { ...connectedDingtalkState, id: "wecom" });
 
-    expect(listener).toHaveBeenCalledOnce();
-    expect(JSON.stringify(listener.mock.calls)).not.toMatch(/deviceCode|must-not-cross/);
+    expect(listener).toHaveBeenCalledTimes(2);
+    expect(listener).toHaveBeenNthCalledWith(2, connectedDingtalkState);
+    expect(JSON.stringify(listener.mock.calls)).not.toMatch(/deviceCode|must-not-cross|wecom/);
     unsubscribe?.();
     expect(mocks.removeListener).toHaveBeenCalledWith(
-      IpcChannels.FEISHU_CONNECTOR_STATE_CHANGED_CHANNEL,
+      IpcChannels.CONNECTOR_STATE_CHANGED_CHANNEL,
       emit,
     );
   });
 
-  it("normalizes Feishu connector enablement input before IPC invocation", async () => {
-    mocks.invoke.mockResolvedValue({ state: { ...connectedFeishuState, enabled: false } });
+  it("normalizes connector enablement input before IPC invocation", async () => {
+    mocks.invoke.mockResolvedValue({ state: { ...connectedDingtalkState, enabled: false } });
 
-    await expect(mocks.bridge?.setFeishuConnectorEnabled?.({ enabled: false })).resolves.toEqual({
-      state: { ...connectedFeishuState, enabled: false },
+    await expect(
+      mocks.bridge?.setConnectorEnabled?.({ id: "dingtalk", enabled: false }),
+    ).resolves.toEqual({
+      state: { ...connectedDingtalkState, enabled: false },
     });
-    expect(mocks.invoke).toHaveBeenLastCalledWith(
-      IpcChannels.FEISHU_CONNECTOR_SET_ENABLED_CHANNEL,
-      {
-        enabled: false,
-      },
-    );
+    expect(mocks.invoke).toHaveBeenLastCalledWith(IpcChannels.CONNECTOR_SET_ENABLED_CHANNEL, {
+      id: "dingtalk",
+      enabled: false,
+    });
 
     expect(() =>
-      mocks.bridge?.setFeishuConnectorEnabled?.({
+      mocks.bridge?.setConnectorEnabled?.({
+        id: "feishu",
         enabled: true,
         accessToken: "must-not-cross",
       } as never),
+    ).toThrow();
+    expect(() =>
+      mocks.bridge?.setConnectorEnabled?.({ id: "wecom", enabled: true } as never),
     ).toThrow();
   });
 });

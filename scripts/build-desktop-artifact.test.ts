@@ -472,6 +472,10 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
         to: "connectors/feishu",
       },
       {
+        from: "apps/desktop/prod-resources/connectors/dingtalk",
+        to: "connectors/dingtalk",
+      },
+      {
         from: "apps/desktop/prod-resources/codex",
         to: "codex",
       },

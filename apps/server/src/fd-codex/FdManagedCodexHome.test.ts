@@ -9,6 +9,7 @@ import * as NodePath from "node:path";
 import { afterEach, describe, expect, it } from "vite-plus/test";
 
 import { makeFdCodexChildEnvironment } from "./FdCodexChildEnvironment.ts";
+import { withFdConnectorInstructions } from "./FdConnectorInstructions.ts";
 import {
   fdEnterpriseToolFailureMessage,
   prepareFdCodexRuntime,
@@ -108,13 +109,33 @@ describe("FD managed Codex runtime boundary", () => {
     const environment = makeFdCodexChildEnvironment({
       codexHome: "/managed/fd-codex",
       runtimeApiKey: "runtime-secret-marker",
-      connectorBinPath: "/managed/connectors/feishu/bin",
-      connectorConfigDir: "/managed/connectors/feishu/config",
+      connectors: [
+        {
+          id: "feishu",
+          binPath: "/managed/connectors/feishu/bin",
+          configDir: "/managed/connectors/feishu/config",
+        },
+        {
+          id: "dingtalk",
+          binPath: "/managed/connectors/dingtalk/bin",
+          configDir: "/managed/connectors/dingtalk/config",
+        },
+      ],
       inheritedEnvironment: { PATH: "/usr/bin" },
     });
 
-    expect(environment.PATH).toBe(`/managed/connectors/feishu/bin${NodePath.delimiter}/usr/bin`);
+    expect(environment.PATH).toBe(
+      ["/managed/connectors/feishu/bin", "/managed/connectors/dingtalk/bin", "/usr/bin"].join(
+        NodePath.delimiter,
+      ),
+    );
     expect(environment.LARKSUITE_CLI_CONFIG_DIR).toBe("/managed/connectors/feishu/config");
+    expect(environment.DWS_CONFIG_DIR).toBe("/managed/connectors/dingtalk/config");
+    // dws's login lives in FD's own keychain namespace, never the machine-wide one.
+    expect(environment.DWS_KEYCHAIN_DIR).toBe(
+      NodePath.join("/managed/connectors/dingtalk/config", "keychain"),
+    );
+    expect(environment.DWS_NO_UPDATE_CHECK).toBe("1");
   });
 
   it("rejects invalid managed paths and credentials", () => {
@@ -211,10 +232,27 @@ describe("FD managed Codex runtime boundary", () => {
     ).toContain('wire_api = "responses"');
   });
 
-  it("enables connector extra Skill roots only when the connector state is enabled", async () => {
+  it("enables each connector's Skills, CLI and login only while that connector is on", async () => {
     const root = await NodeFSP.mkdtemp(NodePath.join(NodeOS.tmpdir(), "fd-codex-connector-"));
     temporaryRoots.add(root);
-    const statePath = NodePath.join(root, "connector-state.json");
+    const feishuStatePath = NodePath.join(root, "feishu-state.json");
+    const dingtalkStatePath = NodePath.join(root, "dingtalk-state.json");
+    const connectors = [
+      {
+        id: "feishu",
+        skillsRoot: "/managed/connectors/skills/connector-feishu",
+        binPath: "/managed/connectors/feishu/bin",
+        configDir: "/managed/connectors/feishu/config",
+        statePath: feishuStatePath,
+      },
+      {
+        id: "dingtalk",
+        skillsRoot: "/managed/connectors/skills/connector-dingtalk",
+        binPath: "/managed/connectors/dingtalk/bin",
+        configDir: "/managed/connectors/dingtalk/config",
+        statePath: dingtalkStatePath,
+      },
+    ] as const;
     const credentials = {
       userId: 7,
       runtimeTokenId: 11,
@@ -230,43 +268,82 @@ describe("FD managed Codex runtime boundary", () => {
       },
       generation: 1,
     };
+    const writeEnabled = (path: string, enabled: boolean) =>
+      NodeFSP.writeFile(path, JSON.stringify({ version: 1, enabled, lastError: null }));
+    const prepare = () =>
+      prepareFdCodexRuntime({
+        stateDir: root,
+        credentials,
+        connectors,
+        inheritedEnvironment: { PATH: "/usr/bin" },
+      });
 
-    await NodeFSP.writeFile(
-      statePath,
-      JSON.stringify({ version: 1, enabled: false, lastError: null }),
-    );
-    const disabled = await prepareFdCodexRuntime({
-      stateDir: root,
-      credentials,
-      connectorSkillsRoot: "/managed/connectors/skills/connector-feishu",
-      connectorBinPath: "/managed/connectors/feishu/bin",
-      connectorConfigDir: "/managed/connectors/feishu/config",
-      connectorStatePath: statePath,
-      inheritedEnvironment: { PATH: "/usr/bin" },
-    });
+    await writeEnabled(feishuStatePath, false);
+    // The DingTalk state file is missing entirely: a never-connected connector stays off.
+    const disabled = await prepare();
     expect(disabled.skillExtraRoots).toBeUndefined();
     expect(disabled.environment.PATH).toBe("/usr/bin");
     expect(disabled.environment.LARKSUITE_CLI_CONFIG_DIR).toBeUndefined();
+    expect(disabled.environment.DWS_CONFIG_DIR).toBeUndefined();
+    expect(disabled.environment.DWS_KEYCHAIN_DIR).toBeUndefined();
 
-    await NodeFSP.writeFile(
-      statePath,
-      JSON.stringify({ version: 1, enabled: true, lastError: null }),
+    await writeEnabled(dingtalkStatePath, true);
+    const dingtalkOnly = await prepare();
+    expect(dingtalkOnly.skillExtraRoots).toEqual(["/managed/connectors/skills/connector-dingtalk"]);
+    expect(dingtalkOnly.environment.PATH).toBe(
+      `/managed/connectors/dingtalk/bin${NodePath.delimiter}/usr/bin`,
     );
-    const enabled = await prepareFdCodexRuntime({
-      stateDir: root,
-      credentials,
-      connectorSkillsRoot: "/managed/connectors/skills/connector-feishu",
-      connectorBinPath: "/managed/connectors/feishu/bin",
-      connectorConfigDir: "/managed/connectors/feishu/config",
-      connectorStatePath: statePath,
-      inheritedEnvironment: { PATH: "/usr/bin" },
-    });
-    expect(enabled.skillExtraRoots).toEqual(["/managed/connectors/skills/connector-feishu"]);
-    expect(enabled.environment.PATH).toBe(
-      `/managed/connectors/feishu/bin${NodePath.delimiter}/usr/bin`,
-    );
-    expect(enabled.environment.LARKSUITE_CLI_CONFIG_DIR).toBe("/managed/connectors/feishu/config");
+    expect(dingtalkOnly.environment.DWS_CONFIG_DIR).toBe("/managed/connectors/dingtalk/config");
+    expect(dingtalkOnly.environment.LARKSUITE_CLI_CONFIG_DIR).toBeUndefined();
+
+    await writeEnabled(feishuStatePath, true);
+    const both = await prepare();
+    expect(both.skillExtraRoots).toEqual([
+      "/managed/connectors/skills/connector-feishu",
+      "/managed/connectors/skills/connector-dingtalk",
+    ]);
+    expect(both.environment.LARKSUITE_CLI_CONFIG_DIR).toBe("/managed/connectors/feishu/config");
+    expect(both.environment.DWS_CONFIG_DIR).toBe("/managed/connectors/dingtalk/config");
   });
+
+  effectIt.live("adds the DingTalk approval confirmation rule only while DingTalk is on", () =>
+    Effect.gen(function* () {
+      const root = yield* Effect.promise(() =>
+        NodeFSP.mkdtemp(NodePath.join(NodeOS.tmpdir(), "fd-codex-connector-rules-")),
+      );
+      temporaryRoots.add(root);
+      const statePath = (id: string) => NodePath.join(root, `${id}-state.json`);
+      const setEnabled = (id: string, enabled: boolean) =>
+        Effect.promise(() => NodeFSP.writeFile(statePath(id), `{"enabled":${enabled}}`));
+      const connectors = (["feishu", "dingtalk"] as const).map((id) => ({
+        id,
+        skillsRoot: `/managed/connectors/skills/connector-${id}`,
+        binPath: `/managed/connectors/${id}/bin`,
+        configDir: `/managed/connectors/${id}/config`,
+        statePath: statePath(id),
+      }));
+      const resolve = (developerInstructions?: string) =>
+        withFdConnectorInstructions(
+          Effect.succeed(developerInstructions ? { developerInstructions } : {}),
+          connectors,
+        ).pipe(Effect.map((runtime) => runtime.developerInstructions));
+
+      yield* setEnabled("feishu", true);
+      expect(yield* resolve()).toBeUndefined();
+      expect(yield* resolve("FD Skill 规则")).toBe("FD Skill 规则");
+
+      yield* setEnabled("dingtalk", true);
+      const alone = (yield* resolve()) ?? "";
+      expect(alone).toContain('<fd_connector name="钉钉">');
+      expect(alone).toMatch(/同意、拒绝、转交、撤销/);
+      expect(alone).toContain("明确确认");
+      const withSkill = (yield* resolve("FD Skill 规则")) ?? "";
+      expect(withSkill.startsWith("FD Skill 规则\n\n<fd_connector")).toBe(true);
+
+      yield* setEnabled("dingtalk", false);
+      expect(yield* resolve()).toBeUndefined();
+    }),
+  );
 
   it("resolves selected project and personal Skills as structured Codex input", async () => {
     const root = await NodeFSP.mkdtemp(NodePath.join(NodeOS.tmpdir(), "fd-codex-skills-"));

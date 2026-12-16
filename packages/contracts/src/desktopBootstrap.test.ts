@@ -79,27 +79,40 @@ it.effect("carries only the private FD credential descriptor", () =>
 
 it.effect("carries connector paths without connector credentials", () =>
   Effect.gen(function* () {
+    const feishu = {
+      id: "feishu",
+      skillsRoot: "/tmp/fd/connectors/skills/connector-feishu",
+      binPath: "/app.asar.unpacked/node_modules/@larksuite/cli/bin",
+      configDir: "/tmp/fd/connectors/feishu/config",
+      statePath: "/tmp/fd/connectors/feishu/connector-state.json",
+    } as const;
+    const dingtalk = {
+      id: "dingtalk",
+      skillsRoot: "/tmp/fd/connectors/skills/connector-dingtalk",
+      binPath: "/resources/connectors/dingtalk/bin",
+      configDir: "/tmp/fd/connectors/dingtalk/config",
+      statePath: "/tmp/fd/connectors/dingtalk/connector-state.json",
+    } as const;
     const decoded = yield* decodeBootstrap({
       ...validBootstrap,
-      fdConnectorSkillsRoot: "/tmp/fd/connectors/skills/connector-feishu",
-      fdConnectorBinPath: "/app.asar.unpacked/node_modules/@larksuite/cli/bin",
-      fdConnectorConfigDir: "/tmp/fd/connectors/feishu/config",
-      fdConnectorStatePath: "/tmp/fd/connectors/feishu/connector-state.json",
+      fdConnectors: [feishu, dingtalk],
     });
-    assert.equal(decoded.fdConnectorSkillsRoot, "/tmp/fd/connectors/skills/connector-feishu");
-    assert.equal(decoded.fdConnectorBinPath, "/app.asar.unpacked/node_modules/@larksuite/cli/bin");
-    assert.equal(decoded.fdConnectorConfigDir, "/tmp/fd/connectors/feishu/config");
-    assert.equal(decoded.fdConnectorStatePath, "/tmp/fd/connectors/feishu/connector-state.json");
+    assert.deepStrictEqual(decoded.fdConnectors, [feishu, dingtalk]);
+
+    const unknownConnector = yield* Effect.exit(
+      decodeBootstrap({ ...validBootstrap, fdConnectors: [{ ...feishu, id: "wecom" }] }),
+    );
+    assert.strictEqual(unknownConnector._tag, "Failure");
 
     for (const field of ["feishuAccessToken", "larkRefreshToken", "deviceCode", "appSecret"]) {
-      const exit = yield* Effect.exit(
-        decodeBootstrap({
-          ...validBootstrap,
-          fdConnectorSkillsRoot: "/tmp/fd/connectors/skills/connector-feishu",
-          [field]: "secret",
-        }),
+      const topLevel = yield* Effect.exit(
+        decodeBootstrap({ ...validBootstrap, fdConnectors: [feishu], [field]: "secret" }),
       );
-      assert.strictEqual(exit._tag, "Failure", `expected ${field} to be rejected`);
+      assert.strictEqual(topLevel._tag, "Failure", `expected ${field} to be rejected`);
+      const nested = yield* Effect.exit(
+        decodeBootstrap({ ...validBootstrap, fdConnectors: [{ ...dingtalk, [field]: "secret" }] }),
+      );
+      assert.strictEqual(nested._tag, "Failure", `expected nested ${field} to be rejected`);
     }
   }),
 );

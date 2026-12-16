@@ -6,6 +6,7 @@
  *
  * @module ServerConfig
  */
+import type { DesktopBackendConnector } from "@t3tools/contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -92,10 +93,8 @@ export class ServerConfig extends Context.Service<
     readonly desktopTelemetryControlFd?: number | undefined;
     readonly fdRuntimeCredentialFd?: number | undefined;
     readonly resourceMonitorPath?: string | undefined;
-    readonly fdConnectorSkillsRoot?: string | undefined;
-    readonly fdConnectorBinPath?: string | undefined;
-    readonly fdConnectorConfigDir?: string | undefined;
-    readonly fdConnectorStatePath?: string | undefined;
+    /** Desktop connectors (飞书, 钉钉) whose CLI and Skills an enabled connector lends the Agent. */
+    readonly fdConnectors?: ReadonlyArray<DesktopBackendConnector> | undefined;
     readonly fdPresentationSkillRoot?: string | undefined;
     readonly autoBootstrapProjectFromCwd: boolean;
     readonly taskWorkspaceRoot?: string | undefined;
@@ -219,10 +218,7 @@ const makeTest = Effect.fn("ServerConfig.makeTest")(function* (
     desktopTelemetryControlFd: undefined,
     fdRuntimeCredentialFd: undefined,
     resourceMonitorPath: undefined,
-    fdConnectorSkillsRoot: undefined,
-    fdConnectorBinPath: undefined,
-    fdConnectorConfigDir: undefined,
-    fdConnectorStatePath: undefined,
+    fdConnectors: [],
     fdPresentationSkillRoot: undefined,
     staticDir: undefined,
     devUrl,

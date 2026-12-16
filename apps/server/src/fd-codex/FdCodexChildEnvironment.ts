@@ -1,7 +1,30 @@
 // @effect-diagnostics nodeBuiltinImport:off
 import * as NodePath from "node:path";
 
+import type { FdConnectorId } from "@t3tools/contracts";
+
 import { FD_CODEX_API_KEY_ENV } from "./FdManagedCodexHome.ts";
+
+/** An enabled desktop connector as the Agent's shell sees it. */
+export interface FdCodexConnectorEnvironment {
+  readonly id: FdConnectorId;
+  readonly binPath: string;
+  readonly configDir: string;
+}
+
+/** Each vendor CLI reads its login from the directory named by this variable. */
+/** Where each vendor CLI keeps its login, pointed at FD's private connector folder. */
+const CONNECTOR_ENVIRONMENT: Record<FdConnectorId, (configDir: string) => Record<string, string>> =
+  {
+    feishu: (configDir) => ({ LARKSUITE_CLI_CONFIG_DIR: configDir }),
+    // Same values as the desktop's dws commands (apps/desktop/src/connectors/DingtalkConnector.ts):
+    // DWS_KEYCHAIN_DIR moves the login out of the machine-wide keychain namespace.
+    dingtalk: (configDir) => ({
+      DWS_CONFIG_DIR: configDir,
+      DWS_KEYCHAIN_DIR: NodePath.join(configDir, "keychain"),
+      DWS_NO_UPDATE_CHECK: "1",
+    }),
+  };
 
 const INHERITED_ENV_KEYS = [
   "HOME",
@@ -21,8 +44,7 @@ const INHERITED_ENV_KEYS = [
 export function makeFdCodexChildEnvironment(input: {
   readonly codexHome: string;
   readonly runtimeApiKey: string;
-  readonly connectorBinPath?: string | undefined;
-  readonly connectorConfigDir?: string | undefined;
+  readonly connectors?: ReadonlyArray<FdCodexConnectorEnvironment>;
   readonly inheritedEnvironment?: Readonly<Record<string, string | undefined>>;
 }): NodeJS.ProcessEnv {
   if (
@@ -41,8 +63,7 @@ export function makeResponsesCodexChildEnvironment(input: {
   readonly codexHome: string;
   readonly apiKeyEnv: string;
   readonly apiKey: string;
-  readonly connectorBinPath?: string | undefined;
-  readonly connectorConfigDir?: string | undefined;
+  readonly connectors?: ReadonlyArray<FdCodexConnectorEnvironment>;
   readonly inheritedEnvironment?: Readonly<Record<string, string | undefined>>;
 }): NodeJS.ProcessEnv {
   if (!/^[a-zA-Z_][a-zA-Z0-9_]*$/.test(input.apiKeyEnv)) {
@@ -58,8 +79,7 @@ export function makeResponsesCodexChildEnvironment(input: {
 
 function makeBaseCodexChildEnvironment(input: {
   readonly codexHome: string;
-  readonly connectorBinPath?: string | undefined;
-  readonly connectorConfigDir?: string | undefined;
+  readonly connectors?: ReadonlyArray<FdCodexConnectorEnvironment>;
   readonly inheritedEnvironment?: Readonly<Record<string, string | undefined>>;
 }): NodeJS.ProcessEnv {
   if (!NodePath.isAbsolute(input.codexHome)) {
@@ -71,17 +91,18 @@ function makeBaseCodexChildEnvironment(input: {
     const value = source[key];
     if (value !== undefined) environment[key] = value;
   }
-  if (input.connectorBinPath) {
-    const inheritedPath = environment.PATH ?? "";
-    environment.PATH = inheritedPath
-      ? `${input.connectorBinPath}${NodePath.delimiter}${inheritedPath}`
-      : input.connectorBinPath;
-  }
-  if (input.connectorConfigDir) {
-    if (!NodePath.isAbsolute(input.connectorConfigDir)) {
+  const connectors = input.connectors ?? [];
+  for (const connector of connectors) {
+    if (!NodePath.isAbsolute(connector.configDir)) {
       throw new Error("Connector config directory must be absolute");
     }
-    environment.LARKSUITE_CLI_CONFIG_DIR = input.connectorConfigDir;
+    Object.assign(environment, CONNECTOR_ENVIRONMENT[connector.id](connector.configDir));
+  }
+  const connectorBins = connectors.map((connector) => connector.binPath);
+  if (connectorBins.length > 0) {
+    environment.PATH = [...connectorBins, ...(environment.PATH ? [environment.PATH] : [])].join(
+      NodePath.delimiter,
+    );
   }
   return environment;
 }

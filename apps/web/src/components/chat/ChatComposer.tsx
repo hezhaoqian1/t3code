@@ -131,9 +131,10 @@ import { cn, isMacPlatform, randomUUID } from "~/lib/utils";
 import { DESKTOP_PASTE_AS_TEXT_EVENT } from "../../lib/desktopPasteAsText";
 import { Separator } from "../ui/separator";
 import {
-  resolveFeishuConnectorConnectionStatus,
-  useFeishuConnectorState,
-} from "../../state/feishuConnector";
+  connectedConnectorNames,
+  resolveConnectorConnectionStatus,
+  useConnectorStates,
+} from "../../state/connectors";
 import { WorkspacePicker } from "./WorkspacePicker";
 import { FdModelSelector } from "./FdModelSelector";
 import { isElectron } from "../../env";
@@ -720,7 +721,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
     onExpandImage,
   } = props;
   const navigate = useNavigate();
-  const feishuConnectorState = useFeishuConnectorState();
+  const connectorStates = useConnectorStates();
 
   // ------------------------------------------------------------------
   // Store subscriptions (prompt / images / terminal contexts)
@@ -3527,8 +3528,11 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
                   documentDisabled={!isElectron || !activeThreadId}
                   fdSkillsDisabled={!activeThreadId}
                   connectorState={{
-                    available: Boolean(window.desktopBridge?.getFeishuConnectorState),
-                    status: resolveFeishuConnectorConnectionStatus(feishuConnectorState),
+                    available: Boolean(window.desktopBridge?.getConnectorState),
+                    connectedNames: connectedConnectorNames(connectorStates),
+                    checking: Object.values(connectorStates).some(
+                      (state) => resolveConnectorConnectionStatus(state) === "checking",
+                    ),
                   }}
                   onAddImages={() => composerImageInputRef.current?.click()}
                   onAddDocuments={() => documentInputRef.current?.click()}

@@ -9,8 +9,13 @@
 
 The workflow runs on native macOS and Windows runners, preserves `latest-mac.yml` and `latest.yml`,
 and writes `SHA256SUMS`. The native runners also install the matching pinned Feishu CLI binary;
-the 27 official `lark-*` Skills are bundled from the repository resources. Employee machines do
-not need Node.js, npm, or WorkBuddy.
+the 27 official `lark-*` Skills are bundled from the repository resources. The DingTalk `dws`
+binary comes from the pinned `dingtalk-workspace-cli` devDependency: `scripts/stage-dingtalk-cli.ts`
+checks the target platform's archive against the package's `checksums.txt`, unpacks it into
+`resources/connectors/dingtalk/bin`, and the build runs `dws --version` on it. The package's own
+postinstall is disabled in `pnpm-workspace.yaml`. The 16 official `dingtalk-*` Skills are bundled
+from the repository resources (see `apps/desktop/resources/connectors/dingtalk/SOURCE.md`).
+Employee machines do not need Node.js, npm, or WorkBuddy.
 
 Each Mac runner verifies its DMG and ZIP app identifiers, version, native executable architecture,
 and code seal before upload. The bundle combines both Mac architectures in `latest-mac.yml`;
@@ -123,6 +128,34 @@ apps/desktop/node_modules/@larksuite/cli/bin/lark-cli auth logout --help
 For `0.2.11`, the pinned binary is `1.0.86`. Its official help confirms `config show`,
 `auth status --json --verify`, `auth login --recommend --no-wait --json`,
 `auth login --device-code`, and `auth logout --json`.
+
+DingTalk CLI commands and flags: the pinned `dingtalk-workspace-cli` README plus the staged binary
+(`node scripts/stage-dingtalk-cli.ts` puts it in `apps/desktop/.connectors/dingtalk/bin`):
+
+```bash
+apps/desktop/.connectors/dingtalk/bin/dws version --format json
+apps/desktop/.connectors/dingtalk/bin/dws auth status --help
+apps/desktop/.connectors/dingtalk/bin/dws auth login --help
+apps/desktop/.connectors/dingtalk/bin/dws auth logout --help
+```
+
+The connector runs `version --format json`, `auth status --format json`, `auth login --no-browser`
+(it opens the printed URL itself) and `auth logout`, with `DWS_CONFIG_DIR` pointing at FD's private
+connector folder. The desktop and the Agent also set `DWS_KEYCHAIN_DIR=<config>/keychain` and
+`DWS_NO_UPDATE_CHECK=1`. dws keeps logins in a machine-wide keychain (DPAPI values under
+`HKCU\Software\DwsCli\keychain\dws-cli`, the macOS Keychain) and every config dir falls back to its
+default account; `DWS_KEYCHAIN_DIR` is dws's credential-root switch (`StorageDirEnv` in
+`internal/keychain`), which moves FD's login to its own namespace (`...\dws-cli\dir-<digest>` on
+Windows). Without it, 断开 would sign out every dws login on the machine. The first `dws` run unpacks
+a runtime library (`.dws-runtime-manifest.json`, `skt.bin`, a .dll/.dylib) next to the binary, or in
+the user cache when that folder is not writable. So the build prunes its own copy after
+`dws --version` (the installer ships only the binary), and the desktop never runs the bundled
+binary in place: it copies it to `<state>/connectors/dingtalk/bin` (re-copied when its SHA-256
+changes after an update; the copy drops extended attributes such as macOS quarantine) and runs it,
+and puts it on the Agent's PATH, from there. Nothing writes into the signed app bundle.
+
+`dws` 1.0.72 marks `oa approval approve`, `reject` and `redirect-task` as needing no confirmation, so FD adds its own confirmation rule to the agent while DingTalk is enabled
+(`apps/server/src/fd-codex/FdConnectorInstructions.ts`). Re-check `dws schema` when bumping.
 
 ## Acceptance
 

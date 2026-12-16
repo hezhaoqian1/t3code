@@ -1,7 +1,11 @@
 // @effect-diagnostics nodeBuiltinImport:off,runEffectInsideEffect:off
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
-import { fdSkillVersionIdsOf, type ProviderInstanceId } from "@t3tools/contracts";
+import {
+  type DesktopBackendConnector,
+  fdSkillVersionIdsOf,
+  type ProviderInstanceId,
+} from "@t3tools/contracts";
 import type { FdServerRuntimeCredentialProjection } from "@t3tools/contracts/fd/runtime-credentials";
 import * as NodeFSP from "node:fs/promises";
 import * as NodePath from "node:path";
@@ -21,6 +25,7 @@ import {
 import { NativeSkillCatalog, selectedNativeSkillNames } from "../fd-skills/NativeSkillCatalog.ts";
 import type { AttachmentToolSet } from "../fileAnalysis/AttachmentTools.ts";
 import { makeFdCodexChildEnvironment } from "./FdCodexChildEnvironment.ts";
+import { enabledConnectors, withFdConnectorInstructions } from "./FdConnectorInstructions.ts";
 import { prepareFdManagedCodexHome } from "./FdManagedCodexHome.ts";
 import { FD_RESPONSES_PROVIDERS } from "./ResponsesModelCatalog.ts";
 import { findResponsesCodexModel } from "./ResponsesCodexConfig.ts";
@@ -30,19 +35,18 @@ export async function resolveFdCodexTurnSkills(input: {
   readonly prompt: string;
   readonly nativeSkillNames?: ReadonlyArray<string>;
   readonly userHome?: string;
-  readonly extraRoots?: ReadonlyArray<string>;
   readonly managedRoots?: ReadonlyArray<string>;
-  readonly connectorStatePath?: string | undefined;
+  readonly connectors?: ReadonlyArray<DesktopBackendConnector> | undefined;
 }): Promise<ReadonlyArray<{ readonly name: string; readonly path: string }>> {
   const selectedNames = input.nativeSkillNames?.length
     ? input.nativeSkillNames
     : selectedNativeSkillNames(input.prompt);
   if (selectedNames.length === 0) return [];
-  const connectorEnabled = await readConnectorEnabled(input.connectorStatePath);
+  const connectors = await enabledConnectors(input.connectors);
 
   const catalog = new NativeSkillCatalog({
     projectRoot: input.cwd,
-    extraRoots: connectorEnabled ? (input.extraRoots ?? []) : [],
+    extraRoots: connectors.map((connector) => connector.skillsRoot),
     ...(input.managedRoots ? { managedRoots: input.managedRoots } : {}),
     ...(input.userHome ? { userHome: input.userHome } : {}),
   });
@@ -57,10 +61,7 @@ export async function resolveFdCodexTurnSkills(input: {
 export async function prepareFdCodexRuntime(input: {
   readonly stateDir: string;
   readonly credentials?: FdServerRuntimeCredentialProjection;
-  readonly connectorSkillsRoot?: string | undefined;
-  readonly connectorBinPath?: string | undefined;
-  readonly connectorConfigDir?: string | undefined;
-  readonly connectorStatePath?: string | undefined;
+  readonly connectors?: ReadonlyArray<DesktopBackendConnector> | undefined;
   readonly presentationSkillRoot?: string | undefined;
   readonly inheritedEnvironment?: Readonly<Record<string, string | undefined>>;
   readonly model?: string;
@@ -70,7 +71,7 @@ export async function prepareFdCodexRuntime(input: {
   readonly skillExtraRoots?: ReadonlyArray<string>;
 }> {
   const codexHome = NodePath.join(input.stateDir, "codex-home");
-  const connectorEnabled = await readConnectorEnabled(input.connectorStatePath);
+  const connectors = await enabledConnectors(input.connectors);
   if (!input.credentials) throw new Error("Sign in to FD before starting an Agent session.");
   await prepareFdManagedCodexHome({
     codexHome,
@@ -78,7 +79,7 @@ export async function prepareFdCodexRuntime(input: {
   });
   const skillExtraRoots = [
     ...(input.presentationSkillRoot ? [input.presentationSkillRoot] : []),
-    ...(connectorEnabled && input.connectorSkillsRoot ? [input.connectorSkillsRoot] : []),
+    ...connectors.map((connector) => connector.skillsRoot),
   ];
   return {
     homePath: codexHome,
@@ -86,8 +87,7 @@ export async function prepareFdCodexRuntime(input: {
     environment: makeFdCodexChildEnvironment({
       codexHome,
       runtimeApiKey: input.credentials.runtimeApiKey,
-      connectorBinPath: connectorEnabled ? input.connectorBinPath : undefined,
-      connectorConfigDir: connectorEnabled ? input.connectorConfigDir : undefined,
+      connectors: connectors.map(({ id, binPath, configDir }) => ({ id, binPath, configDir })),
       ...(input.inheritedEnvironment ? { inheritedEnvironment: input.inheritedEnvironment } : {}),
     }),
   };
@@ -179,10 +179,7 @@ export const makeFdCodexAdapter = Effect.fn("makeFdCodexAdapter")(function* (inp
 
           const runtimeInput = {
             stateDir: serverConfig.stateDir,
-            connectorSkillsRoot: serverConfig.fdConnectorSkillsRoot,
-            connectorBinPath: serverConfig.fdConnectorBinPath,
-            connectorConfigDir: serverConfig.fdConnectorConfigDir,
-            connectorStatePath: serverConfig.fdConnectorStatePath,
+            connectors: serverConfig.fdConnectors,
             presentationSkillRoot: serverConfig.fdPresentationSkillRoot,
             ...(session.modelSelection?.model ? { model: session.modelSelection.model } : {}),
           } as const;
@@ -211,10 +208,7 @@ export const makeFdCodexAdapter = Effect.fn("makeFdCodexAdapter")(function* (inp
           try: () =>
             resolveFdCodexTurnSkills({
               ...turn,
-              connectorStatePath: serverConfig.fdConnectorStatePath,
-              extraRoots: serverConfig.fdConnectorSkillsRoot
-                ? [serverConfig.fdConnectorSkillsRoot]
-                : [],
+              connectors: serverConfig.fdConnectors,
               managedRoots: serverConfig.fdPresentationSkillRoot
                 ? [serverConfig.fdPresentationSkillRoot]
                 : [],
@@ -231,68 +225,76 @@ export const makeFdCodexAdapter = Effect.fn("makeFdCodexAdapter")(function* (inp
           ? fdDocumentToolRuntime(input.documentTools, session.threadId)
           : undefined;
         const skillVersionIds = fdSkillVersionIdsOf(session);
-        if (skillVersionIds.length === 0) return Effect.succeed(documents ?? {});
-        return Effect.tryPromise({
-          try: () =>
-            Promise.all(
-              skillVersionIds.map((skillVersionId) =>
-                enterpriseClient.getRuntimeContext({
-                  skillVersionId,
-                  clientThreadId: session.threadId,
-                }),
-              ),
-            ),
-          catch: (cause) =>
-            new ProviderAdapterRequestError({
-              provider: FD_DEEPSEEK_DRIVER_KIND,
-              method: "session/start",
-              detail: "Authorized FD Skill runtime context is unavailable.",
-              cause,
-            }),
-        }).pipe(
-          Effect.map((runtimeContexts) => {
-            const skills = mergeFdSkillRuntimeContexts(runtimeContexts);
-            return {
-              developerInstructions: skills.developerInstructions,
-              dynamicTools: [
-                ...skills.tools.map((tool) => ({
-                  type: "function" as const,
-                  name: tool.name,
-                  description: tool.description,
-                  inputSchema: tool.input_schema,
-                })),
-                // The gateway owns an FD Skill session's tool contract: if one
-                // of its tools ever shares a name with a document tool, it wins.
-                ...(documents?.dynamicTools ?? []).filter(
-                  (tool) => skills.ownerOf(tool.name) === undefined,
-                ),
-              ],
-              dynamicToolExecutor: (request) => {
-                const owner = skills.ownerOf(request.tool);
-                if (!owner && documents && input.documentTools?.handles(request.tool)) {
-                  return documents.dynamicToolExecutor(request);
-                }
-                // A tool no selected Skill offers still goes to the gateway,
-                // which refuses it and records the attempt.
-                const target = owner ?? skills.fallbackOwner;
-                return executeFdEnterpriseToolCall(
-                  enterpriseClient,
-                  {
-                    skillVersionId: target.skillVersionId,
-                    releaseDigest: target.releaseDigest,
+        if (skillVersionIds.length === 0) {
+          return withFdConnectorInstructions(
+            Effect.succeed(documents ?? {}),
+            serverConfig.fdConnectors,
+          );
+        }
+        return withFdConnectorInstructions(
+          Effect.tryPromise({
+            try: () =>
+              Promise.all(
+                skillVersionIds.map((skillVersionId) =>
+                  enterpriseClient.getRuntimeContext({
+                    skillVersionId,
                     clientThreadId: session.threadId,
-                    providerThreadId: request.threadId,
-                    turnId: request.turnId,
-                    callId: request.callId,
-                    tool: request.tool,
-                    arguments: request.arguments,
-                    timeoutSeconds: owner?.timeoutSeconds,
-                  },
-                  { taskFolder: session.cwd },
-                );
-              },
-            };
-          }),
+                  }),
+                ),
+              ),
+            catch: (cause) =>
+              new ProviderAdapterRequestError({
+                provider: FD_DEEPSEEK_DRIVER_KIND,
+                method: "session/start",
+                detail: "Authorized FD Skill runtime context is unavailable.",
+                cause,
+              }),
+          }).pipe(
+            Effect.map((runtimeContexts) => {
+              const skills = mergeFdSkillRuntimeContexts(runtimeContexts);
+              return {
+                developerInstructions: skills.developerInstructions,
+                dynamicTools: [
+                  ...skills.tools.map((tool) => ({
+                    type: "function" as const,
+                    name: tool.name,
+                    description: tool.description,
+                    inputSchema: tool.input_schema,
+                  })),
+                  // The gateway owns an FD Skill session's tool contract: if one
+                  // of its tools ever shares a name with a document tool, it wins.
+                  ...(documents?.dynamicTools ?? []).filter(
+                    (tool) => skills.ownerOf(tool.name) === undefined,
+                  ),
+                ],
+                dynamicToolExecutor: (request) => {
+                  const owner = skills.ownerOf(request.tool);
+                  if (!owner && documents && input.documentTools?.handles(request.tool)) {
+                    return documents.dynamicToolExecutor(request);
+                  }
+                  // A tool no selected Skill offers still goes to the gateway,
+                  // which refuses it and records the attempt.
+                  const target = owner ?? skills.fallbackOwner;
+                  return executeFdEnterpriseToolCall(
+                    enterpriseClient,
+                    {
+                      skillVersionId: target.skillVersionId,
+                      releaseDigest: target.releaseDigest,
+                      clientThreadId: session.threadId,
+                      providerThreadId: request.threadId,
+                      turnId: request.turnId,
+                      callId: request.callId,
+                      tool: request.tool,
+                      arguments: request.arguments,
+                      timeoutSeconds: owner?.timeoutSeconds,
+                    },
+                    { taskFolder: session.cwd },
+                  );
+                },
+              };
+            }),
+          ),
+          serverConfig.fdConnectors,
         );
       },
     },
@@ -491,14 +493,4 @@ export function fdEnterpriseToolFailureMessage(cause: unknown): string {
     }
   }
   return "企业数据工具调用失败，未返回结果，请稍后重试。";
-}
-
-async function readConnectorEnabled(statePath: string | undefined): Promise<boolean> {
-  if (!statePath) return false;
-  try {
-    const parsed = JSON.parse(await NodeFSP.readFile(statePath, "utf8")) as { enabled?: unknown };
-    return parsed.enabled === true;
-  } catch {
-    return false;
-  }
 }

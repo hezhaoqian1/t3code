@@ -15,6 +15,7 @@ import {
   type WebAssetBrand,
 } from "./lib/brand-assets.ts";
 import { getDefaultBuildArch } from "./lib/build-target-arch.ts";
+import { pruneDingtalkBinDir, stageDingtalkCli } from "./stage-dingtalk-cli.ts";
 import { resolveCatalogDependencies } from "./lib/resolve-catalog.ts";
 
 import * as NodeRuntime from "@effect/platform-node/NodeRuntime";
@@ -424,6 +425,18 @@ export class WslNodePtyManifestReadError extends Schema.TaggedErrorClass<WslNode
   }
 }
 
+export class DingtalkCliStageError extends Schema.TaggedErrorClass<DingtalkCliStageError>()(
+  "DingtalkCliStageError",
+  {
+    destinationBinDir: Schema.String,
+    cause: Schema.Defect(),
+  },
+) {
+  override get message(): string {
+    return `Could not stage the DingTalk dws CLI into ${this.destinationBinDir}. Run \`vp i\` so apps/desktop/node_modules/dingtalk-workspace-cli exists.`;
+  }
+}
+
 export class LinuxIconResizeError extends Schema.TaggedErrorClass<LinuxIconResizeError>()(
   "LinuxIconResizeError",
   {
@@ -641,6 +654,11 @@ export const DESKTOP_EXTRA_RESOURCES = [
   {
     from: "apps/desktop/prod-resources/connectors/feishu",
     to: "connectors/feishu",
+  },
+  {
+    // Vendored dingtalk-* Skills plus the dws binary staged by stageDingtalkCli.
+    from: "apps/desktop/prod-resources/connectors/dingtalk",
+    to: "connectors/dingtalk",
   },
   {
     from: "apps/desktop/prod-resources/codex",
@@ -1866,6 +1884,34 @@ const buildDesktopArtifact = Effect.fn("buildDesktopArtifact")(function* (
   yield* runCommand(ChildProcess.make(codexBinaryPath, ["--version"]), {
     label: "bundled codex --version",
     verbose: options.verbose,
+  });
+  const dingtalkBinDir = path.join(
+    stageAppDir,
+    "apps/desktop/prod-resources/connectors/dingtalk/bin",
+  );
+  // resolveCodexRuntimePackage above already rejects "universal", so this is one architecture.
+  const dingtalkCliArch = options.arch === "arm64" ? "arm64" : "x64";
+  const buildHostPlatform = yield* HostProcessPlatform;
+  const dingtalkCliPath = yield* Effect.tryPromise({
+    try: () =>
+      stageDingtalkCli({
+        platform: options.platform,
+        arch: dingtalkCliArch,
+        destinationBinDir: dingtalkBinDir,
+        hostPlatform: buildHostPlatform,
+      }),
+    catch: (cause) => new DingtalkCliStageError({ destinationBinDir: dingtalkBinDir, cause }),
+  });
+  yield* runCommand(
+    ChildProcess.make(dingtalkCliPath, ["--version"], {
+      env: { DWS_NO_UPDATE_CHECK: "1" },
+      extendEnv: true,
+    }),
+    { label: "bundled dws --version", verbose: options.verbose },
+  );
+  yield* Effect.tryPromise({
+    try: () => pruneDingtalkBinDir(dingtalkBinDir, path.basename(dingtalkCliPath)),
+    catch: (cause) => new DingtalkCliStageError({ destinationBinDir: dingtalkBinDir, cause }),
   });
   if (options.platform === "win") {
     yield* stageWindowsServerSidecar({

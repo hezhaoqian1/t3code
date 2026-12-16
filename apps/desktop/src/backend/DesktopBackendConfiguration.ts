@@ -12,6 +12,7 @@ import * as SynchronizedRef from "effect/SynchronizedRef";
 
 import * as DesktopEnvironment from "../app/DesktopEnvironment.ts";
 import * as DesktopBackendManager from "./DesktopBackendManager.ts";
+import { resolveDingtalkConnectorResources } from "../connectors/DingtalkConnectorResources.ts";
 import { resolveFeishuConnectorResources } from "../connectors/FeishuConnectorResources.ts";
 import {
   DesktopOfficeWorkspaceBoundaryError,
@@ -228,14 +229,17 @@ export const make = Effect.gen(function* () {
       "fd-presentation-studio",
     );
     const connectorRoot = environment.path.join(environment.stateDir, "connectors");
-    const feishuConnectorRoot = environment.path.join(connectorRoot, "feishu");
-    const feishuConnectorResources = resolveFeishuConnectorResources(environment);
-    const feishuConnectorSkillsRoot = environment.path.join(
-      connectorRoot,
-      "skills",
-      "connector-feishu",
-    );
-    const feishuConnectorBinPath = feishuConnectorResources.cliBinDir;
+    const connectorBootstrap = (id: "feishu" | "dingtalk", binPath: string) => ({
+      id,
+      skillsRoot: environment.path.join(connectorRoot, "skills", `connector-${id}`),
+      binPath,
+      configDir: environment.path.join(connectorRoot, id, "config"),
+      statePath: environment.path.join(connectorRoot, id, "connector-state.json"),
+    });
+    const fdConnectors = [
+      connectorBootstrap("feishu", resolveFeishuConnectorResources(environment).cliBinDir),
+      connectorBootstrap("dingtalk", resolveDingtalkConnectorResources(environment).cliBinDir),
+    ];
     const httpBaseUrl = new URL(`http://${LOOPBACK_HOST}:${String(port)}`);
     return {
       executablePath: process.execPath,
@@ -279,10 +283,7 @@ export const make = Effect.gen(function* () {
         desktopTelemetryFd: 4,
         desktopTelemetryControlFd: 5,
         fdRuntimeCredentialFd: 6,
-        fdConnectorSkillsRoot: feishuConnectorSkillsRoot,
-        fdConnectorBinPath: feishuConnectorBinPath,
-        fdConnectorConfigDir: environment.path.join(feishuConnectorRoot, "config"),
-        fdConnectorStatePath: environment.path.join(feishuConnectorRoot, "connector-state.json"),
+        fdConnectors,
         fdPresentationSkillRoot: presentationResourcesRoot,
         ...Option.match(resourceMonitorPath, {
           onNone: () => ({}),
