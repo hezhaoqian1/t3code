@@ -34,13 +34,11 @@ metadata:
 ```
 
 **正文**只包含：
-
 1. 标题 + 一句话描述
 2. `> **PREREQUISITE:** ...` 提示加载哪些 skill
 3. `## Steps` — 编号步骤，每步一条 `dws` 命令
 
 **不包含**（这些留给 conventions.md 和 best_practice.md）：
-
 - 安全门控/决策分支/踩坑提醒
 - 失败处理策略
 - 数据佐证
@@ -51,20 +49,19 @@ metadata:
 recipe-<verb>-<object>[-<modifier>]
 ```
 
-| 动词     | 含义 | 示例                         |
-| -------- | ---- | ---------------------------- |
-| send     | 发送 | recipe-send-message          |
-| create   | 创建 | recipe-create-todo           |
-| query    | 查询 | recipe-query-doc             |
-| write    | 写入 | recipe-write-doc             |
-| resolve  | 解析 | recipe-resolve-contact       |
+| 动词 | 含义 | 示例 |
+|------|------|------|
+| send | 发送 | recipe-send-message |
+| create | 创建 | recipe-create-todo |
+| query | 查询 | recipe-query-doc |
+| write | 写入 | recipe-write-doc |
+| resolve | 解析 | recipe-resolve-contact |
 | generate | 生成 | recipe-generate-daily-report |
-| share    | 分享 | recipe-share-doc-and-notify  |
+| share | 分享 | recipe-share-doc-and-notify |
 
 ## 路由规则
 
 Agent 识别意图后：
-
 1. 匹配到 recipe → 加载 recipe 声明的 skills → 按 Steps 执行
 2. 无匹配 recipe → 走领域 best_practice.md 策略指南
-3. 只需单个命令 → 直接查 products/\*.md
+3. 只需单个命令 → 直接查 products/*.md

@@ -5,23 +5,19 @@
 ### 下拉列表
 
 用户说"设置下拉列表/下拉选项/下拉菜单/添加下拉/配置下拉":
-
 - 设置下拉列表 → `set-dropdown`
 - 设置多选下拉 → `set-dropdown --multi-select`
 - 引用单元格区域作为候选项 → `set-dropdown --source-sheet-id ... --source-range ...`
 
 用户说"查看下拉列表/获取下拉配置/下拉列表有哪些选项":
-
 - 获取下拉列表配置 → `get-dropdown`
 
 用户说"删除下拉列表/移除下拉/取消下拉/清除下拉":
-
 - 删除下拉列表 → `delete-dropdown`
 
 ## 命令详细参考
 
 ### 设置下拉列表
-
 ```
 Usage:
   dws sheet set-dropdown [flags]
@@ -49,14 +45,12 @@ Flags:
 ```
 
 在指定单元格范围内设置下拉列表。Inline 模式直接存储选项；SourceRange 模式引用同一工作簿内的来源区域，可跨工作表，并支持普通区域、整行和整列。
-
 - **用途**：为单元格配置静态选项或区域来源下拉，两种模式都支持多选；颜色仅 Inline 支持。
 - **场景**：规范数据输入，如状态选择（完成/进行中/待处理）、优先级（高/中/低）等。
 - **注意**：`--options` 与 `--source-range` 必须且只能指定一个。`--source-range` 只写 `T1:T3`、`T:T`、`1:3` 这类 A1 区域，来源工作表通过 `--source-sheet-id` 单独指定；不接受工作表前缀、公式或多区域。SourceRange 颜色写入暂不支持。
 - **结构操作行为**：已验证的工作表重命名、在引用前插入行/列、删除引用前的行会自动调整引用并保持 `valid`；已验证的 `move-dimension` 场景会使其变为 `invalid`。列删除、删除整个来源区域或来源工作表等场景未覆盖，不能预设结果；结构操作后先回读 `sourceRangeStatus`，仅在 `invalid` 时重新选择来源并写入。
 
 ### 获取下拉列表配置
-
 ```
 Usage:
   dws sheet get-dropdown [flags]
@@ -70,13 +64,11 @@ Flags:
 ```
 
 查询指定范围内的下拉列表配置信息。
-
 - **用途**：查看单元格已设置的下拉列表选项和配置。
 - **场景**：在修改下拉列表前先查询现有配置；确认下拉列表是否设置成功。
 - **返回**：`dataValidations` 按相同配置分组。Inline 组返回 `sourceType:"inline"`、`conditionValues`、`ranges` 和 `options`；SourceRange 组始终返回 `sourceType:"sourceRange"`、`sourceRangeStatus:"valid"/"invalid"`、`enableMultiSelect` 和 `ranges`，仅在 `sourceRangeStatus:"valid"` 时返回 `sourceRange:{sheetId,a1Notation}`。`invalid` 时仍保留配置组，但省略 `sourceRange`，不得依赖旧坐标修复。SourceRange 不会展开候选值，因此不返回 `conditionValues`、`options` 或颜色。范围内无下拉列表时 `hasDropdown` 为 false。
 
 ### 删除下拉列表
-
 ```
 Usage:
   dws sheet delete-dropdown [flags]
@@ -90,18 +82,17 @@ Flags:
 ```
 
 删除指定范围内的下拉列表配置，单元格恢复为普通文本格式。
-
 - **用途**：移除不再需要的下拉列表约束。
 - **注意**：已填写的单元格值不会被清除；目标范围不存在下拉列表时操作仍返回成功。
 
 ## 上下文传递
 
-| 操作              | 从返回中提取                                                                         | 用于                                                  |
-| ----------------- | ------------------------------------------------------------------------------------ | ----------------------------------------------------- |
-| `set-dropdown`    | `range` 实际设置范围、`enableMultiSelect` 是否多选；仅 Inline 模式返回 `optionCount` | 确认下拉列表设置成功                                  |
-| `get-dropdown`    | `hasDropdown`、`dataValidations`；按 `sourceType` 区分 Inline 与 SourceRange         | 查看已有下拉配置                                      |
-| `delete-dropdown` | `range` 实际删除范围                                                                 | 确认下拉列表删除完成                                  |
-| `list`            | 工作表的 `sheetId`                                                                   | info / range read / range update / find 的 --sheet-id |
+| 操作 | 从返回中提取 | 用于 |
+|------|-------------|------|
+| `set-dropdown` | `range` 实际设置范围、`enableMultiSelect` 是否多选；仅 Inline 模式返回 `optionCount` | 确认下拉列表设置成功 |
+| `get-dropdown` | `hasDropdown`、`dataValidations`；按 `sourceType` 区分 Inline 与 SourceRange | 查看已有下拉配置 |
+| `delete-dropdown` | `range` 实际删除范围 | 确认下拉列表删除完成 |
+| `list` | 工作表的 `sheetId` | info / range read / range update / find 的 --sheet-id |
 
 ## 注意事项
 

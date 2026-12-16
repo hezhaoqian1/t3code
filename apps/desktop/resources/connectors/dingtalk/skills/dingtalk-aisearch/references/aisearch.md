@@ -12,12 +12,12 @@ dws aisearch person --query <目标> [--dimension <维度>] --format json
 - `--dimension` 默认 `all`，支持逗号分隔：`all,name,department,position,duty,supervisor,subordinate,phone,jobNumber`。
 - 人员结果以服务端返回的 `title/name`、`userId`、`openDingTalkId`、`url` 为证据。完整手机号精确反查不属于本命令。
 
-| 用户线索         | query      | dimension    |
-| ---------------- | ---------- | ------------ |
-| “五道的上级”     | 五道       | `supervisor` |
-| “研发工程师职位” | 研发工程师 | `position`   |
-| “AI 搜问负责人”  | AI 搜问    | `duty`       |
-| “工号 W12345”    | W12345     | `jobNumber`  |
+| 用户线索 | query | dimension |
+|---|---|---|
+| “五道的上级” | 五道 | `supervisor` |
+| “研发工程师职位” | 研发工程师 | `position` |
+| “AI 搜问负责人” | AI 搜问 | `duty` |
+| “工号 W12345” | W12345 | `jobNumber` |
 
 正确维度的空结果不触发降级搜索；无法判断维度时首次就用 `all`。
 
@@ -31,19 +31,19 @@ dws aisearch enterprise [--queries <主题CSV>] [--types <类型CSV>] [--time-ra
 - `--types` 默认 `all`，可用 `document,im,calendar,todo,minute,report,image,link,notable,baike,mail`。
 - `--time-range` 仅传用户明确给出的“今天/本周/最近/过去一月”等文本，不推测日期。
 
-| 用户类型词             | types      |
-| ---------------------- | ---------- |
+| 用户类型词 | types |
+|---|---|
 | 文档、资料、方案、模板 | `document` |
-| 消息、聊天记录、群消息 | `im`       |
-| 邮件、邮箱             | `mail`     |
-| 日程、会议邀请         | `calendar` |
-| 待办、任务             | `todo`     |
-| 听记、会议纪要、闪记   | `minute`   |
-| 日志                   | `report`   |
-| 图片、截图             | `image`    |
-| 链接、URL              | `link`     |
-| AI 表格、多维表        | `notable`  |
-| 企业百科               | `baike`    |
+| 消息、聊天记录、群消息 | `im` |
+| 邮件、邮箱 | `mail` |
+| 日程、会议邀请 | `calendar` |
+| 待办、任务 | `todo` |
+| 听记、会议纪要、闪记 | `minute` |
+| 日志 | `report` |
+| 图片、截图 | `image` |
+| 链接、URL | `link` |
+| AI 表格、多维表 | `notable` |
+| 企业百科 | `baike` |
 
 搜索结果常见定位字段是 `title`、`sourceType/sourceName`、`url` 及 `meta` 中的稳定 ID。`snippet` 只是定位预览，不能证明已读取正文。
 

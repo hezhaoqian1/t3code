@@ -35,7 +35,10 @@
         {
           "id": "strengths-group",
           "component": "Column",
-          "children": ["strengths-label", "strengths"],
+          "children": [
+            "strengths-label",
+            "strengths"
+          ],
           "gap": 8,
           "align": "stretch",
           "padding": 0
@@ -62,7 +65,10 @@
         {
           "id": "pending-group",
           "component": "Column",
-          "children": ["pending-label", "pending"],
+          "children": [
+            "pending-label",
+            "pending"
+          ],
           "gap": 8,
           "align": "stretch",
           "padding": 0
@@ -99,7 +105,10 @@
         {
           "id": "conclusion-group",
           "component": "Column",
-          "children": ["conclusion-label", "conclusion"],
+          "children": [
+            "conclusion-label",
+            "conclusion"
+          ],
           "gap": 8,
           "align": "stretch",
           "padding": 0
@@ -182,7 +191,11 @@
         {
           "id": "review-footer",
           "component": "Column",
-          "children": ["review-footer-inset", "review-confirm-row", "review-hint"],
+          "children": [
+            "review-footer-inset",
+            "review-confirm-row",
+            "review-hint"
+          ],
           "gap": 8,
           "align": "stretch",
           "padding": 0
@@ -190,7 +203,11 @@
         {
           "id": "review",
           "component": "Column",
-          "children": ["review-intro", "review-fields", "review-footer"],
+          "children": [
+            "review-intro",
+            "review-fields",
+            "review-footer"
+          ],
           "gap": 16,
           "align": "stretch",
           "padding": 0,
@@ -234,7 +251,10 @@
         {
           "id": "level-group",
           "component": "Column",
-          "children": ["level-label", "level"],
+          "children": [
+            "level-label",
+            "level"
+          ],
           "gap": 8,
           "align": "stretch",
           "padding": 0
@@ -262,7 +282,10 @@
         {
           "id": "comment-group",
           "component": "Column",
-          "children": ["comment-label", "comment"],
+          "children": [
+            "comment-label",
+            "comment"
+          ],
           "gap": 8,
           "align": "stretch",
           "padding": 0
@@ -323,7 +346,11 @@
         {
           "id": "submit-footer",
           "component": "Column",
-          "children": ["submit-footer-inset", "submit-row", "submit-hint"],
+          "children": [
+            "submit-footer-inset",
+            "submit-row",
+            "submit-hint"
+          ],
           "gap": 8,
           "align": "stretch",
           "padding": 0
@@ -331,7 +358,12 @@
         {
           "id": "recommendation",
           "component": "Column",
-          "children": ["recommendation-intro", "level-group", "comment-group", "submit-footer"],
+          "children": [
+            "recommendation-intro",
+            "level-group",
+            "comment-group",
+            "submit-footer"
+          ],
           "gap": 12,
           "align": "stretch",
           "padding": 0,
@@ -348,7 +380,9 @@
         {
           "id": "review-confirm-row",
           "component": "Row",
-          "children": ["review-confirm"],
+          "children": [
+            "review-confirm"
+          ],
           "gap": 0,
           "align": "center",
           "padding": 0
@@ -356,7 +390,9 @@
         {
           "id": "submit-row",
           "component": "Row",
-          "children": ["submit"],
+          "children": [
+            "submit"
+          ],
           "gap": 0,
           "align": "center",
           "padding": 0
@@ -364,14 +400,22 @@
         {
           "id": "root",
           "component": "Column",
-          "children": ["review", "recommendation", "invalid-step"],
+          "children": [
+            "review",
+            "recommendation",
+            "invalid-step"
+          ],
           "gap": 0,
           "align": "stretch"
         },
         {
           "id": "review-fields",
           "component": "Column",
-          "children": ["strengths-group", "pending-group", "conclusion-group"],
+          "children": [
+            "strengths-group",
+            "pending-group",
+            "conclusion-group"
+          ],
           "gap": 20,
           "align": "stretch",
           "padding": 0
@@ -452,7 +496,9 @@
         "form": {
           "strengths": "复杂业务经验扎实：熟悉制造、零售等行业排班场景，具备企业工作流程理解与产品落地能力。\n\n具备双平台视角：有两类协同办公产品工作背景，能具体分析 IM、文档协作与 AI 整合的体验差异。\n\n具备 AI 应用认知：有 Agent 辅助配置、Skill 简化排班等案例，实践深度待验证。",
           "pending": "IM 经验待验证：经历集中于假勤、人事领域，大规模 IM 产品迭代与基础能力经验尚需验证。\n\n岗位预期需对齐：期望承担“业务＋产品”角色，需确认对 IM 基础能力与 AI 落地职责的认可及长期投入意愿。",
-          "conclusion": ["pass"],
+          "conclusion": [
+            "pass"
+          ],
           "level": "P7+",
           "comment": ""
         }

@@ -4,18 +4,18 @@
 
 ## 中文 → 枚举键（按 UI 下拉顺序）
 
-| 用户说    | --record-name-key | 用户说 | --record-name-key     |
-| --------- | ----------------- | ------ | --------------------- |
-| 记录      | `ji_lu`（默认）   | 项目   | `project`             |
-| 任务      | `task`            | 事件   | `event`               |
-| 请求      | `request`         | 活动   | `campaign`            |
-| 目标      | `objective`       | 交付物 | `deliverable`         |
-| 资产      | `asset`           | 客户   | `customer`            |
-| 订单      | `order`           | 联系人 | `contact`             |
-| 物料/物品 | `item`            | 问题   | `question` 或 `issue` |
-| 工单      | `ticket`          | 候选人 | `candidate`           |
-| 商机/机会 | `opportunity`     | 会议   | `meeting`             |
-| 成员      | `member`          | OKR    | `okr`                 |
+| 用户说 | --record-name-key | 用户说 | --record-name-key |
+|---|---|---|---|
+| 记录 | `ji_lu`（默认） | 项目 | `project` |
+| 任务 | `task` | 事件 | `event` |
+| 请求 | `request` | 活动 | `campaign` |
+| 目标 | `objective` | 交付物 | `deliverable` |
+| 资产 | `asset` | 客户 | `customer` |
+| 订单 | `order` | 联系人 | `contact` |
+| 物料/物品 | `item` | 问题 | `question` 或 `issue` |
+| 工单 | `ticket` | 候选人 | `candidate` |
+| 商机/机会 | `opportunity` | 会议 | `meeting` |
+| 成员 | `member` | OKR | `okr` |
 
 ## 其他常用键（按场景分组）
 

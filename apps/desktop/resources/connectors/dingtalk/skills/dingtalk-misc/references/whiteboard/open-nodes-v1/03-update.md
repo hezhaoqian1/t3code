@@ -20,12 +20,12 @@ interface OpenNodesUpdateRequest {
 
 字段含义：
 
-| 字段                    | 必填 | 说明                                                        |
-| ----------------------- | ---- | ----------------------------------------------------------- |
-| `overwrite`             | 否   | `false` 或省略为 append；`true` 为 overwrite。              |
-| `source.schemaVersion`  | 是   | 必须为 `1.0`。                                              |
-| `source.catalogVersion` | 是   | 必须为 `dml-v1`。                                           |
-| `source.nodes`          | 是   | 本次创建的节点数组。append 至少一个；overwrite 允许空数组。 |
+| 字段 | 必填 | 说明 |
+| --- | --- | --- |
+| `overwrite` | 否 | `false` 或省略为 append；`true` 为 overwrite。 |
+| `source.schemaVersion` | 是 | 必须为 `1.0`。 |
+| `source.catalogVersion` | 是 | 必须为 `dml-v1`。 |
+| `source.nodes` | 是 | 本次创建的节点数组。append 至少一个；overwrite 允许空数组。 |
 
 `source` 不能直接使用 query 返回的 `OpenNodesDocument`，也不接受 `pages`。
 内嵌白板不接受 `--page-id`、`--expected-revision` 或 `--request-id`。独立白板
@@ -47,14 +47,14 @@ append 是新增节点，overwrite 是整页删除后重新创建。
 > 节点。调用前应先 query 并确认影响范围；`nodes: []` 会清空页面。不希望删除
 > 既有内容时，应使用 append。
 
-| 行为           | append             | overwrite                    |
-| -------------- | ------------------ | ---------------------------- |
-| `overwrite`    | `false` 或省略     | `true`                       |
-| 空 `nodes`     | 禁止               | 允许，用于清空当前页面       |
-| 当前页面旧节点 | 全部保留           | 删除页面自有节点后创建新节点 |
-| 母版节点       | 保留               | 保留                         |
-| 页面级设置     | 保留               | 保留                         |
-| 原子性         | 全部成功或全部回滚 | 全部成功或全部回滚           |
+| 行为 | append | overwrite |
+| --- | --- | --- |
+| `overwrite` | `false` 或省略 | `true` |
+| 空 `nodes` | 禁止 | 允许，用于清空当前页面 |
+| 当前页面旧节点 | 全部保留 | 删除页面自有节点后创建新节点 |
+| 母版节点 | 保留 | 保留 |
+| 页面级设置 | 保留 | 保留 |
+| 原子性 | 全部成功或全部回滚 | 全部成功或全部回滚 |
 
 overwrite 会替换当前页面的全部自有节点，不要求旧节点本身可由 OpenNodes V1
 写入。因此页面中存在 image、PDF、复杂文本等只读节点，不会单独阻止清空页面。
@@ -90,16 +90,16 @@ interface DWSWhiteboardEmbeddedUpdateResponse {
 }
 ```
 
-| 字段                          | 说明                                                |
-| ----------------------------- | --------------------------------------------------- |
-| `success`                     | `true` 表示本次 DWS 调用成功。                      |
-| `nodeId`                      | 输入的文档节点 ID。                                 |
-| `partId`                      | 输入的白板标识。                                    |
-| `resultJson.mode`             | 实际执行的模式。                                    |
-| `resultJson.createdNodeIds`   | 按请求节点顺序返回真实节点 ID。                     |
-| `resultJson.idMap`            | 请求中显式临时 ID 到真实节点 ID 的映射。            |
+| 字段 | 说明 |
+| --- | --- |
+| `success` | `true` 表示本次 DWS 调用成功。 |
+| `nodeId` | 输入的文档节点 ID。 |
+| `partId` | 输入的白板标识。 |
+| `resultJson.mode` | 实际执行的模式。 |
+| `resultJson.createdNodeIds` | 按请求节点顺序返回真实节点 ID。 |
+| `resultJson.idMap` | 请求中显式临时 ID 到真实节点 ID 的映射。 |
 | `resultJson.deletedNodeCount` | append 恒为 `0`；overwrite 为删除的页面自有节点数。 |
-| `resultJson.message`          | 供人阅读的结果摘要，不应作为机器判断依据。          |
+| `resultJson.message` | 供人阅读的结果摘要，不应作为机器判断依据。 |
 
 响应可能增加其他可选字段；Agent 不应依赖本节未声明的字段。
 
@@ -234,17 +234,17 @@ type OpenNodeWrite =
 上面的联合类型是 update 的字段白名单。各辅助结构和完整枚举值在第 7 节定义；
 未出现在对应分支中的字段不能发送。
 
-| 字段              | 规则                                                                                |
-| ----------------- | ----------------------------------------------------------------------------------- |
-| `id`              | 可选的请求级临时 ID；非空、区分大小写、在请求内唯一。被引用时必须提供。             |
-| `type`            | 必填，必须是 V1 可写类型。                                                          |
-| `parentId`        | 可选，引用同一请求中 group/frame 的临时 ID。                                        |
-| `x`、`y`          | 除 connector 外必填；有父节点时为父节点相对坐标。                                   |
+| 字段 | 规则 |
+| --- | --- |
+| `id` | 可选的请求级临时 ID；非空、区分大小写、在请求内唯一。被引用时必须提供。 |
+| `type` | 必填，必须是 V1 可写类型。 |
+| `parentId` | 可选，引用同一请求中 group/frame 的临时 ID。 |
+| `x`、`y` | 除 connector 外必填；有父节点时为父节点相对坐标。 |
 | `width`、`height` | shape/text/stickyNote/frame/vector/icon/path 必填且大于 `0`；group/connector 只读。 |
-| `angle`           | 可选，默认 `0`；frame 只允许 `0`；group/connector 只读。                            |
-| `layer`           | 可选；frame 默认 `background`，其他节点默认 `normal`。                              |
-| `zIndex`          | 可选的非负整数；相同值时按请求顺序稳定排序。                                        |
-| `hidden`          | 可选布尔值，默认 `false`。                                                          |
+| `angle` | 可选，默认 `0`；frame 只允许 `0`；group/connector 只读。 |
+| `layer` | 可选；frame 默认 `background`，其他节点默认 `normal`。 |
+| `zIndex` | 可选的非负整数；相同值时按请求顺序稳定排序。 |
+| `hidden` | 可选布尔值，默认 `false`。 |
 
 以下 query 字段禁止写回：
 

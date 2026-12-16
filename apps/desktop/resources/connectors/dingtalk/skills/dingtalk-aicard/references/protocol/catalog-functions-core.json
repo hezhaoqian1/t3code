@@ -23,11 +23,16 @@
               "description": "The value to check."
             }
           },
-          "required": ["value"],
+          "required": [
+            "value"
+          ],
           "additionalProperties": false
         }
       },
-      "required": ["call", "args"],
+      "required": [
+        "call",
+        "args"
+      ],
       "allowedCallers": "rendererOnly"
     },
     "regex": {
@@ -48,11 +53,17 @@
               "type": "string"
             }
           },
-          "required": ["value", "pattern"],
+          "required": [
+            "value",
+            "pattern"
+          ],
           "unevaluatedProperties": false
         }
       },
-      "required": ["call", "args"],
+      "required": [
+        "call",
+        "args"
+      ],
       "allowedCallers": "rendererOnly"
     },
     "length": {
@@ -78,19 +89,28 @@
               "minimum": 0
             }
           },
-          "required": ["value"],
+          "required": [
+            "value"
+          ],
           "anyOf": [
             {
-              "required": ["min"]
+              "required": [
+                "min"
+              ]
             },
             {
-              "required": ["max"]
+              "required": [
+                "max"
+              ]
             }
           ],
           "unevaluatedProperties": false
         }
       },
-      "required": ["call", "args"],
+      "required": [
+        "call",
+        "args"
+      ],
       "allowedCallers": "rendererOnly"
     },
     "numeric": {
@@ -114,19 +134,28 @@
               "type": "number"
             }
           },
-          "required": ["value"],
+          "required": [
+            "value"
+          ],
           "anyOf": [
             {
-              "required": ["min"]
+              "required": [
+                "min"
+              ]
             },
             {
-              "required": ["max"]
+              "required": [
+                "max"
+              ]
             }
           ],
           "unevaluatedProperties": false
         }
       },
-      "required": ["call", "args"],
+      "required": [
+        "call",
+        "args"
+      ],
       "allowedCallers": "rendererOnly"
     },
     "email": {
@@ -144,11 +173,16 @@
               "$ref": "./common-types-basic.json#/$defs/DynamicString"
             }
           },
-          "required": ["value"],
+          "required": [
+            "value"
+          ],
           "unevaluatedProperties": false
         }
       },
-      "required": ["call", "args"],
+      "required": [
+        "call",
+        "args"
+      ],
       "allowedCallers": "rendererOnly"
     },
     "formatString": {
@@ -166,11 +200,16 @@
               "$ref": "./common-types-basic.json#/$defs/DynamicString"
             }
           },
-          "required": ["value"],
+          "required": [
+            "value"
+          ],
           "unevaluatedProperties": false
         }
       },
-      "required": ["call", "args"],
+      "required": [
+        "call",
+        "args"
+      ],
       "allowedCallers": "rendererOnly"
     },
     "formatNumber": {
@@ -194,11 +233,16 @@
               "$ref": "./common-types-basic.json#/$defs/DynamicBoolean"
             }
           },
-          "required": ["value"],
+          "required": [
+            "value"
+          ],
           "unevaluatedProperties": false
         }
       },
-      "required": ["call", "args"],
+      "required": [
+        "call",
+        "args"
+      ],
       "allowedCallers": "rendererOnly"
     },
     "formatCurrency": {
@@ -226,11 +270,17 @@
               "$ref": "./common-types-basic.json#/$defs/DynamicBoolean"
             }
           },
-          "required": ["currency", "value"],
+          "required": [
+            "currency",
+            "value"
+          ],
           "unevaluatedProperties": false
         }
       },
-      "required": ["call", "args"],
+      "required": [
+        "call",
+        "args"
+      ],
       "allowedCallers": "rendererOnly"
     },
     "formatDate": {
@@ -252,11 +302,17 @@
               "description": "Unicode TR35 pattern (e.g. 'yyyy-MM-dd', 'HH:mm')."
             }
           },
-          "required": ["format", "value"],
+          "required": [
+            "format",
+            "value"
+          ],
           "unevaluatedProperties": false
         }
       },
-      "required": ["call", "args"],
+      "required": [
+        "call",
+        "args"
+      ],
       "allowedCallers": "rendererOnly"
     },
     "pluralize": {
@@ -292,11 +348,17 @@
               "$ref": "./common-types-basic.json#/$defs/DynamicString"
             }
           },
-          "required": ["value", "other"],
+          "required": [
+            "value",
+            "other"
+          ],
           "unevaluatedProperties": false
         }
       },
-      "required": ["call", "args"],
+      "required": [
+        "call",
+        "args"
+      ],
       "allowedCallers": "rendererOnly"
     },
     "openUrl": {
@@ -314,11 +376,16 @@
               "$ref": "./common-types-basic.json#/$defs/DynamicString"
             }
           },
-          "required": ["url"],
+          "required": [
+            "url"
+          ],
           "additionalProperties": false
         }
       },
-      "required": ["call", "args"],
+      "required": [
+        "call",
+        "args"
+      ],
       "allowedCallers": "rendererOnly"
     },
     "and": {
@@ -340,11 +407,16 @@
               "minItems": 2
             }
           },
-          "required": ["values"],
+          "required": [
+            "values"
+          ],
           "unevaluatedProperties": false
         }
       },
-      "required": ["call", "args"],
+      "required": [
+        "call",
+        "args"
+      ],
       "allowedCallers": "rendererOnly"
     },
     "or": {
@@ -366,11 +438,16 @@
               "minItems": 2
             }
           },
-          "required": ["values"],
+          "required": [
+            "values"
+          ],
           "unevaluatedProperties": false
         }
       },
-      "required": ["call", "args"],
+      "required": [
+        "call",
+        "args"
+      ],
       "allowedCallers": "rendererOnly"
     },
     "not": {
@@ -388,11 +465,16 @@
               "$ref": "./common-types-basic.json#/$defs/DynamicBoolean"
             }
           },
-          "required": ["value"],
+          "required": [
+            "value"
+          ],
           "unevaluatedProperties": false
         }
       },
-      "required": ["call", "args"],
+      "required": [
+        "call",
+        "args"
+      ],
       "allowedCallers": "rendererOnly"
     }
   },

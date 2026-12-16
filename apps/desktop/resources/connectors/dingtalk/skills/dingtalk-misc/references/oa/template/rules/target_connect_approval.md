@@ -6,21 +6,21 @@
 
 ## 字段说明
 
-| 字段                         | 类型    | 必填 | 说明                                                |
-| ---------------------------- | ------- | ---- | --------------------------------------------------- |
-| `type`                       | string  | 是   | 固定值 `"target_connect_approval"`                  |
-| `sysParams`                  | object  | 是   | 系统参数，运行时由引擎填充占位符                    |
-| `sysParams.corpId`           | string  | 是   | 企业 ID                                             |
-| `sysParams.appUuid`          | string  | 是   | 应用 ID（通常与 corpId 相同）                       |
-| `sysParams.staffId`          | string  | 是   | 固定占位符 `"#userId"`，运行时替换为发起人 userId   |
-| `sysParams.actionInstanceId` | string  | 是   | 连接器实例 ID，格式为 `G-A-INST-` 前缀              |
-| `sysParams.scene`            | string  | 是   | 固定值 `"approval"`                                 |
-| `extParams`                  | object  | 是   | 扩展参数                                            |
-| `extParams.procInstId`       | string  | 是   | 固定占位符 `"#procInstId"`，运行时替换为审批实例 ID |
-| `extParams.actionName`       | string  | 是   | 连接器动作名称                                      |
-| `sync`                       | boolean | 是   | 是否同步调用，通常 `true`                           |
-| `isEmpty`                    | boolean | 是   | 是否允许空审批人，通常 `false`                      |
-| `actType`                    | string  | 否   | 留空 `""`                                           |
+| 字段 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `type` | string | 是 | 固定值 `"target_connect_approval"` |
+| `sysParams` | object | 是 | 系统参数，运行时由引擎填充占位符 |
+| `sysParams.corpId` | string | 是 | 企业 ID |
+| `sysParams.appUuid` | string | 是 | 应用 ID（通常与 corpId 相同） |
+| `sysParams.staffId` | string | 是 | 固定占位符 `"#userId"`，运行时替换为发起人 userId |
+| `sysParams.actionInstanceId` | string | 是 | 连接器实例 ID，格式为 `G-A-INST-` 前缀 |
+| `sysParams.scene` | string | 是 | 固定值 `"approval"` |
+| `extParams` | object | 是 | 扩展参数 |
+| `extParams.procInstId` | string | 是 | 固定占位符 `"#procInstId"`，运行时替换为审批实例 ID |
+| `extParams.actionName` | string | 是 | 连接器动作名称 |
+| `sync` | boolean | 是 | 是否同步调用，通常 `true` |
+| `isEmpty` | boolean | 是 | 是否允许空审批人，通常 `false` |
+| `actType` | string | 否 | 留空 `""` |
 
 ## 使用场景
 

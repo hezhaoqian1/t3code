@@ -5,19 +5,19 @@
 
 ## 命令一览
 
-| 命令                   | 用途                               |
-| ---------------------- | ---------------------------------- |
-| `advperm enable`       | 开启 Base 高级权限总开关           |
-| `advperm disable`      | 关闭 Base 高级权限总开关（高危）   |
-| `advperm role-list`    | 列出 Base 下全部角色               |
-| `advperm role-get`     | 获取单角色完整配置                 |
-| `advperm role-create`  | 创建自定义角色                     |
-| `advperm role-update`  | 增量更新自定义角色（PATCH 语义）   |
-| `advperm role-delete`  | 删除自定义角色（不可逆）           |
-| `+role-members-add`    | 向自定义角色增量追加成员           |
+| 命令 | 用途 |
+|------|------|
+| `advperm enable` | 开启 Base 高级权限总开关 |
+| `advperm disable` | 关闭 Base 高级权限总开关（高危） |
+| `advperm role-list` | 列出 Base 下全部角色 |
+| `advperm role-get` | 获取单角色完整配置 |
+| `advperm role-create` | 创建自定义角色 |
+| `advperm role-update` | 增量更新自定义角色（PATCH 语义） |
+| `advperm role-delete` | 删除自定义角色（不可逆） |
+| `+role-members-add` | 向自定义角色增量追加成员 |
 | `+role-members-update` | 完整替换角色成员并显式保留默认角色 |
-| `+role-copy`           | 复制自定义角色配置（不复制成员）   |
-| `+role-query-user`     | 查询用户实际命中的高级权限角色     |
+| `+role-copy` | 复制自定义角色配置（不复制成员） |
+| `+role-query-user` | 查询用户实际命中的高级权限角色 |
 
 > `--base-id` 是 Agent 与 Schema 发布的唯一公开参数；`--base` 仅是历史兼容别名，Skill 和示例不得使用。
 
@@ -116,12 +116,12 @@ dws aitable advperm role-create --base-id BASE_ID --name "市场可读" \
   --sub-roles '[{"targetId":"<sheetId>","targetType":"sheet","authLevel":"read"}]' --format json
 ```
 
-| flag          | 必填 | 说明                                                                                            |
-| ------------- | :--: | ----------------------------------------------------------------------------------------------- |
-| `--name`      |  ✅  | 角色名称                                                                                        |
-| `--role-type` |      | 角色类型字符串（留空由服务端决定默认值，如 `custom`）                                           |
-| `--flow-type` |      | 流程类型字符串（按业务需要）                                                                    |
-| `--sub-roles` |      | JSON 数组：`[{targetId, targetType, authLevel, appId?, config?}]`，详见下方"sub-roles 子字段"段 |
+| flag | 必填 | 说明 |
+|------|:---:|------|
+| `--name` | ✅ | 角色名称 |
+| `--role-type` | | 角色类型字符串（留空由服务端决定默认值，如 `custom`） |
+| `--flow-type` | | 流程类型字符串（按业务需要） |
+| `--sub-roles` | | JSON 数组：`[{targetId, targetType, authLevel, appId?, config?}]`，详见下方"sub-roles 子字段"段 |
 
 返回新建角色的完整配置（同 `role-get` 出参格式，含自动生成的 default subRoles）。
 系统角色无法通过本命令创建。
@@ -137,12 +137,12 @@ dws aitable advperm role-update --base-id BASE_ID --role-id ROLE_ID \
   --sub-roles '[{"targetId":"<sheetId>","targetType":"sheet","authLevel":"edit-own"}]'
 ```
 
-| flag                          | 必填 | 说明                                                                                                                                                                         |
-| ----------------------------- | :--: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--role-id`                   |  ✅  | 目标自定义角色 ID（数字 long 字符串）                                                                                                                                        |
-| `--name`                      |      | 新角色名称；不传不修改                                                                                                                                                       |
-| `--role-type` / `--flow-type` |      | 可选                                                                                                                                                                         |
-| `--sub-roles`                 |      | JSON 数组，**PATCH 合并语义**：按 `(targetId, targetType)` 合并到现有 subRoles，入参中的 sub 整体替换该 sub，**入参未提及的 sub 保留不变**（无需先调 `role-get` 自行 merge） |
+| flag | 必填 | 说明 |
+|------|:---:|------|
+| `--role-id` | ✅ | 目标自定义角色 ID（数字 long 字符串） |
+| `--name` | | 新角色名称；不传不修改 |
+| `--role-type` / `--flow-type` | | 可选 |
+| `--sub-roles` | | JSON 数组，**PATCH 合并语义**：按 `(targetId, targetType)` 合并到现有 subRoles，入参中的 sub 整体替换该 sub，**入参未提及的 sub 保留不变**（无需先调 `role-get` 自行 merge） |
 
 **系统角色禁止更新**（包括 owner / manager / system_editor / system_reader）。
 
@@ -150,13 +150,13 @@ dws aitable advperm role-update --base-id BASE_ID --role-id ROLE_ID \
 
 每个 sub-role 描述「角色对某个权限目标的访问粒度」：
 
-| 字段         | 类型           | 说明                                                                                                       |
-| ------------ | -------------- | ---------------------------------------------------------------------------------------------------------- |
-| `targetId`   | string         | 目标资源 ID（数据表 → `tableId`；仪表盘 → `dashboardId`；应用 → `appId`）                                  |
-| `targetType` | string         | `sheet` / `dashboard` / `app`                                                                              |
-| `authLevel`  | string         | `manage` / `edit-own` / `edit-custom-field` / `edit-field-range` / `read` / `none`                         |
-| `appId`      | string（可选） | 仅 `targetType=app` 时使用                                                                                 |
-| `config`     | object（可选） | 字段/行级细化规则；含 `actions`（位图）/ `rows` / `cells`。结构与 `role-get` 出参 `subRoles[].config` 对齐 |
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| `targetId` | string | 目标资源 ID（数据表 → `tableId`；仪表盘 → `dashboardId`；应用 → `appId`） |
+| `targetType` | string | `sheet` / `dashboard` / `app` |
+| `authLevel` | string | `manage` / `edit-own` / `edit-custom-field` / `edit-field-range` / `read` / `none` |
+| `appId` | string（可选） | 仅 `targetType=app` 时使用 |
+| `config` | object（可选） | 字段/行级细化规则；含 `actions`（位图）/ `rows` / `cells`。结构与 `role-get` 出参 `subRoles[].config` 对齐 |
 
 ### advperm role-delete — 删除自定义角色（不可逆）
 
@@ -178,24 +178,24 @@ dws aitable advperm role-delete --base-id BASE_ID --role-id ROLE_ID --yes --form
 
 以下规则同样适用于原子命令 `advperm role-members-add`、`advperm role-members-update`、`advperm role-copy`、`advperm role-query-user`。
 
-| 参数/字段                                                 | JSON 类型 | 契约                                                                                               |
-| --------------------------------------------------------- | --------- | -------------------------------------------------------------------------------------------------- |
-| `baseId`                                                  | String    | Base 唯一标识                                                                                      |
-| `roleId` / `sourceRoleId` / `defaultRoleId` / `targetUid` | String    | long 形态字符串，不是 JSON number；`targetUid` 为用户 uid                                          |
-| `members`                                                 | array     | 最多 200 个对象，每项必须含非空 String `id` 和 `memberType`                                        |
-| `members[].id`                                            | String    | 随成员类型填写，见下表；用户填 uid（不是 userId）                                                  |
-| `members[].memberType`                                    | String    | 使用下表字符串编码，例如 `"2"`，不是数字 `2`，也不是 `user` / `conv`                               |
-| `members[].memberIdBelongOrgId`                           | number    | 可选，Java Long 整数，不加引号；同文档组织可省略，服务端回填 docOrgId；跨组织必须填成员所属组织 ID |
+| 参数/字段 | JSON 类型 | 契约 |
+|---|---|---|
+| `baseId` | String | Base 唯一标识 |
+| `roleId` / `sourceRoleId` / `defaultRoleId` / `targetUid` | String | long 形态字符串，不是 JSON number；`targetUid` 为用户 uid |
+| `members` | array | 最多 200 个对象，每项必须含非空 String `id` 和 `memberType` |
+| `members[].id` | String | 随成员类型填写，见下表；用户填 uid（不是 userId） |
+| `members[].memberType` | String | 使用下表字符串编码，例如 `"2"`，不是数字 `2`，也不是 `user` / `conv` |
+| `members[].memberIdBelongOrgId` | number | 可选，Java Long 整数，不加引号；同文档组织可省略，服务端回填 docOrgId；跨组织必须填成员所属组织 ID |
 
 | memberType 字符串编码 | 成员类型 | id 含义（String） |
-| --------------------- | -------- | ----------------- |
-| `"1"`                 | 群       | 群 id             |
-| `"2"`                 | 用户     | uid，不是 userId  |
-| `"3"`                 | 组织     | orgid             |
-| `"4"`                 | 部门     | 部门 id           |
-| `"5"`                 | 虚拟组   | 虚拟组 id         |
-| `"6"`                 | 角色组   | 角色组 id         |
-| `"8"`                 | 动态组   | 动态组 id         |
+|---|---|---|
+| `"1"` | 群 | 群 id |
+| `"2"` | 用户 | uid，不是 userId |
+| `"3"` | 组织 | orgid |
+| `"4"` | 部门 | 部门 id |
+| `"5"` | 虚拟组 | 虚拟组 id |
+| `"6"` | 角色组 | 角色组 id |
+| `"8"` | 动态组 | 动态组 id |
 
 ```bash
 # 增量追加同组织用户：不会移除现有成员
@@ -228,31 +228,31 @@ dws aitable advperm role-delete --base-id BASE_ID --role-id ROLE_ID --yes --form
 
 ## 能力边界
 
-| 能力                                       | 状态                                                          |
-| ------------------------------------------ | ------------------------------------------------------------- |
-| 开/关高级权限                              | ✅ 需管理员                                                   |
-| 列出 / 读取角色                            | ✅ 普通成员也可读                                             |
-| 创建自定义角色                             | ✅ 需管理员                                                   |
-| 增量修改角色（PATCH 语义，不清空未传字段） | ✅ 需管理员                                                   |
-| 删除自定义角色                             | ✅ 需管理员                                                   |
-| 修改/删除系统角色                          | ❌ 服务端禁止；只能在 AI 表格 Web 端操作                      |
-| 向角色追加成员                             | ✅ `+role-members-add`，需管理员；写后回读                    |
-| 完整替换角色成员                           | ✅ `+role-members-update`，需管理员；必须显式保留 defaultRole |
-| 复制自定义角色                             | ✅ `+role-copy`，不复制成员；系统角色禁止                     |
-| 查询用户命中角色                           | ✅ `+role-query-user`，只读                                   |
+| 能力 | 状态 |
+|------|------|
+| 开/关高级权限 | ✅ 需管理员 |
+| 列出 / 读取角色 | ✅ 普通成员也可读 |
+| 创建自定义角色 | ✅ 需管理员 |
+| 增量修改角色（PATCH 语义，不清空未传字段） | ✅ 需管理员 |
+| 删除自定义角色 | ✅ 需管理员 |
+| 修改/删除系统角色 | ❌ 服务端禁止；只能在 AI 表格 Web 端操作 |
+| 向角色追加成员 | ✅ `+role-members-add`，需管理员；写后回读 |
+| 完整替换角色成员 | ✅ `+role-members-update`，需管理员；必须显式保留 defaultRole |
+| 复制自定义角色 | ✅ `+role-copy`，不复制成员；系统角色禁止 |
+| 查询用户命中角色 | ✅ `+role-query-user`，只读 |
 
 ## 错误码速查
 
-| 场景                                                                              | code                           | type          | message                                                                                                             |
-| --------------------------------------------------------------------------------- | ------------------------------ | ------------- | ------------------------------------------------------------------------------------------------------------------- |
-| advperm 关闭时调用写接口（如 `role-delete` / `role-create` / `role-update`）      | `ADVANCED_PERMISSION_DISABLED` | `USER_ERROR`  | `Advanced permission is disabled for base <BASE>, please enable it via setAdvancedPermission before managing roles` |
-| 非管理员调用 `enable` / `disable` / `role-create` / `role-update` / `role-delete` | `401`                          | `AUTH_ERROR`  | `the current user must be a manager (administrator) of this base to manage roles or advanced permission`            |
-| 删除/更新系统角色（`system=true`）                                                | `600`                          | `USER_ERROR`  | `Illegal argument`                                                                                                  |
-| 操作不存在的数字 roleId（get/update/delete）                                      | `600`                          | `USER_ERROR`  | `Illegal argument`                                                                                                  |
-| 传非数字 roleId（如 `owner` / `manager`）                                         | `INVALID_PARAMS`               | `INPUT_ERROR` | `roleId is required`                                                                                                |
-| `role-create` 缺 `--name`                                                         | `INVALID_PARAMS`               | `INPUT_ERROR` | `name is required`                                                                                                  |
-| `--sub-roles` JSON 不是数组 / 解析失败                                            | （CLI 层拦截）                 | —             | `--sub-roles 解析失败 ...` / `--sub-roles 必须是 JSON 数组`                                                         |
-| `--base-id` 无法解析                                                              | `INVALID_BASE_ID`              | `INPUT_ERROR` | `baseId cannot be resolved to docId`                                                                                |
+| 场景 | code | type | message |
+|------|------|------|---------|
+| advperm 关闭时调用写接口（如 `role-delete` / `role-create` / `role-update`） | `ADVANCED_PERMISSION_DISABLED` | `USER_ERROR` | `Advanced permission is disabled for base <BASE>, please enable it via setAdvancedPermission before managing roles` |
+| 非管理员调用 `enable` / `disable` / `role-create` / `role-update` / `role-delete` | `401` | `AUTH_ERROR` | `the current user must be a manager (administrator) of this base to manage roles or advanced permission` |
+| 删除/更新系统角色（`system=true`） | `600` | `USER_ERROR` | `Illegal argument` |
+| 操作不存在的数字 roleId（get/update/delete） | `600` | `USER_ERROR` | `Illegal argument` |
+| 传非数字 roleId（如 `owner` / `manager`） | `INVALID_PARAMS` | `INPUT_ERROR` | `roleId is required` |
+| `role-create` 缺 `--name` | `INVALID_PARAMS` | `INPUT_ERROR` | `name is required` |
+| `--sub-roles` JSON 不是数组 / 解析失败 | （CLI 层拦截） | — | `--sub-roles 解析失败 ...` / `--sub-roles 必须是 JSON 数组` |
+| `--base-id` 无法解析 | `INVALID_BASE_ID` | `INPUT_ERROR` | `baseId cannot be resolved to docId` |
 
 > `600 / Illegal argument` 同时覆盖"操作系统角色"和"操作不存在 roleId"两种情况。拿到 `600` 时先 `role-list` 自查目标 roleId 是否存在、是否 `system=true`，再据此引导用户。
 

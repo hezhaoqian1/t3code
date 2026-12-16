@@ -7,29 +7,29 @@
 
 ### 7.1 支持矩阵
 
-| `type`        | query | update | 主要字段                                                |
-| ------------- | ----- | ------ | ------------------------------------------------------- |
-| `shape`       | 支持  | 支持   | `geometry`、`text?`、`style?`                           |
-| `text`        | 支持  | 支持   | `text`、`style?`                                        |
-| `connector`   | 支持  | 支持   | `start`、`end`、`routing`、`waypoints?`、`style?`       |
-| `stickyNote`  | 支持  | 支持   | `text?`、`style?`                                       |
-| `frame`       | 支持  | 支持   | `title?`、`style?`、`presentationOrder?`、`resizeMode?` |
-| `group`       | 支持  | 支持   | 子关系通过 `parentId` 表达                              |
-| `image`       | 支持  | 只读   | 仅公共字段                                              |
-| `vector`      | 支持  | 支持   | `resource`                                              |
-| `icon`        | 支持  | 支持   | `catalogId`                                             |
-| `path`        | 支持  | 支持   | `path`、`style?`                                        |
-| `pdf`         | 支持  | 只读   | 仅公共字段                                              |
-| `media`       | 支持  | 只读   | 仅公共字段                                              |
-| `webLink`     | 支持  | 只读   | 仅公共字段                                              |
-| `table`       | 支持  | 只读   | 仅公共字段                                              |
-| `chart`       | 支持  | 只读   | 仅公共字段                                              |
-| `uml`         | 支持  | 只读   | 仅公共字段                                              |
-| `swimlane`    | 支持  | 只读   | 仅公共字段                                              |
-| `mind`        | 支持  | 只读   | 仅公共字段                                              |
-| `timer`       | 支持  | 只读   | 仅公共字段                                              |
-| `placeholder` | 支持  | 只读   | 仅公共字段                                              |
-| `unknown`     | 支持  | 只读   | 未识别或尚未定义独立语义的节点统一映射到此类型          |
+| `type` | query | update | 主要字段 |
+| --- | --- | --- | --- |
+| `shape` | 支持 | 支持 | `geometry`、`text?`、`style?` |
+| `text` | 支持 | 支持 | `text`、`style?` |
+| `connector` | 支持 | 支持 | `start`、`end`、`routing`、`waypoints?`、`style?` |
+| `stickyNote` | 支持 | 支持 | `text?`、`style?` |
+| `frame` | 支持 | 支持 | `title?`、`style?`、`presentationOrder?`、`resizeMode?` |
+| `group` | 支持 | 支持 | 子关系通过 `parentId` 表达 |
+| `image` | 支持 | 只读 | 仅公共字段 |
+| `vector` | 支持 | 支持 | `resource` |
+| `icon` | 支持 | 支持 | `catalogId` |
+| `path` | 支持 | 支持 | `path`、`style?` |
+| `pdf` | 支持 | 只读 | 仅公共字段 |
+| `media` | 支持 | 只读 | 仅公共字段 |
+| `webLink` | 支持 | 只读 | 仅公共字段 |
+| `table` | 支持 | 只读 | 仅公共字段 |
+| `chart` | 支持 | 只读 | 仅公共字段 |
+| `uml` | 支持 | 只读 | 仅公共字段 |
+| `swimlane` | 支持 | 只读 | 仅公共字段 |
+| `mind` | 支持 | 只读 | 仅公共字段 |
+| `timer` | 支持 | 只读 | 仅公共字段 |
+| `placeholder` | 支持 | 只读 | 仅公共字段 |
+| `unknown` | 支持 | 只读 | 未识别或尚未定义独立语义的节点统一映射到此类型 |
 
 表中标记为只读的类型仍会完整返回公共几何、层级和顺序信息，但 update 提交会以
 `nodeTypeUnsupported` 失败。

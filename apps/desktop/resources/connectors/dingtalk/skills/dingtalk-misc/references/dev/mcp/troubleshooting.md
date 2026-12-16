@@ -12,23 +12,23 @@
 
 ## 常见错误
 
-| 现象                                                  | 判断与处理                                                                                                                                                          |
-| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `endpoint_not_resolved`                               | 当前 CLI edition 未提供 `mcpdev` 管理端点，不是 flag 错误。停止真实管理调用并报告，不能用 dry-run 冒充完成                                                          |
-| `mcp_not_found`                                       | 当前身份或组织下没有该 mcpId，或管理端点指向错误环境；重新查询 service list                                                                                         |
-| MCP 数据初始化中                                      | 等待短时间后只重试一次                                                                                                                                              |
-| `no_draft_to_publish`                                 | 没有待发布草稿；先 tool get/versions 确认版本                                                                                                                       |
-| `business_error_invalid_params`                       | 常见于旧参数名；当前使用 `--tool-id` 和 `--http-info`，不要使用 actionId/http 旧键                                                                                  |
-| debug 成功但接口说缺参数或返回空                      | 映射静默失效；检查 HTTP target 是否 Pascal、express 是否使用 `expression`、source/target 是否在字段树声明                                                           |
-| debug 通过但发布后仍是旧逻辑                          | 调试时可能漏传草稿 versionId，实际命中了已发布版本                                                                                                                  |
-| tool output 丢失复杂字段                              | `apiOutputs` 未声明到真实响应层级，或 output source 超出声明范围；按真实 debug 响应补全后全量 update                                                                |
-| 管理台显示“变量已失效”                                | 映射 source/target 无法在同批 Schema 中解析；不要发布，修正字段树和映射                                                                                             |
-| publish 后取址成功但无 `mcpUrl`                       | 空成功不等于可用；回查服务、已发布工具数和凭证绑定时序                                                                                                              |
-| published tools 为空                                  | 当前身份看不到工具，或服务没有已发布工具；不要尝试猜工具名调用                                                                                                      |
-| published invoke 提示工具不存在                       | 工具列表在本次调用前已刷新全部分页；重新执行 tools，使用当前返回的精确名称                                                                                          |
-| published invoke 提示 input schema validation failed  | `--params` 缺 required 字段、类型/枚举错误，或包含被 `additionalProperties: false` 禁止的未声明字段；按本次发现的 `inputSchema` 快照修正                            |
+| 现象 | 判断与处理 |
+|---|---|
+| `endpoint_not_resolved` | 当前 CLI edition 未提供 `mcpdev` 管理端点，不是 flag 错误。停止真实管理调用并报告，不能用 dry-run 冒充完成 |
+| `mcp_not_found` | 当前身份或组织下没有该 mcpId，或管理端点指向错误环境；重新查询 service list |
+| MCP 数据初始化中 | 等待短时间后只重试一次 |
+| `no_draft_to_publish` | 没有待发布草稿；先 tool get/versions 确认版本 |
+| `business_error_invalid_params` | 常见于旧参数名；当前使用 `--tool-id` 和 `--http-info`，不要使用 actionId/http 旧键 |
+| debug 成功但接口说缺参数或返回空 | 映射静默失效；检查 HTTP target 是否 Pascal、express 是否使用 `expression`、source/target 是否在字段树声明 |
+| debug 通过但发布后仍是旧逻辑 | 调试时可能漏传草稿 versionId，实际命中了已发布版本 |
+| tool output 丢失复杂字段 | `apiOutputs` 未声明到真实响应层级，或 output source 超出声明范围；按真实 debug 响应补全后全量 update |
+| 管理台显示“变量已失效” | 映射 source/target 无法在同批 Schema 中解析；不要发布，修正字段树和映射 |
+| publish 后取址成功但无 `mcpUrl` | 空成功不等于可用；回查服务、已发布工具数和凭证绑定时序 |
+| published tools 为空 | 当前身份看不到工具，或服务没有已发布工具；不要尝试猜工具名调用 |
+| published invoke 提示工具不存在 | 工具列表在本次调用前已刷新全部分页；重新执行 tools，使用当前返回的精确名称 |
+| published invoke 提示 input schema validation failed | `--params` 缺 required 字段、类型/枚举错误，或包含被 `additionalProperties: false` 禁止的未声明字段；按本次发现的 `inputSchema` 快照修正 |
 | published invoke 提示 unsupported JSON Schema keyword | 实时 Schema 含 oneOf/anyOf/allOf/$ref/pattern/范围等当前核心校验器不能完整执行的约束；为避免带着错误安全保证调用未知副作用工具，CLI 会失败关闭，不发送 `tools/call` |
-| published invoke 调用阶段超时或断连                   | `tools/call` 不自动重试，但请求可能已经到达服务端；把结果视为未知，先从业务侧核实，不能盲目重放                                                                     |
+| published invoke 调用阶段超时或断连 | `tools/call` 不自动重试，但请求可能已经到达服务端；把结果视为未知，先从业务侧核实，不能盲目重放 |
 
 ## HTTP 映射检查
 

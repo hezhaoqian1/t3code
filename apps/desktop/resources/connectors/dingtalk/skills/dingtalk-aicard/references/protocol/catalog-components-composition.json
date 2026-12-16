@@ -40,7 +40,10 @@
           "description": "Visibility control (boolean expression or literal)."
         }
       },
-      "required": ["component", "text"]
+      "required": [
+        "component",
+        "text"
+      ]
     },
     "CardHeader": {
       "type": "object",
@@ -100,7 +103,10 @@
           "description": "Visibility control (boolean expression or literal)."
         }
       },
-      "required": ["component", "title"]
+      "required": [
+        "component",
+        "title"
+      ]
     },
     "GridLayout": {
       "type": "object",
@@ -143,7 +149,10 @@
           "description": "Visibility control (boolean expression or literal)."
         }
       },
-      "required": ["children", "component"]
+      "required": [
+        "children",
+        "component"
+      ]
     },
     "Loop": {
       "type": "object",
@@ -171,7 +180,10 @@
                   "description": "The absolute JSON Pointer of the Data Model array."
                 }
               },
-              "required": ["componentId", "path"]
+              "required": [
+                "componentId",
+                "path"
+              ]
             }
           ]
         },
@@ -188,7 +200,10 @@
           "description": "Visibility control (boolean expression or literal)."
         }
       },
-      "required": ["children", "component"]
+      "required": [
+        "children",
+        "component"
+      ]
     },
     "Stack": {
       "type": "object",
@@ -227,7 +242,10 @@
                 "description": "The placement of this overlay on the base layer takes values from the same set of nine-level two-dimensional alignment vocabulary as `ColumnLayout.contentAlignment`."
               }
             },
-            "required": ["child", "position"]
+            "required": [
+              "child",
+              "position"
+            ]
           },
           "description": "**Overlay layer** list, stacked on top of the base layer from bottom to top according to the array order. Each item is an object, only accepting the keys `child` and `position`, both of which are required. If omitted, only the base child is shown and no overlays are created."
         },
@@ -276,7 +294,10 @@
           "description": "Visibility control (boolean expression or literal)."
         }
       },
-      "required": ["child", "component"]
+      "required": [
+        "child",
+        "component"
+      ]
     },
     "ScrollView": {
       "type": "object",
@@ -288,7 +309,10 @@
         },
         "direction": {
           "type": "string",
-          "enum": ["horizontal", "vertical"],
+          "enum": [
+            "horizontal",
+            "vertical"
+          ],
           "description": "Scroll direction; omitted means `vertical`. Vertical scrolling additionally requires a positive maxHeight to bound the viewport; horizontal scrolling is constrained by available width."
         },
         "autoScrollOnUpdate": {
@@ -320,7 +344,9 @@
           "description": "Visibility control (boolean expression or literal)."
         }
       },
-      "required": ["component"]
+      "required": [
+        "component"
+      ]
     },
     "Tabs": {
       "type": "object",
@@ -348,7 +374,10 @@
                 "description": "When switching to this tab, report: First, the renderer locally switches to the selected state, and then sends the event to the agent. **Each tab is configured independently**; tabs that are not configured only perform local switching and do not report. Only the `event` branch is supported; writing `functionCall` will not work (treated as `action` that is not configured)."
               }
             },
-            "required": ["title", "child"]
+            "required": [
+              "title",
+              "child"
+            ]
           },
           "description": "An array of objects, where each object defines a tab with a title and a child component. The first array entry is initially selected. Subsequent selection is maintained locally; there is no public initial-tab selection field."
         },
@@ -365,7 +394,10 @@
           "description": "Visibility control (boolean expression or literal)."
         }
       },
-      "required": ["component", "tabs"]
+      "required": [
+        "component",
+        "tabs"
+      ]
     },
     "List": {
       "type": "object",
@@ -381,12 +413,20 @@
         },
         "direction": {
           "type": "string",
-          "enum": ["vertical", "horizontal"],
+          "enum": [
+            "vertical",
+            "horizontal"
+          ],
           "description": "The direction in which the list items are laid out. Omitted means `vertical`."
         },
         "align": {
           "type": "string",
-          "enum": ["start", "center", "end", "stretch"],
+          "enum": [
+            "start",
+            "center",
+            "end",
+            "stretch"
+          ],
           "description": "Defines the alignment of children along the cross axis. Omitted means `stretch`."
         },
         "wrap": {
@@ -406,7 +446,10 @@
           "description": "Visibility control (boolean expression or literal)."
         }
       },
-      "required": ["children", "component"]
+      "required": [
+        "children",
+        "component"
+      ]
     },
     "CollapsiblePanel": {
       "type": "object",
@@ -423,7 +466,9 @@
         },
         "textEffect": {
           "type": "string",
-          "enum": ["shimmer"],
+          "enum": [
+            "shimmer"
+          ],
           "description": "Text presentation effect. `shimmer` repeatedly sweeps a highlight across the text and is intended for streaming wait states such as \"Thinking...\". If omitted, no effect is applied. On `CollapsiblePanel`, it applies to the panel title. Supported on iOS, Android, HarmonyOS, Windows, macOS, and Web."
         },
         "icon": {
@@ -436,7 +481,10 @@
         },
         "variant": {
           "type": "string",
-          "enum": ["indented", "reasoning"],
+          "enum": [
+            "indented",
+            "reasoning"
+          ],
           "description": "Expanded-content style. `indented`, the default, draws a thin vertical line on the left and indents the content to convey details subordinate to the title; it suits step details and tool-call lists. `reasoning` omits the line and aligns the content with the title, marking the panel as an agent execution or reasoning container; it suits cases where the title acts as a toggle and the content itself is first-class information. The field affects only the expanded content's appearance and this semantic marking: collapse behaviour, `defaultExpanded` and `maxHeight` scrolling are identical in both styles."
         },
         "defaultExpanded": {
@@ -472,7 +520,11 @@
           "description": "Visibility control (boolean expression or literal)."
         }
       },
-      "required": ["children", "component", "title"]
+      "required": [
+        "children",
+        "component",
+        "title"
+      ]
     },
     "ColumnLayout": {
       "type": "object",
@@ -546,7 +598,10 @@
           "description": "Visibility control (boolean expression or literal)."
         }
       },
-      "required": ["children", "component"]
+      "required": [
+        "children",
+        "component"
+      ]
     },
     "ButtonGroup": {
       "type": "object",
@@ -567,7 +622,11 @@
               },
               "variant": {
                 "type": "string",
-                "enum": ["default", "primary", "borderless"],
+                "enum": [
+                  "default",
+                  "primary",
+                  "borderless"
+                ],
                 "description": "Button visual variant. Values have the same meaning as the standalone `Button` component's `variant`; default `default`. Values outside the vocabulary render as `default`."
               },
               "disabled": {
@@ -582,7 +641,9 @@
                 "description": "Extension metadata for the current button. Host-action write-back uses this item's `dt_actionBindingsV1.action` and does not inherit parent-component metadata."
               }
             },
-            "required": ["label"],
+            "required": [
+              "label"
+            ],
             "allOf": [
               {
                 "$ref": "./common-types-extended.json#/$defs/HostActionOwner"
@@ -612,7 +673,10 @@
           "description": "Visibility control (boolean expression or literal)."
         }
       },
-      "required": ["buttons", "component"]
+      "required": [
+        "buttons",
+        "component"
+      ]
     }
   },
   "functions": {},

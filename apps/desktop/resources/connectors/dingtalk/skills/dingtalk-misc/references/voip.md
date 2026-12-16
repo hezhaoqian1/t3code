@@ -20,9 +20,9 @@ Avoid when：
 
 ## 意图路由
 
-| 用户意图                       | 命令                                         |
-| ------------------------------ | -------------------------------------------- |
-| 开启个人 VoIP 通话纪要自动开启 | `dws voip minutes auto-start --enable`       |
+| 用户意图 | 命令 |
+|---|---|
+| 开启个人 VoIP 通话纪要自动开启 | `dws voip minutes auto-start --enable` |
 | 关闭个人 VoIP 通话纪要自动开启 | `dws voip minutes auto-start --enable=false` |
 
 ## 执行规则

@@ -2,68 +2,68 @@
 
 ## 命令速查目录
 
-| 命令                                  | 功能简述                                                              |
-| ------------------------------------- | --------------------------------------------------------------------- |
-| `dws mail mailbox list`               | 查询**当前用户自己**的可用邮箱列表                                    |
-| `dws mail mailbox profile`            | 获取用户邮箱详细信息（容量、别名等）                                  |
-| `dws mail message list`               | 列出指定文件夹中的邮件（默认收件箱）                                  |
-| `dws mail message search`             | 搜索邮件（KQL 语法，按主题/发件人/日期等）                            |
-| `dws mail message get`                | 查看邮件完整内容（含正文）                                            |
-| `dws mail message send`               | 发送邮件（支持附件/内联图片）                                         |
-| `dws mail message reply`              | 回复邮件（支持附件/内联图片）                                         |
-| `dws mail message reply-all`          | 回复所有人（支持附件/内联图片）                                       |
-| `dws mail message forward`            | 转发邮件（支持附件/内联图片）                                         |
-| `dws mail message batch-move`         | 批量移动邮件到指定文件夹                                              |
-| `dws mail message batch-delete`       | 批量删除邮件                                                          |
-| `dws mail message batch-update`       | 批量修改邮件状态（标记已读/未读/添加标签/移除标签）                   |
-| `dws mail message batch-get`          | 批量获取邮件详情（最多 20 封）                                        |
-| `dws mail message verify`             | 根据 internetMessageId 查询邮件发送状态                               |
-| `dws mail sent-message recall`        | 撤回已发送的邮件（仅支持同组织内未读邮件）                            |
-| `dws mail sent-message recall-detail` | 查询邮件撤回进度                                                      |
-| `dws mail draft create`               | 创建草稿（保留在草稿箱，不发送）                                      |
-| `dws mail draft update`               | 更新草稿内容（保留在草稿箱，不发送）                                  |
-| `dws mail draft send`                 | 发送草稿箱中已有的草稿                                                |
-| `dws mail folder list`                | 列举邮件文件夹                                                        |
-| `dws mail folder create`              | 创建邮件文件夹                                                        |
-| `dws mail folder delete`              | 删除邮件文件夹                                                        |
-| `dws mail folder update`              | 更新邮件文件夹名称                                                    |
-| `dws mail attachment list`            | 列举指定邮件的所有附件                                                |
-| `dws mail attachment download`        | 下载邮件附件到本地（**仅支持逐个下载，不支持批量下载**）              |
-| `dws mail tag list`                   | 列举邮件标签                                                          |
-| `dws mail tag create`                 | 创建邮件标签                                                          |
-| `dws mail tag delete`                 | 删除邮件标签                                                          |
-| `dws mail tag update`                 | 更新邮件标签名称                                                      |
-| `dws mail thread list`                | 列出指定邮箱、指定文件夹下的邮件会话                                  |
-| `dws mail thread get`                 | 获取会话详情                                                          |
-| `dws mail thread update`              | 修改单个邮件会话的状态或标签（标记已读/未读/添加标签/移除标签）       |
-| `dws mail thread batch-update`        | 批量修改邮件会话的状态或标签（单次最多 100 个）                       |
-| `dws mail thread trash`               | 将单个邮件会话移动到已删除文件夹（不会永久删除）                      |
-| `dws mail thread batch-trash`         | 将多个邮件会话批量移动到已删除文件夹（单次最多 100 个，不会永久删除） |
-| `dws mail user search`                | 搜索通讯录用户（**按姓名或工号查他人邮箱**，不是搜邮件）              |
-| `dws mail user get`                   | 按完整企业邮箱精确查询当前组织内员工的 uid、staffId 和姓名            |
-| `dws mail user batch-get`             | 按 1 至 100 个完整企业邮箱批量查询员工，返回匹配员工和未匹配邮箱      |
-| `dws mail template create`            | 创建邮件模板                                                          |
-| `dws mail template list`              | 列举邮件模板                                                          |
-| `dws mail template get`               | 获取邮件模板详情                                                      |
-| `dws mail template update`            | 更新邮件模板                                                          |
-| `dws mail template delete`            | 删除邮件模板                                                          |
-| `dws mail contact create`             | 创建个人邮件联系人（添加到自己的联系人列表）                          |
-| `dws mail contact list`               | 列举个人邮件联系人（查看自己保存的联系人，**不是搜索通讯录用户**）    |
-| `dws mail contact update`             | 更新个人邮件联系人信息                                                |
-| `dws mail contact batch-delete`       | 批量删除个人邮件联系人                                                |
-| `dws mail auto-reply get`             | 获取用户的自动回复配置                                                |
-| `dws mail auto-reply update`          | 更新/设置用户的自动回复配置                                           |
-| `dws mail allow-list list`            | 列出个人收信白名单                                                    |
-| `dws mail allow-list add`             | 添加个人收信白名单                                                    |
-| `dws mail allow-list remove`          | 移除个人收信白名单                                                    |
-| `dws mail block-list list`            | 列出个人收信黑名单                                                    |
-| `dws mail block-list add`             | 添加个人收信黑名单                                                    |
-| `dws mail block-list remove`          | 移除个人收信黑名单                                                    |
-| `dws mail rule list`                  | 列出个人收信规则                                                      |
-| `dws mail rule create`                | 创建个人收信规则                                                      |
-| `dws mail rule update`                | 更新个人收信规则                                                      |
-| `dws mail rule delete`                | 删除个人收信规则                                                      |
-| `dws mail rule adjust`                | 调整收信规则排序                                                      |
+| 命令 | 功能简述 |
+|------|----------|
+| `dws mail mailbox list` | 查询**当前用户自己**的可用邮箱列表 |
+| `dws mail mailbox profile` | 获取用户邮箱详细信息（容量、别名等） |
+| `dws mail message list` | 列出指定文件夹中的邮件（默认收件箱） |
+| `dws mail message search` | 搜索邮件（KQL 语法，按主题/发件人/日期等） |
+| `dws mail message get` | 查看邮件完整内容（含正文） |
+| `dws mail message send` | 发送邮件（支持附件/内联图片） |
+| `dws mail message reply` | 回复邮件（支持附件/内联图片） |
+| `dws mail message reply-all` | 回复所有人（支持附件/内联图片） |
+| `dws mail message forward` | 转发邮件（支持附件/内联图片） |
+| `dws mail message batch-move` | 批量移动邮件到指定文件夹 |
+| `dws mail message batch-delete` | 批量删除邮件 |
+| `dws mail message batch-update` | 批量修改邮件状态（标记已读/未读/添加标签/移除标签） |
+| `dws mail message batch-get` | 批量获取邮件详情（最多 20 封） |
+| `dws mail message verify` | 根据 internetMessageId 查询邮件发送状态 |
+| `dws mail sent-message recall` | 撤回已发送的邮件（仅支持同组织内未读邮件） |
+| `dws mail sent-message recall-detail` | 查询邮件撤回进度 |
+| `dws mail draft create` | 创建草稿（保留在草稿箱，不发送） |
+| `dws mail draft update` | 更新草稿内容（保留在草稿箱，不发送） |
+| `dws mail draft send` | 发送草稿箱中已有的草稿 |
+| `dws mail folder list` | 列举邮件文件夹 |
+| `dws mail folder create` | 创建邮件文件夹 |
+| `dws mail folder delete` | 删除邮件文件夹 |
+| `dws mail folder update` | 更新邮件文件夹名称 |
+| `dws mail attachment list` | 列举指定邮件的所有附件 |
+| `dws mail attachment download` | 下载邮件附件到本地（**仅支持逐个下载，不支持批量下载**） |
+| `dws mail tag list` | 列举邮件标签 |
+| `dws mail tag create` | 创建邮件标签 |
+| `dws mail tag delete` | 删除邮件标签 |
+| `dws mail tag update` | 更新邮件标签名称 |
+| `dws mail thread list` | 列出指定邮箱、指定文件夹下的邮件会话 |
+| `dws mail thread get` | 获取会话详情 |
+| `dws mail thread update` | 修改单个邮件会话的状态或标签（标记已读/未读/添加标签/移除标签） |
+| `dws mail thread batch-update` | 批量修改邮件会话的状态或标签（单次最多 100 个） |
+| `dws mail thread trash` | 将单个邮件会话移动到已删除文件夹（不会永久删除） |
+| `dws mail thread batch-trash` | 将多个邮件会话批量移动到已删除文件夹（单次最多 100 个，不会永久删除） |
+| `dws mail user search` | 搜索通讯录用户（**按姓名或工号查他人邮箱**，不是搜邮件） |
+| `dws mail user get` | 按完整企业邮箱精确查询当前组织内员工的 uid、staffId 和姓名 |
+| `dws mail user batch-get` | 按 1 至 100 个完整企业邮箱批量查询员工，返回匹配员工和未匹配邮箱 |
+| `dws mail template create` | 创建邮件模板 |
+| `dws mail template list` | 列举邮件模板 |
+| `dws mail template get` | 获取邮件模板详情 |
+| `dws mail template update` | 更新邮件模板 |
+| `dws mail template delete` | 删除邮件模板 |
+| `dws mail contact create` | 创建个人邮件联系人（添加到自己的联系人列表） |
+| `dws mail contact list` | 列举个人邮件联系人（查看自己保存的联系人，**不是搜索通讯录用户**） |
+| `dws mail contact update` | 更新个人邮件联系人信息 |
+| `dws mail contact batch-delete` | 批量删除个人邮件联系人 |
+| `dws mail auto-reply get` | 获取用户的自动回复配置 |
+| `dws mail auto-reply update` | 更新/设置用户的自动回复配置 |
+| `dws mail allow-list list` | 列出个人收信白名单 |
+| `dws mail allow-list add` | 添加个人收信白名单 |
+| `dws mail allow-list remove` | 移除个人收信白名单 |
+| `dws mail block-list list` | 列出个人收信黑名单 |
+| `dws mail block-list add` | 添加个人收信黑名单 |
+| `dws mail block-list remove` | 移除个人收信黑名单 |
+| `dws mail rule list` | 列出个人收信规则 |
+| `dws mail rule create` | 创建个人收信规则 |
+| `dws mail rule update` | 更新个人收信规则 |
+| `dws mail rule delete` | 删除个人收信规则 |
+| `dws mail rule adjust` | 调整收信规则排序 |
 
 > **查找他人邮箱**（如「获取严龙的邮箱」）→ **不要用 `mailbox list`**，应走三路并发查询，详见「查找他人邮箱地址」章节。
 
@@ -92,9 +92,7 @@
 ## 命令总览
 
 ### 查询可用邮箱地址
-
 > **注意：** 仅返回当前登录用户**自己的**邮箱列表，不能用于查找他人邮箱。查找他人邮箱请使用三路并发流程（见"查找他人邮箱地址"章节）。
-
 ```
 Usage:
   dws mail mailbox list [flags]
@@ -104,8 +102,8 @@ Example:
 
 **返回字段：**
 
-| 字段        | 类型     | 说明                                           |
-| ----------- | -------- | ---------------------------------------------- |
+| 字段 | 类型 | 说明 |
+|------|------|------|
 | `mailboxes` | `List[]` | 邮箱列表，每条包含邮箱地址、账号类型、所属企业 |
 
 ### 获取用户邮箱信息
@@ -121,17 +119,17 @@ Flags:
 
 **返回字段：**
 
-| 字段           | 类型       | 说明                     |
-| -------------- | ---------- | ------------------------ |
-| `email`        | `string`   | 邮箱地址                 |
-| `emailAliases` | `string[]` | 邮件地址别名列表         |
-| `name`         | `string`   | 用户名                   |
-| `nickname`     | `string`   | 用户昵称                 |
-| `displayName`  | `string`   | 用户显示名               |
-| `mboxSize`     | `string`   | 邮箱容量（字节）         |
-| `mboxSizeUsed` | `string`   | 已使用的邮箱容量（字节） |
-| `createdTime`  | `string`   | 创建时间                 |
-| `modifiedTime` | `string`   | 修改时间                 |
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| `email` | `string` | 邮箱地址 |
+| `emailAliases` | `string[]` | 邮件地址别名列表 |
+| `name` | `string` | 用户名 |
+| `nickname` | `string` | 用户昵称 |
+| `displayName` | `string` | 用户显示名 |
+| `mboxSize` | `string` | 邮箱容量（字节） |
+| `mboxSizeUsed` | `string` | 已使用的邮箱容量（字节） |
+| `createdTime` | `string` | 创建时间 |
+| `modifiedTime` | `string` | 修改时间 |
 
 ### 查找他人邮箱地址（通讯录查人）
 
@@ -157,9 +155,7 @@ dws mail user search --email <当前邮箱> --keyword "姓名" --format json
 若两步均无有效邮箱，必须 `ask_human` 请用户手动提供，**严禁臆测**。
 
 ### 列出文件夹中的邮件
-
 > **注意：** `message list` 用于按文件夹列出邮件；若需根据主题/发件人/日期等条件精确搜索，请使用 `message search`。
-
 ```
 Usage:
   dws mail message list [flags]
@@ -177,14 +173,13 @@ Flags:
 
 **返回字段：**
 
-| 字段         | 类型     | 说明                                                          |
-| ------------ | -------- | ------------------------------------------------------------- |
-| `messages`   | `List[]` | 邮件列表，每条包含邮件 ID 及元信息（不含正文）                |
-| `total`      | `int32`  | 符合条件的总邮件数                                            |
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| `messages` | `List[]` | 邮件列表，每条包含邮件 ID 及元信息（不含正文） |
+| `total` | `int32` | 符合条件的总邮件数 |
 | `nextCursor` | `string` | 下一页游标，传入 `--cursor` 翻页；值为 `$` 表示已到达列表尾部 |
 
 ### 搜索邮件 (KQL 语法)
-
 ```
 Usage:
   dws mail message search [flags]
@@ -203,36 +198,34 @@ KQL 查询字段: date, size, tag, folderId, isRead, hasAttachments, subject, at
 
 ### KQL 查询字段说明
 
-| 字段             | 类型                     | 说明                                                                          | 正确示例                                                          | 错误示例                                               |
-| ---------------- | ------------------------ | ----------------------------------------------------------------------------- | ----------------------------------------------------------------- | ------------------------------------------------------ |
-| `date`           | ISO8601 日期时间         | 邮件日期，支持 `>` `<` `>=` `<=` 比较运算符                                   | `date>2025-06-01T00:00:00Z`                                       | `date>2025-06-01`（缺少时间部分）                      |
-| `size`           | 整数（字节数）           | 邮件大小，支持 `>` `<` `>=` `<=` 比较运算符                                   | `size>1024`                                                       | `size>"1024"`（值不需要引号）                          |
-| `tag`            | 字符串                   | 邮件标签                                                                      | `tag:important`                                                   | `tag:""`                                               |
-| `folderId`       | 整数                     | 文件夹 ID（1=已发送, 2=收件箱, 3=垃圾邮件, 5=草稿, 6=已删除）                 | `folderId:2`                                                      | `folderId:"收件箱"`（必须用数字 ID）                   |
-| `isRead`         | 布尔 `true`/`false`      | 是否已读                                                                      | `isRead:false`                                                    | `isRead:0`、`isRead:"false"`（不支持数字或字符串形式） |
-| `hasAttachments` | 布尔 `true`/`false`      | 是否有附件                                                                    | `hasAttachments:true`                                             | `hasAttachments:yes`                                   |
-| `subject`        | 字符串                   | 邮件主题，含空格须加双引号                                                    | `subject:周报`、`subject:"项目 进展"`                             | `subject:项目 进展`（含空格未加引号）                  |
-| `attachname`     | 字符串                   | 附件文件名，含空格须加双引号                                                  | `attachname:report.pdf`、`attachname:"月度 报告.xlsx"`            | `attachname:月度 报告.xlsx`（含空格未加引号）          |
-| `body`           | 字符串                   | 邮件正文内容，含空格须加双引号                                                | `body:会议纪要`、`body:"Q1 总结"`                                 | `body:Q1 总结`（含空格未加引号）                       |
-| `from`           | 字符串（邮件地址或名称） | 发件人，支持：纯邮件地址、纯名称（含空格须加双引号）、`"名称<邮件地址>"` 格式 | `from:alice@company.com`、`from:"张 三"`、`from:"alice<a@b.com>"` | `from:张 三`（含空格未加引号）                         |
-| `to`             | 字符串（邮件地址或名称） | 收件人，支持：纯邮件地址、纯名称（含空格须加双引号）、`"名称<邮件地址>"` 格式 | `to:bob@company.com`、`to:"李 四"`、`to:"alice<a@b.com>"`         | `to:李 四`（含空格未加引号）                           |
+| 字段 | 类型 | 说明 | 正确示例 | 错误示例 |
+|------|------|------|----------|----------|
+| `date` | ISO8601 日期时间 | 邮件日期，支持 `>` `<` `>=` `<=` 比较运算符 | `date>2025-06-01T00:00:00Z` | `date>2025-06-01`（缺少时间部分） |
+| `size` | 整数（字节数） | 邮件大小，支持 `>` `<` `>=` `<=` 比较运算符 | `size>1024` | `size>"1024"`（值不需要引号） |
+| `tag` | 字符串 | 邮件标签 | `tag:important` | `tag:""` |
+| `folderId` | 整数 | 文件夹 ID（1=已发送, 2=收件箱, 3=垃圾邮件, 5=草稿, 6=已删除） | `folderId:2` | `folderId:"收件箱"`（必须用数字 ID） |
+| `isRead` | 布尔 `true`/`false` | 是否已读 | `isRead:false` | `isRead:0`、`isRead:"false"`（不支持数字或字符串形式） |
+| `hasAttachments` | 布尔 `true`/`false` | 是否有附件 | `hasAttachments:true` | `hasAttachments:yes` |
+| `subject` | 字符串 | 邮件主题，含空格须加双引号 | `subject:周报`、`subject:"项目 进展"` | `subject:项目 进展`（含空格未加引号） |
+| `attachname` | 字符串 | 附件文件名，含空格须加双引号 | `attachname:report.pdf`、`attachname:"月度 报告.xlsx"` | `attachname:月度 报告.xlsx`（含空格未加引号） |
+| `body` | 字符串 | 邮件正文内容，含空格须加双引号 | `body:会议纪要`、`body:"Q1 总结"` | `body:Q1 总结`（含空格未加引号） |
+| `from` | 字符串（邮件地址或名称） | 发件人，支持：纯邮件地址、纯名称（含空格须加双引号）、`"名称<邮件地址>"` 格式 | `from:alice@company.com`、`from:"张 三"`、`from:"alice<a@b.com>"` | `from:张 三`（含空格未加引号） |
+| `to` | 字符串（邮件地址或名称） | 收件人，支持：纯邮件地址、纯名称（含空格须加双引号）、`"名称<邮件地址>"` 格式 | `to:bob@company.com`、`to:"李 四"`、`to:"alice<a@b.com>"` | `to:李 四`（含空格未加引号） |
 
 **组合查询说明：**
-
 - 支持 `AND` / `OR` / `NOT` 逻辑运算符（大写）
 - 括号用于分组：`(from:alice OR from:bob) AND folderId:2`
 - 排除特定文件夹：`(NOT folderId:3) AND (NOT folderId:6)`
 
 ### message search 返回值说明
 
-| 字段         | 类型     | 说明                                                          |
-| ------------ | -------- | ------------------------------------------------------------- |
-| `messages`   | `List[]` | 邮件列表，每条包含邮件 ID 及元信息（不含正文）                |
-| `total`      | `int32`  | 符合条件的总邮件数                                            |
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| `messages` | `List[]` | 邮件列表，每条包含邮件 ID 及元信息（不含正文） |
+| `total` | `int32` | 符合条件的总邮件数 |
 | `nextCursor` | `string` | 下一页游标，传入 `--cursor` 翻页；值为 `$` 表示已到达列表尾部 |
 
 **翻页示例：**
-
 ```bash
 # 第一页
 dws mail message search --email user@company.com --query "folderId:2" --limit 20 --format json
@@ -241,7 +234,6 @@ dws mail message search --email user@company.com --query "folderId:2" --limit 20
 ```
 
 ### 查看邮件完整内容
-
 ```
 Usage:
   dws mail message get [flags]
@@ -254,8 +246,8 @@ Flags:
 
 **返回字段：**
 
-| 字段      | 类型     | 说明                                                 |
-| --------- | -------- | ---------------------------------------------------- |
+| 字段 | 类型 | 说明 |
+|------|------|------|
 | `message` | `object` | 邮件完整信息，包含主题、发件人、收件人、正文、附件等 |
 
 ### 批量获取邮件详情
@@ -288,7 +280,6 @@ Flags:
 > **注意：** 如果某个邮件 ID 获取失败，整个命令会报错并中止。建议先通过 `message search` 或 `message list` 确认邮件 ID 有效后再批量获取。
 
 ### 发送邮件
-
 ```
 Usage:
   dws mail message send [flags]
@@ -333,7 +324,6 @@ Flags:
 - 非图片类型（PDF、视频、音频等）请改用 `--attachment`
 
 ### 列举邮件文件夹
-
 ```
 Usage:
   dws mail folder list [flags]
@@ -349,17 +339,16 @@ Flags:
 
 **返回字段（`folders` 数组）：**
 
-| 字段               | 类型     | 说明           |
-| ------------------ | -------- | -------------- |
-| `id`               | `string` | 文件夹唯一标识 |
-| `displayName`      | `string` | 文件夹显示名称 |
-| `parentFolderId`   | `string` | 父文件夹 ID    |
-| `childFolderCount` | `int`    | 子文件夹数量   |
-| `totalItemCount`   | `int`    | 邮件总数       |
-| `unreadItemCount`  | `int`    | 未读邮件数量   |
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| `id` | `string` | 文件夹唯一标识 |
+| `displayName` | `string` | 文件夹显示名称 |
+| `parentFolderId` | `string` | 父文件夹 ID |
+| `childFolderCount` | `int` | 子文件夹数量 |
+| `totalItemCount` | `int` | 邮件总数 |
+| `unreadItemCount` | `int` | 未读邮件数量 |
 
 ### 创建邮件文件夹
-
 ```
 Usage:
   dws mail folder create [flags]
@@ -397,19 +386,18 @@ Flags:
 
 **返回字段：**
 
-| 字段                             | 类型      | 说明           |
-| -------------------------------- | --------- | -------------- |
-| `success`                        | `boolean` | 是否创建成功   |
-| `result.folder.id`               | `string`  | 文件夹唯一标识 |
-| `result.folder.displayName`      | `string`  | 文件夹显示名称 |
-| `result.folder.parentFolderId`   | `string`  | 父文件夹 ID    |
-| `result.folder.childFolderCount` | `number`  | 子文件夹数量   |
-| `result.folder.totalItemCount`   | `number`  | 邮件总数       |
-| `result.folder.unreadItemCount`  | `number`  | 未读邮件数量   |
-| `result.folder.extensions`       | `object`  | 文件夹扩展信息 |
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| `success` | `boolean` | 是否创建成功 |
+| `result.folder.id` | `string` | 文件夹唯一标识 |
+| `result.folder.displayName` | `string` | 文件夹显示名称 |
+| `result.folder.parentFolderId` | `string` | 父文件夹 ID |
+| `result.folder.childFolderCount` | `number` | 子文件夹数量 |
+| `result.folder.totalItemCount` | `number` | 邮件总数 |
+| `result.folder.unreadItemCount` | `number` | 未读邮件数量 |
+| `result.folder.extensions` | `object` | 文件夹扩展信息 |
 
 ### 删除邮件文件夹
-
 ```
 Usage:
   dws mail folder delete [flags]
@@ -432,7 +420,6 @@ Flags:
 ```
 
 ### 更新邮件文件夹
-
 ```
 Usage:
   dws mail folder update [flags]
@@ -473,12 +460,12 @@ Flags:
 
 **返回字段（`attachments` 数组）：**
 
-| 字段          | 类型     | 说明             |
-| ------------- | -------- | ---------------- |
-| `id`          | `string` | 附件唯一标识     |
-| `name`        | `string` | 附件文件名       |
-| `contentType` | `string` | 附件 MIME 类型   |
-| `size`        | `int`    | 附件大小（字节） |
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| `id` | `string` | 附件唯一标识 |
+| `name` | `string` | 附件文件名 |
+| `contentType` | `string` | 附件 MIME 类型 |
+| `size` | `int` | 附件大小（字节） |
 
 ### 下载邮件附件
 
@@ -510,7 +497,6 @@ Flags:
 > **注意：** `--name` 和 `--attachment-id` 均来自 `attachment list` 的返回结果，建议先执行 `attachment list` 再执行 `attachment download`。
 
 ### 列举邮件标签
-
 ```
 Usage:
   dws mail tag list [flags]
@@ -524,16 +510,15 @@ Flags:
 
 **返回字段（`tags` 数组）：**
 
-| 字段              | 类型     | 说明               |
-| ----------------- | -------- | ------------------ |
-| `id`              | `string` | 标签唯一标识       |
-| `name`            | `string` | 标签显示名称       |
-| `parentId`        | `string` | 父标签 ID          |
-| `totalItemCount`  | `int`    | 标签下邮件总数     |
-| `unreadItemCount` | `int`    | 标签下未读邮件数量 |
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| `id` | `string` | 标签唯一标识 |
+| `name` | `string` | 标签显示名称 |
+| `parentId` | `string` | 父标签 ID |
+| `totalItemCount` | `int` | 标签下邮件总数 |
+| `unreadItemCount` | `int` | 标签下未读邮件数量 |
 
 ### 创建邮件标签
-
 ```
 Usage:
   dws mail tag create [flags]
@@ -570,18 +555,17 @@ Flags:
 
 **返回字段：**
 
-| 字段                         | 类型      | 说明               |
-| ---------------------------- | --------- | ------------------ |
-| `success`                    | `boolean` | 是否创建成功       |
-| `result.tag.id`              | `string`  | 标签唯一标识       |
-| `result.tag.name`            | `string`  | 标签显示名称       |
-| `result.tag.parentId`        | `string`  | 父标签 ID          |
-| `result.tag.totalItemCount`  | `number`  | 标签下邮件总数     |
-| `result.tag.unreadItemCount` | `number`  | 标签下未读邮件数量 |
-| `result.tag.extensions`      | `object`  | 标签扩展信息       |
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| `success` | `boolean` | 是否创建成功 |
+| `result.tag.id` | `string` | 标签唯一标识 |
+| `result.tag.name` | `string` | 标签显示名称 |
+| `result.tag.parentId` | `string` | 父标签 ID |
+| `result.tag.totalItemCount` | `number` | 标签下邮件总数 |
+| `result.tag.unreadItemCount` | `number` | 标签下未读邮件数量 |
+| `result.tag.extensions` | `object` | 标签扩展信息 |
 
 ### 删除邮件标签
-
 ```
 Usage:
   dws mail tag delete [flags]
@@ -606,7 +590,6 @@ Flags:
 ```
 
 ### 更新邮件标签
-
 ```
 Usage:
   dws mail tag update [flags]
@@ -684,7 +667,6 @@ Flags:
 ```
 
 ### 获取会话详情
-
 ```
 Usage:
   dws mail thread get [flags]
@@ -697,19 +679,19 @@ Flags:
 
 **返回字段（`conversation` 对象）：**
 
-| 字段                   | 类型                  | 说明                                                                            |
-| ---------------------- | --------------------- | ------------------------------------------------------------------------------- |
-| `id`                   | `string`              | 会话唯一标识                                                                    |
-| `subject`              | `string`              | 会话主题                                                                        |
-| `summary`              | `string`              | 会话摘要信息                                                                    |
-| `lastModifiedDateTime` | `string (date-time)`  | 会话最后修改时间                                                                |
-| `messageCount`         | `int32`               | 会话邮件数量                                                                    |
-| `tags`                 | `array[string]`       | 会话 tag 信息                                                                   |
-| `senders`              | `List[{email, name}]` | 会话发件人列表                                                                  |
-| `isRead`               | `boolean`             | 会话是否已读（全部已读/未读）                                                   |
-| `priority`             | `string`              | 会话重要性，取会话内邮件最高优先级（`PRY_HIGH` / `PRY_NORMAL`）                 |
-| `flag`                 | `string`              | 会话标识，取会话内最近邮件的标识（`FLAG_NONE` / `FLAG_REPLY` / `FLAG_FORWARD`） |
-| `hasAttachments`       | `boolean`             | 会话是否包含附件（不含 inline 资源）                                            |
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| `id` | `string` | 会话唯一标识 |
+| `subject` | `string` | 会话主题 |
+| `summary` | `string` | 会话摘要信息 |
+| `lastModifiedDateTime` | `string (date-time)` | 会话最后修改时间 |
+| `messageCount` | `int32` | 会话邮件数量 |
+| `tags` | `array[string]` | 会话 tag 信息 |
+| `senders` | `List[{email, name}]` | 会话发件人列表 |
+| `isRead` | `boolean` | 会话是否已读（全部已读/未读） |
+| `priority` | `string` | 会话重要性，取会话内邮件最高优先级（`PRY_HIGH` / `PRY_NORMAL`） |
+| `flag` | `string` | 会话标识，取会话内最近邮件的标识（`FLAG_NONE` / `FLAG_REPLY` / `FLAG_FORWARD`） |
+| `hasAttachments` | `boolean` | 会话是否包含附件（不含 inline 资源） |
 
 ### 修改邮件会话状态
 
@@ -730,20 +712,20 @@ Flags:
 
 支持的 `--action`：
 
-| action       | 说明           | 是否需要 `--tag-ids` |
-| ------------ | -------------- | -------------------- |
-| `markRead`   | 标记会话为已读 | 否                   |
-| `markUnread` | 标记会话为未读 | 否                   |
-| `addTags`    | 给会话增加标签 | 是                   |
-| `removeTags` | 从会话移除标签 | 是                   |
+| action | 说明 | 是否需要 `--tag-ids` |
+|--------|------|----------------------|
+| `markRead` | 标记会话为已读 | 否 |
+| `markUnread` | 标记会话为未读 | 否 |
+| `addTags` | 给会话增加标签 | 是 |
+| `removeTags` | 从会话移除标签 | 是 |
 
 **常用标签 ID：**
 
-| 标签 ID | 名称     | 图标     |
-| ------- | -------- | -------- |
-| `1`     | 跟进事项 | 小红旗   |
-| `2`     | 完成事项 | 绿色小勾 |
-| `11`    | 重要     | 星标     |
+| 标签 ID | 名称 | 图标 |
+|---------|------|------|
+| `1` | 跟进事项 | 小红旗 |
+| `2` | 完成事项 | 绿色小勾 |
+| `11` | 重要 | 星标 |
 
 成功时返回：
 
@@ -833,7 +815,6 @@ Flags:
 ```
 
 ### 回复邮件
-
 ```
 Usage:
   dws mail message reply [flags]
@@ -861,12 +842,11 @@ Flags:
 
 **返回字段：**
 
-| 字段        | 类型     | 说明                |
-| ----------- | -------- | ------------------- |
+| 字段 | 类型 | 说明 |
+|------|------|------|
 | `messageId` | `string` | 新生成的回复邮件 ID |
 
 ### 回复所有人
-
 ```
 Usage:
   dws mail message reply-all [flags]
@@ -894,12 +874,11 @@ Flags:
 
 **返回字段：**
 
-| 字段        | 类型     | 说明                |
-| ----------- | -------- | ------------------- |
+| 字段 | 类型 | 说明 |
+|------|------|------|
 | `messageId` | `string` | 新生成的回复邮件 ID |
 
 ### 转发邮件
-
 ```
 Usage:
   dws mail message forward [flags]
@@ -927,12 +906,11 @@ Flags:
 
 **返回字段：**
 
-| 字段        | 类型     | 说明                |
-| ----------- | -------- | ------------------- |
+| 字段 | 类型 | 说明 |
+|------|------|------|
 | `messageId` | `string` | 新生成的转发邮件 ID |
 
 ### 批量移动邮件到指定文件夹
-
 ```
 Usage:
   dws mail message batch-move [flags]
@@ -946,8 +924,8 @@ Flags:
 
 常用文件夹 ID: 1=已发送, 2=收件箱, 3=垃圾邮件, 5=草稿, 6=已删除
 
-### 批量删除邮件
 
+### 批量删除邮件
 ```
 Usage:
   dws mail message batch-delete [flags]
@@ -964,20 +942,20 @@ Flags:
 
 **支持的操作类型（--action）：**
 
-| action       | 说明           | 需要的额外参数                 |
-| ------------ | -------------- | ------------------------------ |
-| `markRead`   | 标记邮件为已读 | 无                             |
-| `markUnread` | 标记邮件为未读 | 无                             |
-| `addTags`    | 给邮件增加标签 | `--tags`（标签 ID 列表，必填） |
+| action | 说明 | 需要的额外参数 |
+|--------|------|---------------|
+| `markRead` | 标记邮件为已读 | 无 |
+| `markUnread` | 标记邮件为未读 | 无 |
+| `addTags` | 给邮件增加标签 | `--tags`（标签 ID 列表，必填） |
 | `removeTags` | 从邮件移除标签 | `--tags`（标签 ID 列表，必填） |
 
 **常用标签 ID：**
 
-| 标签 ID | 名称     | 图标     |
-| ------- | -------- | -------- |
-| `1`     | 跟进事项 | 小红旗   |
-| `2`     | 完成事项 | 绿色小勾 |
-| `11`    | 重要     | 星标     |
+| 标签 ID | 名称 | 图标 |
+|---------|------|------|
+| `1` | 跟进事项 | 小红旗 |
+| `2` | 完成事项 | 绿色小勾 |
+| `11` | 重要 | 星标 |
 
 ```
 Usage:
@@ -996,7 +974,6 @@ Flags:
 > **查询标签 ID：** 使用 `dws mail tag list --email <邮箱>` 可查看所有可用标签及其 ID。
 
 ### 查询邮件发送状态
-
 ```
 Usage:
   dws mail message verify [flags]
@@ -1013,21 +990,21 @@ Flags:
 
 **返回字段：**
 
-| 字段         | 类型     | 说明                 |
-| ------------ | -------- | -------------------- |
-| `message`    | `object` | 邮件完整信息         |
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| `message` | `object` | 邮件完整信息 |
 | `sendStatus` | `string` | 发送状态，取值见下表 |
 
 **`sendStatus` 取值说明：**
 
-| 值                | 含义                           |
-| ----------------- | ------------------------------ |
-| `none`            | 未发送                         |
-| `posting`         | 投递中                         |
+| 值 | 含义 |
+|------|------|
+| `none` | 未发送 |
+| `posting` | 投递中 |
 | `partial_success` | 部分成功（部分收件人投递成功） |
-| `success`         | 发送成功                       |
-| `failed`          | 发送失败                       |
-| `unknown`         | 未知状态                       |
+| `success` | 发送成功 |
+| `failed` | 发送失败 |
+| `unknown` | 未知状态 |
 
 ### [危险] 撤回已发送的邮件
 
@@ -1047,12 +1024,12 @@ Flags:
 
 **返回字段：**
 
-| 字段        | 类型      | 说明                                         |
-| ----------- | --------- | -------------------------------------------- |
-| `id`        | `string`  | 撤回任务 ID（可用于 recall-detail 查询进度） |
-| `success`   | `boolean` | 接口调用是否成功                             |
-| `errorCode` | `string`  | 错误码（仅失败时存在）                       |
-| `errorMsg`  | `string`  | 错误信息（仅失败时存在）                     |
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| `id` | `string` | 撤回任务 ID（可用于 recall-detail 查询进度） |
+| `success` | `boolean` | 接口调用是否成功 |
+| `errorCode` | `string` | 错误码（仅失败时存在） |
+| `errorMsg` | `string` | 错误信息（仅失败时存在） |
 
 ### 查询邮件撤回进度
 
@@ -1070,27 +1047,26 @@ Flags:
 
 **返回字段：**
 
-| 字段        | 类型      | 说明                     |
-| ----------- | --------- | ------------------------ |
-| `success`   | `boolean` | 调用是否成功             |
-| `id`        | `string`  | 任务 ID                  |
-| `status`    | `string`  | 任务状态（见下方枚举）   |
-| `errorCode` | `string`  | 错误码（仅失败时存在）   |
-| `errorMsg`  | `string`  | 错误信息（仅失败时存在） |
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| `success` | `boolean` | 调用是否成功 |
+| `id` | `string` | 任务 ID |
+| `status` | `string` | 任务状态（见下方枚举） |
+| `errorCode` | `string` | 错误码（仅失败时存在） |
+| `errorMsg` | `string` | 错误信息（仅失败时存在） |
 
 **任务状态枚举：**
 
-| 状态值      | 说明     |
-| ----------- | -------- |
-| `UNINITED`  | 未初始化 |
-| `SUBMITTED` | 已提交   |
-| `RUNNING`   | 执行中   |
-| `FINISHED`  | 已完成   |
-| `CANCELED`  | 已取消   |
-| `FAILED`    | 失败     |
+| 状态值 | 说明 |
+|--------|------|
+| `UNINITED` | 未初始化 |
+| `SUBMITTED` | 已提交 |
+| `RUNNING` | 执行中 |
+| `FINISHED` | 已完成 |
+| `CANCELED` | 已取消 |
+| `FAILED` | 失败 |
 
 ### 创建草稿
-
 ```
 Usage:
   dws mail draft create [flags]
@@ -1120,12 +1096,11 @@ Flags:
 
 **返回字段：**
 
-| 字段        | 类型     | 说明              |
-| ----------- | -------- | ----------------- |
+| 字段 | 类型 | 说明 |
+|------|------|------|
 | `messageId` | `string` | 新建草稿的邮件 ID |
 
 ### 更新草稿
-
 ```
 Usage:
   dws mail draft update [flags]
@@ -1150,7 +1125,6 @@ Flags:
 指定 `--attachment` 或 `--inline-attachment` 时，CLI 自动完成草稿更新和附件上传，**草稿保留在草稿箱，不会发送**。内联图片用法同 `message send`（`--content` 中使用 `[inline:文件名]` 占位符）。
 
 ### 发送草稿
-
 ```
 Usage:
   dws mail draft send [flags]
@@ -1211,7 +1185,6 @@ dws schema mail.batch_get_users_by_org_emails --compact
 也不得把 `found=false`、`failed` 或 `unknown` 的邮箱当作有效成员。只使用返回的真实成员 ID，不猜测或补造 ID。
 
 ### 搜索邮箱用户（通讯录）
-
 ```
 Usage:
   dws mail user search [flags]
@@ -1230,7 +1203,6 @@ Flags:
 ```
 
 > **重要区别（三个容易混淆的命令）：**
->
 > - `mail user search` — 搜索**企业通讯录用户**（按姓名/关键词或工号找人），用于获取某人的邮箱地址。需要企业邮箱权限。
 > - `mail contact list` — 列举**个人联系人**（用户自己保存/创建的联系人列表），不需要关键词，返回自己的联系人。
 > - `mail message search` — 搜索**邮件内容**（按 KQL 语法搜邮件，如主题、发件人、日期等）
@@ -1243,26 +1215,25 @@ Flags:
 
 **返回字段：**
 
-| 字段         | 类型      | 说明                                                                      |
-| ------------ | --------- | ------------------------------------------------------------------------- |
-| `users`      | `List[]`  | 匹配的用户列表，每条包含用户 ID、邮箱地址、姓名、昵称、工号、职位、工作地 |
-| `nextCursor` | `string`  | 下一页游标，传入 `--cursor` 翻页                                          |
-| `hasMore`    | `boolean` | 是否还有更多数据                                                          |
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| `users` | `List[]` | 匹配的用户列表，每条包含用户 ID、邮箱地址、姓名、昵称、工号、职位、工作地 |
+| `nextCursor` | `string` | 下一页游标，传入 `--cursor` 翻页 |
+| `hasMore` | `boolean` | 是否还有更多数据 |
 
 **user 对象字段：**
 
-| 字段           | 类型     | 说明                 |
-| -------------- | -------- | -------------------- |
-| `id`           | `string` | 用户 ID              |
-| `email`        | `string` | 展示使用的邮件地址   |
-| `name`         | `string` | 用户名（人名）       |
-| `nickname`     | `string` | 用户昵称（或者花名） |
-| `employeeNo`   | `string` | 工号                 |
-| `jobTitle`     | `string` | 职位                 |
-| `workLocation` | `string` | 工作地               |
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| `id` | `string` | 用户 ID |
+| `email` | `string` | 展示使用的邮件地址 |
+| `name` | `string` | 用户名（人名） |
+| `nickname` | `string` | 用户昵称（或者花名） |
+| `employeeNo` | `string` | 工号 |
+| `jobTitle` | `string` | 职位 |
+| `workLocation` | `string` | 工作地 |
 
 ### 创建邮件模板
-
 ```
 Usage:
   dws mail template create [flags]
@@ -1283,7 +1254,6 @@ Flags:
 > **草稿模板说明：** 传入 `--is-draft` 创建的模板为草稿模板，草稿模板支持后续通过 `template update` 修改内容。**非草稿模板创建后不可修改**（`template update` 仅对草稿模板有效）。
 
 ### 列举邮件模板
-
 ```
 Usage:
   dws mail template list [flags]
@@ -1297,7 +1267,6 @@ Flags:
 ```
 
 ### 获取邮件模板详情
-
 ```
 Usage:
   dws mail template get [flags]
@@ -1330,7 +1299,6 @@ Flags:
 ```
 
 ### 删除邮件模板
-
 ```
 Usage:
   dws mail template delete [flags]
@@ -1344,7 +1312,6 @@ Flags:
 > **特殊字符注意：** `--contact-id` 等 ID 参数的值可能包含 `$`、`!` 等 shell 特殊字符。在终端手动执行时，**必须用单引号**包裹这类参数值（如 `--contact-id '101_0:DzzzzyJqO10$---.hp5uBuR'`），双引号会导致 `$` 被 shell 变量展开，使 ID 值被篡改从而报错。通过 MCP 协议（JSON 传参）调用时无此问题。
 
 ### 创建邮件联系人
-
 ```
 Usage:
   dws mail contact create [flags]
@@ -1361,7 +1328,6 @@ Flags:
 ```
 
 ### 列举邮件联系人
-
 ```
 Usage:
   dws mail contact list [flags]
@@ -1375,7 +1341,6 @@ Flags:
 ```
 
 ### 更新邮件联系人
-
 ```
 Usage:
   dws mail contact update [flags]
@@ -1421,13 +1386,13 @@ Flags:
 
 **返回字段：**
 
-| 字段        | 类型   | 说明                                           |
-| ----------- | ------ | ---------------------------------------------- |
-| `enabled`   | bool   | 是否启用自动回复 (true=启用, false=禁用)       |
-| `startTime` | string | 自动回复开始时间                               |
-| `endTime`   | string | 自动回复结束时间                               |
-| `scope`     | string | 回复范围: "contact"(仅联系人) 或 "all"(所有人) |
-| `content`   | string | 自动回复内容                                   |
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| `enabled` | bool | 是否启用自动回复 (true=启用, false=禁用) |
+| `startTime` | string | 自动回复开始时间 |
+| `endTime` | string | 自动回复结束时间 |
+| `scope` | string | 回复范围: "contact"(仅联系人) 或 "all"(所有人) |
+| `content` | string | 自动回复内容 |
 
 ### 更新自动回复配置
 
@@ -1454,12 +1419,12 @@ Flags:
 
 **返回字段：**
 
-| 字段        | 类型    | 说明                     |
-| ----------- | ------- | ------------------------ |
-| `success`   | boolean | 更新是否成功             |
-| `result`    | object  | 更新结果，成功时为空对象 |
-| `errorCode` | string  | 错误码（仅失败时存在）   |
-| `errorMsg`  | string  | 错误信息（仅失败时存在） |
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| `success` | boolean | 更新是否成功 |
+| `result` | object | 更新结果，成功时为空对象 |
+| `errorCode` | string | 错误码（仅失败时存在） |
+| `errorMsg` | string | 错误信息（仅失败时存在） |
 
 ### 个人收信白名单管理
 
@@ -1476,13 +1441,13 @@ Flags:
 
 **返回字段：**
 
-| 字段        | 类型     | 说明                                                                                |
-| ----------- | -------- | ----------------------------------------------------------------------------------- |
-| `total`     | number   | 白名单总数                                                                          |
-| `entries`   | string[] | 白名单地址列表（邮件地址如 `123@domain.com`，域名如 `@domain.com`，域名前需加 `@`） |
-| `success`   | boolean  | 调用是否成功                                                                        |
-| `errorCode` | string   | 错误码（仅失败时存在）                                                              |
-| `errorMsg`  | string   | 错误信息（仅失败时存在）                                                            |
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| `total` | number | 白名单总数 |
+| `entries` | string[] | 白名单地址列表（邮件地址如 `123@domain.com`，域名如 `@domain.com`，域名前需加 `@`） |
+| `success` | boolean | 调用是否成功 |
+| `errorCode` | string | 错误码（仅失败时存在） |
+| `errorMsg` | string | 错误信息（仅失败时存在） |
 
 #### 添加白名单
 
@@ -1523,13 +1488,13 @@ Flags:
 
 **返回字段：**
 
-| 字段        | 类型     | 说明                                                                                |
-| ----------- | -------- | ----------------------------------------------------------------------------------- |
-| `total`     | number   | 黑名单总数                                                                          |
-| `entries`   | string[] | 黑名单地址列表（邮件地址如 `123@domain.com`，域名如 `@domain.com`，域名前需加 `@`） |
-| `success`   | boolean  | 调用是否成功                                                                        |
-| `errorCode` | string   | 错误码（仅失败时存在）                                                              |
-| `errorMsg`  | string   | 错误信息（仅失败时存在）                                                            |
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| `total` | number | 黑名单总数 |
+| `entries` | string[] | 黑名单地址列表（邮件地址如 `123@domain.com`，域名如 `@domain.com`，域名前需加 `@`） |
+| `success` | boolean | 调用是否成功 |
+| `errorCode` | string | 错误码（仅失败时存在） |
+| `errorMsg` | string | 错误信息（仅失败时存在） |
 
 #### 添加黑名单
 
@@ -1572,16 +1537,16 @@ Flags:
 
 **返回字段：**
 
-| 字段                 | 类型   | 说明         |
-| -------------------- | ------ | ------------ |
-| `total`              | int    | 规则总数     |
-| `rules`              | List[] | 规则列表     |
-| `rules[].id`         | string | 规则 ID      |
-| `rules[].name`       | string | 规则名称     |
-| `rules[].enabled`    | bool   | 是否启用     |
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| `total` | int | 规则总数 |
+| `rules` | List[] | 规则列表 |
+| `rules[].id` | string | 规则 ID |
+| `rules[].name` | string | 规则名称 |
+| `rules[].enabled` | bool | 是否启用 |
 | `rules[].conditions` | List[] | 规则条件列表 |
-| `rules[].actions`    | List[] | 规则动作列表 |
-| `rules[].order`      | int    | 规则排序     |
+| `rules[].actions` | List[] | 规则动作列表 |
+| `rules[].order` | int | 规则排序 |
 
 #### 创建收信规则
 
@@ -1591,16 +1556,16 @@ Flags:
 
 **界面与参数对应关系：**
 
-| 界面元素                   | CLI 参数 / JSON 字段        | 说明                                                  |
-| -------------------------- | --------------------------- | ----------------------------------------------------- |
-| 规则名称                   | `--name`                    | 必填，规则的显示名称                                  |
-| 如果满足以下「全部」条件   | `--conditions`              | 多个条件之间为 **AND** 关系（即所有条件都满足才触发） |
-| ├ 对象下拉（发件人）       | `object: "from"`            | 条件匹配的对象，可选值见下方                          |
-| ├ 操作下拉（包含）         | `operation: "include"`      | 匹配方式，可选值见下方                                |
-| └ 关键词输入框             | `keyword: "a@test.com"`     | 匹配的具体值                                          |
-| 执行以下操作               | `--actions`                 | 条件满足后执行的动作列表                              |
-| ├ 动作下拉（移动到文件夹） | `action: "ActSavetoFolder"` | 动作类型，可选值见下方                                |
-| └ 参数选择（收件箱）       | `parameters: ["2"]`         | 动作的参数，如目标文件夹 ID                           |
+| 界面元素 | CLI 参数 / JSON 字段 | 说明 |
+|----------|---------------------|------|
+| 规则名称 | `--name` | 必填，规则的显示名称 |
+| 如果满足以下「全部」条件 | `--conditions` | 多个条件之间为 **AND** 关系（即所有条件都满足才触发） |
+| ├ 对象下拉（发件人） | `object: "from"` | 条件匹配的对象，可选值见下方 |
+| ├ 操作下拉（包含） | `operation: "include"` | 匹配方式，可选值见下方 |
+| └ 关键词输入框 | `keyword: "a@test.com"` | 匹配的具体值 |
+| 执行以下操作 | `--actions` | 条件满足后执行的动作列表 |
+| ├ 动作下拉（移动到文件夹） | `action: "ActSavetoFolder"` | 动作类型，可选值见下方 |
+| └ 参数选择（收件箱） | `parameters: ["2"]` | 动作的参数，如目标文件夹 ID |
 
 **条件逻辑说明：**
 
@@ -1610,75 +1575,59 @@ Flags:
 
 **条件对象 (object) 与合法操作类型 (operation) 组合：**
 
-| object          | 合法 operation                                                                      | 说明                                                                              |
-| --------------- | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| `from`          | `include`(包含), `exclude`(不包含), `oneof`(是联系人之一), `noneof`(不是联系人之一) | 匹配发件人地址或名称                                                              |
-| `to`            | `include`(包含), `exclude`(不包含), `oneof`(是联系人之一), `noneof`(不是联系人之一) | 匹配收件人地址或名称                                                              |
-| `subject`       | `include`(包含), `exclude`(不包含)                                                  | 匹配邮件主题                                                                      |
-| `attachment`    | `exist`(是否存在附件)                                                               | keyword="1" 表示有附件，keyword="0" 表示无附件                                    |
-| `x-aliyun-size` | `greater`(大于), `less`(小于)                                                       | 邮件大小，单位为 **字节(Bytes)**（1KB=1024, 1MB=1048576）；可组合使用表示范围区间 |
+| object | 合法 operation | 说明 |
+|--------|---------------|------|
+| `from` | `include`(包含), `exclude`(不包含), `oneof`(是联系人之一), `noneof`(不是联系人之一) | 匹配发件人地址或名称 |
+| `to` | `include`(包含), `exclude`(不包含), `oneof`(是联系人之一), `noneof`(不是联系人之一) | 匹配收件人地址或名称 |
+| `subject` | `include`(包含), `exclude`(不包含) | 匹配邮件主题 |
+| `attachment` | `exist`(是否存在附件) | keyword="1" 表示有附件，keyword="0" 表示无附件 |
+| `x-aliyun-size` | `greater`(大于), `less`(小于) | 邮件大小，单位为 **字节(Bytes)**（1KB=1024, 1MB=1048576）；可组合使用表示范围区间 |
 
 **操作类型 (operation) 详细说明：**
 
-| 值        | 界面显示       | 适用 object       | 说明                                           |
-| --------- | -------------- | ----------------- | ---------------------------------------------- |
-| `include` | 包含           | from, to, subject | 字段包含关键词                                 |
-| `exclude` | 不包含         | from, to, subject | 字段不包含关键词                               |
-| `oneof`   | 是联系人之一   | from, to          | 字段值在给定联系人列表中                       |
-| `noneof`  | 不是联系人之一 | from, to          | 字段值不在给定联系人列表中                     |
-| `greater` | 大于           | x-aliyun-size     | 数值大于阈值，单位字节(Bytes)                  |
-| `less`    | 小于           | x-aliyun-size     | 数值小于阈值，单位字节(Bytes)                  |
-| `exist`   | 存在           | attachment        | keyword="1" 表示有附件，keyword="0" 表示无附件 |
+| 值 | 界面显示 | 适用 object | 说明 |
+|----|---------|------------|------|
+| `include` | 包含 | from, to, subject | 字段包含关键词 |
+| `exclude` | 不包含 | from, to, subject | 字段不包含关键词 |
+| `oneof` | 是联系人之一 | from, to | 字段值在给定联系人列表中 |
+| `noneof` | 不是联系人之一 | from, to | 字段值不在给定联系人列表中 |
+| `greater` | 大于 | x-aliyun-size | 数值大于阈值，单位字节(Bytes) |
+| `less` | 小于 | x-aliyun-size | 数值小于阈值，单位字节(Bytes) |
+| `exist` | 存在 | attachment | keyword="1" 表示有附件，keyword="0" 表示无附件 |
 
 **动作类型 (action) 可选值：**
 
-| 值                | 界面显示     | parameters 说明                                            | 前置依赖                                      |
-| ----------------- | ------------ | ---------------------------------------------------------- | --------------------------------------------- |
-| `ActSavetoFolder` | 移动到文件夹 | 目标文件夹 ID，如 `["2"]`（2=收件箱）                      | 需先通过 `dws mail folder list` 获取文件夹 ID |
-| `ActFlagMail`     | 标记标签     | 标签 ID 列表，逗号分隔，如 `["102,11,1"]`                  | 需先通过 `dws mail tag list` 获取标签 ID      |
-| `ActFlagMail2`    | 标记已读     | `"asread"`(标记已读)，服务端仅支持标记已读，不支持标记未读 | 无                                            |
-| `ActReply`        | 自动回复     | 回复内容文本，如 `["感谢您的来信"]`                        | 无                                            |
+| 值 | 界面显示 | parameters 说明 | 前置依赖 |
+|----|---------|----------------|----------|
+| `ActSavetoFolder` | 移动到文件夹 | 目标文件夹 ID，如 `["2"]`（2=收件箱） | 需先通过 `dws mail folder list` 获取文件夹 ID |
+| `ActFlagMail` | 标记标签 | 标签 ID 列表，逗号分隔，如 `["102,11,1"]` | 需先通过 `dws mail tag list` 获取标签 ID |
+| `ActFlagMail2` | 标记已读 | `"asread"`(标记已读)，服务端仅支持标记已读，不支持标记未读 | 无 |
+| `ActReply` | 自动回复 | 回复内容文本，如 `["感谢您的来信"]` | 无 |
 
 **条件 JSON 结构说明：**
 
 每个条件由 `object`（匹配对象）和 `or`（OR 表达式列表）组成，`or` 内嵌 `and`（AND 条件列表）。
 
-| 字段         | 说明                                                                                                                |
-| ------------ | ------------------------------------------------------------------------------------------------------------------- |
-| `object`     | 条件对象，取值及合法 operation 见上方组合表                                                                         |
-| `or`         | OR 表达式列表，同一 object 下多个 or 项之间为 **OR** 关系                                                           |
-| `and`        | AND 条件列表，同一 or 项内多个 and 子条件之间为 **AND** 关系                                                        |
-| `operation`  | 操作类型，必须与 object 合法组合（见上方组合表）                                                                    |
-| `keyword`    | 关键词/阈值；attachment+exist 时 "1"=有附件/"0"=无附件；x-aliyun-size 时单位为字节(Bytes)，如 1KB=1024, 1MB=1048576 |
-| `ignoreCase` | 是否忽略大小写（布尔值，仅 from/to/subject + include/exclude 时需要）                                               |
+| 字段 | 说明 |
+|------|------|
+| `object` | 条件对象，取值及合法 operation 见上方组合表 |
+| `or` | OR 表达式列表，同一 object 下多个 or 项之间为 **OR** 关系 |
+| `and` | AND 条件列表，同一 or 项内多个 and 子条件之间为 **AND** 关系 |
+| `operation` | 操作类型，必须与 object 合法组合（见上方组合表） |
+| `keyword` | 关键词/阈值；attachment+exist 时 "1"=有附件/"0"=无附件；x-aliyun-size 时单位为字节(Bytes)，如 1KB=1024, 1MB=1048576 |
+| `ignoreCase` | 是否忽略大小写（布尔值，仅 from/to/subject + include/exclude 时需要） |
 
 **完整 conditions JSON 示例：**
 
 ```json
 [
-  {
-    "object": "from",
-    "or": [
-      { "and": [{ "operation": "oneof", "keyword": "a@test.com", "ignoreCase": true }] },
-      { "and": [{ "operation": "oneof", "keyword": "b@test.com", "ignoreCase": true }] }
-    ]
-  },
-  {
-    "object": "subject",
-    "or": [{ "and": [{ "operation": "include", "keyword": "报告", "ignoreCase": true }] }]
-  },
-  { "object": "attachment", "or": [{ "and": [{ "operation": "exist", "keyword": "1" }] }] },
-  {
-    "object": "x-aliyun-size",
-    "or": [
-      {
-        "and": [
-          { "operation": "greater", "keyword": "1024" },
-          { "operation": "less", "keyword": "10240" }
-        ]
-      }
-    ]
-  }
+  {"object":"from","or":[
+    {"and":[{"operation":"oneof","keyword":"a@test.com","ignoreCase":true}]},
+    {"and":[{"operation":"oneof","keyword":"b@test.com","ignoreCase":true}]}
+  ]},
+  {"object":"subject","or":[{"and":[{"operation":"include","keyword":"报告","ignoreCase":true}]}]},
+  {"object":"attachment","or":[{"and":[{"operation":"exist","keyword":"1"}]}]},
+  {"object":"x-aliyun-size","or":[{"and":[{"operation":"greater","keyword":"1024"},{"operation":"less","keyword":"10240"}]}]}
 ]
 ```
 
@@ -1690,10 +1639,10 @@ Flags:
 
 ```json
 [
-  { "action": "ActSavetoFolder", "parameters": ["2"] },
-  { "action": "ActFlagMail", "parameters": ["102,11,1"] },
-  { "action": "ActFlagMail2", "parameters": ["asread"] },
-  { "action": "ActReply", "parameters": ["感谢您的来信，我将尽快回复"] }
+  {"action":"ActSavetoFolder","parameters":["2"]},
+  {"action":"ActFlagMail","parameters":["102,11,1"]},
+  {"action":"ActFlagMail2","parameters":["asread"]},
+  {"action":"ActReply","parameters":["感谢您的来信，我将尽快回复"]}
 ]
 ```
 
@@ -1719,12 +1668,12 @@ Flags:
 
 **返回字段：**
 
-| 字段        | 类型   | 说明         |
-| ----------- | ------ | ------------ |
-| `success`   | bool   | 创建是否成功 |
-| `errorCode` | string | 错误码       |
-| `errorMsg`  | string | 错误消息     |
-| `id`        | string | 新建规则 ID  |
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| `success` | bool | 创建是否成功 |
+| `errorCode` | string | 错误码 |
+| `errorMsg` | string | 错误消息 |
+| `id` | string | 新建规则 ID |
 
 #### 更新收信规则
 
@@ -1754,12 +1703,12 @@ Flags:
 
 **返回字段：**
 
-| 字段        | 类型   | 说明         |
-| ----------- | ------ | ------------ |
-| `success`   | bool   | 更新是否成功 |
-| `errorCode` | string | 错误码       |
-| `errorMsg`  | string | 错误信息     |
-| `result`    | object | 更新结果     |
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| `success` | bool | 更新是否成功 |
+| `errorCode` | string | 错误码 |
+| `errorMsg` | string | 错误信息 |
+| `result` | object | 更新结果 |
 
 #### 删除收信规则
 
@@ -1777,12 +1726,12 @@ Flags:
 
 **返回字段：**
 
-| 字段        | 类型   | 说明         |
-| ----------- | ------ | ------------ |
-| `success`   | bool   | 删除是否成功 |
-| `errorCode` | string | 错误码       |
-| `errorMsg`  | string | 错误信息     |
-| `result`    | object | 删除结果     |
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| `success` | bool | 删除是否成功 |
+| `errorCode` | string | 错误码 |
+| `errorMsg` | string | 错误信息 |
+| `result` | object | 删除结果 |
 
 #### 调整收信规则排序
 
@@ -1802,19 +1751,19 @@ Flags:
 
 **返回字段：**
 
-| 字段        | 类型   | 说明         |
-| ----------- | ------ | ------------ |
-| `success`   | bool   | 调整是否成功 |
-| `errorCode` | string | 错误码       |
-| `errorMsg`  | string | 错误消息     |
-| `result`    | object | 调整结果     |
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| `success` | bool | 调整是否成功 |
+| `errorCode` | string | 错误码 |
+| `errorMsg` | string | 错误消息 |
+| `result` | object | 调整结果 |
 
 ## 通用错误说明
 
 以下错误适用于所有 mail 命令。
 
-| 错误标识          | 含义                                         | 处理建议                           |
-| ----------------- | -------------------------------------------- | ---------------------------------- |
+| 错误标识 | 含义 | 处理建议 |
+|----------|------|----------|
 | `domain.notFound` | 该用户的邮箱不是由钉钉邮箱托管，无法完成操作 | 确认邮箱是否已开通钉钉企业邮箱服务 |
 
 ## 意图判断
@@ -1825,8 +1774,8 @@ Flags:
 用户说"看邮件/打开邮件/邮件内容" → 先 `message search` 获取 messageId，再 `message get`
 用户说"发邮件/写邮件" → 先 `mailbox list` 获取发件地址，再 `message send`
 用户说“给(某人名字)发邮件” / “查询某人发给我的邮件” / “查询发给某人的邮件” / 任何涉及按人名查找邮箱的场景 →
-**第一步**：`aisearch person --query <姓名> --dimension name` → `contact user get --ids <userId>`，提取 `orgAuthEmail`；为空时再用 `mail user search --email <当前邮箱> --keyword <姓名>` 补查。仍无有效邮箱则 ask_human 请用户提供，禁止臆测。
-**第二步**：用获得的目标邮箱拼入 KQL（如 `from:<email>` 或 `to:<email>`）执行 `message search`，或用于 `message send`
+  **第一步**：`aisearch person --query <姓名> --dimension name` → `contact user get --ids <userId>`，提取 `orgAuthEmail`；为空时再用 `mail user search --email <当前邮箱> --keyword <姓名>` 补查。仍无有效邮箱则 ask_human 请用户提供，禁止臆测。
+  **第二步**：用获得的目标邮箱拼入 KQL（如 `from:<email>` 或 `to:<email>`）执行 `message search`，或用于 `message send`
 用户说"发带附件的邮件/发邮件附件" → 先 `mailbox list` 获取发件地址，再 `message send --attachment <文件路径>`
 用户说"给(某人名字)发邮件" → 先 `aisearch person` 获取 userId，再 `contact user get` 获取收件人邮箱，再 `message send`
 用户说"查看附件/邮件附件/有什么附件" → 先 `message search` 获取 messageId，再 `attachment list`
@@ -1851,12 +1800,11 @@ Flags:
 用户说"翻页继续搜索联系人/通讯录" → `user search --cursor <nextCursor>`（注意：不是 `message search`）
 
 **`user search` vs `message search` 关键区别：**
-
 - `user search`：搜索的是**人**（通讯录联系人），入参是 `--keyword 姓名` 或 `--employee-no 工号`，返回用户信息
 - `message search`：搜索的是**邮件**（邮件内容），入参是 `--query KQL表达式`，返回邮件列表
 
-## 严格禁止 (NEVER DO)
 
+## 严格禁止 (NEVER DO)
 - 明确禁止猜测、假设、推断发件人和收件人邮箱
 - 无法获取邮箱时，强引导ask_human，由用户确认，不要通过假设或其他方式继续执行
 - **严禁在用户未明确指定使用个人邮箱时，默认选择 `@dingtalk.com` 个人邮箱作为 `--email` / `--from`**；默认必须从 `mailbox list` 中挑选企业邮箱
@@ -1956,24 +1904,24 @@ dws mail thread get --email user@company.com --id <conversationId> --format json
 
 ## 上下文传递表
 
-| 操作                                                                                      | 从返回中提取                              | 用于                                                                    |
-| ----------------------------------------------------------------------------------------- | ----------------------------------------- | ----------------------------------------------------------------------- |
-| `mailbox list`                                                                            | 邮箱地址                                  | message search/get/send/thread get 的 --email/--from                    |
-| `message search`                                                                          | `messageId`                               | message get 的 --id                                                     |
-| `message search`                                                                          | `conversationId`                          | thread get 的 --id                                                      |
-| `message search`                                                                          | `messageId`                               | attachment list 的 --id                                                 |
-| `attachment list`                                                                         | `attachments[].id` / `attachments[].name` | attachment download 的 --attachment-id / --name                         |
-| `message get`                                                                             | `conversationId`                          | thread get 的 --id                                                      |
-| `folder list`                                                                             | `folders[].id`                            | folder create 的 --folder；folder delete/update 的 --id                 |
-| `folder create`                                                                           | `result.folder.id`                        | 后续创建子文件夹或移动邮件时作为 --folder；更新/删除该文件夹时作为 --id |
-| `folder list`                                                                             | `folders[].id`                            | thread list 的 --folder                                                 |
-| `thread list`                                                                             | `conversations[].id`                      | thread get/update/trash/batch-update/batch-trash 的 --id/--ids          |
-| `tag list`                                                                                | `tags[].id`                               | thread update/batch-update 的 --tag-ids                                 |
-| `tag list`                                                                                | `tags[].id`                               | tag create 的 --parent-id；tag delete/update 的 --id                    |
-| `tag create`                                                                              | `result.tag.id`                           | 后续创建子标签时作为 --parent-id；更新/删除该标签时作为 --id            |
-| `aisearch person` → `contact user get`；必要时 `mail user search`                         | 用户邮箱 (orgAuthEmail / email)           | message send 的 --to/--cc                                               |
-| `user search`                                                                             | 用户邮箱 (email)                          | message send 的 --to/--cc                                               |
-| `message send` / `draft send` / `message reply` / `message reply-all` / `message forward` | `internetMessageId`                       | `message verify` 的 --internet-message-id                               |
+| 操作 | 从返回中提取 | 用于 |
+|------|-------------|------|
+| `mailbox list` | 邮箱地址 | message search/get/send/thread get 的 --email/--from |
+| `message search` | `messageId` | message get 的 --id |
+| `message search` | `conversationId` | thread get 的 --id |
+| `message search` | `messageId` | attachment list 的 --id |
+| `attachment list` | `attachments[].id` / `attachments[].name` | attachment download 的 --attachment-id / --name |
+| `message get` | `conversationId` | thread get 的 --id |
+| `folder list` | `folders[].id` | folder create 的 --folder；folder delete/update 的 --id |
+| `folder create` | `result.folder.id` | 后续创建子文件夹或移动邮件时作为 --folder；更新/删除该文件夹时作为 --id |
+| `folder list` | `folders[].id` | thread list 的 --folder |
+| `thread list` | `conversations[].id` | thread get/update/trash/batch-update/batch-trash 的 --id/--ids |
+| `tag list` | `tags[].id` | thread update/batch-update 的 --tag-ids |
+| `tag list` | `tags[].id` | tag create 的 --parent-id；tag delete/update 的 --id |
+| `tag create` | `result.tag.id` | 后续创建子标签时作为 --parent-id；更新/删除该标签时作为 --id |
+| `aisearch person` → `contact user get`；必要时 `mail user search` | 用户邮箱 (orgAuthEmail / email) | message send 的 --to/--cc |
+| `user search` | 用户邮箱 (email) | message send 的 --to/--cc |
+| `message send` / `draft send` / `message reply` / `message reply-all` / `message forward` | `internetMessageId` | `message verify` 的 --internet-message-id |
 
 ## 注意事项
 

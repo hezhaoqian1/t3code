@@ -15,14 +15,14 @@
 
 ## viewType × 支持矩阵
 
-| viewType     | filter / sort / group  | visible-fields | field-widths | name |
-| ------------ | :--------------------: | :------------: | :----------: | :--: |
-| Grid         |           ✅           |       ✅       |      ✅      |  ✅  |
-| Kanban       |           ✅           |       ✅       |              |  ✅  |
-| Gallery      |           ✅           |       ✅       |              |  ✅  |
-| Gantt        |           ✅           |       ✅       |              |  ✅  |
-| Calendar     |           ✅           |       ✅       |              |  ✅  |
-| FormDesigner | （走 `form` 系列命令） |                |              |      |
+| viewType | filter / sort / group | visible-fields | field-widths | name |
+|---|:---:|:---:|:---:|:---:|
+| Grid     | ✅ | ✅ | ✅ | ✅ |
+| Kanban   | ✅ | ✅ |    | ✅ |
+| Gallery  | ✅ | ✅ |    | ✅ |
+| Gantt    | ✅ | ✅ |    | ✅ |
+| Calendar | ✅ | ✅ |    | ✅ |
+| FormDesigner | （走 `form` 系列命令） | | | |
 
 ## 创建：view create
 
@@ -37,12 +37,12 @@ dws aitable view create --base-id BASE_ID --table-id TABLE_ID \
 
 创建阶段的 `--config` 是 JSON 对象，并且只接受以下 4 个 key：
 
-| key               | 类型       | 说明                                                   |
-| ----------------- | ---------- | ------------------------------------------------------ |
+| key | 类型 | 说明 |
+|---|---|---|
 | `visibleFieldIds` | `string[]` | fieldId 数组，不接受字段名；至少一个，主字段必须排第一 |
-| `filter`          | `object[]` | 筛选规则数组；兼容单个 object，CLI 会自动包装为数组    |
-| `sort`            | `object[]` | 排序规则数组；兼容单个 object，CLI 会自动包装为数组    |
-| `group`           | `object[]` | 分组规则数组；兼容单个 object，CLI 会自动包装为数组    |
+| `filter` | `object[]` | 筛选规则数组；兼容单个 object，CLI 会自动包装为数组 |
+| `sort` | `object[]` | 排序规则数组；兼容单个 object，CLI 会自动包装为数组 |
+| `group` | `object[]` | 分组规则数组；兼容单个 object，CLI 会自动包装为数组 |
 
 描述使用独立的 `--desc '{"content":[]}'`；`description`、`fieldWidths`、`aggregate`、`kanbanCard`、`ganttTimebar`、`galleryCard` 等其他 key 会在调用服务端前被拒绝，并提示对应的 `view update` 子命令。
 
@@ -65,10 +65,10 @@ dws aitable view get field-widths --base-id BASE_ID --table-id TABLE_ID --view-i
 
 ### view update field-widths（仅 Grid）
 
-| flag                     | 类型                   |
-| ------------------------ | ---------------------- |
+| flag | 类型 |
+|------|------|
 | `--field-id` + `--width` | string + int（单字段） |
-| `--json`                 | `{fldId: width, ...}`  |
+| `--json` | `{fldId: width, ...}` |
 
 ```bash
 dws aitable view update field-widths --base-id BASE_ID --table-id TABLE_ID --view-id GRID_ID --field-id fldX --width 200
@@ -81,10 +81,10 @@ dws aitable view update field-widths --base-id BASE_ID --table-id TABLE_ID --vie
 
 > ⚠️ 注意：服务端**只接受 reorder，不接受真"隐藏字段"**——如果传入的列表比当前 columns 短，缺失的字段不会被隐藏。需要真正隐藏字段请到 AI 表格 Web UI。
 
-| flag          | 类型                                                      |
-| ------------- | --------------------------------------------------------- |
-| `--field-ids` | string (CSV)                                              |
-| `--json`      | string 数组 JSON（与 `--field-ids` 同传时 `--json` 优先） |
+| flag | 类型 |
+|------|------|
+| `--field-ids` | string (CSV) |
+| `--json` | string 数组 JSON（与 `--field-ids` 同传时 `--json` 优先） |
 
 ```bash
 dws aitable view update visible-fields --base-id BASE_ID --table-id TABLE_ID --view-id VIEW_ID --field-ids fldPrimary,fldA,fldB
@@ -123,21 +123,10 @@ dws aitable view update group --base-id BASE_ID --table-id TABLE_ID --view-id VI
 日期筛选使用 View 专用结构化 Scheme，不使用 `record query` 的日期字符串写法：
 
 ```json
-[
-  {
-    "operator": "and",
-    "operands": [
-      {
-        "operator": "date_eq",
-        "operands": ["fldDate", { "type": "relative", "period": "month", "offset": 0 }]
-      },
-      {
-        "operator": "from_now",
-        "operands": ["fldDate", { "type": "relative", "period": "day", "offset": "-30" }]
-      }
-    ]
-  }
-]
+[{"operator":"and","operands":[
+  {"operator":"date_eq","operands":["fldDate",{"type":"relative","period":"month","offset":0}]},
+  {"operator":"from_now","operands":["fldDate",{"type":"relative","period":"day","offset":"-30"}]}
+]}]
 ```
 
 `date_eq.relative.offset` 和 `date_eq.exact.timestamp` 必须是 JSON number 整数；`from_now.offset` 必须是 JSON string。完整规则与指定日期示例见 [aitable-filter-sort.md](./aitable-filter-sort.md#view-日期-scheme仅-view-update-filter)。
@@ -171,12 +160,12 @@ dws aitable view update name --base-id BASE_ID --table-id TABLE_ID --view-id VIE
 
 ## 服务端字段速查（与 dws CLI 关系）
 
-| dws 子命令                          | 服务端 `update_view.config` 子键     | 服务端 Java 模型      |
-| ----------------------------------- | ------------------------------------ | --------------------- |
-| `view update visible-fields`        | `visibleFieldIds`                    | `List<String>`        |
-| `view update filter / sort / group` | `filter` / `sort` / `group`          | `List<Object>`        |
-| `view update field-widths`          | `fieldWidths`                        | `Map<String, Object>` |
-| `view update name`                  | （不在 config 内）`newViewName` 顶层 | —                     |
+| dws 子命令 | 服务端 `update_view.config` 子键 | 服务端 Java 模型 |
+|---|---|---|
+| `view update visible-fields` | `visibleFieldIds` | `List<String>` |
+| `view update filter / sort / group` | `filter` / `sort` / `group` | `List<Object>` |
+| `view update field-widths` | `fieldWidths` | `Map<String, Object>` |
+| `view update name` | （不在 config 内）`newViewName` 顶层 | — |
 
 ## 典型工作流
 

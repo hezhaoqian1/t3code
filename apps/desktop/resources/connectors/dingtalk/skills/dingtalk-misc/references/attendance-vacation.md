@@ -6,15 +6,15 @@
 
 ## Golden Route
 
-| 用户意图                           | 唯一推荐入口                                     | 关键边界                                                                                      |
-| ---------------------------------- | ------------------------------------------------ | --------------------------------------------------------------------------------------------- |
-| 列出可用假期规则/类型              | `dws attendance vacation types --format json`    | 无业务参数；从真实返回读取 leaveCode、名称、单位、来源和适用范围                              |
-| 查询某人某类当前余额               | `dws attendance vacation balance`                | `--users <ids> --leave-code <code>`；当前 main 的 leave-code 必填                             |
-| 查询某人某类余额变更流水           | `dws attendance vacation records`                | `--user <id> --leave-code <code> --start YYYY-MM-DD --end YYYY-MM-DD`；四项均必填             |
-| 查询某时间段假期使用数据（管理员） | `dws attendance report query-leave`              | `--users --leave-names --start/--end "YYYY-MM-DD HH:mm:ss"`；最多 20 人、32 天                |
-| 修改假期规则                       | `dws attendance vacation update-type`            | 仅目标规则当前 `leaveStatisticType=freedom`；`--leave-code` 加至少一个修改字段；user_required |
-| 设置员工假期余额                   | `dws attendance vacation save-balance`           | SET 替换，不是 ADD；user_required                                                             |
-| 导出多员工/多假期余额 Excel        | `python3 scripts/attendance_vacation_balance.py` | 脚本逐个真实 leaveCode 查询并横向汇总                                                         |
+| 用户意图 | 唯一推荐入口 | 关键边界 |
+|---|---|---|
+| 列出可用假期规则/类型 | `dws attendance vacation types --format json` | 无业务参数；从真实返回读取 leaveCode、名称、单位、来源和适用范围 |
+| 查询某人某类当前余额 | `dws attendance vacation balance` | `--users <ids> --leave-code <code>`；当前 main 的 leave-code 必填 |
+| 查询某人某类余额变更流水 | `dws attendance vacation records` | `--user <id> --leave-code <code> --start YYYY-MM-DD --end YYYY-MM-DD`；四项均必填 |
+| 查询某时间段假期使用数据（管理员） | `dws attendance report query-leave` | `--users --leave-names --start/--end "YYYY-MM-DD HH:mm:ss"`；最多 20 人、32 天 |
+| 修改假期规则 | `dws attendance vacation update-type` | 仅目标规则当前 `leaveStatisticType=freedom`；`--leave-code` 加至少一个修改字段；user_required |
+| 设置员工假期余额 | `dws attendance vacation save-balance` | SET 替换，不是 ADD；user_required |
+| 导出多员工/多假期余额 Excel | `python3 scripts/attendance_vacation_balance.py` | 脚本逐个真实 leaveCode 查询并横向汇总 |
 
 ## 只读查询
 

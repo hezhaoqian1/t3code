@@ -6,12 +6,12 @@
 
 ## 选择最短写入路径
 
-| 目标                                     | 命令                   | 关键边界                                                                       |
-| ---------------------------------------- | ---------------------- | ------------------------------------------------------------------------------ |
-| 超过 5 行或 20 个单元格的纯值/公式       | dws sheet csv-put      | stdin 优先；最多 2M 字符、30000 单元格；覆盖已有内容必须显式 --allow-overwrite |
-| 少量值、富文本、链接、数据验证、逐格样式 | dws sheet range update | --values 必须与目标范围行列数完全一致                                          |
-| 末尾追加同构记录                         | dws sheet append       | 每一行列数一致；不要先读取并手算最后一行                                       |
-| columns/data/dtypes/formats 协议         | dws sheet table-put    | 多工作表用 --sheets；总单元格数含表头不超过 30000                              |
+| 目标 | 命令 | 关键边界 |
+|---|---|---|
+| 超过 5 行或 20 个单元格的纯值/公式 | dws sheet csv-put | stdin 优先；最多 2M 字符、30000 单元格；覆盖已有内容必须显式 --allow-overwrite |
+| 少量值、富文本、链接、数据验证、逐格样式 | dws sheet range update | --values 必须与目标范围行列数完全一致 |
+| 末尾追加同构记录 | dws sheet append | 每一行列数一致；不要先读取并手算最后一行 |
+| columns/data/dtypes/formats 协议 | dws sheet table-put | 多工作表用 --sheets；总单元格数含表头不超过 30000 |
 
 所有既有工作表写入都必须使用真实 sheetId。当前上下文没有时只调用一次：
 

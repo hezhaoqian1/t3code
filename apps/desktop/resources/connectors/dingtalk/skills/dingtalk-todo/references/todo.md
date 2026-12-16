@@ -3,7 +3,6 @@
 ## 命令总览
 
 ### 创建待办
-
 ```
 Usage:
   dws todo task create [flags]
@@ -19,7 +18,6 @@ Flags:
 ```
 
 ### 创建子待办
-
 ```
 Usage:
   dws todo task create-sub [flags]
@@ -36,7 +34,6 @@ Flags:
 ```
 
 ### 查询待办列表
-
 ```
 Usage:
   dws todo task list [flags]
@@ -57,15 +54,14 @@ Flags:
 
 参数说明：
 
-| 参数                       | 类型   | 说明                                                                                                                                                                                                    |
-| -------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--priority`               | string | 优先级筛选，支持逗号分隔多个值，如 `40,30,10` 表示同时筛选紧急、较高、低优先级                                                                                                                          |
-| `--role-types`             | string | 按角色筛选，支持 `creator`（创建者）、`executor`（执行者）、`participant`（参与人）；可同时传入多个角色用逗号分隔（如 `creator,executor`），一次查询即可覆盖多个角色，无需分多次调用；默认为 `executor` |
-| `--plan-finish-date-start` | string | 截止时间范围查询开始，ISO-8601 格式，需与 `--plan-finish-date-end` 成对使用                                                                                                                             |
-| `--plan-finish-date-end`   | string | 截止时间范围查询结束，ISO-8601 格式，需与 `--plan-finish-date-start` 成对使用                                                                                                                           |
+| 参数 | 类型 | 说明 |
+|------|------|------|
+| `--priority` | string | 优先级筛选，支持逗号分隔多个值，如 `40,30,10` 表示同时筛选紧急、较高、低优先级 |
+| `--role-types` | string | 按角色筛选，支持 `creator`（创建者）、`executor`（执行者）、`participant`（参与人）；可同时传入多个角色用逗号分隔（如 `creator,executor`），一次查询即可覆盖多个角色，无需分多次调用；默认为 `executor` |
+| `--plan-finish-date-start` | string | 截止时间范围查询开始，ISO-8601 格式，需与 `--plan-finish-date-end` 成对使用 |
+| `--plan-finish-date-end` | string | 截止时间范围查询结束，ISO-8601 格式，需与 `--plan-finish-date-start` 成对使用 |
 
 ### 修改待办任务
-
 ```
 Usage:
   dws todo task update [flags]
@@ -82,7 +78,6 @@ Flags:
 ```
 
 ### 修改执行者的待办完成状态
-
 ```
 Usage:
   dws todo task done [flags]
@@ -95,7 +90,6 @@ Flags:
 ```
 
 ### 待办详情
-
 ```
 Usage:
   dws todo task get [flags]
@@ -120,7 +114,6 @@ Flags:
 ```
 
 ### 新增待办评论
-
 ```
 Usage:
   dws todo comment add [flags]
@@ -132,7 +125,6 @@ Flags:
 ```
 
 ### 查询待办评论列表
-
 ```
 Usage:
   dws todo comment list [flags]
@@ -162,7 +154,6 @@ Flags:
 ```
 
 ### 添加待办执行人
-
 ```
 Usage:
   dws todo task add-executor [flags]
@@ -172,9 +163,7 @@ Flags:
       --executors string   执行者 userId 列表 (必填)
       --task-id string     待办任务 ID (必填)
 ```
-
 ### 移除待办执行人
-
 ```
 Usage:
   dws todo task remove-executor [flags]
@@ -184,9 +173,7 @@ Flags:
       --executors string   执行者 userId 列表 (必填)
       --task-id string     待办任务 ID (必填)
 ```
-
 ### 添加待办参与人
-
 ```
 Usage:
   dws todo task add-participant [flags]
@@ -196,9 +183,7 @@ Flags:
       --participants string   参与人 userId 列表 (必填)
       --task-id string        待办任务 ID (必填)
 ```
-
 ### 移除待办参与人
-
 ```
 Usage:
   dws todo task remove-participant [flags]
@@ -210,7 +195,6 @@ Flags:
 ```
 
 ### 查询子待办列表
-
 ```
 Usage:
   dws todo task list-sub [flags]
@@ -235,7 +219,6 @@ Flags:
 ```
 
 ### 查询待办附件列表
-
 ```
 Usage:
   dws todo task list-attachment [flags]
@@ -259,11 +242,9 @@ Flags:
       --attachment-id string   待办附件 ID (必填)
       --task-id string         待办任务 ID (必填)
 ```
-
 附件 attachmentId 使用 `dws todo task list-attachment` 命令获取。
 
 ### 添加待办提醒
-
 ```
 Usage:
   dws todo task add-reminder [flags]
@@ -279,14 +260,13 @@ Flags:
 
 参数说明：
 
-| 参数                    | 类型   | 说明                                                                                          |
-| ----------------------- | ------ | --------------------------------------------------------------------------------------------- |
-| `--base-time`           | string | 提醒基准时间，必填。`dueTime` = 基于截止时间偏移；`customTime` = 自定义时间戳                 |
-| `--due-date-offset`     | number | 截止时间偏移量（分钟），`baseTime=dueTime` 时必填。负数表示提前，如 `-30` 表示截止前 30 分钟  |
+| 参数 | 类型 | 说明 |
+|------|------|------|
+| `--base-time` | string | 提醒基准时间，必填。`dueTime` = 基于截止时间偏移；`customTime` = 自定义时间戳 |
+| `--due-date-offset` | number | 截止时间偏移量（分钟），`baseTime=dueTime` 时必填。负数表示提前，如 `-30` 表示截止前 30 分钟 |
 | `--reminder-time-stamp` | string | 自定义提醒时间，ISO-8601 格式（如 `2026-03-10T18:00:00+08:00`），`baseTime=customTime` 时必填 |
 
 ### 重置待办提醒
-
 ```
 Usage:
   dws todo task reset-reminder [flags]
@@ -302,25 +282,22 @@ Flags:
 
 JSON 数组，每个元素为一条提醒规则，支持两种 `baseTime` 模式混合使用：
 
-| 字段                | 类型   | 说明                                                                                          |
-| ------------------- | ------ | --------------------------------------------------------------------------------------------- |
-| `baseTime`          | string | 提醒基准时间，必填。`dueTime` = 基于截止时间偏移；`customTime` = 自定义时间戳                 |
-| `dueDateOffset`     | number | 截止时间偏移量（分钟），`baseTime=dueTime` 时必填。负数表示提前，如 `-30` 表示截止前 30 分钟  |
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| `baseTime` | string | 提醒基准时间，必填。`dueTime` = 基于截止时间偏移；`customTime` = 自定义时间戳 |
+| `dueDateOffset` | number | 截止时间偏移量（分钟），`baseTime=dueTime` 时必填。负数表示提前，如 `-30` 表示截止前 30 分钟 |
 | `reminderTimeStamp` | string | 自定义提醒时间，ISO-8601 格式（如 `2026-03-10T18:00:00+08:00`），`baseTime=customTime` 时必填 |
 
 示例：
-
 ```json
 [
-  { "dueDateOffset": -30, "baseTime": "dueTime" },
-  { "reminderTimeStamp": "2026-03-10T18:00:00+08:00", "baseTime": "customTime" }
+  {"dueDateOffset": -30, "baseTime": "dueTime"},
+  {"reminderTimeStamp": "2026-03-10T18:00:00+08:00", "baseTime": "customTime"}
 ]
 ```
-
 以上表示两条提醒规则：第一条在截止时间前 30 分钟提醒，第二条在指定时间（ISO-8601）提醒。
 
 ### 给待办打标签
-
 ```
 Usage:
   dws todo tag add [flags]
@@ -332,7 +309,6 @@ Flags:
 ```
 
 ### 删除待办标签
-
 ```
 Usage:
   dws todo tag delete [flags]
@@ -346,7 +322,6 @@ Flags:
 ```
 
 ### 更新待办标签
-
 ```
 Usage:
   dws todo tag update [flags]
@@ -357,7 +332,6 @@ Flags:
 ```
 
 ### 查询待办标签列表
-
 ```
 Usage:
   dws todo tag list
@@ -366,7 +340,6 @@ Example:
 ```
 
 ### 创建待办标签
-
 ```
 Usage:
   dws todo tag create [flags]
@@ -404,6 +377,7 @@ Flags:
 用户说"修改标签/更新标签信息" → `tag update`
 用户说"看看标签/查看标签列表" → `tag list`
 用户说"创建标签/新建标签" → `tag create`
+
 
 关键区分: todo(个人待办)
 
@@ -488,15 +462,15 @@ dws todo tag delete --tag-codes code1,code2 --format json
 
 ## 上下文传递表
 
-| 操作                   | 从返回中提取                        | 用于                                                                                                        |
-| ---------------------- | ----------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `task create`          | `todoTaskId`                        | update/done/get/delete 的 --task-id                                                                         |
-| `task list`            | `result[].id`                       | update/done/get/delete 的 --task-id                                                                         |
-| `task create`          | `todoTaskId`                        | update/done/get/delete/comment 的 --task-id                                                                 |
-| `task list`            | `result[].id`                       | update/done/get/delete/comment/add-executor/remove-executor/add-participant/remove-participant 的 --task-id |
-| `task get`             | `result.todoDetailModel.subTodos[]` | 获取子待办列表，提取子待办的 `taskId` 用于后续操作                                                          |
-| `comment list`         | `result[].commentId`                | `comment delete` 的 --comment-id                                                                            |
-| `task list-attachment` | `result[].attachmentId`             | `task remove-attachment` 的 --attachment-id                                                                 |
+| 操作 | 从返回中提取 | 用于                                          |
+|------|-------------|---------------------------------------------|
+| `task create` | `todoTaskId` | update/done/get/delete 的 --task-id          |
+| `task list` | `result[].id` | update/done/get/delete 的 --task-id          |
+| `task create` | `todoTaskId` | update/done/get/delete/comment 的 --task-id  |
+| `task list` | `result[].id` | update/done/get/delete/comment/add-executor/remove-executor/add-participant/remove-participant 的 --task-id |
+| `task get` | `result.todoDetailModel.subTodos[]` | 获取子待办列表，提取子待办的 `taskId` 用于后续操作              |
+| `comment list` | `result[].commentId` | `comment delete` 的 --comment-id             |
+| `task list-attachment` | `result[].attachmentId` | `task remove-attachment` 的 --attachment-id |
 
 ## 注意事项
 
@@ -531,12 +505,13 @@ dws todo tag delete --tag-codes code1,code2 --format json
 - `tag delete` 用于删除标签定义，为不可逆操作，执行前需用户确认
 - `tag add`（给待办打标签）与 `tag delete`（删除标签定义）作用不同：前者是关联关系，后者是删除标签本身
 
+
 ## 自动化脚本
 
-| 脚本                                                      | 场景                             | 用法                                               |
-| --------------------------------------------------------- | -------------------------------- | -------------------------------------------------- |
-| [todo_daily_summary.py](../scripts/todo_daily_summary.py) | 查看今天/明天/本周未完成待办汇总 | `python todo_daily_summary.py today`               |
-| [todo_batch_create.py](../scripts/todo_batch_create.py)   | 从 JSON 文件批量创建待办         | `python todo_batch_create.py todos.json --dry-run` |
-| [todo_overdue_check.py](../scripts/todo_overdue_check.py) | 扫描逾期待办输出逾期清单         | `python todo_overdue_check.py`                     |
+| 脚本 | 场景 | 用法 |
+|------|------|------|
+| [todo_daily_summary.py](../scripts/todo_daily_summary.py) | 查看今天/明天/本周未完成待办汇总 | `python todo_daily_summary.py today` |
+| [todo_batch_create.py](../scripts/todo_batch_create.py) | 从 JSON 文件批量创建待办 | `python todo_batch_create.py todos.json --dry-run` |
+| [todo_overdue_check.py](../scripts/todo_overdue_check.py) | 扫描逾期待办输出逾期清单 | `python todo_overdue_check.py` |
 
 批量创建必须先预览精确批次和 `planDigest`；用户明确确认该摘要后，执行时同时提交 `--confirm-digest <PLAN_DIGEST>` 与 `--yes`。脚本会重新规范化输入并核对摘要：任何实际写入内容变化都会在首次 `dws` 调用前拒绝。

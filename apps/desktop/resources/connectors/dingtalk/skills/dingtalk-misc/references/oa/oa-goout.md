@@ -47,11 +47,11 @@
 
 有效单位与命令参数对照：
 
-| 有效单位 | 条目 value 格式      | +calculate-approve-duration 参数                                                    |
-| -------- | -------------------- | ----------------------------------------------------------------------------------- |
-| day      | yyyy-MM-dd           | --duration-mode 1 --start <日期> --end <日期>                                       |
-| halfDay  | yyyy-MM-dd 上午/下午 | --duration-mode 2 --start <日期> --end <日期> --half-start AM\|PM --half-end AM\|PM |
-| hour     | yyyy-MM-dd HH:mm     | --duration-mode 3 --start "<日期> HH:mm:00" --end "<日期> HH:mm:00"                 |
+| 有效单位 | 条目 value 格式 | +calculate-approve-duration 参数 |
+|---|---|---|
+| day | yyyy-MM-dd | --duration-mode 1 --start <日期> --end <日期> |
+| halfDay | yyyy-MM-dd 上午/下午 | --duration-mode 2 --start <日期> --end <日期> --half-start AM\|PM --half-end AM\|PM |
+| hour | yyyy-MM-dd HH:mm | --duration-mode 3 --start "<日期> HH:mm:00" --end "<日期> HH:mm:00" |
 
 > **IMPORTANT：** 时长、detailList、compressedValue 一律以 `+calculate-approve-duration` 服务端计算为准，严禁本地估算或手改（不支持手改时长）；外出套件为 extract=true 展平形态，不构造 DDBizSuite 容器条目；步骤 8/9 必须走 `--request` 高级模式。
 

@@ -2,21 +2,21 @@
 
 ## 命令一览
 
-| 命令                    | 用途                                                          |
-| ----------------------- | ------------------------------------------------------------- |
-| `form list`             | 列出数据表下所有表单视图                                      |
-| `form get`              | 按 viewId 取单个表单详情（list_form_views + viewIds 过滤）    |
-| `form create`           | 创建表单视图（等价于 `view create --view-type FormDesigner`） |
-| `form update`           | 更新表单标题或描述                                            |
-| `form delete`           | 删除表单视图（不可逆）                                        |
-| `form field list`       | 列出表单可见字段                                              |
-| `form field update`     | 更新字段必填、描述或条件显隐                                  |
-| `form field hide`       | 在表单中隐藏/显示字段（不影响底层数据表字段）                 |
-| `form share get`        | 获取分享配置                                                  |
-| `form share url`        | 获取标准填写链接，可用 `--qr-file form.png` 生成本地二维码    |
-| `form share update`     | 部分更新分享开关、授权、有效期和通知等配置                    |
-| `form questions create` | 添加题目（等价于 `field create`，命令位置上的别名）           |
-| `form questions delete` | 删除题目（等价于 `field delete`，命令位置上的别名）           |
+| 命令 | 用途 |
+|------|------|
+| `form list` | 列出数据表下所有表单视图 |
+| `form get` | 按 viewId 取单个表单详情（list_form_views + viewIds 过滤） |
+| `form create` | 创建表单视图（等价于 `view create --view-type FormDesigner`） |
+| `form update` | 更新表单标题或描述 |
+| `form delete` | 删除表单视图（不可逆） |
+| `form field list` | 列出表单可见字段 |
+| `form field update` | 更新字段必填、描述或条件显隐 |
+| `form field hide` | 在表单中隐藏/显示字段（不影响底层数据表字段） |
+| `form share get` | 获取分享配置 |
+| `form share url` | 获取标准填写链接，可用 `--qr-file form.png` 生成本地二维码 |
+| `form share update` | 部分更新分享开关、授权、有效期和通知等配置 |
+| `form questions create` | 添加题目（等价于 `field create`，命令位置上的别名） |
+| `form questions delete` | 删除题目（等价于 `field delete`，命令位置上的别名） |
 
 ## 仅询问分享更新用法时
 
@@ -50,11 +50,11 @@ Help/Schema 是离线契约查询，不调用线上业务，也不读写用户�
 
 仅评审返回值/故障结果（而非询问写法）时，不套用两行命令模板，也不适用“优先 Shortcut”规则。用户指定的原子/Shortcut 入口必须原样保留，即使它们共用 Result 契约也不能互换；严格按下表查询一次后解释样本，不搜索源码/reference，不执行业务读写。
 
-| 用户指定入口         | 唯一契约查询                                                                 |
-| -------------------- | ---------------------------------------------------------------------------- |
-| `form share get`     | `dws schema --cli-path "aitable form share get" --compact --format json`     |
-| `form share update`  | `dws schema --cli-path "aitable form share update" --compact --format json`  |
-| `+form-share-get`    | `dws schema --cli-path "aitable +form-share-get" --compact --format json`    |
+| 用户指定入口 | 唯一契约查询 |
+|---|---|
+| `form share get` | `dws schema --cli-path "aitable form share get" --compact --format json` |
+| `form share update` | `dws schema --cli-path "aitable form share update" --compact --format json` |
+| `+form-share-get` | `dws schema --cli-path "aitable +form-share-get" --compact --format json` |
 | `+form-share-update` | `dws schema --cli-path "aitable +form-share-update" --compact --format json` |
 
 不得用搜索源码或 reference 代替本机契约查询。get 只诊断分享配置，不返回 `cpSynced`；不能建议“通过 get 回读 cpSynced 后确认闭环”。未验证的 CP 应继续标为未确认并交由服务端诊断，不能把 get 的成功或 UUID 非空当作恢复证明。
@@ -66,6 +66,7 @@ Help/Schema 是离线契约查询，不调用线上业务，也不读写用户�
 解释边界：`status` 未公布枚举含义时保留原始数值，不把 0/1 自行翻译成未发布/已发布；`cpSynced=false` 只支持“CP 终态未确认”，不证明外部用户必定无法访问。UUID/封面空值不能证明此前从未创建，短 ID 不能仅因长度被判为占位符。
 
 即使外层仍为 ok=true 或返回结构不符合契约，也不得为再次校验 CP 而执行或建议重发 form share update / +form-share-update（包括稍后传相同配置）；诊断不能新增写入，只保留回执并交由服务端排查。
+
 
 ## 建议操作顺序
 
@@ -113,43 +114,42 @@ dws aitable +form-share-get --base-id BASE_ID --table-id TABLE_ID --view-id VIEW
 
 ## form 子命令
 
-| 命令          | 用途                 | 必填参数                                     | 说明                                                                                     |
-| ------------- | -------------------- | -------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| `form list`   | 列出表单视图         | `--base-id` `--table-id`                     | 返回 viewId/name/title/createdAt                                                         |
-| `form get`    | 按 viewId 取单个表单 | `--base-id` `--table-id` `--view-id`         | 内部基于 list_form_views 过滤                                                            |
-| `form create` | 创建表单视图         | `--base-id` `--table-id` `--name`            | viewType=FormDesigner                                                                    |
-| `form update` | 更新表单             | `--base-id` `--table-id` `--view-id`         | `--title`/`--name`（等价）和 `--description` 至少传一项；同时传 title/name 时 title 优先 |
-| `form delete` | 删除表单             | `--base-id` `--table-id` `--view-id` `--yes` | 不可逆                                                                                   |
+| 命令 | 用途 | 必填参数 | 说明 |
+|------|------|----------|------|
+| `form list` | 列出表单视图 | `--base-id` `--table-id` | 返回 viewId/name/title/createdAt |
+| `form get` | 按 viewId 取单个表单 | `--base-id` `--table-id` `--view-id` | 内部基于 list_form_views 过滤 |
+| `form create` | 创建表单视图 | `--base-id` `--table-id` `--name` | viewType=FormDesigner |
+| `form update` | 更新表单 | `--base-id` `--table-id` `--view-id` | `--title`/`--name`（等价）和 `--description` 至少传一项；同时传 title/name 时 title 优先 |
+| `form delete` | 删除表单 | `--base-id` `--table-id` `--view-id` `--yes` | 不可逆 |
 
 ## form field 子命令
 
-| 命令                | 用途                   | 必填参数                                                     | 说明                                                                               |
-| ------------------- | ---------------------- | ------------------------------------------------------------ | ---------------------------------------------------------------------------------- |
-| `form field list`   | 列出表单字段           | `--base-id` `--table-id` `--view-id`                         | 返回 fieldId/name/type/required/hidden/description（hidden=true 的字段不在此返回） |
-| `form field update` | 更新表单字段及条件显隐 | `--base-id` `--table-id` `--view-id` `--field-id`            | required/field-description/display-condition/clear-display-condition=true 至少一项 |
-| `form field hide`   | 切换字段隐藏           | `--base-id` `--table-id` `--view-id` `--field-id` `--hidden` | `--hidden true` 隐藏 / `--hidden false` 显示                                       |
+| 命令 | 用途 | 必填参数 | 说明 |
+|------|------|----------|------|
+| `form field list` | 列出表单字段 | `--base-id` `--table-id` `--view-id` | 返回 fieldId/name/type/required/hidden/description（hidden=true 的字段不在此返回） |
+| `form field update` | 更新表单字段及条件显隐 | `--base-id` `--table-id` `--view-id` `--field-id` | required/field-description/display-condition/clear-display-condition=true 至少一项 |
+| `form field hide` | 切换字段隐藏 | `--base-id` `--table-id` `--view-id` `--field-id` `--hidden` | `--hidden true` 隐藏 / `--hidden false` 显示 |
 
 ## form questions 子命令
 
 `form questions create/delete` 与 `field create/delete` 入参、行为完全一致，只是命令位置归属于 `form` 命令组，方便从表单视角操作题目。
 
-| 命令                    | 用途     | 必填参数                                                   | 说明                                                   |
-| ----------------------- | -------- | ---------------------------------------------------------- | ------------------------------------------------------ |
-| `form questions create` | 添加题目 | `--base-id` `--table-id` + (`--fields` 或 `--name --type`) | 入参与 `field create` 完全一致                         |
-| `form questions delete` | 删除题目 | `--base-id` `--table-id` `--field-id` `--yes`              | 入参与 `field delete` 完全一致；不可逆；批量需多次调用 |
+| 命令 | 用途 | 必填参数 | 说明 |
+|------|------|----------|------|
+| `form questions create` | 添加题目 | `--base-id` `--table-id` + (`--fields` 或 `--name --type`) | 入参与 `field create` 完全一致 |
+| `form questions delete` | 删除题目 | `--base-id` `--table-id` `--field-id` `--yes` | 入参与 `field delete` 完全一致；不可逆；批量需多次调用 |
 
 ## form share 子命令
 
-| 命令                | 用途                     | 必填参数                                                | 说明                                                                                                  |
-| ------------------- | ------------------------ | ------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| `form share get`    | 获取分享配置             | `--base-id` `--table-id` `--view-id`                    | 返回服务端真实的 enabled/status/shareFormUuid/formCover；只读，不修复 CP                              |
-| `form share update` | 部分更新分享配置         | `--base-id` `--table-id` `--view-id` + 至少一个配置参数 | 成功返回真实 shareFormUuid/status/formCover/cpSynced；只有 cpSynced=true 才完成闭环；未传字段保持原值 |
-| `form share url`    | 获取可复制的标准分享链接 | `--base-id` `--table-id` `--view-id`                    | 读取 `shareFormUuid` 后返回 `shareUrl`/`copyableUrl`；未开启分享时失败                                |
+| 命令 | 用途 | 必填参数 | 说明 |
+|------|------|----------|------|
+| `form share get` | 获取分享配置 | `--base-id` `--table-id` `--view-id` | 返回服务端真实的 enabled/status/shareFormUuid/formCover；只读，不修复 CP |
+| `form share update` | 部分更新分享配置 | `--base-id` `--table-id` `--view-id` + 至少一个配置参数 | 成功返回真实 shareFormUuid/status/formCover/cpSynced；只有 cpSynced=true 才完成闭环；未传字段保持原值 |
+| `form share url` | 获取可复制的标准分享链接 | `--base-id` `--table-id` `--view-id` | 读取 `shareFormUuid` 后返回 `shareUrl`/`copyableUrl`；未开启分享时失败 |
 
 ## 完整工作流示例
 
 > **占位符约定**：
->
 > - `BASE_ID` 来自 `dws aitable base list` / `base search` 返回的 `data.bases[].baseId`
 > - `TABLE_ID` 来自 `dws aitable base get --base-id BASE_ID` 返回的 `data.tables[].tableId`
 > - `VIEW_ID` 来自步骤 1 `form create` 返回的 `data.viewId`

@@ -4,6 +4,7 @@
 
 下载出网失败或需要自定义代理时，先用 `dws config network show --effective` 查看脱敏生效来源，或用 `dws config network explain --url <目标URL>` 离线计算路由；这两者不证明网络可达。已覆盖的认证、MCP/OpenAPI、SafeChat 取密钥、localio/聊天资源传输支持全局 `--proxy auto|direct|代理URL` 与 `--no-proxy`，以及 DWS_PROXY/DWS_NO_PROXY。白板、Stream、升级/安装器和其他独立客户端尚未接入，不能由这些全局参数推断其路由。只有用户要求修改网络配置时，才使用 `dws config network set`；读取配置后不要自行清除企业代理或关闭 TLS 校验。
 
+
 只在认证、profile、公开全局 flag 或输出格式不确定时读取本文件。命令与参数事实以当前
 分支的 leaf Schema 和 Cobra Help 为准。
 
@@ -56,19 +57,19 @@ dws auth status --format json
 
 ## 公开全局 flag
 
-| flag                              | 语义                                                   | 默认/约束                            |
-| --------------------------------- | ------------------------------------------------------ | ------------------------------------ |
-| `--format`, `-f`                  | `json\|table\|raw\|pretty\|ndjson\|csv`                | `json`                               |
-| `--fields`                        | 逗号分隔的输出字段筛选                                 | 空                                   |
-| `--jq`                            | jq 表达式过滤输出                                      | 空                                   |
-| `--profile`                       | 一次性指定组织或账号；支持 CSV 多选的命令由运行时决定  | 当前 profile                         |
-| `--timeout`                       | HTTP 请求与文件直传超时秒数（文件直传最低保留 5 分钟） | `30`                                 |
-| `--dry-run`                       | 请求预览                                               | 只有 leaf 明确支持时才代表可执行预览 |
-| `--yes`, `-y`                     | 通过 Runtime confirmation gate                         | 仅在用户确认且最终 Schema 要求时追加 |
-| `--verbose`, `-v`                 | 增加诊断信息                                           | `false`                              |
-| `--debug`                         | 输出内部调试诊断                                       | `false`；不得泄露凭据                |
-| `--mock`                          | 开发调试 Mock                                          | `false`；不得当作业务成功            |
-| `--client-id` / `--client-secret` | OAuth 应用凭据覆盖                                     | 必须成对、仅在明确配置任务使用       |
+| flag | 语义 | 默认/约束 |
+|---|---|---|
+| `--format`, `-f` | `json\|table\|raw\|pretty\|ndjson\|csv` | `json` |
+| `--fields` | 逗号分隔的输出字段筛选 | 空 |
+| `--jq` | jq 表达式过滤输出 | 空 |
+| `--profile` | 一次性指定组织或账号；支持 CSV 多选的命令由运行时决定 | 当前 profile |
+| `--timeout` | HTTP 请求与文件直传超时秒数（文件直传最低保留 5 分钟） | `30` |
+| `--dry-run` | 请求预览 | 只有 leaf 明确支持时才代表可执行预览 |
+| `--yes`, `-y` | 通过 Runtime confirmation gate | 仅在用户确认且最终 Schema 要求时追加 |
+| `--verbose`, `-v` | 增加诊断信息 | `false` |
+| `--debug` | 输出内部调试诊断 | `false`；不得泄露凭据 |
+| `--mock` | 开发调试 Mock | `false`；不得当作业务成功 |
+| `--client-id` / `--client-secret` | OAuth 应用凭据覆盖 | 必须成对、仅在明确配置任务使用 |
 
 公开 Help 不提供通用业务 `--token` flag。Webhook token 等凭据只传给声明该 leaf
 参数的命令；不要把某个 leaf 的 `--token` 推广成全局认证方式。
@@ -111,11 +112,11 @@ JSON 模式下，失败写到 stderr，稳定外层结构为：
 
 ## 相关环境变量
 
-| 变量                                  | 用途                                                                         |
-| ------------------------------------- | ---------------------------------------------------------------------------- |
-| `DWS_CONFIG_DIR`                      | 覆盖默认 `~/.dws` 配置目录                                                   |
-| `DWS_CLIENT_ID` + `DWS_CLIENT_SECRET` | 成对覆盖 OAuth 应用凭据；只设置一个时不会作为完整凭据对使用                  |
-| `DWS_CHANNEL`                         | 受控分发渠道；仅在明确渠道任务中按 [channel-login.md](channel-login.md) 使用 |
+| 变量 | 用途 |
+|---|---|
+| `DWS_CONFIG_DIR` | 覆盖默认 `~/.dws` 配置目录 |
+| `DWS_CLIENT_ID` + `DWS_CLIENT_SECRET` | 成对覆盖 OAuth 应用凭据；只设置一个时不会作为完整凭据对使用 |
+| `DWS_CHANNEL` | 受控分发渠道；仅在明确渠道任务中按 [channel-login.md](channel-login.md) 使用 |
 
 不要把内部调试/兼容环境变量写进普通业务流程，也不要把凭据持久写入 shell profile。
 

@@ -21,8 +21,9 @@ export default defineConfig({
     testTimeout: 60_000,
   },
   staged: {
-    // Formatter only for now — no lint or typecheck on commit.
-    "*": "vp fmt",
+    // Formatter only for now — no lint or typecheck on commit. A batch made only of
+    // fmt-ignored files (e.g. vendored connector Skills) must not fail the commit.
+    "*": "vp fmt --no-error-on-unmatched-pattern",
   },
   fmt: {
     ignorePatterns: [
@@ -39,6 +40,7 @@ export default defineConfig({
       "apps/web/public/mockServiceWorker.js",
       "apps/web/src/lib/vendor/qrcodegen.ts",
       "apps/desktop/resources/connectors/feishu/skills/**",
+      "apps/desktop/resources/connectors/dingtalk/skills/**",
       "apps/desktop/resources/presentation/fd-presentation-studio/editor/neo-ppt/**",
       "*.icon/**",
     ],

@@ -14,30 +14,30 @@ Agoal 覆盖战略解码、经营合约、计分卡、用户目标、目标模�
 
 当前公开且经过稳定返回校验的 Agoal Shortcut 只有以下 5 条。意图能够满足时优先使用，不要手写等价的原子调用或解析脚本。
 
-| 意图             | 首选命令                                            | 稳定输出                                                 |
-| ---------------- | --------------------------------------------------- | -------------------------------------------------------- |
-| 经营合约字段配置 | `dws agoal +contract-fields --format json`          | `count`、`fields`                                        |
-| 规则及周期列表   | `dws agoal +user-rules --format json`               | `count`、`rules`                                         |
-| 周月报规则统计   | `dws agoal +report-statistics-list --format json`   | `count`、`statistics`                                    |
-| 周月报人员详情   | `dws agoal +report-submit-detail ... --format json` | `count`、`submissions`、`page`、`pageSize`、`totalCount` |
-| 目标模板分页     | `dws agoal +obj-template-list ... --format json`    | `count`、`templates`、`page`、`pageSize`、`totalCount`   |
+| 意图 | 首选命令 | 稳定输出 |
+|---|---|---|
+| 经营合约字段配置 | `dws agoal +contract-fields --format json` | `count`、`fields` |
+| 规则及周期列表 | `dws agoal +user-rules --format json` | `count`、`rules` |
+| 周月报规则统计 | `dws agoal +report-statistics-list --format json` | `count`、`statistics` |
+| 周月报人员详情 | `dws agoal +report-submit-detail ... --format json` | `count`、`submissions`、`page`、`pageSize`、`totalCount` |
+| 目标模板分页 | `dws agoal +obj-template-list ... --format json` | `count`、`templates`、`page`、`pageSize`、`totalCount` |
 
 以下带 `+` 的 Shortcut 当前明确 `unavailable`，不要尝试：`+strategy-list`、`+strategy-get`、`+strategy-update`、`+contract-list`、`+contract-get`、`+contract-update`、`+scorecard-get`、`+scorecard-entity-get`、`+scorecard-update`、`+user-objectives`、`+obj-template-upsert`。这不表示同名原子能力一定不可用；例如当前叶子 Help 存在时仍可执行 `dws agoal strategy list ...`。确需对应能力时，只使用当前叶子 Help 存在的原子命令，并按本文件的安全规则解释结果。
 
 ## 意图路由
 
-| 用户意图                           | 路由                                                                         |
-| ---------------------------------- | ---------------------------------------------------------------------------- |
-| 战略解码 / 战略目标 / OGSM 列表    | `strategy list`                                                              |
-| 战略解码详情或更新                 | `strategy detail` → 必要时 `strategy update`                                 |
-| 经营合约列表或详情                 | `contract list` / `contract detail`                                          |
-| 经营合约字段、必填或强制字段       | `+contract-fields`                                                           |
-| 计分卡详情、实体或搜索             | `scorecard detail` / `scorecard entity-detail` / `scorecard search-entities` |
-| 目标规则、周期                     | `+user-rules`；需要默认偏好时见下方 SOP                                      |
-| 个人目标正文                       | `user rules` → `user objectives`                                             |
-| 周月报规则统计、迟交、未提交、跟催 | `+report-statistics-list` → 按需 `+report-submit-detail`                     |
-| 目标模板查询                       | `+obj-template-list`                                                         |
-| 新增或更新目标模板                 | `obj-template create-or-update`，按覆盖写安全流程                            |
+| 用户意图 | 路由 |
+|---|---|
+| 战略解码 / 战略目标 / OGSM 列表 | `strategy list` |
+| 战略解码详情或更新 | `strategy detail` → 必要时 `strategy update` |
+| 经营合约列表或详情 | `contract list` / `contract detail` |
+| 经营合约字段、必填或强制字段 | `+contract-fields` |
+| 计分卡详情、实体或搜索 | `scorecard detail` / `scorecard entity-detail` / `scorecard search-entities` |
+| 目标规则、周期 | `+user-rules`；需要默认偏好时见下方 SOP |
+| 个人目标正文 | `user rules` → `user objectives` |
+| 周月报规则统计、迟交、未提交、跟催 | `+report-statistics-list` → 按需 `+report-submit-detail` |
+| 目标模板查询 | `+obj-template-list` |
+| 新增或更新目标模板 | `obj-template create-or-update`，按覆盖写安全流程 |
 
 ## 高频只读 SOP
 

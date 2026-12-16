@@ -109,27 +109,25 @@ diff 不可用、失败或存在 blocker 时停止，不换原子 update 绕过�
 
 ## 稳定 ID
 
-| ID                     | 来源                       | 用途                                             |
-| ---------------------- | -------------------------- | ------------------------------------------------ |
-| `nodeId`（独立目标）   | 独立白板文件创建或定位结果 | 独立 `.adraw` 白板文件自身 ID                    |
-| `nodeId`（内嵌目标）   | 已知的承载文档身份         | 承载该白板 part 的文档 ID                        |
-| `partId`（仅内嵌目标） | 已知的文档 part 身份       | 白板内容命令的 `--part-id`；不能用于独立白板文件 |
-| 请求节点 `id`          | 本地 OpenNodes 文件        | 同一请求的 parent/connector 引用                 |
-| 真实节点 ID            | `+query` / `+update` 读回  | 读回身份；不能直接做局部 update                  |
+| ID | 来源 | 用途 |
+|---|---|---|
+| `nodeId`（独立目标） | 独立白板文件创建或定位结果 | 独立 `.adraw` 白板文件自身 ID |
+| `nodeId`（内嵌目标） | 已知的承载文档身份 | 承载该白板 part 的文档 ID |
+| `partId`（仅内嵌目标） | 已知的文档 part 身份 | 白板内容命令的 `--part-id`；不能用于独立白板文件 |
+| 请求节点 `id` | 本地 OpenNodes 文件 | 同一请求的 parent/connector 引用 |
+| 真实节点 ID | `+query` / `+update` 读回 | 读回身份；不能直接做局部 update |
 
 <!-- VISIBLE_SHORTCUTS_START -->
-
 ## Shortcuts（无专用脚本/recipe 时优先）
 
 以下 shortcut 同时进入公开 catalog 与 Runtime Schema。按本 skill/recipe 路由，命中时 Shortcut 优先于原子命令。参数只查 `dws schema --cli-path "whiteboard +<shortcut>" --compact --jq '{cli_path,parameters,constraints,confirmation}' -f json`；仅需且已发布 `result` 时查 `--jq '{cli_path,outcomes:.result.outcomes,pagination}'`，字段级再查 `data_schema`；缺失不以 Help/样例推断。Schema 不可用才读一次已知 leaf Help；`unknown flag` 用同 leaf Help 修正一次。`unknown command` 禁 Help：错误 suggestion → 已加载 Skill/reference 明确入口；均无则报漂移。禁全 Catalog/root/parent/product Help；仅映射、接口或 provenance 审计省略 `--compact`。现有路由和 reference 均无法定位低频能力时，才用 `dws shortcut list --service whiteboard --format json` 发现。
 
-| Shortcut                       | 风险            | 适用场景                                                         |
-| ------------------------------ | --------------- | ---------------------------------------------------------------- |
-| `dws whiteboard +diff`         | read            | 读取当前白板并预览 proposed OpenNodes 更新的节点、媒体与风险变化 |
-| `dws whiteboard +insert-image` | high-risk-write | 把本地 PNG/JPEG 插入已有文档内嵌或独立白板                       |
-| `dws whiteboard +query`        | read            | 严格读取文档内嵌或独立白板的 OpenNodes 快照                      |
-| `dws whiteboard +update`       | high-risk-write | 确认后更新文档内嵌或独立白板并精确读回                           |
-
+| Shortcut | 风险 | 适用场景 |
+|---|---|---|
+| `dws whiteboard +diff` | read | 读取当前白板并预览 proposed OpenNodes 更新的节点、媒体与风险变化 |
+| `dws whiteboard +insert-image` | high-risk-write | 把本地 PNG/JPEG 插入已有文档内嵌或独立白板 |
+| `dws whiteboard +query` | read | 严格读取文档内嵌或独立白板的 OpenNodes 快照 |
+| `dws whiteboard +update` | high-risk-write | 确认后更新文档内嵌或独立白板并精确读回 |
 <!-- VISIBLE_SHORTCUTS_END -->
 
 ## 定位与调用
@@ -211,14 +209,14 @@ dws whiteboard export-get --job-id <JOB_ID> \
 
 模板 scope 按模板来源选择，不能按新白板的保存位置推断：
 
-| 用户意图或已有证据                           | 命中 scope      | 选择规则                                                                                |
-| -------------------------------------------- | --------------- | --------------------------------------------------------------------------------------- |
-| “我的模板”“个人模板”“我保存的模板”           | `personal`      | 查询使用 personal list；创建必须使用来自 personal list 或已明确为个人模板的 templateId  |
-| “团队模板”“知识库模板”“团队共享模板”         | `team`          | 查询和创建都必须确定模板所属 `template-workspace`；创建沿用查询模板时的同一个 Workspace |
-| “模板中心”“公共模板”“官方/推荐模板”          | `public`        | 公共模板来自模板中心，仅支持查询和创建，不支持保存                                      |
-| 只说“找一个白板模板”，没有个人或团队来源限定 | `public`        | 按模板发现诉求查询模板中心公共库                                                        |
-| 只说“保存为白板模板”，没有团队共享要求       | `personal`      | 默认保存为个人模板；明确要求团队共享时才使用 team save                                  |
-| 只有一个来源不明的 templateId                | 暂不调用 create | templateId 本身不能判断 scope，先确认它来自 personal/team/public；不得逐个 scope 试探   |
+| 用户意图或已有证据 | 命中 scope | 选择规则 |
+|---|---|---|
+| “我的模板”“个人模板”“我保存的模板” | `personal` | 查询使用 personal list；创建必须使用来自 personal list 或已明确为个人模板的 templateId |
+| “团队模板”“知识库模板”“团队共享模板” | `team` | 查询和创建都必须确定模板所属 `template-workspace`；创建沿用查询模板时的同一个 Workspace |
+| “模板中心”“公共模板”“官方/推荐模板” | `public` | 公共模板来自模板中心，仅支持查询和创建，不支持保存 |
+| 只说“找一个白板模板”，没有个人或团队来源限定 | `public` | 按模板发现诉求查询模板中心公共库 |
+| 只说“保存为白板模板”，没有团队共享要求 | `personal` | 默认保存为个人模板；明确要求团队共享时才使用 team save |
+| 只有一个来源不明的 templateId | 暂不调用 create | templateId 本身不能判断 scope，先确认它来自 personal/team/public；不得逐个 scope 试探 |
 
 把白板创建到某个知识库只决定 `--workspace`，不会让个人或公共模板变成团队模板。反过来，
 团队模板也可以把新白板创建到“我的文档”或普通文件夹；`--template-workspace` 表示模板来源，
@@ -266,12 +264,12 @@ SVG artifact，并返回规范化 `sourceDigest`、`fidelity` 和逐节点 warni
 
 ## 精确协议补充
 
-| 仅当操作 Reference 未覆盖时           | 读取                                                                                                  |
-| ------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| 富文本、列表、链接、主题色、罕见样式  | [04-text-style.md](./whiteboard/open-nodes-v1/04-text-style.md)                                       |
-| 罕见 shape/frame/group/connector 约束 | [05-shape-frame-group-connector.md](./whiteboard/open-nodes-v1/05-shape-frame-group-connector.md)     |
-| 非托管 Vector、Icon、Path             | [06-vector-icon-path.md](./whiteboard/open-nodes-v1/06-vector-icon-path.md)                           |
-| query 快照转换和错误语义              | [07-examples-errors-write-support.md](./whiteboard/open-nodes-v1/07-examples-errors-write-support.md) |
-| 新 geometry / icon catalog 值         | [08-catalogs.md](./whiteboard/open-nodes-v1/08-catalogs.md)                                           |
+| 仅当操作 Reference 未覆盖时 | 读取 |
+|---|---|
+| 富文本、列表、链接、主题色、罕见样式 | [04-text-style.md](./whiteboard/open-nodes-v1/04-text-style.md) |
+| 罕见 shape/frame/group/connector 约束 | [05-shape-frame-group-connector.md](./whiteboard/open-nodes-v1/05-shape-frame-group-connector.md) |
+| 非托管 Vector、Icon、Path | [06-vector-icon-path.md](./whiteboard/open-nodes-v1/06-vector-icon-path.md) |
+| query 快照转换和错误语义 | [07-examples-errors-write-support.md](./whiteboard/open-nodes-v1/07-examples-errors-write-support.md) |
+| 新 geometry / icon catalog 值 | [08-catalogs.md](./whiteboard/open-nodes-v1/08-catalogs.md) |
 
 独立查询兼容服务省略 `view` 回显：page/all 必须有通过身份、版本、页数/节点数和目标页面校验的完整内联快照；summary 必须是完整摘要。明确返回错误 view、错误页面或仅下载链接而未回显 view 时仍拒绝，不能据此绕过失败的 Diff 改用普通更新写入。

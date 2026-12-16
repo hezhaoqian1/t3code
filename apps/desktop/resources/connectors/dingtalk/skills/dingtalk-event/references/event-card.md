@@ -36,8 +36,8 @@ dws event consume user_card_action_triggered --flatten -f ndjson
       "actionData": {
         "context": {
           "answers": {
-            "q0": { "custom": "", "selected": ["o1"] },
-            "q1": { "selected": [] }
+            "q0": {"custom": "", "selected": ["o1"]},
+            "q1": {"selected": []}
           },
           "createUid": "10001",
           "orgId": "20001",
@@ -49,7 +49,9 @@ dws event consume user_card_action_triggered --flatten -f ndjson
               "prompt": "请选择会议类型",
               "selection": "single",
               "allowCustom": true,
-              "options": [{ "id": "o1", "label": "项目讨论", "description": "项目相关讨论会议" }]
+              "options": [
+                {"id": "o1", "label": "项目讨论", "description": "项目相关讨论会议"}
+              ]
             },
             {
               "id": "q1",
@@ -65,11 +67,11 @@ dws event consume user_card_action_triggered --flatten -f ndjson
           "sourceTurnId": "turn_xxx"
         }
       },
-      "bizInfoDTO": { "appKey": "app_xxx", "bizId": "biz_xxx" },
-      "context": { "answers": "{...}", "questions": "[...]" },
-      "conversationContextDTO": { "cid": "cid_xxx" },
-      "extension": { "protocolProfile": "profile_xxx" },
-      "operatorDTO": { "operatorUserAgent": "client_xxx", "uid": 10001 },
+      "bizInfoDTO": {"appKey": "app_xxx", "bizId": "biz_xxx"},
+      "context": {"answers": "{...}", "questions": "[...]"},
+      "conversationContextDTO": {"cid": "cid_xxx"},
+      "extension": {"protocolProfile": "profile_xxx"},
+      "operatorDTO": {"operatorUserAgent": "client_xxx", "uid": 10001},
       "spaceId": "space_xxx",
       "spaceType": "im_single",
       "triggerTimestamp": 1700000000100

@@ -20,46 +20,46 @@
 
 ### 控件总览
 
-| 分类 | 控件名称       | componentName           | 详情                                        |
-| ---- | -------------- | ----------------------- | ------------------------------------------- |
-| 布局 | 分栏           | `ColumnLayout`          | [查看](components/ColumnLayout.md)          |
-| 基础 | 单行输入框     | `TextField`             | [查看](components/TextField.md)             |
-| 基础 | 多行输入框     | `TextareaField`         | [查看](components/TextareaField.md)         |
-| 基础 | 数字输入框     | `NumberField`           | [查看](components/NumberField.md)           |
-| 基础 | 单选框         | `DDSelectField`         | [查看](components/DDSelectField.md)         |
-| 基础 | 多选框         | `DDMultiSelectField`    | [查看](components/DDMultiSelectField.md)    |
-| 基础 | 日期           | `DDDateField`           | [查看](components/DDDateField.md)           |
-| 基础 | 日期区间       | `DDDateRangeField`      | [查看](components/DDDateRangeField.md)      |
-| 基础 | 说明文字       | `TextNote`              | [查看](components/TextNote.md)              |
-| 基础 | 身份证         | `IdCardField`           | [查看](components/IdCardField.md)           |
-| 基础 | 电话           | `PhoneField`            | [查看](components/PhoneField.md)            |
-| 增强 | 级联/分类      | `CascadeField`          | [查看](components/CascadeField.md)          |
-| 增强 | AI 控件        | ⚠️                      | 暂不支持自动化生成                          |
-| 增强 | 图片           | `DDPhotoField`          | [查看](components/DDPhotoField.md)          |
-| 增强 | 明细/表格      | `TableField`            | [查看](components/TableField.md)            |
-| 增强 | 金额           | `MoneyField`            | [查看](components/MoneyField.md)            |
-| 增强 | 附件           | `DDAttachment`          | [查看](components/DDAttachment.md)          |
-| 增强 | 手写签名       | `SignatureField`        | [查看](components/SignatureField.md)        |
-| 增强 | 钉钉文档       | ⚠️                      | 暂不支持自动化生成                          |
-| 增强 | 外部联系人     | `ExternalContactField`  | [查看](components/ExternalContactField.md)  |
-| 增强 | 联系人         | `InnerContactField`     | [查看](components/InnerContactField.md)     |
-| 增强 | 部门           | `DepartmentField`       | [查看](components/DepartmentField.md)       |
-| 增强 | 行业通讯录部门 | ⚠️                      | 暂不支持自动化生成                          |
-| 增强 | 地点           | `TimeAndLocationField`  | [查看](components/TimeAndLocationField.md)  |
-| 增强 | 计算公式       | `CalculateField`        | [查看](components/CalculateField.md)        |
-| 增强 | 关联审批单     | `RelateField`           | [查看](components/RelateField.md)           |
-| 增强 | 省市区         | `AddressField`          | [查看](components/AddressField.md)          |
-| 增强 | 评分           | `StarRatingField`       | [查看](components/StarRatingField.md)       |
-| 业务 | 发票           | `InvoiceField`          | [查看](components/InvoiceField.md)          |
-| 业务 | 客户           | ⚠️                      | 暂不支持自动化生成                          |
-| 业务 | 收款账户       | `RecipientAccountField` | [查看](components/RecipientAccountField.md) |
-| 业务 | 预算申请       | ⚠️                      | 暂不支持自动化生成                          |
-| 业务 | 关联合同       | ⚠️                      | 暂不支持自动化生成                          |
-| 业务 | 工程项目       | ⚠️                      | 暂不支持自动化生成                          |
-| 高级 | 通用文字识别   | `OcrTextField`          | [查看](components/OcrTextField.md)          |
-| 高级 | 身份证识别     | `OcrIdCardField`        | [查看](components/OcrIdCardField.md)        |
-| 高级 | 流水号         | `SeqNumberField`        | [查看](components/SeqNumberField.md)        |
-| 关联 | 关联表单       | `FormRelateField`       | [查看](components/FormRelateField.md)       |
+| 分类 | 控件名称 | componentName | 详情 |
+|------|---------|---------------|------|
+| 布局 | 分栏 | `ColumnLayout` | [查看](components/ColumnLayout.md) |
+| 基础 | 单行输入框 | `TextField` | [查看](components/TextField.md) |
+| 基础 | 多行输入框 | `TextareaField` | [查看](components/TextareaField.md) |
+| 基础 | 数字输入框 | `NumberField` | [查看](components/NumberField.md) |
+| 基础 | 单选框 | `DDSelectField` | [查看](components/DDSelectField.md) |
+| 基础 | 多选框 | `DDMultiSelectField` | [查看](components/DDMultiSelectField.md) |
+| 基础 | 日期 | `DDDateField` | [查看](components/DDDateField.md) |
+| 基础 | 日期区间 | `DDDateRangeField` | [查看](components/DDDateRangeField.md) |
+| 基础 | 说明文字 | `TextNote` | [查看](components/TextNote.md) |
+| 基础 | 身份证 | `IdCardField` | [查看](components/IdCardField.md) |
+| 基础 | 电话 | `PhoneField` | [查看](components/PhoneField.md) |
+| 增强 | 级联/分类 | `CascadeField` | [查看](components/CascadeField.md) |
+| 增强 | AI 控件 | ⚠️ | 暂不支持自动化生成 |
+| 增强 | 图片 | `DDPhotoField` | [查看](components/DDPhotoField.md) |
+| 增强 | 明细/表格 | `TableField` | [查看](components/TableField.md) |
+| 增强 | 金额 | `MoneyField` | [查看](components/MoneyField.md) |
+| 增强 | 附件 | `DDAttachment` | [查看](components/DDAttachment.md) |
+| 增强 | 手写签名 | `SignatureField` | [查看](components/SignatureField.md) |
+| 增强 | 钉钉文档 | ⚠️ | 暂不支持自动化生成 |
+| 增强 | 外部联系人 | `ExternalContactField` | [查看](components/ExternalContactField.md) |
+| 增强 | 联系人 | `InnerContactField` | [查看](components/InnerContactField.md) |
+| 增强 | 部门 | `DepartmentField` | [查看](components/DepartmentField.md) |
+| 增强 | 行业通讯录部门 | ⚠️ | 暂不支持自动化生成 |
+| 增强 | 地点 | `TimeAndLocationField` | [查看](components/TimeAndLocationField.md) |
+| 增强 | 计算公式 | `CalculateField` | [查看](components/CalculateField.md) |
+| 增强 | 关联审批单 | `RelateField` | [查看](components/RelateField.md) |
+| 增强 | 省市区 | `AddressField` | [查看](components/AddressField.md) |
+| 增强 | 评分 | `StarRatingField` | [查看](components/StarRatingField.md) |
+| 业务 | 发票 | `InvoiceField` | [查看](components/InvoiceField.md) |
+| 业务 | 客户 | ⚠️ | 暂不支持自动化生成 |
+| 业务 | 收款账户 | `RecipientAccountField` | [查看](components/RecipientAccountField.md) |
+| 业务 | 预算申请 | ⚠️ | 暂不支持自动化生成 |
+| 业务 | 关联合同 | ⚠️ | 暂不支持自动化生成 |
+| 业务 | 工程项目 | ⚠️ | 暂不支持自动化生成 |
+| 高级 | 通用文字识别 | `OcrTextField` | [查看](components/OcrTextField.md) |
+| 高级 | 身份证识别 | `OcrIdCardField` | [查看](components/OcrIdCardField.md) |
+| 高级 | 流水号 | `SeqNumberField` | [查看](components/SeqNumberField.md) |
+| 关联 | 关联表单 | `FormRelateField` | [查看](components/FormRelateField.md) |
 
 > 标注 ⚠️ 的 7 种控件暂不支持自动化生成。已确认的 31 种控件均经过 JSON 配置和 GUI 界面双重验证。
 
@@ -69,52 +69,52 @@
 
 ```json
 {
-  "title": "表单名称",
-  "description": "表单描述",
-  "icon": "common",
-  "commentHiddenForProposer": "0",
-  "commentRequired": "0",
-  "commentDescription": "",
-  "commentHiddenModal": "",
-  "items": [
-    {
-      "componentName": "控件类型标识",
-      "props": {
-        "id": "唯一标识符（格式 {componentName}_{随机字符串}）",
-        "label": "控件标题",
-        "placeholder": "提示文字",
-        "required": false,
-        "ratio": 50
+    "title": "表单名称",
+    "description": "表单描述",
+    "icon": "common",
+    "commentHiddenForProposer": "0",
+    "commentRequired": "0",
+    "commentDescription": "",
+    "commentHiddenModal": "",
+    "items": [
+      {
+        "componentName": "控件类型标识",
+        "props": {
+          "id": "唯一标识符（格式 {componentName}_{随机字符串}）",
+          "label": "控件标题",
+          "placeholder": "提示文字",
+          "required": false,
+          "ratio": 50
+        }
       }
-    }
-  ]
+    ]
 }
 ```
 
 ### 顶层字段说明
 
-| 字段                       | 类型   | 必填 | 说明                                                               |
-| -------------------------- | ------ | ---- | ------------------------------------------------------------------ |
-| `title`                    | string | 是   | 表单名称，最大 50 字符                                             |
-| `description`              | string | 否   | 表单描述，用于告知填写者注意事项                                   |
-| `icon`                     | string | 否   | 表单图标标识，默认 `"common"`，支持其他值如 `"schoolLog#blue"`     |
-| `commentHiddenForProposer` | string | 否   | 是否对提交人隐藏评论，`"0"`或者 `""` 不隐藏，`"1"` 隐藏，默认 `""` |
-| `commentRequired`          | string | 否   | 评论是否必填，`"0"` 非必填，`"1"` 必填，默认 `""`                  |
-| `commentDescription`       | string | 否   | 评论区提示文字                                                     |
-| `commentHiddenModal`       | string | 否   | 评论隐藏弹窗配置                                                   |
-| `items`                    | array  | 是   | 表单控件列表，按顺序排列                                           |
+| 字段 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `title` | string | 是 | 表单名称，最大 50 字符 |
+| `description` | string | 否 | 表单描述，用于告知填写者注意事项 |
+| `icon` | string | 否 | 表单图标标识，默认 `"common"`，支持其他值如 `"schoolLog#blue"` |
+| `commentHiddenForProposer` | string | 否 | 是否对提交人隐藏评论，`"0"`或者 `""` 不隐藏，`"1"` 隐藏，默认 `""` |
+| `commentRequired` | string | 否 | 评论是否必填，`"0"` 非必填，`"1"` 必填，默认 `""` |
+| `commentDescription` | string | 否 | 评论区提示文字 |
+| `commentHiddenModal` | string | 否 | 评论隐藏弹窗配置 |
+| `items` | array | 是 | 表单控件列表，按顺序排列 |
 
 ### 控件通用字段说明
 
-| 字段                | 类型         | 必填 | 说明                                                                                                                                            |
-| ------------------- | ------------ | ---- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| `componentName`     | string       | 是   | 控件类型标识                                                                                                                                    |
-| `props.id`          | string       | 是   | 唯一标识，格式 `{componentName}_{随机字符串}`，通过 [`generate_form_component_id.py`](../../../scripts/generate_form_component_id.py) 脚本生成  |
-| `props.label`       | string/array | 是   | 控件标题，日期区间/地点为 `["开始","结束"]`                                                                                                     |
-| `props.placeholder` | string       | 否   | 占位提示文字                                                                                                                                    |
-| `props.required`    | boolean      | 否   | 是否必填，默认 false                                                                                                                            |
-| `props.ratio`       | number       | 否   | 宽度比例，如 50                                                                                                                                 |
-| `props.bizAlias`    | string       | 否   | 业务别名。**仅套件子控件**（如 `DDBizSuite` 子控件、`OcrIdCardField` 的 `children`）才添加；普通 / 独立控件不要添加。若设置需同一表单内不可重复 |
+| 字段 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `componentName` | string | 是 | 控件类型标识 |
+| `props.id` | string | 是 | 唯一标识，格式 `{componentName}_{随机字符串}`，通过 [`generate_form_component_id.py`](../../../scripts/generate_form_component_id.py) 脚本生成 |
+| `props.label` | string/array | 是 | 控件标题，日期区间/地点为 `["开始","结束"]` |
+| `props.placeholder` | string | 否 | 占位提示文字 |
+| `props.required` | boolean | 否 | 是否必填，默认 false |
+| `props.ratio` | number | 否 | 宽度比例，如 50 |
+| `props.bizAlias` | string | 否 | 业务别名。**仅套件子控件**（如 `DDBizSuite` 子控件、`OcrIdCardField` 的 `children`）才添加；普通 / 独立控件不要添加。若设置需同一表单内不可重复 |
 
 ---
 
@@ -129,15 +129,15 @@
 
 ### 约束速查
 
-| 约束项                | 限制值                           |
-| --------------------- | -------------------------------- |
-| 表单最大控件数        | 200                              |
-| 标题/提示文字最大长度 | 50 字符                          |
-| 明细总长度上限        | 65535 字符（≤100 行）            |
-| 明细嵌套限制          | 不可嵌套 TableField              |
-| 明细禁用控件          | DDMultiSelectField、DDPhotoField |
-| 企业模板上限          | 200                              |
-| ID/bizAlias 唯一性    | 同一表单内不可重复               |
+| 约束项 | 限制值 |
+|--------|--------|
+| 表单最大控件数 | 200 |
+| 标题/提示文字最大长度 | 50 字符 |
+| 明细总长度上限 | 65535 字符（≤100 行） |
+| 明细嵌套限制 | 不可嵌套 TableField |
+| 明细禁用控件 | DDMultiSelectField、DDPhotoField |
+| 企业模板上限 | 200 |
+| ID/bizAlias 唯一性 | 同一表单内不可重复 |
 
 ---
 

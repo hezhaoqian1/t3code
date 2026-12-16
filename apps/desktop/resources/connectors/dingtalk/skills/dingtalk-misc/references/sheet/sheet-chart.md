@@ -38,10 +38,10 @@ properties 顶层必须同时包含 position、dimensions、chart，可选 offse
 
 复杂轴、图例、颜色等字段只在用户需要时加入，不确定时读取 chart create 的 compact Schema；不得从其他表格产品照搬字段。当前常用配置面：
 
-| 对象              | 已知字段与枚举                                                                                                                                                                                |
-| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `title`           | `show:boolean`、`text:string`                                                                                                                                                                 |
-| `legend`          | `show:boolean`；`pos` 仅为 `t` / `b` / `l` / `r` / `none`                                                                                                                                     |
+| 对象 | 已知字段与枚举 |
+|---|---|
+| `title` | `show:boolean`、`text:string` |
+| `legend` | `show:boolean`；`pos` 仅为 `t` / `b` / `l` / `r` / `none` |
 | `catAx` / `valAx` | `show:boolean`、`pos:l/t/b/r`、`titleConfig:{show,title}`、`axisMin` / `axisMax` 为 `number` / `null`、`splitLine:boolean`、`minorSplitLine:boolean`、`axisLabel:boolean`、`axisLine:boolean` |
 
 未列出的字段或枚举以精确 leaf Schema 为准，不猜测；更新时仍须先读完整对象再整体回写。

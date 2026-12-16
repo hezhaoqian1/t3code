@@ -98,7 +98,10 @@
           "id": "notify-row",
           "component": "Row",
           "align": "center",
-          "children": ["notify-label", "notify"]
+          "children": [
+            "notify-label",
+            "notify"
+          ]
         },
         {
           "id": "notify-label",

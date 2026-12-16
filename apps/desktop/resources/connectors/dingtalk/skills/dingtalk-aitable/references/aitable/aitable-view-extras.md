@@ -12,17 +12,17 @@
 
 ## 命令矩阵
 
-| 子命令                                       | 用途                    | 必填参数                                       | 适用 viewType             |
-| -------------------------------------------- | ----------------------- | ---------------------------------------------- | ------------------------- |
-| `view lock [--off]`                          | 锁定（默认）/ 解锁视图  | `--base-id --table-id --view-id`               | 全部                      |
-| `view get lock`                              | 读取锁定状态            | `--base-id --table-id --view-id`               | 全部                      |
-| `view update frozen-cols --count N`          | 冻结左侧 N 列（0 取消） | `--base-id --table-id --view-id --count`       | Grid                      |
-| `view get frozen-cols`                       | 读取冻结列数            | `--base-id --table-id --view-id`               | Grid                      |
-| `view update row-height --cell-height N`     | 设置单元格高度（像素）  | `--base-id --table-id --view-id --cell-height` | Grid                      |
-| `view get row-height`                        | 读取单元格高度          | `--base-id --table-id --view-id`               | Grid                      |
-| `view update fill-color-rule --json '[...]'` | 全量覆盖条件填色规则    | `--base-id --table-id --view-id --json`        | Grid                      |
-| `view get fill-color-rule`                   | 读取条件填色规则        | `--base-id --table-id --view-id`               | 全部（其他视图返回 `[]`） |
-| `view duplicate [--new-name X]`              | 复制视图                | `--base-id --table-id --view-id`               | 全部                      |
+| 子命令 | 用途 | 必填参数 | 适用 viewType |
+|---|---|---|---|
+| `view lock [--off]` | 锁定（默认）/ 解锁视图 | `--base-id --table-id --view-id` | 全部 |
+| `view get lock` | 读取锁定状态 | `--base-id --table-id --view-id` | 全部 |
+| `view update frozen-cols --count N` | 冻结左侧 N 列（0 取消） | `--base-id --table-id --view-id --count` | Grid |
+| `view get frozen-cols` | 读取冻结列数 | `--base-id --table-id --view-id` | Grid |
+| `view update row-height --cell-height N` | 设置单元格高度（像素） | `--base-id --table-id --view-id --cell-height` | Grid |
+| `view get row-height` | 读取单元格高度 | `--base-id --table-id --view-id` | Grid |
+| `view update fill-color-rule --json '[...]'` | 全量覆盖条件填色规则 | `--base-id --table-id --view-id --json` | Grid |
+| `view get fill-color-rule` | 读取条件填色规则 | `--base-id --table-id --view-id` | 全部（其他视图返回 `[]`） |
+| `view duplicate [--new-name X]` | 复制视图 | `--base-id --table-id --view-id` | 全部 |
 
 ## 视图锁定 / 解锁
 
@@ -101,19 +101,19 @@ dws aitable view get row-height --base-id BASE_ID --table-id TABLE_ID --view-id 
 faint=极淡半透明底；pale=较淡半透明底；light=浅实色底；medium=中等实色底；strong=最浓实色底。前两档会透出单元格底色，实际观感随明暗主题变化。
 色系可选 red（红）、orange（橙）、yellow（黄）、lime（黄绿/青柠）、green（绿）、teal（蓝绿/青）、lightblue（浅蓝）、blue（蓝）、purple（紫）、pink（粉）、grey（灰）。
 选色示例：浅红底用 red_light，极淡粉底用 pink_faint，醒目绿底用 green_strong。只要求背景填色时使用上述背景色。
-明确要求改文字时：text_{色系}=该色文字、透明背景；text*bg*{色系}=该色文字加同色极淡半透明底。例如 text_red 表示红字，text_bg_blue 表示蓝字配淡蓝底。
+明确要求改文字时：text_{色系}=该色文字、透明背景；text_bg_{色系}=该色文字加同色极淡半透明底。例如 text_red 表示红字，text_bg_blue 表示蓝字配淡蓝底。
 使用上述英文名称，不支持 HEX 或自由文本颜色。
 设置回执和视图查询的已知颜色也使用相同英文语义名。回执 verified=true 才表示独立回读已确认；false 或缺失时先通过 view get 或 +view-get 只读核对，不能只凭请求回显声称颜色生效，也不要自动重放写入。
 
 ### filter.symbol 合法值
 
-| 类别               | symbol                                                                                    |
-| ------------------ | ----------------------------------------------------------------------------------------- |
-| 数值/通用比较      | `GT` / `LT` / `GTE` / `LTE` / `EQ` / `NE`                                                 |
-| 文本               | `CONTAIN` / `EXCLUSIVE`                                                                   |
-| 存在性（无 value） | `EXIST` / `UN_EXIST`                                                                      |
-| 多选 / 集合        | `ALL_OF` / `ANY_OF` / `NONE_OF`                                                           |
-| 日期               | `BEFORE` / `AFTER` / `NOT_BEFORE` / `NOT_AFTER` / `DATE_EQ` / `FROM_NOW` / `DATE_BETWEEN` |
+| 类别 | symbol |
+|---|---|
+| 数值/通用比较 | `GT` / `LT` / `GTE` / `LTE` / `EQ` / `NE` |
+| 文本 | `CONTAIN` / `EXCLUSIVE` |
+| 存在性（无 value） | `EXIST` / `UN_EXIST` |
+| 多选 / 集合 | `ALL_OF` / `ANY_OF` / `NONE_OF` |
+| 日期 | `BEFORE` / `AFTER` / `NOT_BEFORE` / `NOT_AFTER` / `DATE_EQ` / `FROM_NOW` / `DATE_BETWEEN` |
 
 > **与 `record query --filters` / `view update filter` 的格式不同**：那两处用 `{operator, operands}` 结构；这里是 `{fieldId, symbol, value}`。不要混用。
 
@@ -157,13 +157,13 @@ dws aitable view duplicate --base-id BASE_ID --table-id TABLE_ID --view-id VIEW_
 
 下列字段必须用对应的专属子命令；如果错塞进 `view update --config`，CLI 会在 stderr 提示对应子命令并拒绝把字段当 view config 处理：
 
-| 错误用法                                  | 应改用                                                            |
-| ----------------------------------------- | ----------------------------------------------------------------- |
-| `--config '{"flags":1}'`                  | `view lock` / `view lock --off`                                   |
-| `--config '{"frozenColCount":2}'`         | `view update frozen-cols --count N`                               |
-| `--config '{"cellHeight":56}'`            | `view update row-height --cell-height N`                          |
-| `--config '{"rowHeightLevel":"tall"}'`    | `view update row-height --cell-height N`（合法档位 32/56/88/128） |
-| `--config '{"conditionalFormats":[...]}'` | `view update fill-color-rule --json '[...]'`                      |
+| 错误用法 | 应改用 |
+|---|---|
+| `--config '{"flags":1}'` | `view lock` / `view lock --off` |
+| `--config '{"frozenColCount":2}'` | `view update frozen-cols --count N` |
+| `--config '{"cellHeight":56}'` | `view update row-height --cell-height N` |
+| `--config '{"rowHeightLevel":"tall"}'` | `view update row-height --cell-height N`（合法档位 32/56/88/128） |
+| `--config '{"conditionalFormats":[...]}'` | `view update fill-color-rule --json '[...]'` |
 
 ## 典型工作流
 

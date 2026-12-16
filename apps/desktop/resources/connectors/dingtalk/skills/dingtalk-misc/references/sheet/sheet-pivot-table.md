@@ -8,12 +8,12 @@
 
 读写透视表对象。本 reference 覆盖 4 个命令：
 
-| 操作需求       | 使用命令             | 说明                                |
-| -------------- | -------------------- | ----------------------------------- |
-| 查看已有透视表 | `pivot-table list`   | 获取透视表的结构、数据源和配置      |
-| 创建透视表     | `pivot-table create` | 创建透视表对象                      |
-| 更新透视表     | `pivot-table update` | 更新透视表配置（行/列/值/筛选字段） |
-| 删除透视表     | `pivot-table delete` | 删除透视表                          |
+| 操作需求 | 使用命令 | 说明 |
+|---------|---------|------|
+| 查看已有透视表 | `pivot-table list` | 获取透视表的结构、数据源和配置 |
+| 创建透视表 | `pivot-table create` | 创建透视表对象 |
+| 更新透视表 | `pivot-table update` | 更新透视表配置（行/列/值/筛选字段） |
+| 删除透视表 | `pivot-table delete` | 删除透视表 |
 
 典型工作流：先读取现有透视表了解配置 -> 执行创建/更新/删除 -> 再次读取验证结果。
 
@@ -25,14 +25,13 @@
 - **values（值字段）** = 聚合指标，即"统计什么数值"。例：销售额（`summarize_by: "sum"`）、订单数（`summarize_by: "count"`）
 - **columns（列字段）** = 交叉维度（可选），即"再按什么横向展开"。例：月份、性别
 
-| 用户说                 | rows     | values                           | columns |
-| ---------------------- | -------- | -------------------------------- | ------- |
-| "按部门统计人数"       | 部门     | 姓名（`"count"`）                | --      |
-| "按医生统计费用和结余" | 主管医生 | 费用（`"sum"`）、结余（`"sum"`） | --      |
-| "各部门男女人数"       | 部门     | 姓名（`"count"`）                | 性别    |
+| 用户说 | rows | values | columns |
+|--------|------|--------|---------|
+| "按部门统计人数" | 部门 | 姓名（`"count"`） | -- |
+| "按医生统计费用和结余" | 主管医生 | 费用（`"sum"`）、结余（`"sum"`） | -- |
+| "各部门男女人数" | 部门 | 姓名（`"count"`） | 性别 |
 
 **常见配置错误（必须注意）**：
-
 - **数据源范围必须精确**：透视表的数据源范围必须包含表头行，且精确覆盖全部数据行列。范围过大（包含空行/空列）或过小（遗漏数据列）都会导致透视表结果错误
 - **行列字段选择要匹配用户意图**：用户说"按商品统计金额" -> 行字段=商品，值字段=金额（`summarize_by: "sum"`）。不要把行列字段搞反
 - **聚合类型要匹配**：用户说"统计数量" -> `"count"`；"统计总额" -> `"sum"`；"统计平均" -> `"average"`
@@ -41,7 +40,6 @@
 ## 命令详细参考
 
 ### 获取透视表
-
 ```
 Usage:
   dws sheet pivot-table list [flags]
@@ -58,7 +56,6 @@ Flags:
 ```
 
 ### 创建透视表
-
 ```
 Usage:
   dws sheet pivot-table create [flags]
@@ -93,7 +90,6 @@ Flags:
 ```
 
 ### 更新透视表
-
 ```
 Usage:
   dws sheet pivot-table update [flags]
@@ -119,7 +115,6 @@ Flags:
 ```
 
 ### 删除透视表
-
 ```
 Usage:
   dws sheet pivot-table delete [flags]
@@ -137,58 +132,58 @@ Flags:
 
 **顶层字段**：
 
-| 字段                   | 类型     | 必填 | 说明                                                                      |
-| ---------------------- | -------- | ---- | ------------------------------------------------------------------------- |
-| `rows`                 | object[] | 否   | 行字段数组（分组维度），详见下方「rows/columns 字段项」表                 |
-| `columns`              | object[] | 否   | 列字段数组（交叉维度），结构同 rows                                       |
-| `values`               | object[] | 是   | 值字段数组（聚合指标，至少一项），详见下方「values 字段项」表             |
-| `filters`              | object[] | 否   | 筛选字段数组，详见下方「filters 字段项」表                                |
-| `show_row_grand_total` | boolean  | 否   | 是否显示行总计，默认 true                                                 |
-| `show_col_grand_total` | boolean  | 否   | 是否显示列总计，默认 true                                                 |
-| `show_subtotals`       | boolean  | 否   | 是否显示分类小计，默认 true                                               |
-| `repeat_row_labels`    | boolean  | 否   | 是否显示重复项标签，默认 false                                            |
-| `collapse`             | object   | 否   | 行字段折叠状态：字段名 -> 要折叠的项目列表，如 `{"部门": ["A组", "B组"]}` |
+| 字段 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `rows` | object[] | 否 | 行字段数组（分组维度），详见下方「rows/columns 字段项」表 |
+| `columns` | object[] | 否 | 列字段数组（交叉维度），结构同 rows |
+| `values` | object[] | 是 | 值字段数组（聚合指标，至少一项），详见下方「values 字段项」表 |
+| `filters` | object[] | 否 | 筛选字段数组，详见下方「filters 字段项」表 |
+| `show_row_grand_total` | boolean | 否 | 是否显示行总计，默认 true |
+| `show_col_grand_total` | boolean | 否 | 是否显示列总计，默认 true |
+| `show_subtotals` | boolean | 否 | 是否显示分类小计，默认 true |
+| `repeat_row_labels` | boolean | 否 | 是否显示重复项标签，默认 false |
+| `collapse` | object | 否 | 行字段折叠状态：字段名 -> 要折叠的项目列表，如 `{"部门": ["A组", "B组"]}` |
 
 **rows/columns 字段项**：
 
-| 字段           | 类型   | 必填 | 说明                                             |
-| -------------- | ------ | ---- | ------------------------------------------------ |
-| `field`        | string | 是   | 列名（表头文本），必须与数据源首行的列名完全匹配 |
-| `display_name` | string | 否   | 显示名称（不传时使用 field 值）                  |
+| 字段 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `field` | string | 是 | 列名（表头文本），必须与数据源首行的列名完全匹配 |
+| `display_name` | string | 否 | 显示名称（不传时使用 field 值） |
 
 **filters 字段项**：
 
-| 字段           | 类型   | 必填 | 说明                                             |
-| -------------- | ------ | ---- | ------------------------------------------------ |
-| `field`        | string | 是   | 列名（表头文本），必须与数据源首行的列名完全匹配 |
-| `display_name` | string | 否   | 显示名称（不传时使用 field 值）                  |
+| 字段 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `field` | string | 是 | 列名（表头文本），必须与数据源首行的列名完全匹配 |
+| `display_name` | string | 否 | 显示名称（不传时使用 field 值） |
 
 **values 字段项**：
 
-| 字段           | 类型   | 必填 | 说明                                                                                        |
-| -------------- | ------ | ---- | ------------------------------------------------------------------------------------------- |
-| `field`        | string | 是   | 列名（表头文本），必须与数据源首行的列名完全匹配                                            |
-| `summarize_by` | string | 否   | 聚合方式，默认 sum，详见下方枚举表                                                          |
-| `display_name` | string | 否   | 显示名称（不传时自动生成，如"求和 - 销售额"）                                               |
-| `show_data_as` | string | 否   | 值显示方式：`normal`/`percent_of_row_total`/`percent_of_col_total`/`percent_of_grand_total` |
+| 字段 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `field` | string | 是 | 列名（表头文本），必须与数据源首行的列名完全匹配 |
+| `summarize_by` | string | 否 | 聚合方式，默认 sum，详见下方枚举表 |
+| `display_name` | string | 否 | 显示名称（不传时自动生成，如"求和 - 销售额"） |
+| `show_data_as` | string | 否 | 值显示方式：`normal`/`percent_of_row_total`/`percent_of_col_total`/`percent_of_grand_total` |
 
 **summarize_by 枚举值**：
 
-| 值              | 说明         |
-| --------------- | ------------ |
-| `sum`           | 求和（默认） |
-| `count`         | 计数         |
-| `average`       | 平均值       |
-| `max`           | 最大值       |
-| `min`           | 最小值       |
-| `product`       | 乘积         |
-| `count_numbers` | 数值计数     |
-| `std_dev`       | 标准偏差     |
-| `std_dev_p`     | 总体标准偏差 |
-| `var`           | 方差         |
-| `var_p`         | 总体方差     |
-| `distinct`      | 去重计数     |
-| `median`        | 中位数       |
+| 值 | 说明 |
+|----|------|
+| `sum` | 求和（默认） |
+| `count` | 计数 |
+| `average` | 平均值 |
+| `max` | 最大值 |
+| `min` | 最小值 |
+| `product` | 乘积 |
+| `count_numbers` | 数值计数 |
+| `std_dev` | 标准偏差 |
+| `std_dev_p` | 总体标准偏差 |
+| `var` | 方差 |
+| `var_p` | 总体方差 |
+| `distinct` | 去重计数 |
+| `median` | 中位数 |
 
 ## `--source` 数据源格式
 
@@ -275,14 +270,14 @@ dws sheet pivot-table update --node <NODE_ID> --sheet-id <SHEET_ID> --pivot-tabl
 
 ## 上下文传递
 
-| 操作                                | 从返回中提取                                             | 用于                                                            |
-| ----------------------------------- | -------------------------------------------------------- | --------------------------------------------------------------- |
-| `pivot-table list`                  | `pivotTables[].id`                                       | 后续 update / delete 的 `--pivot-table-id`                      |
-| `pivot-table list --pivot-table-id` | 完整配置（rows/columns/values/filters/collapse/options） | update 时作为基础配置修改后回写                                 |
-| `pivot-table create`                | `pivotTable.id`                                          | 后续 update / delete 的 `--pivot-table-id`                      |
-| `pivot-table create`                | `pivotTable.targetSheetId`                               | 后续 list / update / delete 的 `--sheet-id`（透视表所在工作表） |
-| `pivot-table delete`                | `message`                                                | 确认删除完成                                                    |
-| `sheet list`                        | 工作表的 `sheetId`                                       | 所有 pivot-table 命令的 `--sheet-id`                            |
+| 操作 | 从返回中提取 | 用于 |
+|------|-------------|------|
+| `pivot-table list` | `pivotTables[].id` | 后续 update / delete 的 `--pivot-table-id` |
+| `pivot-table list --pivot-table-id` | 完整配置（rows/columns/values/filters/collapse/options） | update 时作为基础配置修改后回写 |
+| `pivot-table create` | `pivotTable.id` | 后续 update / delete 的 `--pivot-table-id` |
+| `pivot-table create` | `pivotTable.targetSheetId` | 后续 list / update / delete 的 `--sheet-id`（透视表所在工作表） |
+| `pivot-table delete` | `message` | 确认删除完成 |
+| `sheet list` | 工作表的 `sheetId` | 所有 pivot-table 命令的 `--sheet-id` |
 
 ## 注意事项
 

@@ -16,7 +16,6 @@ metadata:
 个人事件以外，应用事件经远端目录发现（见 [应用事件参考](references/event-app.md)）；消息、审批、待办、日程操作分别走 `dingtalk-chat`、`dingtalk-misc`、`dingtalk-todo`、`dingtalk-calendar`。
 
 <!-- dws-intent: event.listen.im -->消息、reaction、已读和撤回的默认监听入口是 `dws event +listen-im`；
-
 只有群生命周期、Filter DSL、原始 envelope 或底层订阅控制才使用 `event consume`。
 
 <!-- dws-intent: event.listen.oa -->OA 审批任务与审批实例的实时变化使用 `dws event consume`；查询或操作已有审批走 `dws oa`，不要用轮询模拟事件。
@@ -25,31 +24,31 @@ metadata:
 
 ## Golden Route
 
-| 用户意图                                  | 唯一推荐入口                                                                                                                                                                   |
-| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
-| 监听 @我的消息                            | `dws event +listen-im --kind at-me`                                                                                                                                            |
-| 监听某人发来的消息                        | `dws event +listen-im --kind sender --user-query <姓名>`                                                                                                                       |
-| 监听指定群消息                            | `dws event +listen-im --kind group --chat-query <群名>`                                                                                                                        |
-| 同一人/群的消息、表情、已读或撤回         | `dws event +listen-im --kind <sender                                                                                                                                           | group> --events message,reaction,read,recall ...`                                                                  |
-| 监听全部单聊或全部群消息                  | `dws event +listen-im --kind <all-direct                                                                                                                                       | all-group>`（`user_im_message_receive_o2o_all`/`user_im_message_receive_group_all`）；只有用户明确要求“全部”时使用 |
-| 群改名、成员进退、群解散                  | EventKey 为 `user_im_group_updated`、`user_im_group_member_added`、`user_im_group_member_exited`、`user_im_group_disbanded`，读取 [EventKey 索引](references/event-im-keys.md) |
-| OA 审批任务或实例事件                     | [OA 参考](references/event-oa.md)：`event consume`                                                                                                                             |
-| 监听收到的 VoIP 通话邀请                  | [来电邀请监听](references/event-voip.md)：`event consume`，不发起通话                                                                                                          |
-| 待办创建/更新/删除                        | [Todo 参考](references/event-todo.md)：`event consume` 与 `--role-types`                                                                                                       |
-| 日程创建/新增参与/修改/取消               | [日历参考](references/event-calendar.md)：`event consume user_calendar_event_changed`                                                                                          |
-| 监听全部宜搭审批/普通表单变化             | [`dws event +listen-yida`](references/event-yida.md)                                                                                                                           |
-| 好友/员工变更                             | [通讯录参考](references/event-contact.md)：`event consume`                                                                                                                     |
-| 互动卡片回调                              | [卡片参考](references/event-card.md)                                                                                                                                           |
-| 听记创建/纪要生成                         | <!-- dws-intent: event.listen.minutes -->`dws event consume`，见 [听记参考](references/event-minutes.md)                                                                       |
-| AI 表格记录/字段/视图/内部表/仪表盘增删改 | `dws event consume`，先用 `event list --category aitable`，见 [AI 表格参考](references/event-aitable.md)                                                                       |
-| 应用事件发现 → 事件 Schema → 消费         | [event-app.md](references/event-app.md)：`event list --category appEvent`、`event schema`、`event consume`                                                                     |
-| 企业自建应用上报三方事件                  | `dws event send`，见 [发送参考](references/event-send.md)                                                                                                                      |
-| 会议开始/入会/结束                        | `dws event consume user_meeting_started user_meeting_member_joined user_meeting_ended --flatten -f ndjson`                                                                     |
-| 接收会议邀请                              | <!-- dws-intent: event.listen.meeting.invited -->`dws event +listen-meeting-invited`，见 [会议参考](references/event-meeting.md)                                               |
-| 文档节点/评论/成员/共享范围变化           | <!-- dws-intent: event.listen.drive -->`dws event consume user_drive_node_* --resource-type <场域>`，[文档参考](references/event-drive.md)                                     |
-| 查看事件目录                              | `dws event list --category <分类>`                                                                                                                                             |
-| 已知 EventKey 或需订阅控制                | `dws event consume`；参数与约束以 leaf Schema 为准                                                                                                                             |
-| 查看状态 / 停止                           | `dws event status` / `dws event stop <subscribe_id> --dry-run`，确认后再 `--yes`                                                                                               |
+| 用户意图 | 唯一推荐入口 |
+|---|---|
+| 监听 @我的消息 | `dws event +listen-im --kind at-me` |
+| 监听某人发来的消息 | `dws event +listen-im --kind sender --user-query <姓名>` |
+| 监听指定群消息 | `dws event +listen-im --kind group --chat-query <群名>` |
+| 同一人/群的消息、表情、已读或撤回 | `dws event +listen-im --kind <sender|group> --events message,reaction,read,recall ...` |
+| 监听全部单聊或全部群消息 | `dws event +listen-im --kind <all-direct|all-group>`（`user_im_message_receive_o2o_all`/`user_im_message_receive_group_all`）；只有用户明确要求“全部”时使用 |
+| 群改名、成员进退、群解散 | EventKey 为 `user_im_group_updated`、`user_im_group_member_added`、`user_im_group_member_exited`、`user_im_group_disbanded`，读取 [EventKey 索引](references/event-im-keys.md) |
+| OA 审批任务或实例事件 | [OA 参考](references/event-oa.md)：`event consume` |
+| 监听收到的 VoIP 通话邀请 | [来电邀请监听](references/event-voip.md)：`event consume`，不发起通话 |
+| 待办创建/更新/删除 | [Todo 参考](references/event-todo.md)：`event consume` 与 `--role-types` |
+| 日程创建/新增参与/修改/取消 | [日历参考](references/event-calendar.md)：`event consume user_calendar_event_changed` |
+| 监听全部宜搭审批/普通表单变化 | [`dws event +listen-yida`](references/event-yida.md) |
+| 好友/员工变更 | [通讯录参考](references/event-contact.md)：`event consume` |
+| 互动卡片回调 | [卡片参考](references/event-card.md) |
+| 听记创建/纪要生成 | <!-- dws-intent: event.listen.minutes -->`dws event consume`，见 [听记参考](references/event-minutes.md) |
+| AI 表格记录/字段/视图/内部表/仪表盘增删改 | `dws event consume`，先用 `event list --category aitable`，见 [AI 表格参考](references/event-aitable.md) |
+| 应用事件发现 → 事件 Schema → 消费 | [event-app.md](references/event-app.md)：`event list --category appEvent`、`event schema`、`event consume` |
+| 企业自建应用上报三方事件 | `dws event send`，见 [发送参考](references/event-send.md) |
+| 会议开始/入会/结束 | `dws event consume user_meeting_started user_meeting_member_joined user_meeting_ended --flatten -f ndjson` |
+| 接收会议邀请 | <!-- dws-intent: event.listen.meeting.invited -->`dws event +listen-meeting-invited`，见 [会议参考](references/event-meeting.md) |
+| 文档节点/评论/成员/共享范围变化 | <!-- dws-intent: event.listen.drive -->`dws event consume user_drive_node_* --resource-type <场域>`，[文档参考](references/event-drive.md) |
+| 查看事件目录 | `dws event list --category <分类>` |
+| 已知 EventKey 或需订阅控制 | `dws event consume`；参数与约束以 leaf Schema 为准 |
+| 查看状态 / 停止 | `dws event status` / `dws event stop <subscribe_id> --dry-run`，确认后再 `--yes` |
 
 默认 `--events message`，可选 `message,reaction,read,recall`。`at-me/all-direct/all-group` 只支持 message；`sender` 只能选一个 `--user`/`--open-dingtalk-id`/`--user-query`；`group` 只能选一个 `--chat-id`/`--chat-query`；混入非 message 时不能用 `--query`。
 

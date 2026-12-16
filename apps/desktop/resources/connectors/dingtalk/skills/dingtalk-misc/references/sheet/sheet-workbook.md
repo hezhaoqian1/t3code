@@ -6,17 +6,17 @@
 
 ## 最短命令表
 
-| 目标                   | 命令                                                                      |
-| ---------------------- | ------------------------------------------------------------------------- |
-| 创建空工作簿           | dws sheet create --name <NAME> --format json                              |
-| 创建并写初始数据       | dws sheet create-with-data --name <NAME> --values <2D_JSON> --format json |
-| 列出工作表             | dws sheet +list-sheets --node <NODE_ID> --format json                     |
-| 工作表结构详情         | dws sheet info --node <NODE_ID> --sheet-id <SHEET_ID> --format json       |
-| 新建工作表             | dws sheet new                                                             |
-| 改名、隐藏、排序、冻结 | dws sheet update                                                          |
-| 复制工作表             | dws sheet copy                                                            |
-| 删除工作表             | dws sheet delete-sheet                                                    |
-| 显示/隐藏网格线        | dws sheet show-gridline / hide-gridline                                   |
+| 目标 | 命令 |
+|---|---|
+| 创建空工作簿 | dws sheet create --name <NAME> --format json |
+| 创建并写初始数据 | dws sheet create-with-data --name <NAME> --values <2D_JSON> --format json |
+| 列出工作表 | dws sheet +list-sheets --node <NODE_ID> --format json |
+| 工作表结构详情 | dws sheet info --node <NODE_ID> --sheet-id <SHEET_ID> --format json |
+| 新建工作表 | dws sheet new |
+| 改名、隐藏、排序、冻结 | dws sheet update |
+| 复制工作表 | dws sheet copy |
+| 删除工作表 | dws sheet delete-sheet |
+| 显示/隐藏网格线 | dws sheet show-gridline / hide-gridline |
 
 有初始数据时用 create-with-data，它已经包含创建、默认工作表探活、写入和回读；不要再额外 list 一次。空表才用 create。
 

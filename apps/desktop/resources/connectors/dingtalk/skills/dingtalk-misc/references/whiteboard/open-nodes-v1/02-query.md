@@ -93,23 +93,23 @@ type OpenNodeType = WritableOpenNodeType | ReadOnlyOpenNodeType;
 
 每个 query 节点都包含以下公共字段：
 
-| 字段                  | 类型                                 | 说明                                                  |
-| --------------------- | ------------------------------------ | ----------------------------------------------------- |
-| `id`                  | `string`                             | 白板中真实、稳定的节点 ID。                           |
-| `type`                | `OpenNodeType`                       | OpenNodes 公开语义类型，取值见上方枚举。              |
-| `parentId`            | `string?`                            | group/frame 父节点 ID。无父节点时省略。               |
-| `children`            | `string[]?`                          | group/frame 的直接子节点 ID，由服务端推导。           |
-| `x`、`y`              | `number`                             | 有父节点时相对父节点；否则相对页面。单位为 px。       |
-| `width`、`height`     | `number`                             | 节点包围盒尺寸，单位为 px。连接线允许其中一个为 `0`。 |
-| `angle`               | `number`                             | 归一化到 `[0, 360)` 的角度。                          |
-| `absoluteBounds`      | `OpenBounds`                         | 页面坐标系中的绝对包围盒。                            |
-| `layer`               | `background \| normal \| foreground` | 节点所在层。                                          |
-| `zIndex`              | `number`                             | 同一父节点、同一 layer 内的非负顺序，值越小越靠后。   |
-| `hidden`              | `boolean`                            | 节点是否隐藏。                                        |
-| `locked`              | `boolean`                            | 节点是否锁定。                                        |
-| `source`              | `page \| master`                     | 节点来自当前页面还是母版。                            |
-| `writeSupport`        | `readWrite \| readOnly`              | 当前节点能否由 V1 update 表达。                       |
-| `unsupportedFeatures` | `string[]?`                          | 只读原因；`readWrite` 节点省略。                      |
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `id` | `string` | 白板中真实、稳定的节点 ID。 |
+| `type` | `OpenNodeType` | OpenNodes 公开语义类型，取值见上方枚举。 |
+| `parentId` | `string?` | group/frame 父节点 ID。无父节点时省略。 |
+| `children` | `string[]?` | group/frame 的直接子节点 ID，由服务端推导。 |
+| `x`、`y` | `number` | 有父节点时相对父节点；否则相对页面。单位为 px。 |
+| `width`、`height` | `number` | 节点包围盒尺寸，单位为 px。连接线允许其中一个为 `0`。 |
+| `angle` | `number` | 归一化到 `[0, 360)` 的角度。 |
+| `absoluteBounds` | `OpenBounds` | 页面坐标系中的绝对包围盒。 |
+| `layer` | `background \| normal \| foreground` | 节点所在层。 |
+| `zIndex` | `number` | 同一父节点、同一 layer 内的非负顺序，值越小越靠后。 |
+| `hidden` | `boolean` | 节点是否隐藏。 |
+| `locked` | `boolean` | 节点是否锁定。 |
+| `source` | `page \| master` | 节点来自当前页面还是母版。 |
+| `writeSupport` | `readWrite \| readOnly` | 当前节点能否由 V1 update 表达。 |
+| `unsupportedFeatures` | `string[]?` | 只读原因；`readWrite` 节点省略。 |
 
 公共结构和各节点分支定义如下；分支中的字段含义与写入限制见第 7 节：
 

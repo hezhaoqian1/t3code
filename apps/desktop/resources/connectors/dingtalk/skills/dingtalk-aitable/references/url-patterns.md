@@ -32,20 +32,20 @@
 
 需要自行拼接链接时，只能使用以下模板：
 
-| 产品      | 用途                      | URL 格式                                                                                                                          | ID 来源                                                      |
-| --------- | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| `aitable` | AI表格 Base 链接          | `https://alidocs.dingtalk.com/i/nodes/{baseId}`                                                                                   | `base list/search/create/get` 返回的 `baseId`                |
-| `aitable` | AI表格指定数据表链接      | `https://alidocs.dingtalk.com/i/nodes/{baseId}?iframeQuery=sheetId%3D{tableId}`                                                   | `baseId` + `table create/get` 或 `base get` 返回的 `tableId` |
-| `aitable` | AI表格指定数据表+视图链接 | `https://alidocs.dingtalk.com/i/nodes/{baseId}?iframeQuery=sheetId%3D{tableId}%26viewId%3D{viewId}`                               | `baseId` + `tableId` + `view create/get` 返回的 `viewId`     |
-| `aitable` | AI表格字段定位            | `https://alidocs.dingtalk.com/i/nodes/{baseId}?iframeQuery=entrance%3Ddata%26sheetId%3D{tableId}%26fieldId%3D{fieldId}`           | 已确认的 `baseId/tableId/fieldId`；字段定位依赖前端能力      |
-| `aitable` | 应用模式页面              | `https://alidocs.dingtalk.com/i/nodes/{baseId}?iframeQuery=entrance%3Dapps%26appId%3D{appId}%26pageId%3D{pageId}`                 | 编码 `appId` 与真实 `pageId`                                 |
-| `aitable` | 自动化流程编辑            | `https://alidocs.dingtalk.com/i/nodes/{baseId}?iframeQuery=entrance%3Dautomation%26flowId%3D{flowId}%26autoOpenAutomation%3Dtrue` | 真实 `flowId`；导航不会启用流程                              |
-| `aitable` | AI表格模板预览            | `https://docs.dingtalk.com/table/template/{templateId}`                                                                           | `template search` 返回的 `templateId`                        |
-| `doc`     | 文档链接                  | `https://alidocs.dingtalk.com/i/nodes/{dentryUuid}`                                                                               | `doc` 命令返回的 `dentryUuid`                                |
-| `sheet`   | 电子表格链接              | `https://alidocs.dingtalk.com/i/nodes/{dentryUuid}`                                                                               | `sheet create` 返回的 `dentryUuid`                           |
-| `sheet`   | 电子表格直链              | `https://alidocs.dingtalk.com/spreadsheetv2/{key}/...?dentryKey={key}&type=s`                                                     | 用户提供的完整 URL，直接传给 `--node`                        |
-| `doc`     | 文档链接（edit/preview）  | `https://alidocs.dingtalk.com/document/{edit\|preview}?...&dentryKey={key}`                                                       | 用户提供的完整 URL，直接传给 `--node`                        |
-| `minutes` | 听记链接                  | `https://shanji.dingtalk.com/app/transcribes/{taskUuid}`                                                                          | `list mine/shared` 返回的 `taskUuid`                         |
+| 产品 | 用途 | URL 格式 | ID 来源 |
+|------|------|----------|---------|
+| `aitable` | AI表格 Base 链接 | `https://alidocs.dingtalk.com/i/nodes/{baseId}` | `base list/search/create/get` 返回的 `baseId` |
+| `aitable` | AI表格指定数据表链接 | `https://alidocs.dingtalk.com/i/nodes/{baseId}?iframeQuery=sheetId%3D{tableId}` | `baseId` + `table create/get` 或 `base get` 返回的 `tableId` |
+| `aitable` | AI表格指定数据表+视图链接 | `https://alidocs.dingtalk.com/i/nodes/{baseId}?iframeQuery=sheetId%3D{tableId}%26viewId%3D{viewId}` | `baseId` + `tableId` + `view create/get` 返回的 `viewId` |
+| `aitable` | AI表格字段定位 | `https://alidocs.dingtalk.com/i/nodes/{baseId}?iframeQuery=entrance%3Ddata%26sheetId%3D{tableId}%26fieldId%3D{fieldId}` | 已确认的 `baseId/tableId/fieldId`；字段定位依赖前端能力 |
+| `aitable` | 应用模式页面 | `https://alidocs.dingtalk.com/i/nodes/{baseId}?iframeQuery=entrance%3Dapps%26appId%3D{appId}%26pageId%3D{pageId}` | 编码 `appId` 与真实 `pageId` |
+| `aitable` | 自动化流程编辑 | `https://alidocs.dingtalk.com/i/nodes/{baseId}?iframeQuery=entrance%3Dautomation%26flowId%3D{flowId}%26autoOpenAutomation%3Dtrue` | 真实 `flowId`；导航不会启用流程 |
+| `aitable` | AI表格模板预览 | `https://docs.dingtalk.com/table/template/{templateId}` | `template search` 返回的 `templateId` |
+| `doc` | 文档链接 | `https://alidocs.dingtalk.com/i/nodes/{dentryUuid}` | `doc` 命令返回的 `dentryUuid` |
+| `sheet` | 电子表格链接 | `https://alidocs.dingtalk.com/i/nodes/{dentryUuid}` | `sheet create` 返回的 `dentryUuid` |
+| `sheet` | 电子表格直链 | `https://alidocs.dingtalk.com/spreadsheetv2/{key}/...?dentryKey={key}&type=s` | 用户提供的完整 URL，直接传给 `--node` |
+| `doc` | 文档链接（edit/preview） | `https://alidocs.dingtalk.com/document/{edit\|preview}?...&dentryKey={key}` | 用户提供的完整 URL，直接传给 `--node` |
+| `minutes` | 听记链接 | `https://shanji.dingtalk.com/app/transcribes/{taskUuid}` | `list mine/shared` 返回的 `taskUuid` |
 
 不在此表中的产品，禁止自行拼接 URL。命令返回中包含完整链接时直接使用，否则告知用户无法提供。
 
@@ -56,7 +56,6 @@
 ### 识别规则
 
 URL 路径中包含 `/i/p/` 即为分享短链（无论后面是否还有子路径），例如：
-
 - `https://alidocs.dingtalk.com/i/p/Y7kmbokZp3pgGLq2`
 - `https://alidocs.dingtalk.com/i/p/Y7kmbokZp3pgGLq2/docs/AY39rGpMPmeVNpXZevZm8OZkXKnaoNQ7`
 - `https://alidocs.dingtalk.com/i/p/AbCdEfGh1234`
@@ -88,7 +87,6 @@ dws doc read --node "https://alidocs.dingtalk.com/i/p/Y7kmbokZp3pgGLq2/docs/AY39
 > 这个链接是钉钉文档的分享短链，由于页面是动态渲染的，我无法通过该链接直接获取文档的完整正文内容。
 >
 > 你可以：
->
 > 1. 在钉钉客户端中打开该文档，将正文内容复制粘贴给我
 > 2. 如果文档已保存在你的文档空间中，可以告诉我文档名称，我通过 `dws drive search` 搜索后再读取
 
@@ -112,16 +110,16 @@ Step 4 → 按最终目标的 extension、nodeType 映射到对应产品
 
 ### 路由映射表
 
-| 条件                                         | 路由到产品       | 后续操作                                                                                              |
-| -------------------------------------------- | ---------------- | ----------------------------------------------------------------------------------------------------- |
-| `extension=dlink`                            | —                | 不把快捷方式当普通文件；按下方“快捷方式解析边界”解析目标后重新匹配本表                                |
-| `extension=adoc`                             | `doc`            | 加载 `dingtalk-doc` 操作内容                                                                          |
-| `extension=axls`                             | `sheet`          | 加载 `dingtalk-misc` 的 `references/sheet.md` 操作（仅 `axls` 在线电子表格）                          |
-| `extension=able`                             | `aitable`        | 将 nodeId 作为 baseId，加载 `dingtalk-aitable` 操作                                                   |
-| `extension=xlsx` / `xls` / `xlsm` / `csv`    | `drive`          | 必须用 `dws drive download` 下载到本地处理，禁止走 `sheet`                                            |
-| `nodeType=file`（非在线文档扩展名，含 `md`） | `drive`          | 下载用 `dws drive download --node <ID> --output <PATH> --format json`；上传/覆盖用 `dws drive upload` |
-| `nodeType=folder`                            | `drive` / `wiki` | 调用 `dws drive list --workspace <WS_ID>` 或 `dws wiki node list` 列出子节点                          |
-| 以上均不匹配                                 | —                | 告知用户当前暂不支持该类型                                                                            |
+| 条件 | 路由到产品 | 后续操作 |
+|------|-----------|---------|
+| `extension=dlink` | — | 不把快捷方式当普通文件；按下方“快捷方式解析边界”解析目标后重新匹配本表 |
+| `extension=adoc` | `doc` | 加载 `dingtalk-doc` 操作内容 |
+| `extension=axls` | `sheet` | 加载 `dingtalk-misc` 的 `references/sheet.md` 操作（仅 `axls` 在线电子表格） |
+| `extension=able` | `aitable` | 将 nodeId 作为 baseId，加载 `dingtalk-aitable` 操作 |
+| `extension=xlsx` / `xls` / `xlsm` / `csv` | `drive` | 必须用 `dws drive download` 下载到本地处理，禁止走 `sheet` |
+| `nodeType=file`（非在线文档扩展名，含 `md`） | `drive` | 下载用 `dws drive download --node <ID> --output <PATH> --format json`；上传/覆盖用 `dws drive upload` |
+| `nodeType=folder` | `drive` / `wiki` | 调用 `dws drive list --workspace <WS_ID>` 或 `dws wiki node list` 列出子节点 |
+| 以上均不匹配 | — | 告知用户当前暂不支持该类型 |
 
 ### 快捷方式解析边界
 
@@ -130,7 +128,6 @@ Step 4 → 按最终目标的 extension、nodeType 映射到对应产品
 - 用户明确移动、重命名或删除快捷方式入口本身时，仍使用最初 `drive info` 的 `result.fileId`（即 `entryFileId`）。
 
 > axls vs xlsx 关键区分：
->
 > - `axls`（钉钉在线电子表格，`contentType=ALIDOC`）→ 走 `sheet` 产品线（读/写/筛选/导出等服务端原子操作）
 > - `xlsx` / `xls` / `xlsm` / `csv`（上传到文档空间的本地表格文件，`contentType=DOCUMENT`）→ 必须走 `dws drive download` 下载到本地后再解析处理，严禁错误路由到 `sheet` 产品线（sheet 命令只支持在线表格，调用 xlsx 节点会直接报错）
 > - 用户想把在线表格导出为 xlsx 文件 → 用 `dws sheet export`（输入是 `axls`，输出是 xlsx，这是 axls → xlsx 的格式转换，不属于 xlsx 读取场景）

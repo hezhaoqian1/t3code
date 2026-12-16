@@ -9,12 +9,12 @@
 
 ## 入口选择
 
-| 意图                       | 唯一推荐入口                                                                  | 说明                                                                      |
-| -------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| 导入/修改/恢复排班         | `python3 scripts/attendance_schedule_import.py`                               | 脚本负责组类型、班次归属、记录格式和确认门禁；不要手拼底层 import payload |
-| 导出排班 Excel             | `python3 scripts/attendance_schedule_export.py`                               | 脚本分批查询、补齐姓名/班次名并生成日历表                                 |
-| 仅查看 JSON                | `dws attendance schedule get --users ... --start ... --end ... --format json` | 无需脚本和 Excel                                                          |
-| 仅看 7 天计划上下班/休息日 | `dws attendance shift list --users ... --start ... --end ... --format json`   | 最多 50 人、7 天                                                          |
+| 意图 | 唯一推荐入口 | 说明 |
+|---|---|---|
+| 导入/修改/恢复排班 | `python3 scripts/attendance_schedule_import.py` | 脚本负责组类型、班次归属、记录格式和确认门禁；不要手拼底层 import payload |
+| 导出排班 Excel | `python3 scripts/attendance_schedule_export.py` | 脚本分批查询、补齐姓名/班次名并生成日历表 |
+| 仅查看 JSON | `dws attendance schedule get --users ... --start ... --end ... --format json` | 无需脚本和 Excel |
+| 仅看 7 天计划上下班/休息日 | `dws attendance shift list --users ... --start ... --end ... --format json` | 最多 50 人、7 天 |
 
 已知上述入口时不要先查 Help、产品 Schema 或 Shortcut 列表。只有脚本真实报 `unknown command/flag` 时查一次对应 leaf Help；参数/确认不明时只查一次精确 leaf compact Schema。
 
@@ -59,7 +59,7 @@ dws attendance schedule get --users <USER_IDS> --start <START> --end <END> --for
 构建非空 JSON 数组，每项至少包含：
 
 ```json
-{ "userId": "user001", "workDate": "2026-08-31", "classId": 123456, "isRest": "N" }
+{"userId":"user001","workDate":"2026-08-31","classId":123456,"isRest":"N"}
 ```
 
 排休使用真实约定 `isRest="Y"`，并保留脚本/当前接口要求的 classId。向用户展示完整预览：考勤组、员工姓名、日期、星期、班次名称/排休、覆盖范围。不能只显示 userId/classId。

@@ -4,13 +4,13 @@
 
 ## 类型选择
 
-| 下游要求          | `auth-type` | 配置方式                                                    |
-| ----------------- | ----------- | ----------------------------------------------------------- |
-| 无鉴权            | `NO_AUTH`   | 不保存密钥                                                  |
-| HTTP Basic        | `BASIC`     | `--basic-auth-config`                                       |
-| 静态 API key      | `SIGNATURE` | 自定义 `authFields`，通过 `authQuery` 或 `authHeaders` 直引 |
-| 动态 access token | `TOKEN`     | 配置换 token 请求、注入位置、失效规则和刷新策略             |
-| 自定义摘要或签名  | `SIGNATURE` | 自定义字段和表达式                                          |
+| 下游要求 | `auth-type` | 配置方式 |
+|---|---|---|
+| 无鉴权 | `NO_AUTH` | 不保存密钥 |
+| HTTP Basic | `BASIC` | `--basic-auth-config` |
+| 静态 API key | `SIGNATURE` | 自定义 `authFields`，通过 `authQuery` 或 `authHeaders` 直引 |
+| 动态 access token | `TOKEN` | 配置换 token 请求、注入位置、失效规则和刷新策略 |
+| 自定义摘要或签名 | `SIGNATURE` | 自定义字段和表达式 |
 
 不确定鉴权方式时先询问用户，不要默认 NO_AUTH。
 
@@ -36,10 +36,12 @@ query 参数示例：
 ```json
 {
   "authFields": [
-    { "dataId": "apiKey", "description": "API Key", "type": "password", "required": true }
+    {"dataId":"apiKey","description":"API Key","type":"password","required":true}
   ],
-  "authQuery": [{ "key": "api_key", "type": "authField", "value": "#(\"apiKey\")" }],
-  "testRequest": { "method": "GET", "url": "https://api.example.com/health" }
+  "authQuery": [
+    {"key":"api_key","type":"authField","value":"#(\"apiKey\")"}
+  ],
+  "testRequest": {"method":"GET","url":"https://api.example.com/health"}
 }
 ```
 
@@ -55,21 +57,25 @@ API key 放 header 时使用 `authHeaders`，`key` 改为真实 header 名。凭
 ```json
 {
   "authFields": [
-    { "dataId": "appKey", "type": "string", "required": true },
-    { "dataId": "appSecret", "type": "password", "required": true }
+    {"dataId":"appKey","type":"string","required":true},
+    {"dataId":"appSecret","type":"password","required":true}
   ],
   "fetchTokenRequest": {
-    "method": "POST",
-    "url": "https://api.example.com/token",
-    "body": [
-      { "key": "app_key", "type": "authField", "value": "#(\"appKey\")" },
-      { "key": "app_secret", "type": "authField", "value": "#(\"appSecret\")" }
+    "method":"POST",
+    "url":"https://api.example.com/token",
+    "body":[
+      {"key":"app_key","type":"authField","value":"#(\"appKey\")"},
+      {"key":"app_secret","type":"authField","value":"#(\"appSecret\")"}
     ]
   },
-  "authHeaders": [{ "key": "Authorization", "type": "text", "value": "$.Body.access_token" }],
-  "tokenExpireRules": [{ "func": "EQ(${@(\"Body/errorCode\")},'TOKEN_EXPIRED')" }],
+  "authHeaders": [
+    {"key":"Authorization","type":"text","value":"$.Body.access_token"}
+  ],
+  "tokenExpireRules": [
+    {"func":"EQ(${@(\"Body/errorCode\")},'TOKEN_EXPIRED')"}
+  ],
   "refreshToken": true,
-  "testRequest": { "method": "GET", "url": "https://api.example.com/health" }
+  "testRequest": {"method":"GET","url":"https://api.example.com/health"}
 }
 ```
 

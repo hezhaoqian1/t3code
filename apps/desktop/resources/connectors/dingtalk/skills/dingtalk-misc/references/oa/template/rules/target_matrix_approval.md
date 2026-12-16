@@ -7,21 +7,21 @@ TODO 该规则目前还不可用，需要支持审批矩阵的 DWS 命令。
 
 ## 字段说明
 
-| 字段                                       | 类型   | 必填 | 说明                              |
-| ------------------------------------------ | ------ | ---- | --------------------------------- |
-| `type`                                     | string | 是   | 固定值 `"target_matrix_approval"` |
-| `matrixId`                                 | number | 是   | 矩阵 ID                           |
-| `roleColumnId`                             | number | 是   | 角色列 ID（矩阵中标识审批人的列） |
-| `expression`                               | object | 是   | 匹配表达式                        |
-| `expression.operator`                      | string | 是   | 顶层逻辑运算符，如 `"OR"`         |
-| `expression.subFilters`                    | array  | 是   | 子过滤条件列表                    |
-| `expression.subFilters[].operator`         | string | 是   | 子条件内逻辑运算符，如 `"AND"`    |
-| `expression.subFilters[].conds`            | array  | 是   | 具体条件列表                      |
-| `expression.subFilters[].conds[].op`       | string | 是   | 比较运算符，如 `"IN"`             |
-| `expression.subFilters[].conds[].columnId` | number | 是   | 矩阵列 ID                         |
-| `expression.subFilters[].conds[].id`       | string | 是   | 表单控件 ID（条件值来源）         |
-| `expression.subFilters[].conds[].type`     | string | 是   | 条件类型，如 `"form"`             |
-| `actType`                                  | string | 否   | `""`                              |
+| 字段 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `type` | string | 是 | 固定值 `"target_matrix_approval"` |
+| `matrixId` | number | 是 | 矩阵 ID |
+| `roleColumnId` | number | 是 | 角色列 ID（矩阵中标识审批人的列） |
+| `expression` | object | 是 | 匹配表达式 |
+| `expression.operator` | string | 是 | 顶层逻辑运算符，如 `"OR"` |
+| `expression.subFilters` | array | 是 | 子过滤条件列表 |
+| `expression.subFilters[].operator` | string | 是 | 子条件内逻辑运算符，如 `"AND"` |
+| `expression.subFilters[].conds` | array | 是 | 具体条件列表 |
+| `expression.subFilters[].conds[].op` | string | 是 | 比较运算符，如 `"IN"` |
+| `expression.subFilters[].conds[].columnId` | number | 是 | 矩阵列 ID |
+| `expression.subFilters[].conds[].id` | string | 是 | 表单控件 ID（条件值来源） |
+| `expression.subFilters[].conds[].type` | string | 是 | 条件类型，如 `"form"` |
+| `actType` | string | 否 | `""` |
 
 ## 使用场景
 

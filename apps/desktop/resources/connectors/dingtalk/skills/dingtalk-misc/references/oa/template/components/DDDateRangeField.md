@@ -6,17 +6,17 @@
 
 ## JSON Schema
 
-| 字段                  | 类型    | 必填     | 说明                                                                |
-| --------------------- | ------- | -------- | ------------------------------------------------------------------- |
-| `componentName`       | string  | 是       | 固定值 `"DDDateRangeField"`                                         |
-| `props.id`            | string  | 是       | 唯一标识，格式 `DDDateRangeField_{随机字符串}`                      |
-| `props.label`         | array   | 是       | 控件标题，格式 `["开始时间", "结束时间"]`                           |
-| `props.placeholder`   | string  | 否       | 占位提示文字                                                        |
-| `props.required`      | boolean | 否       | 是否必填，默认 false                                                |
-| `props.format`        | string  | 否       | 日期格式，如 `"yyyy-MM-dd"`                                         |
-| `props.duration`      | boolean | 否       | 是否显示时长，默认 false                                            |
-| `props.durationLabel` | string  | 条件必填 | 时长标签，如 `"时长"`。**当 `duration` 为 `true` 时必须存在且非空** |
-| `props.unit`          | string  | 否       | 时间单位，如 `"天"`                                                 |
+| 字段 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `componentName` | string | 是 | 固定值 `"DDDateRangeField"` |
+| `props.id` | string | 是 | 唯一标识，格式 `DDDateRangeField_{随机字符串}` |
+| `props.label` | array | 是 | 控件标题，格式 `["开始时间", "结束时间"]` |
+| `props.placeholder` | string | 否 | 占位提示文字 |
+| `props.required` | boolean | 否 | 是否必填，默认 false |
+| `props.format` | string | 否 | 日期格式，如 `"yyyy-MM-dd"` |
+| `props.duration` | boolean | 否 | 是否显示时长，默认 false |
+| `props.durationLabel` | string | 条件必填 | 时长标签，如 `"时长"`。**当 `duration` 为 `true` 时必须存在且非空** |
+| `props.unit` | string | 否 | 时间单位，如 `"天"` |
 
 ## 示例
 

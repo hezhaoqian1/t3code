@@ -13,7 +13,6 @@
 ## 命令详细参考
 
 ### 保存表格版本快照
-
 ```
 Usage:
   dws sheet version save [flags]
@@ -23,11 +22,9 @@ Example:
 Flags:
       --node string   表格文档 ID 或 URL (必填)
 ```
-
 手动为当前在线电子表格生成一个历史版本快照，便于后续查看或回滚。
 
 ### 查看表格历史版本列表
-
 ```
 Usage:
   dws sheet version list [flags]
@@ -41,11 +38,9 @@ Flags:
       --limit int       返回版本数量上限 (可选)
       --cursor string   分页游标 (可选，游标分页)
 ```
-
 返回表格的历史版本列表；顶层包含 `versions`、`nextCursor`、`hasMore`，列表项不含 `name`。回滚前先从列表项拿到真实 `version`（版本号）。
 
 ### 回滚表格到指定版本
-
 ```
 Usage:
   dws sheet version revert [flags]
@@ -56,7 +51,6 @@ Flags:
       --node string    表格文档 ID 或 URL (必填)
       --version int    目标历史版本或已确认 revision (必填，通常从 version list 获取)
 ```
-
 把表格回滚到指定历史版本或精确 revision。**危险操作**：会覆盖当前内容，默认要求二次确认。本文不提供带 `--yes` 的可复制示例；执行器只有在当前流程中向用户展示完整目标参数和覆盖风险、并获得明确确认后，才可动态追加全局 `--yes`。
 
 `version list` 只列选定的保存或回滚点，并不包含每一个 revision。未列入版本列表的 revision 只有在服务端仍可恢复时才能回滚成功；过旧或内容不可用时应直接报告失败，禁止改猜相邻 revision 重试。
@@ -74,12 +68,12 @@ Flags:
 
 ## 上下文传递
 
-| 操作                             | 从返回中提取                      | 用于                                                           |
-| -------------------------------- | --------------------------------- | -------------------------------------------------------------- |
-| `version list`                   | `version`（版本号）               | 作为 `version revert --version` 的入参                         |
+| 操作 | 从返回中提取 | 用于 |
+|------|-------------|------|
+| `version list` | `version`（版本号） | 作为 `version revert --version` 的入参 |
 | `revision-get` / `changeset-get` | 已确认属于同一工作簿的 `revision` | 用户明确要求精确恢复时，作为 `version revert --version` 的入参 |
-| `version save`                   | 版本快照结果                      | 确认已生成快照                                                 |
-| `version revert`                 | 回滚结果                          | 确认回滚完成，回读表格内容验证                                 |
+| `version save` | 版本快照结果 | 确认已生成快照 |
+| `version revert` | 回滚结果 | 确认回滚完成，回读表格内容验证 |
 
 ## 注意事项
 

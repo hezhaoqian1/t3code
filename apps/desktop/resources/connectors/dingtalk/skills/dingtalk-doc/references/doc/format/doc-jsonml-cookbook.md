@@ -10,150 +10,43 @@
 **可保存到工作目录内的 `./drafts/<name>.json`，再用 `dws doc +create --name "..." --content @./drafts/<name>.json --doc-format jsonml` 创建。**
 
 ```json
-[
-  "root",
-  {},
-  [
-    "container",
-    { "subType": "colorBlocks", "metadata": { "bgcolor": "#E8F5E9", "border": "left" } },
-    [
-      "p",
-      {},
-      [
-        "span",
-        { "data-type": "text" },
-        [
-          "span",
-          { "data-type": "leaf", "bold": true, "sz": 14, "szUnit": "pt" },
-          "✅ 推荐方案 A：上线快、依赖已有流程"
-        ]
-      ]
+["root", {},
+  ["container", {"subType": "colorBlocks", "metadata": {"bgcolor": "#E8F5E9", "border": "left"}},
+    ["p", {}, ["span", {"data-type": "text"},
+      ["span", {"data-type": "leaf", "bold": true, "sz": 14, "szUnit": "pt"}, "✅ 推荐方案 A：上线快、依赖已有流程"]
+    ]],
+    ["p", {}, ["span", {"data-type": "text"},
+      ["span", {"data-type": "leaf"}, "主要风险：权限配置需补 ｜ 决策时限：本周五前"]
+    ]]
+  ],
+  ["h2", {}, ["span", {"data-type": "text"}, ["span", {"data-type": "leaf"}, "方案对比"]]],
+  ["table", {"colsWidth": [120, 200, 200]},
+    ["tr", {},
+      ["tc", {"fill": "#F5F5F5"}, ["p", {}, ["span", {"data-type": "text"}, ["span", {"data-type": "leaf", "bold": true}, "维度"]]]],
+      ["tc", {"fill": "#E8F5E9"}, ["p", {}, ["span", {"data-type": "text"}, ["span", {"data-type": "leaf", "bold": true}, "方案 A（推荐）"]]]],
+      ["tc", {}, ["p", {}, ["span", {"data-type": "text"}, ["span", {"data-type": "leaf", "bold": true}, "方案 B"]]]]
     ],
-    [
-      "p",
-      {},
-      [
-        "span",
-        { "data-type": "text" },
-        ["span", { "data-type": "leaf" }, "主要风险：权限配置需补 ｜ 决策时限：本周五前"]
-      ]
+    ["tr", {},
+      ["tc", {}, ["p", {}, ["span", {"data-type": "text"}, ["span", {"data-type": "leaf"}, "上线周期"]]]],
+      ["tc", {}, ["p", {}, ["span", {"data-type": "text"}, ["span", {"data-type": "leaf", "color": "#2E7D32"}, "1 周"]]]],
+      ["tc", {}, ["p", {}, ["span", {"data-type": "text"}, ["span", {"data-type": "leaf"}, "3 周"]]]]
+    ],
+    ["tr", {},
+      ["tc", {}, ["p", {}, ["span", {"data-type": "text"}, ["span", {"data-type": "leaf"}, "风险"]]]],
+      ["tc", {}, ["p", {}, ["span", {"data-type": "text"}, ["span", {"data-type": "leaf"}, "低"]]]],
+      ["tc", {}, ["p", {}, ["span", {"data-type": "text"}, ["span", {"data-type": "leaf", "color": "#C62828"}, "高：需新流程审批"]]]]
     ]
   ],
-  ["h2", {}, ["span", { "data-type": "text" }, ["span", { "data-type": "leaf" }, "方案对比"]]],
-  [
-    "table",
-    { "colsWidth": [120, 200, 200] },
-    [
-      "tr",
-      {},
-      [
-        "tc",
-        { "fill": "#F5F5F5" },
-        [
-          "p",
-          {},
-          ["span", { "data-type": "text" }, ["span", { "data-type": "leaf", "bold": true }, "维度"]]
-        ]
-      ],
-      [
-        "tc",
-        { "fill": "#E8F5E9" },
-        [
-          "p",
-          {},
-          [
-            "span",
-            { "data-type": "text" },
-            ["span", { "data-type": "leaf", "bold": true }, "方案 A（推荐）"]
-          ]
-        ]
-      ],
-      [
-        "tc",
-        {},
-        [
-          "p",
-          {},
-          [
-            "span",
-            { "data-type": "text" },
-            ["span", { "data-type": "leaf", "bold": true }, "方案 B"]
-          ]
-        ]
-      ]
-    ],
-    [
-      "tr",
-      {},
-      [
-        "tc",
-        {},
-        ["p", {}, ["span", { "data-type": "text" }, ["span", { "data-type": "leaf" }, "上线周期"]]]
-      ],
-      [
-        "tc",
-        {},
-        [
-          "p",
-          {},
-          [
-            "span",
-            { "data-type": "text" },
-            ["span", { "data-type": "leaf", "color": "#2E7D32" }, "1 周"]
-          ]
-        ]
-      ],
-      [
-        "tc",
-        {},
-        ["p", {}, ["span", { "data-type": "text" }, ["span", { "data-type": "leaf" }, "3 周"]]]
-      ]
-    ],
-    [
-      "tr",
-      {},
-      [
-        "tc",
-        {},
-        ["p", {}, ["span", { "data-type": "text" }, ["span", { "data-type": "leaf" }, "风险"]]]
-      ],
-      [
-        "tc",
-        {},
-        ["p", {}, ["span", { "data-type": "text" }, ["span", { "data-type": "leaf" }, "低"]]]
-      ],
-      [
-        "tc",
-        {},
-        [
-          "p",
-          {},
-          [
-            "span",
-            { "data-type": "text" },
-            ["span", { "data-type": "leaf", "color": "#C62828" }, "高：需新流程审批"]
-          ]
-        ]
-      ]
-    ]
-  ],
-  ["h2", {}, ["span", { "data-type": "text" }, ["span", { "data-type": "leaf" }, "下一步"]]],
-  [
-    "p",
-    {},
-    [
-      "span",
-      { "data-type": "text" },
-      ["span", { "data-type": "leaf" }, "• "],
-      ["span", { "data-type": "leaf", "highlight": "#FFF9C4" }, "待确认"],
-      ["span", { "data-type": "leaf" }, " @负责人 完成权限配置"]
-    ]
-  ]
+  ["h2", {}, ["span", {"data-type": "text"}, ["span", {"data-type": "leaf"}, "下一步"]]],
+  ["p", {}, ["span", {"data-type": "text"},
+    ["span", {"data-type": "leaf"}, "• "],
+    ["span", {"data-type": "leaf", "highlight": "#FFF9C4"}, "待确认"],
+    ["span", {"data-type": "leaf"}, " @负责人 完成权限配置"]
+  ]]
 ]
 ```
 
 **设计要点**：
-
 - 根节点固定 `"root"`，不是 `"body"`
 - 摘要用 `container`（callout），`metadata.bgcolor` 选浅绿表示"推荐结论"
 - 表格用 `table → tr → tc`（无 th/td），表头底色用 `tc` 的 `"fill"` 属性
@@ -172,22 +65,22 @@
 
 常见 LLM 生成错误（务必避免）：
 
-| 错误类型     | 示例                      | 后果          |
-| ------------ | ------------------------- | ------------- |
+| 错误类型 | 示例 | 后果 |
+|---------|------|------|
 | 缺少闭合 `]` | `["p", {}, ["span", ...]` | JSON 解析失败 |
-| 多余逗号     | `["p", {},]`              | JSON 解析失败 |
-| 缺少逗号     | `["p", {} ["span"]]`      | JSON 解析失败 |
-| 引号不匹配   | `["p", {"uuid": "abc}]`   | JSON 解析失败 |
+| 多余逗号 | `["p", {},]` | JSON 解析失败 |
+| 缺少逗号 | `["p", {} ["span"]]` | JSON 解析失败 |
+| 引号不匹配 | `["p", {"uuid": "abc}]` | JSON 解析失败 |
 
 ## 文本节点格式（最重要）
 
 钉钉文档的文本是**三层结构**，不是裸字符串：
 
 ```json
-[
-  "p",
-  { "uuid": "xxx" },
-  ["span", { "data-type": "text" }, ["span", { "data-type": "leaf" }, "文本内容"]]
+["p", {"uuid": "xxx"},
+  ["span", {"data-type": "text"},
+    ["span", {"data-type": "leaf"}, "文本内容"]
+  ]
 ]
 ```
 
@@ -196,9 +89,8 @@
 - 一个 block 节点只有一个 text 容器，但可以有多个 leaf（不同格式的文字片段）
 
 **简写**：无格式纯文本可以省略格式属性：
-
 ```json
-["span", { "data-type": "text" }, ["span", { "data-type": "leaf" }, "纯文本"]]
+["span", {"data-type": "text"}, ["span", {"data-type": "leaf"}, "纯文本"]]
 ```
 
 ## 核心规则
@@ -237,7 +129,6 @@ dws doc block insert --node <DOC_ID> --content-format jsonml \
 ```
 
 **leaf 支持的格式属性**：
-
 - `bold: true` — 加粗
 - `italic: true` — 斜体
 - `underline: {"value": "single"}` — 下划线（value: `single`/`dash`/`wave`/`double`/`none`，可选 `color`）
@@ -246,38 +137,38 @@ dws doc block insert --node <DOC_ID> --content-format jsonml \
 - `color: "#ff0000"` — 文字颜色（`#rrggbb` 格式）
 - `highlight: "#ffff00"` — 高亮背景色
 - `sz: 14` / `szUnit: "pt"` — 字号（szUnit 默认 `"px"`，推荐显式写 `"pt"`）
-  `fonts: {"ascii": "Arial", "eastAsia": "SimHei"}` — 字体（四分区：ascii/hAnsi/cs/eastAsia，值必须使用 font-family 名称，见下方字体表）
+ `fonts: {"ascii": "Arial", "eastAsia": "SimHei"}` — 字体（四分区：ascii/hAnsi/cs/eastAsia，值必须使用 font-family 名称，见下方字体表）
 - `vertAlign: "superscript"` — 上标（`"subscript"` 下标，`"baseline"` 基线）
 - `spacing: 2` — 字间距（单位 pt）
 
 **字体名称映射**（`fonts` 字段必须使用 font-family 值，不能写中文名）：
 
-| 用户说法        | font-family 值          | 用户说法        | font-family 值               |
-| --------------- | ----------------------- | --------------- | ---------------------------- |
-| 宋体            | `SimSun`                | 黑体            | `SimHei`                     |
-| 微软雅黑        | `Microsoft YaHei`       | 微软雅黑UI      | `Microsoft YaHei UI`         |
-| 仿宋            | `FangSong`              | 仿宋\_GB2312    | `FangSong_GB2312`            |
-| 楷体            | `KaiTi`                 | 楷体\_GB2312    | `KaiTi_GB2312`               |
-| 等线            | `DengXian`              | 新宋体          | `NSimSun`                    |
-| 宋体-简         | `SimSun SC`             | 宋体-繁         | `SimSun TC`                  |
-| 黑体-简         | `Heiti SC`              | 黑体-繁         | `Heiti TC`                   |
-| 华文宋体        | `STSong`                | 华文黑体        | `STHeiti`                    |
-| 华文楷体        | `STKaiti`               | 华文仿宋        | `STFangsong`                 |
-| 华文中宋        | `STZhongsong`           | 华文行楷        | `STXingkai`                  |
-| 华文隶书        | `STLiti`                | 华文新魏        | `STXinwei`                   |
-| 华文细黑        | `STXihei`               | 华文琥珀        | `STHupo`                     |
-| 苹方-简         | `PingFang SC`           | 苹方-繁         | `PingFang TC`                |
-| 苹方-港         | `PingFang HK`           | 冬青黑-简       | `Hiragino Sans GB`           |
-| 兰亭黑-简       | `Lantinghei SC`         | 兰亭黑-繁       | `Lantinghei TC`              |
-| 凌慧体-简       | `LingWai SC`            | 幼圆            | `YouYuan`                    |
-| 思源黑体        | `Source Han Sans CN`    | 思源宋体        | `Source Han Serif CN`        |
-| 思源等宽        | `Source Han Mono SC`    | 思源黑体Regular | `Source Han Sans CN Regular` |
-| 阿里普惠体2.0   | `"Alibaba PuHuiTi 2.0"` | 阿里普惠体3.0   | `"Alibaba PuHuiTi 3.0"`      |
-| 钉钉进步体      | `DingTalk JinBuTi`      | Adobe仿宋       | `Adobe 仿宋 Std`             |
-| 方正小标宋\_GBK | `FZXiaoBiaoSong-B05`    | 方正小标宋简体  | `FZXiaoBiaoSong-B05S`        |
-| 方正黑体        | `FZHei-B01S`            | 方正楷体        | `FZKai-Z03S`                 |
-| 方正仿宋        | `FZFangSong-Z02S`       | 方正仿宋\_GBK   | `FZFangSong-Z02`             |
-| PMingLiU        | `PMingLiU`              | —               | —                            |
+| 用户说法 | font-family 值 | 用户说法 | font-family 值 |
+|---------|---------------|---------|---------------|
+| 宋体 | `SimSun` | 黑体 | `SimHei` |
+| 微软雅黑 | `Microsoft YaHei` | 微软雅黑UI | `Microsoft YaHei UI` |
+| 仿宋 | `FangSong` | 仿宋_GB2312 | `FangSong_GB2312` |
+| 楷体 | `KaiTi` | 楷体_GB2312 | `KaiTi_GB2312` |
+| 等线 | `DengXian` | 新宋体 | `NSimSun` |
+| 宋体-简 | `SimSun SC` | 宋体-繁 | `SimSun TC` |
+| 黑体-简 | `Heiti SC` | 黑体-繁 | `Heiti TC` |
+| 华文宋体 | `STSong` | 华文黑体 | `STHeiti` |
+| 华文楷体 | `STKaiti` | 华文仿宋 | `STFangsong` |
+| 华文中宋 | `STZhongsong` | 华文行楷 | `STXingkai` |
+| 华文隶书 | `STLiti` | 华文新魏 | `STXinwei` |
+| 华文细黑 | `STXihei` | 华文琥珀 | `STHupo` |
+| 苹方-简 | `PingFang SC` | 苹方-繁 | `PingFang TC` |
+| 苹方-港 | `PingFang HK` | 冬青黑-简 | `Hiragino Sans GB` |
+| 兰亭黑-简 | `Lantinghei SC` | 兰亭黑-繁 | `Lantinghei TC` |
+| 凌慧体-简 | `LingWai SC` | 幼圆 | `YouYuan` |
+| 思源黑体 | `Source Han Sans CN` | 思源宋体 | `Source Han Serif CN` |
+| 思源等宽 | `Source Han Mono SC` | 思源黑体Regular | `Source Han Sans CN Regular` |
+| 阿里普惠体2.0 | `"Alibaba PuHuiTi 2.0"` | 阿里普惠体3.0 | `"Alibaba PuHuiTi 3.0"` |
+| 钉钉进步体 | `DingTalk JinBuTi` | Adobe仿宋 | `Adobe 仿宋 Std` |
+| 方正小标宋_GBK | `FZXiaoBiaoSong-B05` | 方正小标宋简体 | `FZXiaoBiaoSong-B05S` |
+| 方正黑体 | `FZHei-B01S` | 方正楷体 | `FZKai-Z03S` |
+| 方正仿宋 | `FZFangSong-Z02S` | 方正仿宋_GBK | `FZFangSong-Z02` |
+| PMingLiU | `PMingLiU` | — | — |
 
 **英文字体**（font-family 值即为字体名）：
 `Arial` ・ `Calibri` ・ `Cambria` ・ `Centaur` ・ `Comfortaa` ・ `Comic Sans MS` ・ `Courier New` ・ `Franklin Gothic` ・ `Garamond` ・ `Georgia` ・ `Helvetica` ・ `Impact` ・ `Lora` ・ `Lucida Sans` ・ `Merriweather` ・ `Montserrat` ・ `Nunito` ・ `Oswald` ・ `Playfair Display` ・ `Roboto` ・ `Spectral` ・ `Times New Roman` ・ `Trebuchet MS` ・ `Verdana`
@@ -294,7 +185,6 @@ dws doc block insert --node <DOC_ID> --content-format jsonml \
 ```
 
 **段落级排版属性**（写在 p/h1-h6 的 attrs 上）：
-
 - `jc: "center"` — 对齐（`left`/`center`/`right`/`both`/`justify`）
 - `spacing: {"line": 1.5, "lineRule": "auto"}` — 行距（lineRule=auto 时 line 为倍数：1=单倍、1.5=1.5倍、2=双倍）
 - `spacing: {"before": 12, "after": 8}` — 段前/段后间距（单位 pt）
@@ -370,13 +260,13 @@ dws doc block insert --node <DOC_ID> --content-format jsonml \
 
 **常用颜色预设**：
 
-| 含义       | bgcolor   | border    |
-| ---------- | --------- | --------- |
+| 含义 | bgcolor | border |
+|------|---------|--------|
 | 信息（蓝） | `#E8F2FE` | `#B3D4FC` |
 | 成功（绿） | `#E6F7E6` | `#B7EB8F` |
 | 警告（黄） | `#FFF2CC` | `#FFE599` |
 | 危险（红） | `#FFF1F0` | `#FFA39E` |
-| 紫色       | `#F3E8FF` | `#D3ADF7` |
+| 紫色 | `#F3E8FF` | `#D3ADF7` |
 
 ## 代码块 (code)
 
@@ -429,7 +319,6 @@ dws doc block insert --node <DOC_ID> --content-format jsonml \
 ```
 
 **分栏视觉属性**：
-
 - `fill` — 单元格背景色（推荐淡色，如 `#EEF6FF` / `#FFF8E1` / `#F3E5F5`）
 - `border` — 边框配置（可选）
 - 分栏建议始终设置 `fill` 背景色，纯白底分栏视觉上与普通段落无异，读者无法感知分栏结构
@@ -445,7 +334,6 @@ dws doc block insert --node <DOC_ID> --content-format jsonml \
 ```
 
 **关键 attrs**：
-
 - `src`（**必填**）— 资源 URL
 - `type` — `pdf` / `xlsx` / `html` 等
 - `name` — 展示名
@@ -461,7 +349,6 @@ dws doc block insert --node <DOC_ID> --content-format jsonml \
 ```
 
 **关键 attrs**：
-
 - `src`（**必填**）— 视频播放页或 mp4 URL
 - `type` — 平台标识（`bilibili` / `youku` / `mp4` 等）
 - `poster` — 封面图 URL
@@ -498,7 +385,6 @@ dws doc block insert --node <DOC_ID> --content-format jsonml --element '
 ```
 
 **关键 attrs**：
-
 - `mode` — `outline`（大纲）/ `column`（分栏）
 - `styles.global.maxLevel` — 最大显示层级
 - `content` — 目录条目数组；**留空数组即可**，服务端会基于文档 heading 自动重建
@@ -515,7 +401,6 @@ dws doc block insert --node <DOC_ID> --content-format jsonml --element '
 ```
 
 **关键 attrs**：
-
 - `docKey` — 被引用文档的 nodeId
 - `refblockUUID` — 被引用块的 uuid
 
@@ -541,7 +426,6 @@ dws doc block insert --node <DOC_ID> --content-format jsonml --element '
 ```
 
 **规则**：
-
 - `tc` 子节点 **必须是块节点数组**，不能直接放 `span` 或裸字符串
 - 至少包含一个 `["p", {...}, ...]`（即使空也要），否则单元格无法渲染光标
 - 单元格可嵌套 `table`，但嵌套时务必保证内层每个 `tc` 也满足上述规则
@@ -564,14 +448,14 @@ dws doc block update --node <DOC_ID> --block-id <BLOCK_ID> --content-format json
 
 ## 常见错误
 
-| 错误写法                          | 问题                                                                                                                        | 正确写法                                                                            |
-| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| `["p", {}, "文字"]`               | 裸字符串。validator 会报 `段落子节点不能是裸字符串`，请手动包成右侧形式                                                     | `["p", {}, ["span", {"data-type":"text"}, ["span", {"data-type":"leaf"}, "文字"]]]` |
-| `["p", {}, ["text", {}, "文字"]]` | `text` 是历史 inline tag，validator 不报错但服务端实际渲染的 canonical 形式是 span/leaf；为与 `doc read` 输出一致，建议改写 | 同上，用 span + data-type                                                           |
-| `["callout", {}, ...]`            | 不存在 callout tag                                                                                                          | `["container", {"subType": "colorBlocks", ...}, ...]`                               |
-| `["list", {}, ...]`               | 不存在 list tag                                                                                                             | `["p", {"list": {...}}, ...]`                                                       |
-| `["blockquote", {}, ...]`         | 不存在 blockquote tag                                                                                                       | `["p", {"quote": true}, ...]`                                                       |
-| `["ul", {}, ["li", ...]]`         | 不存在 ul/li tag                                                                                                            | 多个 `["p", {"list": {...}}, ...]`                                                  |
+| 错误写法 | 问题 | 正确写法 |
+|---------|------|---------|
+| `["p", {}, "文字"]` | 裸字符串。validator 会报 `段落子节点不能是裸字符串`，请手动包成右侧形式 | `["p", {}, ["span", {"data-type":"text"}, ["span", {"data-type":"leaf"}, "文字"]]]` |
+| `["p", {}, ["text", {}, "文字"]]` | `text` 是历史 inline tag，validator 不报错但服务端实际渲染的 canonical 形式是 span/leaf；为与 `doc read` 输出一致，建议改写 | 同上，用 span + data-type |
+| `["callout", {}, ...]` | 不存在 callout tag | `["container", {"subType": "colorBlocks", ...}, ...]` |
+| `["list", {}, ...]` | 不存在 list tag | `["p", {"list": {...}}, ...]` |
+| `["blockquote", {}, ...]` | 不存在 blockquote tag | `["p", {"quote": true}, ...]` |
+| `["ul", {}, ["li", ...]]` | 不存在 ul/li tag | 多个 `["p", {"list": {...}}, ...]` |
 
 ## 快捷模板
 

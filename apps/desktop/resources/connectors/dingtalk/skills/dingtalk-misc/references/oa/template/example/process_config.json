@@ -159,7 +159,9 @@
                     "properties": {
                       "actionerRules": [
                         {
-                          "select": ["allStaff"],
+                          "select": [
+                            "allStaff"
+                          ],
                           "isEmpty": false,
                           "range": {
                             "approvals": [],
@@ -184,11 +186,15 @@
                       "properties": {
                         "actionerRules": [
                           {
-                            "labelNames": ["子管理员"],
+                            "labelNames": [
+                              "子管理员"
+                            ],
                             "isEmpty": false,
                             "type": "target_managers_labels",
                             "levels": [],
-                            "labels": ["TODO_LABEL_ID_1"]
+                            "labels": [
+                              "TODO_LABEL_ID_1"
+                            ]
                           }
                         ],
                         "noneActionerAction": "admin",
@@ -284,7 +290,9 @@
                               "properties": {
                                 "actionerRules": [
                                   {
-                                    "select": ["allStaff"],
+                                    "select": [
+                                      "allStaff"
+                                    ],
                                     "range": {},
                                     "type": "target_select",
                                     "key": "manual_1cc3_959a_6bf9_54c0",
@@ -336,7 +344,9 @@
         "prevId": "8d8f_5a0f",
         "nodeId": "c6ce_f79b",
         "properties": {
-          "conditions": [[]]
+          "conditions": [
+            []
+          ]
         },
         "isdefault": true,
         "childNode": {
@@ -421,7 +431,9 @@
                     {
                       "type": "target_select",
                       "multi": 0,
-                      "select": ["allStaff"],
+                      "select": [
+                        "allStaff"
+                      ],
                       "range": {
                         "approvals": [],
                         "labels": [],
@@ -491,7 +503,9 @@
                           "prevId": "25eb_bcc1",
                           "nodeId": "af1e_8350",
                           "properties": {
-                            "conditions": [[]]
+                            "conditions": [
+                              []
+                            ]
                           },
                           "isDefaultName": false,
                           "childNode": {
@@ -540,7 +554,9 @@
                           "prevId": "25eb_bcc1",
                           "nodeId": "b33e_bfcc",
                           "properties": {
-                            "conditions": [[]]
+                            "conditions": [
+                              []
+                            ]
                           },
                           "isDefaultName": false,
                           "childNode": {

@@ -41,11 +41,11 @@
 
 时间格式（与模板 unit 硬绑定）：
 
-| unit                        | T1/T2 格式           | duration 取值             |
-| --------------------------- | -------------------- | ------------------------- |
-| hour / halfHour / limitHour | yyyy-MM-dd HH:mm     | durationInHour            |
-| day                         | yyyy-MM-dd           | durationInDay             |
-| halfDay                     | yyyy-MM-dd 上午/下午 | durationInDay（0.5 粒度） |
+| unit | T1/T2 格式 | duration 取值 |
+|---|---|---|
+| hour / halfHour / limitHour | yyyy-MM-dd HH:mm | durationInHour |
+| day | yyyy-MM-dd | durationInDay |
+| halfDay | yyyy-MM-dd 上午/下午 | durationInDay（0.5 粒度） |
 
 > **IMPORTANT：** 时长、detailList、compressedValue 一律以 `leave-duration` 服务端计算为准，严禁本地估算或手改（不支持 customDuration）；简单模式 `--form-values` 无法承载套件条目（value 为数组、含 extValue），步骤 9/10 必须走 `--request` 高级模式。
 

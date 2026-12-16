@@ -2,15 +2,15 @@
 
 Use for a data summary, analytical report, monitoring, or execution result. Select combinations for the content; a text-only report does not need a chart.
 
-| Needed presentation               | Optional components                   | When to choose them                                                                                            |
-| --------------------------------- | ------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| Conclusion and analysis           | `Markdown`                            | Continuous explanation, paragraphs, and inline emphasis                                                        |
-| A few adjacent metrics            | `Row > Column(Text, Text, Text)`      | Label, value, and change in each group; an optional Card can provide a local background                        |
-| Metrics at wide and narrow widths | `ColumnLayout > metric groups`        | Query and enable `responsive` when narrow layouts must become vertical; this is not an automatic wrapping grid |
-| Status or exception list          | `Column/List > Row(Icon/Tag, Text)`   | Status and separate explanation per item; choose a registered icon                                             |
-| Static tabular records            | `Markdown` with table syntax          | Exact comparison by column; prefer this over a separate `Table` component                                      |
-| Trend or distribution             | `Chart`                               | Data suited to a graphic; query its contract, and add a table separately when useful                           |
-| Method and full report            | `CollapsiblePanel`, `File`, or `Link` | Supplemental details, an attachment, or a real detail destination                                              |
+| Needed presentation | Optional components | When to choose them |
+|---|---|---|
+| Conclusion and analysis | `Markdown` | Continuous explanation, paragraphs, and inline emphasis |
+| A few adjacent metrics | `Row > Column(Text, Text, Text)` | Label, value, and change in each group; an optional Card can provide a local background |
+| Metrics at wide and narrow widths | `ColumnLayout > metric groups` | Query and enable `responsive` when narrow layouts must become vertical; this is not an automatic wrapping grid |
+| Status or exception list | `Column/List > Row(Icon/Tag, Text)` | Status and separate explanation per item; choose a registered icon |
+| Static tabular records | `Markdown` with table syntax | Exact comparison by column; prefer this over a separate `Table` component |
+| Trend or distribution | `Chart` | Data suited to a graphic; query its contract, and add a table separately when useful |
+| Method and full report | `CollapsiblePanel`, `File`, or `Link` | Supplemental details, an attachment, or a real detail destination |
 
 See [information roles](../design.md#2-information-roles-and-blocks) for the underlying layout notation.
 

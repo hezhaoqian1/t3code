@@ -2,12 +2,12 @@
 
 本页用于独立 `.amind` 脑图文件的带内容创建、主题查询和节点增删改。
 
-| 目标                                             | 入口                                                                |
-| ------------------------------------------------ | ------------------------------------------------------------------- |
-| 创建带页面、主题和层级的独立脑图，或修改其中主题 | `dws mind`                                                          |
-| 只在知识库创建空白脑图文件，不初始化主题内容     | `dws wiki node create --type amind`                                 |
-| 生成听记内置思维导图（结果在听记详情中）         | `dws minutes +mindmap --id <taskUuid>`；multi 使用 dingtalk-minutes |
-| 操作白板形状、坐标、连接线和样式                 | `dws whiteboard`                                                    |
+| 目标 | 入口 |
+|---|---|
+| 创建带页面、主题和层级的独立脑图，或修改其中主题 | `dws mind` |
+| 只在知识库创建空白脑图文件，不初始化主题内容 | `dws wiki node create --type amind` |
+| 生成听记内置思维导图（结果在听记详情中） | `dws minutes +mindmap --id <taskUuid>`；multi 使用 dingtalk-minutes |
+| 操作白板形状、坐标、连接线和样式 | `dws whiteboard` |
 
 不能仅凭“OpenNodes”选择白板：脑图使用 `catalogVersion=mind-v1` 的页面/主题树，白板是不同协议。用户提供听记内容但明确要求另存独立脑图时，读取获授权的内容后走 `mind create`；不能用听记内置思维导图生成代替独立文件。若目标在听记内还是独立文件不明确，先消歧。
 
@@ -21,13 +21,13 @@
 
 ## 五个命令
 
-| 命令               | 用途与关键输入                                                                                                 |
-| ------------------ | -------------------------------------------------------------------------------------------------------------- |
-| `mind create`      | `--name`、`--source`、`--request-id`；可选 `--workspace` 或 `--folder`                                         |
-| `mind node list`   | `--node-id`；可选 `--mode`、`--page-id`、`--topic-id`、`--depth`、`--max-results`、`--next-token`              |
+| 命令 | 用途与关键输入 |
+|---|---|
+| `mind create` | `--name`、`--source`、`--request-id`；可选 `--workspace` 或 `--folder` |
+| `mind node list` | `--node-id`；可选 `--mode`、`--page-id`、`--topic-id`、`--depth`、`--max-results`、`--next-token` |
 | `mind node create` | 文件/页面/真实父主题 ID、`--topic` JSON 或文件、`--request-id`；可选 `--before-topic-id`、`--expected-version` |
-| `mind node update` | 文件/页面/主题 ID、`--text`、`--request-id`；可选 `--expected-version`                                         |
-| `mind node delete` | 文件/页面/主题 ID、`--request-id`；可选 `--expected-version`；删除主题及整个子树                               |
+| `mind node update` | 文件/页面/主题 ID、`--text`、`--request-id`；可选 `--expected-version` |
+| `mind node delete` | 文件/页面/主题 ID、`--request-id`；可选 `--expected-version`；删除主题及整个子树 |
 
 ### 携带内容创建
 

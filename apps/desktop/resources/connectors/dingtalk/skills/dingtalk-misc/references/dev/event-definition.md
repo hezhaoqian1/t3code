@@ -2,11 +2,11 @@
 
 企业自建应用「产生什么事件」走 `dws dev event`。三条命令面不同层，不要混用：
 
-| 命令面                  | 管的事                                                                                                                 |
-| ----------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `dws dev event ...`     | 应用产生的个人事件定义：草稿、校验、启用、下线（本文件）                                                               |
-| `dws dev app event ...` | 应用接收哪些钉钉回调事件的订阅，见 [`event.md`](./event.md)                                                            |
-| `dws event ...`         | 个人与应用事件的发现、已发布 Schema 查询与实时消费，见 [应用事件参考](../../../dingtalk-event/references/event-app.md) |
+| 命令面 | 管的事 |
+|---|---|
+| `dws dev event ...` | 应用产生的个人事件定义：草稿、校验、启用、下线（本文件） |
+| `dws dev app event ...` | 应用接收哪些钉钉回调事件的订阅，见 [`event.md`](./event.md) |
+| `dws event ...` | 个人与应用事件的发现、已发布 Schema 查询与实时消费，见 [应用事件参考](../../../dingtalk-event/references/event-app.md) |
 
 ## 最短命令路径
 
@@ -29,11 +29,11 @@ dws dev event offline  --unified-app-id <id> --event-key <key> --expected-revisi
 
 ## 状态、快照与版本
 
-| 状态    | Agent 应如何解释                                                                                               |
-| ------- | -------------------------------------------------------------------------------------------------------------- |
-| DRAFT   | 新建草稿，无已发布定义；可受控 debug，产品允许对 experienceUids 体验人投递；全量开放须 publish，软开实现仍待办 |
-| ONLINE  | 已发布快照正式生效；update 只改草稿，不改变已发布快照；草稿可面向体验人软开，全量生效仍需 debug/publish        |
-| OFFLINE | 已下线；仍保留草稿、快照与订阅关系，不释放 eventKey。重新启用须 validate、debug、publish                       |
+| 状态 | Agent 应如何解释 |
+|---|---|
+| DRAFT | 新建草稿，无已发布定义；可受控 debug，产品允许对 experienceUids 体验人投递；全量开放须 publish，软开实现仍待办 |
+| ONLINE | 已发布快照正式生效；update 只改草稿，不改变已发布快照；草稿可面向体验人软开，全量生效仍需 debug/publish |
+| OFFLINE | 已下线；仍保留草稿、快照与订阅关系，不释放 eventKey。重新启用须 validate、debug、publish |
 
 `get` 缺省返回 draft/published 两个视图；可用 `--view draft` 或 `--view published` 定位单一视图，结合 `hasDraftChanges`、`scopeReady` 与真实 status 判断，不把草稿当线上契约。
 
@@ -73,17 +73,17 @@ debug 成功只证明该修订满足发布前的调试前置：不会使草稿�
 
 **受控关键字（白名单，未知关键字一律拒绝，不做"忽略后通过"）：**
 
-| 关键字                 | 语义            | 备注                                                                                |
-| ---------------------- | --------------- | ----------------------------------------------------------------------------------- |
-| `type`                 | 类型            | 必读；见下方受控类型                                                                |
-| `properties`           | 字段集合        | 仅 `type=object` 允许声明                                                           |
-| `required`             | 必填字段        | 独立生效：声明在 properties 中不自动成为必填；引用未声明字段会被拒（悬空 required） |
-| `additionalProperties` | 额外字段        | `true` 允许 / `false` 出现即校验失败 / 缺省允许；只作用于当前对象层，不向嵌套递归   |
-| `items`                | 数组元素 Schema | 仅 `type=array` 允许声明；必须是对象（不支持元组形式）                              |
-| `enum`                 | 枚举取值        | 标准语义                                                                            |
-| `description`          | 字段说明        | 建议每个业务字段都写，消费侧依赖它理解语义                                          |
-| `title`                | 字段标题        | 可选                                                                                |
-| `$schema`              | 方言声明        | 可选；携带时须与平台方言一致                                                        |
+| 关键字 | 语义 | 备注 |
+|---|---|---|
+| `type` | 类型 | 必读；见下方受控类型 |
+| `properties` | 字段集合 | 仅 `type=object` 允许声明 |
+| `required` | 必填字段 | 独立生效：声明在 properties 中不自动成为必填；引用未声明字段会被拒（悬空 required） |
+| `additionalProperties` | 额外字段 | `true` 允许 / `false` 出现即校验失败 / 缺省允许；只作用于当前对象层，不向嵌套递归 |
+| `items` | 数组元素 Schema | 仅 `type=array` 允许声明；必须是对象（不支持元组形式） |
+| `enum` | 枚举取值 | 标准语义 |
+| `description` | 字段说明 | 建议每个业务字段都写，消费侧依赖它理解语义 |
+| `title` | 字段标题 | 可选 |
+| `$schema` | 方言声明 | 可选；携带时须与平台方言一致 |
 
 **受控类型（7 种）：** `object`、`array`、`string`、`number`、`integer`、`boolean`、`null`。
 
@@ -111,8 +111,8 @@ debug 成功只证明该修订满足发布前的调试前置：不会使草稿�
   "payloadSchema": {
     "type": "object",
     "properties": {
-      "employeeId": { "type": "string", "description": "工号" },
-      "department": { "type": "string", "description": "入职部门" }
+      "employeeId": {"type": "string", "description": "工号"},
+      "department": {"type": "string", "description": "入职部门"}
     },
     "required": ["employeeId"]
   },
@@ -151,11 +151,11 @@ CLI 只读 `--file`，任何情况下都不改写它。文件顶层只接受 `ev
 
 应用事件接入与下游推送使用独立 Topic，名称不因消费服务所在工程而变化：
 
-| 用途             | Topic                |
-| ---------------- | -------------------- |
-| 一方事件接入     | 平台官方事件接入通道 |
-| 三方应用事件接入 | 应用事件接入通道     |
-| 下游个人事件推送 | 个人事件推送通道     |
+| 用途 | Topic |
+|---|---|
+| 一方事件接入 | 平台官方事件接入通道 |
+| 三方应用事件接入 | 应用事件接入通道 |
+| 下游个人事件推送 | 个人事件推送通道 |
 
 应用事件的 MQ Tag 与 `eventKey` 完全一致，不做点号、前缀或其他转换；一方事件使用 `user_` 前缀，三方应用事件使用 `app_user_` 前缀。
 

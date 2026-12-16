@@ -10,10 +10,14 @@
       "not": {
         "anyOf": [
           {
-            "required": ["call"]
+            "required": [
+              "call"
+            ]
           },
           {
-            "required": ["path"],
+            "required": [
+              "path"
+            ],
             "maxProperties": 1
           }
         ]
@@ -67,7 +71,9 @@
             }
           }
         },
-        "required": ["call"]
+        "required": [
+          "call"
+        ]
       }
     },
     "HostResultPath": {
@@ -83,7 +89,9 @@
           "$ref": "./common-types-extended.json#/$defs/HostResultPath"
         }
       },
-      "required": ["resultPath"],
+      "required": [
+        "resultPath"
+      ],
       "additionalProperties": false
     },
     "HostActionOwner": {
@@ -110,13 +118,19 @@
                         ]
                       }
                     },
-                    "required": ["call"]
+                    "required": [
+                      "call"
+                    ]
                   }
                 },
-                "required": ["functionCall"]
+                "required": [
+                  "functionCall"
+                ]
               }
             },
-            "required": ["action"]
+            "required": [
+              "action"
+            ]
           },
           "then": {
             "properties": {
@@ -141,7 +155,9 @@
                                 "$ref": "./common-types-extended.json#/$defs/HostActionBinding"
                               }
                             },
-                            "required": ["action"]
+                            "required": [
+                              "action"
+                            ]
                           }
                         }
                       }
@@ -173,13 +189,19 @@
                         ]
                       }
                     },
-                    "required": ["call"]
+                    "required": [
+                      "call"
+                    ]
                   }
                 },
-                "required": ["functionCall"]
+                "required": [
+                  "functionCall"
+                ]
               }
             },
-            "required": ["onComplete"]
+            "required": [
+              "onComplete"
+            ]
           },
           "then": {
             "properties": {
@@ -204,7 +226,9 @@
                                 "$ref": "./common-types-extended.json#/$defs/HostActionBinding"
                               }
                             },
-                            "required": ["onComplete"]
+                            "required": [
+                              "onComplete"
+                            ]
                           }
                         }
                       }
@@ -236,13 +260,19 @@
                         ]
                       }
                     },
-                    "required": ["call"]
+                    "required": [
+                      "call"
+                    ]
                   }
                 },
-                "required": ["functionCall"]
+                "required": [
+                  "functionCall"
+                ]
               }
             },
-            "required": ["onLinkClick"]
+            "required": [
+              "onLinkClick"
+            ]
           },
           "then": {
             "properties": {
@@ -267,7 +297,9 @@
                                 "$ref": "./common-types-extended.json#/$defs/HostActionBinding"
                               }
                             },
-                            "required": ["onLinkClick"]
+                            "required": [
+                              "onLinkClick"
+                            ]
                           }
                         }
                       }
@@ -299,13 +331,19 @@
                         ]
                       }
                     },
-                    "required": ["call"]
+                    "required": [
+                      "call"
+                    ]
                   }
                 },
-                "required": ["functionCall"]
+                "required": [
+                  "functionCall"
+                ]
               }
             },
-            "required": ["onPreview"]
+            "required": [
+              "onPreview"
+            ]
           },
           "then": {
             "properties": {
@@ -330,7 +368,9 @@
                                 "$ref": "./common-types-extended.json#/$defs/HostActionBinding"
                               }
                             },
-                            "required": ["onPreview"]
+                            "required": [
+                              "onPreview"
+                            ]
                           }
                         }
                       }
@@ -362,13 +402,19 @@
                         ]
                       }
                     },
-                    "required": ["call"]
+                    "required": [
+                      "call"
+                    ]
                   }
                 },
-                "required": ["functionCall"]
+                "required": [
+                  "functionCall"
+                ]
               }
             },
-            "required": ["onTap"]
+            "required": [
+              "onTap"
+            ]
           },
           "then": {
             "properties": {
@@ -393,7 +439,9 @@
                                 "$ref": "./common-types-extended.json#/$defs/HostActionBinding"
                               }
                             },
-                            "required": ["onTap"]
+                            "required": [
+                              "onTap"
+                            ]
                           }
                         }
                       }

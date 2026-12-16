@@ -14,16 +14,16 @@ describe sample appearances rather than fixed business item counts. Query the
 named Chart contract for the actual protocol; unsupported combinations require
 clarification rather than silently changing the requested chart.
 
-| Family       | Facts to collect                                  | Option shape                                                                         |
-| ------------ | ------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| category     | Ordered categories and aligned named value arrays | Category/value axes and bar/line series; preserve grouping, stacking and orientation |
-| named_values | Named values and units                            | Pie or funnel entries with name/value; retain requested order                        |
-| points       | Named coordinate points                           | Scatter/effectScatter data and compatible axes; a point may carry extra dimensions   |
-| matrix       | Axis labels and coordinate/value triples          | Heatmap axes, visual range and heatmap series                                        |
-| ohlc         | Ordered categories and OHLC records               | Candlestick category xAxis and value yAxis                                           |
-| radar        | Indicators, bounds and named vectors              | Radar indicators and aligned value arrays                                            |
-| measure      | Values and display bounds                         | Gauge values; omitted bounds default to 0/100, at most five pointers                 |
-| flow         | Named nodes and weighted links                    | Acyclic Sankey links referencing existing nodes                                      |
+| Family | Facts to collect | Option shape |
+|---|---|---|
+| category | Ordered categories and aligned named value arrays | Category/value axes and bar/line series; preserve grouping, stacking and orientation |
+| named_values | Named values and units | Pie or funnel entries with name/value; retain requested order |
+| points | Named coordinate points | Scatter/effectScatter data and compatible axes; a point may carry extra dimensions |
+| matrix | Axis labels and coordinate/value triples | Heatmap axes, visual range and heatmap series |
+| ohlc | Ordered categories and OHLC records | Candlestick category xAxis and value yAxis |
+| radar | Indicators, bounds and named vectors | Radar indicators and aligned value arrays |
+| measure | Values and display bounds | Gauge values; omitted bounds default to 0/100, at most five pointers |
+| flow | Named nodes and weighted links | Acyclic Sankey links referencing existing nodes |
 
 Use the exact family and properties in the selected catalog entry. Preserve
 explicit cumulative/percentage meanings; do not infer whether values are raw,
@@ -34,31 +34,7 @@ already cumulative or already normalized.
 For example, supplied facts A=10 and B=20 can be expressed as:
 
 ```json
-[
-  {
-    "version": "v1.0",
-    "createSurface": {
-      "surfaceId": "sales",
-      "catalogId": "https://dingtalk.com/card/a2ui/catalogs/public/catalog.json",
-      "dataModel": {
-        "chart": {
-          "xAxis": { "type": "category", "data": ["A", "B"] },
-          "yAxis": { "type": "value" },
-          "series": [{ "type": "bar", "name": "Sales", "data": [10, 20] }]
-        }
-      },
-      "components": [
-        { "id": "root", "component": "Column", "children": ["chart"] },
-        {
-          "id": "chart",
-          "component": "Chart",
-          "data": { "path": "/chart" },
-          "fallbackMarkdown": "Sales: A 10; B 20."
-        }
-      ]
-    }
-  }
-]
+[{"version":"v1.0","createSurface":{"surfaceId":"sales","catalogId":"https://dingtalk.com/card/a2ui/catalogs/public/catalog.json","dataModel":{"chart":{"xAxis":{"type":"category","data":["A","B"]},"yAxis":{"type":"value"},"series":[{"type":"bar","name":"Sales","data":[10,20]}]}},"components":[{"id":"root","component":"Column","children":["chart"]},{"id":"chart","component":"Chart","data":{"path":"/chart"},"fallbackMarkdown":"Sales: A 10; B 20."}]}}]
 ```
 
 Replace the sample facts, IDs, summary and styles. Keep fallbackMarkdown readable

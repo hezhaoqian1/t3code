@@ -12,7 +12,6 @@ metadata:
 # 钉盘
 
 <!-- DWS_RUNTIME_CONTRACT_START -->
-
 ## 最小 DWS 执行契约
 
 - 只用 `dws`；结构化读取加 `--format json`，按真实返回判断。
@@ -27,37 +26,35 @@ metadata:
 <!-- DWS_RUNTIME_CONTRACT_END -->
 
 <!-- VISIBLE_SHORTCUTS_START -->
-
 ## Shortcut 发现（按需）
 
 `drive` 当前有 28 条公开 shortcut，完整清单保留在 Runtime Catalog 与 Schema，不在高频产品根 Skill 中重复展开。已知意图按下方路由；参数/约束/安全不明时读一次 leaf 窄 Schema。仅需且已发布 `result` 时查 outcomes/pagination，字段级再查 `data_schema`；缺失不以 Help/样例推断。Schema 不可用才读一次已知 leaf Help；`unknown flag` 用同 leaf Help 修正一次。`unknown command` 禁 Help：错误 suggestion → 已加载 Skill/reference 明确入口；均无则报漂移。禁全 Catalog/root/parent/product Help；低频 reference 不默认 Help。
 
 仅当现有路由和 reference 都无法定位低频能力时，才执行 `dws shortcut list --service drive --format json` 做最后回退；不要为已知高频意图加载完整 Shortcut Catalog 或产品级 Schema。
-
 <!-- VISIBLE_SHORTCUTS_END -->
 
 ## Golden Route
 
-| 用户意图                                                             | 唯一推荐入口                                                                                                            | 关键边界                                                                                                            |
-| -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| 全局按名称或关键词找文件                                             | `dws drive +search --query <关键词> --page-all --max-pages 20 --max-items 500`                                          | 需要完整搜索时自动翻页；只需首批结果时可不加 `--page-all`；多候选停止；在线文档正文搜索走 `doc +search`             |
-| 浏览根目录或已知文件夹                                               | `dws drive +list [--folder <dentryUuid>] --page-all --max-pages 20 --max-items 500`                                     | 需要完整浏览时自动翻页；只需首批结果时可不加 `--page-all`                                                           |
-| 发现钉盘企业空间或“我的文件”空间                                     | `dws wiki space list --type <orgSpace\|mySpace> --format json`                                                          | Drive 只读前置；orgSpace 按 nextToken 续页，取 spaceId/rootFolderId 后回到 Drive                                    |
-| <!-- dws-intent: drive.recent.documents -->查看最近访问/编辑文档列表 | `dws drive +recent [--operate-type 1] --limit <N>`                                                                      | 1=最近编辑；默认最近访问；无主题、人物、方向或动作条件时直接使用                                                    |
-| 查看节点类型和元数据                                                 | `dws drive +inspect --node <dentryUuid>`                                                                                | 按需加 stats/publish/cover，不为普通列表强制调用                                                                    |
-| 下载普通文件                                                         | `dws drive +download --node <dentryUuid> --output <相对路径>`                                                           | 当前 shortcut 接受 ID；在线文档用 `doc +export`                                                                     |
-| 只要临时下载地址不落盘                                               | `dws drive download --node <dentryUuid> --url-only --format json`                                                       | Agent 沙箱/外部系统自行下载时用；与 `--output/--overwrite` 等落盘参数互斥                                           |
-| 上传普通文件到钉盘或知识库                                           | `dws drive +upload --file <相对路径> [--workspace <ID>]`                                                                | 默认进钉盘；指定 workspace 时成为知识库/文档空间中的独立文件节点；folder 与 node、workspace 与 space-id 分别互斥    |
-| 管理普通文件全局评论                                                 | `dws drive comment list-v2/create-v2/reply/update/delete/batch-query/list-replies/resolve/restore/react-reply`          | 复用 Doc/Sheet 新评论链路；旧 `list/create` 已 deprecated；固定全文 `global`，不支持划词、单元格或 mention          |
-| 创建文件夹                                                           | `dws drive +create-folder --name <名称> [--folder <ID>]`                                                                | Shortcut 已提交并读回                                                                                               |
-| 创建普通文件的独立副本                                               | `dws drive +download --node <源ID> --output <相对路径>` → `dws drive +upload --file <同一相对路径> [--folder <目标ID>]` | 经用户授权后执行；已知是普通文件时不试 `+copy`；新建上传不传 `--node`，避免覆盖；完成证据见下方副本规则             |
-| 复制在线文档节点                                                     | `dws drive +copy --node <ID> [--folder <目标ID>]`                                                                       | 普通钉盘文件会被拒绝；Base 结构复制走 AITable `+base-copy --base-id <ID> --target-folder-id <真实ID> --only-struct` |
-| 移动节点                                                             | `dws drive +move --node <ID> --folder <目标ID>`                                                                         | 破坏性变更，按 Runtime confirmation                                                                                 |
-| 重命名节点                                                           | `dws drive +rename --node <ID> --name <新名称>`                                                                         | 写后检查最终名称                                                                                                    |
-| 比较本地与钉盘文件夹                                                 | `dws drive status --local-folder <绝对路径> --remote-folder <folderId>`                                                 | 只读；默认精确 MD5，不先拉取或推送                                                                                  |
-| 钉盘文件夹拉到本地                                                   | `dws drive pull --local-folder <绝对路径> --remote-folder <folderId> --if-exists skip`                                  | 安全默认不覆盖；先以相同参数 `--dry-run`，再按确认执行                                                              |
-| 本地文件夹推到钉盘                                                   | `dws drive push --local-folder <绝对路径> --remote-folder <folderId> --if-exists skip`                                  | 安全默认不覆盖；先 dry-run；不会删除远端多余文件                                                                    |
-| 双向补齐文件夹                                                       | `dws drive sync --local-folder <绝对路径> --remote-folder <folderId> --on-conflict skip`                                | 先 dry-run；冲突策略必须显式保留                                                                                    |
+| 用户意图 | 唯一推荐入口 | 关键边界 |
+|---|---|---|
+| 全局按名称或关键词找文件 | `dws drive +search --query <关键词> --page-all --max-pages 20 --max-items 500` | 需要完整搜索时自动翻页；只需首批结果时可不加 `--page-all`；多候选停止；在线文档正文搜索走 `doc +search` |
+| 浏览根目录或已知文件夹 | `dws drive +list [--folder <dentryUuid>] --page-all --max-pages 20 --max-items 500` | 需要完整浏览时自动翻页；只需首批结果时可不加 `--page-all` |
+| 发现钉盘企业空间或“我的文件”空间 | `dws wiki space list --type <orgSpace\|mySpace> --format json` | Drive 只读前置；orgSpace 按 nextToken 续页，取 spaceId/rootFolderId 后回到 Drive |
+| <!-- dws-intent: drive.recent.documents -->查看最近访问/编辑文档列表 | `dws drive +recent [--operate-type 1] --limit <N>` | 1=最近编辑；默认最近访问；无主题、人物、方向或动作条件时直接使用 |
+| 查看节点类型和元数据 | `dws drive +inspect --node <dentryUuid>` | 按需加 stats/publish/cover，不为普通列表强制调用 |
+| 下载普通文件 | `dws drive +download --node <dentryUuid> --output <相对路径>` | 当前 shortcut 接受 ID；在线文档用 `doc +export` |
+| 只要临时下载地址不落盘 | `dws drive download --node <dentryUuid> --url-only --format json` | Agent 沙箱/外部系统自行下载时用；与 `--output/--overwrite` 等落盘参数互斥 |
+| 上传普通文件到钉盘或知识库 | `dws drive +upload --file <相对路径> [--workspace <ID>]` | 默认进钉盘；指定 workspace 时成为知识库/文档空间中的独立文件节点；folder 与 node、workspace 与 space-id 分别互斥 |
+| 管理普通文件全局评论 | `dws drive comment list-v2/create-v2/reply/update/delete/batch-query/list-replies/resolve/restore/react-reply` | 复用 Doc/Sheet 新评论链路；旧 `list/create` 已 deprecated；固定全文 `global`，不支持划词、单元格或 mention |
+| 创建文件夹 | `dws drive +create-folder --name <名称> [--folder <ID>]` | Shortcut 已提交并读回 |
+| 创建普通文件的独立副本 | `dws drive +download --node <源ID> --output <相对路径>` → `dws drive +upload --file <同一相对路径> [--folder <目标ID>]` | 经用户授权后执行；已知是普通文件时不试 `+copy`；新建上传不传 `--node`，避免覆盖；完成证据见下方副本规则 |
+| 复制在线文档节点 | `dws drive +copy --node <ID> [--folder <目标ID>]` | 普通钉盘文件会被拒绝；Base 结构复制走 AITable `+base-copy --base-id <ID> --target-folder-id <真实ID> --only-struct` |
+| 移动节点 | `dws drive +move --node <ID> --folder <目标ID>` | 破坏性变更，按 Runtime confirmation |
+| 重命名节点 | `dws drive +rename --node <ID> --name <新名称>` | 写后检查最终名称 |
+| 比较本地与钉盘文件夹 | `dws drive status --local-folder <绝对路径> --remote-folder <folderId>` | 只读；默认精确 MD5，不先拉取或推送 |
+| 钉盘文件夹拉到本地 | `dws drive pull --local-folder <绝对路径> --remote-folder <folderId> --if-exists skip` | 安全默认不覆盖；先以相同参数 `--dry-run`，再按确认执行 |
+| 本地文件夹推到钉盘 | `dws drive push --local-folder <绝对路径> --remote-folder <folderId> --if-exists skip` | 安全默认不覆盖；先 dry-run；不会删除远端多余文件 |
+| 双向补齐文件夹 | `dws drive sync --local-folder <绝对路径> --remote-folder <folderId> --on-conflict skip` | 先 dry-run；冲突策略必须显式保留 |
 
 普通文件副本规则：复用已有可靠回执中的节点类型和源 ID；类型不明时先 inspect，不用失败的 copy 探测类型。下载成功后，按用户授权的目标位置新建上传；确认返回的新节点 ID 与源 ID 不同，并按任务要求核对名称、大小或内容。只给出操作说明不算已创建副本；该路径不承诺复制权限、版本历史或其他在线协作元数据。
 
@@ -112,12 +109,12 @@ metadata:
 
 Golden Route 参数足够时禁止读取 reference。其余最多读取一个精确 reference：
 
-| 触发条件                                   | Reference                                         |
-| ------------------------------------------ | ------------------------------------------------- |
-| URL、文件类型或跨产品边界                  | [intent-guide](references/intent-guide.md)        |
-| 文件夹比较、拉取、推送或双向同步           | [folder-sync](references/folder-sync.md)          |
+| 触发条件 | Reference |
+|---|---|
+| URL、文件类型或跨产品边界 | [intent-guide](references/intent-guide.md) |
+| 文件夹比较、拉取、推送或双向同步 | [folder-sync](references/folder-sync.md) |
 | 低频权限、分享范围、版本、回收站、公开状态 | [drive reference](references/drive.md) 的对应章节 |
-| 文档查询、导入和模板保形流程               | [lite-recipes](references/lite-recipes.md)        |
+| 文档查询、导入和模板保形流程 | [lite-recipes](references/lite-recipes.md) |
 
 ## 错误最短路径
 

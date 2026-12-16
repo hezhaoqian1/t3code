@@ -88,14 +88,14 @@ dws chat +chat-messages --group <openConversationId> \
 
 ## 上下文传递表
 
-| 上一步                                              | 真实返回                                         | 下一步用途                         |
-| --------------------------------------------------- | ------------------------------------------------ | ---------------------------------- |
-| `+chat-search`                                      | `openConversationId`                             | 高级发送、读取、群管理             |
-| `dingtalk-contact` 唯一用户解析                     | `userId` / `openDingTalkId`                      | 单聊、建群、@、按发送者搜索        |
-| `+messages-send`                                    | `openTaskId` / 投递结果                          | 查询投递状态；不是回复/撤回消息 ID |
-| `+chat-messages` / `+search-msg` / `+messages-mget` | `messageId`、conversation/thread、`resourceRefs` | 回复、转发、撤回、资源下载         |
-| `+chat-create`                                      | `openConversationId`                             | 新群后续消息与群管理               |
-| 分页查询                                            | `hasMore` / `nextCursor` / `complete`            | 继续翻页和完整性判断               |
+| 上一步 | 真实返回 | 下一步用途 |
+|---|---|---|
+| `+chat-search` | `openConversationId` | 高级发送、读取、群管理 |
+| `dingtalk-contact` 唯一用户解析 | `userId` / `openDingTalkId` | 单聊、建群、@、按发送者搜索 |
+| `+messages-send` | `openTaskId` / 投递结果 | 查询投递状态；不是回复/撤回消息 ID |
+| `+chat-messages` / `+search-msg` / `+messages-mget` | `messageId`、conversation/thread、`resourceRefs` | 回复、转发、撤回、资源下载 |
+| `+chat-create` | `openConversationId` | 新群后续消息与群管理 |
+| 分页查询 | `hasMore` / `nextCursor` / `complete` | 继续翻页和完整性判断 |
 
 ## 完成判断
 

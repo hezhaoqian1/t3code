@@ -101,7 +101,10 @@
         "duration": false,
         "unit": "天",
         "format": "yyyy-MM-dd",
-        "label": ["开始时间", "结束时间"],
+        "label": [
+          "开始时间",
+          "结束时间"
+        ],
         "placeholder": "请选择",
         "id": "DDDateRangeField_PRRZP3R76UBK",
         "durationLabel": "时长",
@@ -253,7 +256,10 @@
     {
       "componentName": "TimeAndLocationField",
       "props": {
-        "label": ["当前时间", "当前地点"],
+        "label": [
+          "当前时间",
+          "当前地点"
+        ],
         "id": "TimeAndLocationField_1FX2A33TGKWZK",
         "required": false
       }

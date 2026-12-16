@@ -8,23 +8,23 @@
 
 ## JSON Schema
 
-| 字段            | 类型    | 必填 | 说明                                                    |
-| --------------- | ------- | ---- | ------------------------------------------------------- |
-| `name`          | string  | 是   | 节点显示名称                                            |
-| `type`          | string  | 是   | 固定值 `"parallel"`                                     |
-| `nodeId`        | string  | 是   | 节点唯一标识，格式 `{4位hex}_{4位hex}`                  |
-| `prevId`        | string  | 是   | 上一个节点的 `nodeId`                                   |
-| `isDefaultName` | boolean | 否   | 是否为系统默认名称                                      |
-| `properties`    | object  | 是   | 节点配置属性                                            |
-| `childNode`     | object  | 否   | 并行分支汇合后的下一个节点；无后续时省略（禁止 `null`） |
+| 字段 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `name` | string | 是 | 节点显示名称 |
+| `type` | string | 是 | 固定值 `"parallel"` |
+| `nodeId` | string | 是 | 节点唯一标识，格式 `{4位hex}_{4位hex}` |
+| `prevId` | string | 是 | 上一个节点的 `nodeId` |
+| `isDefaultName` | boolean | 否 | 是否为系统默认名称 |
+| `properties` | object | 是 | 节点配置属性 |
+| `childNode` | object | 否 | 并行分支汇合后的下一个节点；无后续时省略（禁止 `null`） |
 
 ## properties 字段
 
-| 字段                   | 类型   | 必填 | 说明                                                                |
-| ---------------------- | ------ | ---- | ------------------------------------------------------------------- |
-| `branches`             | array  | 是   | 并行分支列表                                                        |
-| `branches[].name`      | string | 是   | 分支名称                                                            |
-| `branches[].childNode` | object | 是   | 该分支内的第一个子节点；分支末尾节点省略 `childNode`（禁止 `null`） |
+| 字段 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `branches` | array | 是 | 并行分支列表 |
+| `branches[].name` | string | 是 | 分支名称 |
+| `branches[].childNode` | object | 是 | 该分支内的第一个子节点；分支末尾节点省略 `childNode`（禁止 `null`） |
 
 ## 示例
 

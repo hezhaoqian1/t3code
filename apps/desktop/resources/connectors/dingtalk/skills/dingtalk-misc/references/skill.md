@@ -4,12 +4,12 @@
 
 ## 意图表
 
-| 用户说                       | 命令                                                                         |
-| ---------------------------- | ---------------------------------------------------------------------------- |
-| "搜索技能 / 找技能"          | `dws skill search --query "<关键词>" [--source DingtalkMarket\|OrgInternal]` |
-| "下载技能包"                 | `dws skill get --skill-id <skillId>`                                         |
-| "安装市场技能"               | `dws skill install <skillId> <target>`                                       |
-| "安装 DWS mono/multi skills" | `dws skill setup --mode <mono\|multi> --target <target>`                     |
+| 用户说 | 命令 |
+|---|---|
+| "搜索技能 / 找技能" | `dws skill search --query "<关键词>" [--source DingtalkMarket\|OrgInternal]` |
+| "下载技能包" | `dws skill get --skill-id <skillId>` |
+| "安装市场技能" | `dws skill install <skillId> <target>` |
+| "安装 DWS mono/multi skills" | `dws skill setup --mode <mono\|multi> --target <target>` |
 
 ## 约束
 
@@ -90,9 +90,9 @@ Flags:
 
 ## 上下文传递
 
-| 操作            | 从返回中提取                    | 用于                  |
-| --------------- | ------------------------------- | --------------------- |
-| `skill search`  | `skillId`、版本、来源、安全状态 | 下载或安装            |
-| `skill get`     | 临时目录                        | 本地检查              |
-| `skill install` | 安装目标与结果                  | 确认指定 Agent 已安装 |
-| `skill setup`   | 已安装/保留/跳过的 skill 列表   | 验证 mono/multi 部署  |
+| 操作 | 从返回中提取 | 用于 |
+|---|---|---|
+| `skill search` | `skillId`、版本、来源、安全状态 | 下载或安装 |
+| `skill get` | 临时目录 | 本地检查 |
+| `skill install` | 安装目标与结果 | 确认指定 Agent 已安装 |
+| `skill setup` | 已安装/保留/跳过的 skill 列表 | 验证 mono/multi 部署 |

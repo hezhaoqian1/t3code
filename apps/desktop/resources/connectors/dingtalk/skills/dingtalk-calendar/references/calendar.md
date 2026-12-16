@@ -11,35 +11,32 @@
 - **必须**遵循指令说明进行调用。**绝对禁止**使用虚构指令，使用虚构参数。
 
 ## 反模式（禁止）
-
 1. **禁止**执行 `dws calendar` 且不带二级子命令（会刷出大量帮助文本）。合法二级子命令：`event` / `attendee` / `room` / `busy` / `attachment` / `book` / `acl`。
 2. **禁止**使用不存在的子命令试探（如臆造 `dws calendar list`）；需要日程列表时一律使用 **`dws calendar event list`**（带 `--start` / `--end`，见下文「查询日程列表」示例）；需要日历本列表时使用 **`dws calendar book list`**。
 3. **禁止**将完整 `--help`/Usage 输出作为「观察」重复提交给模型；若误触，应直接改用本节黄金路径中的合法命令并重试。
-4. **禁止**为已有日程重新创建日程来预订会议室。若日程已存在（同一会话中刚创建、或用户明确指向某日程），必须使用 `room add --event <已有EVENT_ID> --rooms <ROOM_ID>` 追加会议室，**绝不能**再调一次 `event create --rooms`（会创建重复日程）。
-5. **禁止**用 `--location` 替代会议室预订。`--location` 是纯文本地点备注字段，填入会议室名称**不会**完成任何预订或占用。预订会议室必须通过 `room add --rooms <roomId>` 或 `event create --rooms <roomId>`，roomId 来自 `room search` 返回；`--location` 与 `--rooms` 是两个独立字段，用途完全不同。
-6. **禁止**只传 `--recurrence-*` 部分 flag **并不是彼此独立的参数**：只传其中一项（比如只改 `--recurrence-count`、只设 `--recurrence-type`）会让服务端收到不完整的 recurrence 结构，CLI 现已前置校验并直接拒绝这类调用。**修改已有周期日程的任何一个循环字段时，都必须重新提供完整的 pattern+range 字段集合**——必要时先 `event get` 读取现有 `recurrence`，再在命令中整体重传。
-7. **禁止**用一条 指令 实现串行调用。比如当用户要求一次性安排多场不同的日程（例如「上午 10 点开项目评审、下午 2 点开复盘会、晚上 7 点聚餐」）时，必须**拆解成 N 条独立的 `event create`，依次串行执行**；每条命令自己写完整的 `--title` / `--start` / `--end`，绝不能把多个标题或多段时间塞进同一行。
+5. **禁止**为已有日程重新创建日程来预订会议室。若日程已存在（同一会话中刚创建、或用户明确指向某日程），必须使用 `room add --event <已有EVENT_ID> --rooms <ROOM_ID>` 追加会议室，**绝不能**再调一次 `event create --rooms`（会创建重复日程）。
+6. **禁止**用 `--location` 替代会议室预订。`--location` 是纯文本地点备注字段，填入会议室名称**不会**完成任何预订或占用。预订会议室必须通过 `room add --rooms <roomId>` 或 `event create --rooms <roomId>`，roomId 来自 `room search` 返回；`--location` 与 `--rooms` 是两个独立字段，用途完全不同。
+7. **禁止**只传 `--recurrence-*` 部分 flag **并不是彼此独立的参数**：只传其中一项（比如只改 `--recurrence-count`、只设 `--recurrence-type`）会让服务端收到不完整的 recurrence 结构，CLI 现已前置校验并直接拒绝这类调用。**修改已有周期日程的任何一个循环字段时，都必须重新提供完整的 pattern+range 字段集合**——必要时先 `event get` 读取现有 `recurrence`，再在命令中整体重传。
+8. **禁止**用一条 指令 实现串行调用。比如当用户要求一次性安排多场不同的日程（例如「上午 10 点开项目评审、下午 2 点开复盘会、晚上 7 点聚餐」）时，必须**拆解成 N 条独立的 `event create`，依次串行执行**；每条命令自己写完整的 `--title` / `--start` / `--end`，绝不能把多个标题或多段时间塞进同一行。
+
 
 ## 核心概念
-
 日历（calendar）：日程的容器。本人可能同时拥有钉钉和邮箱日历；`primary` 仅代表默认主日历，不能代表全部本人日历。日历 ID 来自 `book list` 的 `calendarId`，类型与归属来自 `type` / `privilege`；订阅、团队及他人共享日历另按用户指定范围查询。
 日程（event）：日历中的单个日程，包含起止时间、地点、标题、参会人等属性。支持单次日程和重复日程(有recurrence rule的日程，又称SeriesMaster)，遵循RFC5545 iCalendar国际标准。
 日程实例（event instance）：日程的具体时间实例，可以通过event list指令查询时间段内的所有实例。1个普通日程和对应1个Instance，而1个重复性日程(SeriesMaster)对应N个Instance（同属一个日程序列）。
-
-- 同一个日程序列具有相同的iCalUid，并且重复性日程，其eventId和iCalUid的值相同。因此可以通过重复性日程实例的iCalUid得到重复性日程(SeriesMaster)的eventId
-  重复规则（recurrence rule）：定义重复性日程的重复规则。
-  参会人（attendee）：日程的参与者。按姓名统一使用 `dws aisearch person --query "姓名" --dimension name --format json` 查询 userId。
-  响应状态（response）：参会人对日程的回应，包括：未响应、接受、待定、拒绝。
-  忙闲时间（busy）：查询用户在指定时间段的忙闲状态，查询会议室在指定时间段的预定状态，用于会议时间协调。
-  会议室（room）：room是 会议室 ，room可视为日程的资源类参会人，需要加入日程完成预订。注意和location区分，location只是地点，和room不同。
-  访问控制 (acl)：用户可通过设置acl将自己的日历访问权限授予给他人（即：共享日历），授予后，他人就可以查看日历下的日程信息。通过 `dws calendar acl list` 可查看当前要用户已经授权出去的权限。若 privilege >= reader，可查询此日历下的日程数据。若 privilege >= writer ，可操作（创建/修改/删除/响应等）此日历下的日程数据。
-  共享日历：将日历访问权限授予他人，用于协作。`book list` 中 `type=shared` 也可能是本人邮箱日历，归属须结合 `privilege` 判断：`owner` 属于本人拥有的日历；`reader/writer` 仅表示可读取或编辑，默认不纳入个人日程。
-  订阅日历：创建一个公共日历供他人订阅，他人订阅后即可查询日历下的日程数据。通过 `dws calendar book list` 查询当前用户日历列表，其中type == `subscribed` 即当前用户已订阅的日历。注意：订阅日历下的日程无参会人概念，无法执行 attendee 相关指令，也无法添加会议室。
+  - 同一个日程序列具有相同的iCalUid，并且重复性日程，其eventId和iCalUid的值相同。因此可以通过重复性日程实例的iCalUid得到重复性日程(SeriesMaster)的eventId
+重复规则（recurrence rule）：定义重复性日程的重复规则。
+参会人（attendee）：日程的参与者。按姓名统一使用 `dws aisearch person --query "姓名" --dimension name --format json` 查询 userId。
+响应状态（response）：参会人对日程的回应，包括：未响应、接受、待定、拒绝。
+忙闲时间（busy）：查询用户在指定时间段的忙闲状态，查询会议室在指定时间段的预定状态，用于会议时间协调。
+会议室（room）：room是 会议室 ，room可视为日程的资源类参会人，需要加入日程完成预订。注意和location区分，location只是地点，和room不同。
+访问控制 (acl)：用户可通过设置acl将自己的日历访问权限授予给他人（即：共享日历），授予后，他人就可以查看日历下的日程信息。通过 `dws calendar acl list` 可查看当前要用户已经授权出去的权限。若 privilege >= reader，可查询此日历下的日程数据。若 privilege >= writer ，可操作（创建/修改/删除/响应等）此日历下的日程数据。
+共享日历：将日历访问权限授予他人，用于协作。`book list` 中 `type=shared` 也可能是本人邮箱日历，归属须结合 `privilege` 判断：`owner` 属于本人拥有的日历；`reader/writer` 仅表示可读取或编辑，默认不纳入个人日程。
+订阅日历：创建一个公共日历供他人订阅，他人订阅后即可查询日历下的日程数据。通过 `dws calendar book list` 查询当前用户日历列表，其中type == `subscribed` 即当前用户已订阅的日历。注意：订阅日历下的日程无参会人概念，无法执行 attendee 相关指令，也无法添加会议室。
 
 ## 命令概览
 
 ### event 相关三级子命令
-
 ```
 # 针对单个日程： 创建 ｜ 修改 ｜ 单查询 ｜ 删除 ｜ 响应日程(接受、暂定、拒绝)
 dws calendar event [create|update|get|delete|respond] [flags]
@@ -54,14 +51,12 @@ dws calendar event suggest [flags]
 ```
 
 ### attendee 相关三级子命令
-
 ```
 # 日程中参会人操作：添加 ｜ 删除 ｜ 查询
 dws calendar attendee [add|delete|list] [flags]
 ```
 
 ### room 相关三级子命令
-
 ```
 # 查询分组
 dws calendar room list-groups [flags]
@@ -72,25 +67,21 @@ dws calendar room add [flags]
 # 释放会议室
 dws calendar room delete [flags]
 ```
-
 > room是会议室，用于线下开会场景。
 
 ### busy 相关三级子命令
-
 ```
 # 按用户 / 会议室 + 时间窗查闲忙状态（--users 与 --rooms 至少其一），会议室的忙闲等同于预定记录
 dws calendar busy search [flags]
 ```
 
 ### attachment 相关三级子命令
-
 ```
 # 把已上传到钉盘的文件挂到日程上（不负责上传，只负责挂载）
 dws calendar attachment add [flags]
 ```
 
 ### book 相关三级子命令（查"我能看哪些日历本"）
-
 ```
 # 查询我拥有和可访问的所有日历本（含他人共享给我的）
 dws calendar book list [flags]
@@ -103,7 +94,6 @@ dws calendar book update [flags]
 ```
 
 ### acl 相关三级子命令（查"我的日历共享给了谁"）
-
 ```
 # 查询我的日历共享给了哪些人、各自什么权限
 dws calendar acl list [flags]
@@ -112,7 +102,6 @@ dws calendar acl add [flags]
 # 取消我的日历对某人的共享
 dws calendar acl delete [flags]
 ```
-
 > **说明**: 可以通过 --help 进一步查看指令明细，也可以继续查看下一节 命令总览
 
 ## 命令总览
@@ -122,7 +111,6 @@ dws calendar acl delete [flags]
 **完整查询流程**：优先使用配套脚本，由脚本执行一次 `book list`；不可用时 Agent 执行 `dws calendar book list --format json`（本次已有结果则复用）。默认选取所有 `privilege=owner` 且 `type` 为 `primary` 或 `shared` 的条目，分别执行 `dws calendar event list --calendar-id <CALENDAR_ID> --start "<起始ISO>" --end "<结束ISO>" --limit 100 --format json`。两类日历使用相同 profile 和时间窗，每本独立跟随 `nextCursor`，直到 `hasMore=false` 且游标为空；最多每本 20 页。用户指定日历时仅查指定范围。
 
 **完整性与来源**：单次默认查询或 `+agenda/+today/+tomorrow/+week` 不等于完整个人日程。查询失败、结构异常、游标重复/矛盾或达到页数上限时，保留部分结果并说明不完整，不能报“暂无日程”。未发现邮箱日历要说明实际发现范围；类型或归属不明不能按名字猜选。合并时保留取消状态与来源 `calendarId` / `eventId`；同本按 ID 与实例起止去重，跨本仅凭共同 `iCalUid` 与相同实例起止合并并保留来源。后续详情/参会人查询沿用该来源的 `--calendar-id`，不能回到默认日历。
-
 ```
 Usage:
   dws calendar event list [flags]
@@ -145,8 +133,8 @@ Flags:
 
 **完整汇总**：用户要求“完整”“不要漏掉后面的记录”或跨月计数时，必须持续使用 `nextCursor` 取完每个时间窗，再按月/日聚合。最终答复优先给“月份 → 数量”的完整总表；只有用户明确要求逐条明细时才展开，且应分段或压缩展示，不能让长表截断后续月份和计数。
 
-### 获取日程详情
 
+### 获取日程详情
 ```
 Usage:
   dws calendar event get [flags]
@@ -159,7 +147,6 @@ Flags:
 ```
 
 ### 查询循环日程实例
-
 ```
 Usage:
   dws calendar event instances [flags]
@@ -182,7 +169,6 @@ Flags:
 > **分页**：单次最多返回 `--limit` 指定的条数（默认/最大 100）；当结果超过 limit 时，返回体包含 `nextCursor` 字段。
 
 ### 获取日程分享信息
-
 ```
 Usage:
   dws calendar event share-info [flags]
@@ -199,7 +185,6 @@ Flags:
 > **说明**：根据日程 ID 获取日程的分享信息，展示日程主题、组织人、地点、入会信息等，用于向他人分享日程（如发送到群聊、邮件）。中文内容建议传 `--language zh-CN`。
 
 ### 创建日程
-
 ```
 Usage:
   dws calendar event create [flags]
@@ -271,7 +256,6 @@ dws calendar event update --id <EVENT_ID> --add-online-meeting=true
 修改已有日程时沿用其 eventId，不要重新创建日程。
 
 ### 修改日程
-
 ```
 Usage:
   dws calendar event update [flags]
@@ -306,7 +290,6 @@ Flags:
       --location string                 地点信息（纯文本备注，如‘3号楼A区’；**不等于**预订会议室）
       --free-busy string                修改此日程的忙碌状态，无需修改则不传。busy - 在忙闲视图中，此日程时间段为忙碌; free - 此日程不占用忙闲
 ```
-
 > 支持修改标题、描述、时间、地点、忙碌状态等。如需修改会议室，请使用 dws calendar room [add|delete]；如需修改参会人，请使用 dws calendar attendee [add|delete]
 
 ### 删除日程
@@ -327,7 +310,6 @@ Flags:
 ```
 
 ### 查看参会人
-
 ```
 Usage:
   dws calendar attendee list [flags]
@@ -340,7 +322,6 @@ Flags:
 ```
 
 ### 添加参会人
-
 ```
 Usage:
   dws calendar attendee add [flags]
@@ -372,15 +353,12 @@ Flags:
 ```
 
 ### 搜索会议室
-
 > 此指令支持两种模式：**按名称搜索**（不传 --start/--end）和**按时间段搜索可用会议室**（传 --start/--end 或不传任何参数）。
 > 此指令搜索到的会议室结果中，有两个值需要注意：
->
 > - customApprovalProcess: true - 表示该会议室设置了自定义审批流程，只能通过客户端完成预订。
 > - supportRecurring: true - 表示该会议室支持循环预定；false - 表示不支持循环预定，直接加入到循环日程会失败。
 
 **模式路由规则**：
-
 - **按名称搜索**：仅传 `--room-name`，不传 `--start`/`--end` → 返回所有匹配名称的会议室，**不检查可用性**。适用于「找到某个会议室」的场景。
 - **按时间段搜索可用会议室**：传 `--start`/`--end`，或不传任何参数 → 返回指定时间段内**可用**的会议室。不传时间时默认当前时间起 1 小时。
 
@@ -411,14 +389,12 @@ Flags:
 ```
 
 > **时间约束（API 限制）**：`start` 必须是未来的时间（服务端校验：start can not less current time）。
->
 > - 若传入的 `--start` 早于当前时间，CLI 会自动修正为 `now + 1min`，调用方无需额外处理。
 > - 若传入的 `--end` 早于当前时间，CLI 直接报错——无法检索已过去的时间段。
 > - **最佳实践**：调用方在组装时间参数时应确保 start/end 都是未来时间；若不确定，可省略 `--start`/`--end` 让 CLI 使用默认值（当前时间起 1 小时）。
 > - **注意**：时间约束仅在「按时间段搜索」模式下生效。按名称搜索（仅传 `--room-name`）不受时间约束。
 
 **名称过滤使用规范**：`--room-name` 适用于用户说「预定永澄亭」「约西湖厅」这类按名找会议室的场景。
-
 - **服务端是模糊匹配，但匹配词越精简命中率越高**，关键疗法：**调用方必须在调用 CLI 前自行精简名称，CLI 不会再做任何删减**。
 - 常见需要剔除的用户口语后缀（仅示例，实际场景由模型自行判断）：「会议室」「大会议室」「小会议室」「厅」「房」等。
 - 示例对映：
@@ -427,7 +403,6 @@ Flags:
   - 用户：「预定贡嘎山大会议室」 → `--room-name 贡嘎山`
 
 **优先路径**：
-
 - 当用户仅给出会议室名称、未指定时间段时，用 `room search --room-name <核心专名>` 快速找到会议室（不检查可用性）。
 - 当用户给出会议室名称且指定了时间段时，用 `room search --room-name <核心专名> --start <开始时间> --end <结束时间>` 查询该名称的可用会议室。
 - 若返回空列表，再降级使用 `list-groups` 定位分组再查。`--room-name` 可与 `--group-id` 同时使用（仅按时间段搜索时），表示「在指定分组内按名称过滤」。
@@ -439,7 +414,6 @@ Flags:
 ---
 
 ### 预定会议室
-
 ```
 Usage:
   dws calendar room add [flags]
@@ -451,9 +425,9 @@ Flags:
       --rooms string         会议室 ID 列表 (必填)
       --calendar-id string   日历 ID (可选，默认 primary 主日历；指定其他日历本时填写，可通过 `book list` 获取，注意：订阅日历下的日程不可添加会议室)
 ```
-
 > room是会议室，用于线下开会场景。将room加入到日程完成预订
 > 重复性日程，预订会议室时，必须设置 循环结束时间（recurrence-end-date），noEnd 或者 指定循环次数 都无法完成预定。
+
 
 ### 移除会议室
 
@@ -472,7 +446,6 @@ Flags:
 ```
 
 ### 会议室分组列表
-
 ```
 Usage:
   dws calendar room list-groups [flags]
@@ -485,7 +458,6 @@ Flags:
 ```
 
 ### 添加日程附件
-
 ```
 Usage:
   dws calendar attachment add [flags]
@@ -501,20 +473,17 @@ Flags:
 > 上传文件得到 `fileId` 需配合钉盘相关流程；本命令只负责把已上传的文件挂载到日程上。
 
 ### 查询我能看的所有日历本
-
 ```
 Usage:
   dws calendar book list [flags]
 Example:
   dws calendar book list
 ```
-
 > 查询"我能看哪些日历本"，包含：我的主日历、他人共享**给我**的日历、订阅的公共/团队日历。注意区分：`acl list` 是查"我的日历共享**给了谁**"，方向相反。
 > 共享日历本中有来自 xxx 的，且权限大于reader，那么通过 `event list --calendar-id <xxx的日历本id> `可查到xxx完整的日程安排。
 > `primary` 是默认主日历 ID，邮箱日历可能有其他真实 `calendarId`。“查我的日程”应先发现并查询所有本人日历；每本显式传 `--calendar-id`。这不改变创建日程等写操作的原有默认目标。
 
 ### 查询指定日历本
-
 ```
 Usage:
   dws calendar book get [flags]
@@ -528,7 +497,6 @@ Flags:
 > **说明**：根据 `book list` 返回的 `calendarId` 查询指定日历的详细信息；`primary` 仅指默认主日历，其他本人日历也必须使用其真实 ID。
 
 ### 搜索日历本
-
 ```
 Usage:
   dws calendar book search [flags]
@@ -542,7 +510,6 @@ Flags:
 > **说明**：搜索当前用户拥有的日历本，支持按日历本名模糊搜索。获取全部日历请使用 `book list`。
 
 ### 更新日历本
-
 ```
 Usage:
   dws calendar book update [flags]
@@ -558,7 +525,6 @@ Flags:
 > **说明**：更新日历信息，最低权限要求：privilege == "owner"。注意：用户主日历本 以及 他人共享的日历本 **不支持更新**。
 
 ### 查询我的日历共享给了谁
-
 ```
 Usage:
   dws calendar acl list [flags]
@@ -569,7 +535,6 @@ Example:
 > **说明**：查询"我的日历共享给了哪些人、各自什么权限"（即主日历的访问控制列表）。注意区分：`book list` 是查"我能看哪些日历本"，方向相反。
 
 ### 把我的日历共享给某人
-
 ```
 Usage:
   dws calendar acl add [flags]
@@ -585,7 +550,6 @@ Flags:
 > **说明**：把我的日历共享给指定用户，授予对方相应权限。`--privilege` 可选值：`free_busy_reader`（查看忙闲）、`title_reader`（查看标题）、`reader`（查看详情）、`writer`（创建和编辑）。
 
 ### 取消我的日历对某人的共享
-
 ```
 Usage:
   dws calendar acl delete [flags]
@@ -598,7 +562,6 @@ Flags:
 > **说明**：取消我的日历对某人的共享（撤回已授予的访问权限）。aclId 可通过 `acl list` 获取。
 
 ### 查询用户 / 会议室闲忙状态
-
 ```
 Usage:
   dws calendar busy search [flags]
@@ -620,13 +583,11 @@ Flags:
 ```
 
 > **说明**：
->
 > - `--users` 与 `--rooms` 必须至少指定其一，可以同时指定；CLI 会做前置校验，两者都为空会直接报错。
 > - 查询会议室闲忙前，可先用 `dws calendar room search` 或 `dws calendar room list-groups` 拿到 roomId。
 > - 返回结果中的忙碌时段仅包含粗粒度的时间信息，不包含日程内容细节（如标题、参会人、地点），以保护隐私。
 
 ### 建议日程时间
-
 ```
 Usage:
   dws calendar event suggest [flags]
@@ -645,7 +606,6 @@ Flags:
 ```
 
 ### 响应日程
-
 ```
 Usage:
   dws calendar event respond [flags]
@@ -665,7 +625,6 @@ Flags:
 ## 意图判断
 
 用户说"日程/会议/约会/日历":
-
 - 查看 → `event list`
 - 详情 → `event get`
 - 创建/约/给自己留时间块/个人日程/全天日程 → `event create`（带参会人时加 `--attendees`，循环日程加 `--recurrence-*`，自定义提醒加 `--remind-minutes`）
@@ -677,13 +636,11 @@ Flags:
 - 分享日程/把日程发给别人/获取日程分享信息或入会信息 → `event share-info`
 
 用户说"参会人/与会者":
-
 - 查看 → `attendee list`
 - 邀请/添加 → `attendee add --attendees <USER_ID>`（可选参会人加 `--optional`）
 - 移除 → `attendee delete --attendees <USER_ID>`
 
 用户说"会议室/订会议室":
-
 - 哪个空闲 → `room search`（默认查当前时间起 1 小时内可用会议室）
 - 按名找会议室（如「永澄亭」「永澄亭会议室」「约西湖厅」，未提时间段）→ 先在模型层精简名称（剔除「会议室」等通用后缀），再用 `room search --room-name <核心专名>`（按名称搜索，不检查可用性）
 - 按名找可用会议室（如「永澄亭下午 2 点有空吗」）→ `room search --room-name <核心专名> --start <开始时间> --end <结束时间>`（按名称+时间段搜索可用会议室）
@@ -694,24 +651,20 @@ Flags:
 - 分组 → `room list-groups`，取 groupId 后 `room search --group-id`（需配合 `--start`/`--end` 按时间段搜索；可再叠加 `--room-name` 在分组内过滤）
 
 用户说"有空吗/忙不忙/闲忙":
-
 - 查询用户闲忙 → `busy search --users <USER_ID>`
 - 查询会议室闲忙 → `busy search --rooms <ROOM_ID>`
 - 用户 + 会议室一起查 → `busy search --users <USER_ID> --rooms <ROOM_ID>`
 
 用户说"日程附件/给会议加文件/上传日程材料":
-
 - 添加 → `attachment add`（先用钉盘上传得 fileId，再 `attachment add --files <fileId>:<name>`）
 
 用户说"我有几个日历/查所有日历/别人共享给我的日历/他人共享给我的日历本":
-
 - 列表 → `book list`（返回 `calendarId` / `type` / `privilege`，含本人、订阅及共享日历；默认个人日程选 `privilege=owner` 且 `type` 为 `primary` 或 `shared`）
 - 查指定日历本 → `book get --id <CALENDAR_ID>`
 - 按名称搜索日历本 → `book search --query "关键词"`
 - 修改日历本名称/描述 → `book update --id <CALENDAR_ID> --summary "新名"`
 
 用户说"我的日历共享给了谁/谁能看我日历/日历权限/取消共享/把日历分享给xxx":
-
 - 查看我共享出去的情况（即谁有权访问我的日历） → `acl list`
 - 把我的日历共享给他人 → `acl add --user <USER_ID> --privilege reader`
 - 取消我的日历对某人的共享 → `acl delete --acl-id <ACL_ID>`（aclId 来自 `acl list`）
@@ -719,7 +672,6 @@ Flags:
 > **易混淆辨析**：`book list` 查的是"我能看哪些日历本"（包含别人共享**给我**的）；`acl list` 查的是"我的日历共享**给了谁**"（我的主日历的访问控制列表）。两者方向相反，不可混用。
 
 用户说"查下xxx的日程安排":
-
 - 查询是否有共享关系 -> `book list`
   - 场景1: 共享日历本中有来自 xxx 的，且权限大于reader，那么通过 `event list --calendar-id <xxx的日历本id> `可查到xxx完整的日程安排
   - 场景2: 共享日历本中没有来自 xxx 的。那么通过 `busy search -- <USER_ID>`，查询xxx的忙闲安排
@@ -781,22 +733,22 @@ dws calendar event list --start "2026-03-10T14:00:00+08:00" --end "2026-03-10T15
 
 ## 上下文传递表
 
-| 操作               | 从返回中提取                                    | 用于                                                     |
-| ------------------ | ----------------------------------------------- | -------------------------------------------------------- |
-| `event create`     | `result.id`                                     | attendee/room/attachment 操作的 --event                  |
-| `event list`       | `result.events[].id`, `nextCursor`              | event get/update/delete/respond 的 --id；下一页 --cursor |
-| `event suggest`    | 推荐的时间段                                    | event create 的 --start/--end                            |
-| `event respond`    | 响应结果                                        | —                                                        |
-| `event instances`  | `result.events[].id`, `nextCursor`              | event get/update/delete/respond 的 --id；下一页 --cursor |
-| `event share-info` | 日程分享信息（主题、组织人、地点、入会信息等）  | 分享给他人（如 chat/mail 发送）                          |
-| `room search`      | `rooms[].roomId`                                | room add 的 --rooms 或 event create 的 --rooms           |
-| `room list-groups` | `groups[].groupId`                              | room search 的 --group-id                                |
-| `book list`        | `calendarId`（含默认主日历及其他日历的真实 ID） | event list/get 的 --calendar-id, book get/update 的 --id |
-| `book get`         | 日历详细信息                                    | —                                                        |
-| `book search`      | 匹配的日历列表                                  | book get/update 的 --id                                  |
-| `acl list`         | `aclId`                                         | acl delete 的 --acl-id                                   |
-| `acl add`          | 新增的权限记录                                  | —                                                        |
-| 钉盘上传           | 文件 `fileId`                                   | attachment add 的 --files `<fileId>:<name>`              |
+| 操作 | 从返回中提取 | 用于 |
+|------|-------------|------|
+| `event create` | `result.id` | attendee/room/attachment 操作的 --event |
+| `event list` | `result.events[].id`, `nextCursor` | event get/update/delete/respond 的 --id；下一页 --cursor |
+| `event suggest` | 推荐的时间段 | event create 的 --start/--end |
+| `event respond` | 响应结果 | — |
+| `event instances` | `result.events[].id`, `nextCursor` | event get/update/delete/respond 的 --id；下一页 --cursor |
+| `event share-info` | 日程分享信息（主题、组织人、地点、入会信息等） | 分享给他人（如 chat/mail 发送） |
+| `room search` | `rooms[].roomId` | room add 的 --rooms 或 event create 的 --rooms |
+| `room list-groups` | `groups[].groupId` | room search 的 --group-id |
+| `book list` | `calendarId`（含默认主日历及其他日历的真实 ID） | event list/get 的 --calendar-id, book get/update 的 --id |
+| `book get` | 日历详细信息 | — |
+| `book search` | 匹配的日历列表 | book get/update 的 --id |
+| `acl list` | `aclId` | acl delete 的 --acl-id |
+| `acl add` | 新增的权限记录 | — |
+| 钉盘上传 | 文件 `fileId` | attachment add 的 --files `<fileId>:<name>` |
 
 ## 注意事项
 
@@ -822,11 +774,11 @@ dws calendar event list --start "2026-03-10T14:00:00+08:00" --end "2026-03-10T15
 
 ## 自动化脚本
 
-| 脚本                                                                    | 场景                                                                       | 用法                                                                                                                                   |
-| ----------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| [calendar_today_agenda.py](../scripts/calendar_today_agenda.py)         | 发现并汇总本人钉钉、邮箱日历（含完整性和来源）                             | `python calendar_today_agenda.py yesterday --format json`                                                                              |
+| 脚本 | 场景 | 用法 |
+|------|------|------|
+| [calendar_today_agenda.py](../scripts/calendar_today_agenda.py) | 发现并汇总本人钉钉、邮箱日历（含完整性和来源） | `python calendar_today_agenda.py yesterday --format json` |
 | [calendar_schedule_meeting.py](../scripts/calendar_schedule_meeting.py) | 一键创建日程+添加参会人+预定会议室；搜房失败时输出明确原因并返回非零退出码 | `python calendar_schedule_meeting.py --title "复盘会" --start "2026-03-15T14:00" --end "2026-03-15T15:00" --users userId1 --book-room` |
-| [calendar_free_slot_finder.py](../scripts/calendar_free_slot_finder.py) | 查询多人共同空闲时段                                                       | `python calendar_free_slot_finder.py --users userId1,userId2 --date 2026-03-15`                                                        |
+| [calendar_free_slot_finder.py](../scripts/calendar_free_slot_finder.py) | 查询多人共同空闲时段 | `python calendar_free_slot_finder.py --users userId1,userId2 --date 2026-03-15` |
 
 脚本默认 `today`，还支持 `yesterday|tomorrow|week`，日期按北京时间计算，时间窗采用 `[start,end)`。指定时间窗用成对且带时区的 `--start/--end`，不与日期预设混用；`--profile <PROFILE>` 只接受单账号并透传所有调用；显式选日历可重复传 `--calendar-id <CALENDAR_ID>`，ID 必须存在于本次发现结果。脚本内部只发现一次，不要在调用脚本前再查询日历本。
 

@@ -11,13 +11,13 @@
 
 先使用本页确定阶段，只在进入对应步骤时加载一份深层参考：
 
-| 任务阶段                                    | 参考                                                |
-| ------------------------------------------- | --------------------------------------------------- |
-| OpenAPI/Swagger/Postman/curl/接口文档转工具 | [API 材料转工具](mcp/api-to-tool.md)                |
-| 编写 input/output mappings                  | [字段与映射规则](mcp/mapping-rules.md)              |
-| 配置 API key、token、签名或凭证             | [鉴权与凭证](mcp/auth-and-credentials.md)           |
-| 使用复杂 express 变换                       | [7 组 82 个表达式函数](mcp/expression-functions.md) |
-| debug、发布或调用异常                       | [故障定位](mcp/troubleshooting.md)                  |
+| 任务阶段 | 参考 |
+|---|---|
+| OpenAPI/Swagger/Postman/curl/接口文档转工具 | [API 材料转工具](mcp/api-to-tool.md) |
+| 编写 input/output mappings | [字段与映射规则](mcp/mapping-rules.md) |
+| 配置 API key、token、签名或凭证 | [鉴权与凭证](mcp/auth-and-credentials.md) |
+| 使用复杂 express 变换 | [7 组 82 个表达式函数](mcp/expression-functions.md) |
+| debug、发布或调用异常 | [故障定位](mcp/troubleshooting.md) |
 
 不要在普通服务查询或已发布工具调用时预读全部参考。
 
@@ -61,7 +61,7 @@ dws dev mcp service delete --mcp-id <mcpId> --dry-run --format json
 HTTP 出参整体透传示例：
 
 ```json
-[{ "target": "$", "type": "reference", "source": "$.node_service_activator.Body" }]
+[{"target":"$","type":"reference","source":"$.node_service_activator.Body"}]
 ```
 
 整体透传仍必须如实声明 `api-outputs.body`；未声明字段会被裁剪。字段级映射引用的路径必须存在于同批提交的字段树中。
@@ -140,12 +140,12 @@ dws mcp published invoke <mcpId> <toolName> \
 
 ### 精确时序
 
-| 路径                  | 本地解析/确认                        | endpoint 解析 | 发现                                                                                      | 调用                                       |
-| --------------------- | ------------------------------------ | ------------: | ----------------------------------------------------------------------------------------- | ------------------------------------------ |
-| `mcp published tools` | 校验 mcpId                           |          1 次 | 在该 endpoint 拉取全部 `tools/list` 分页                                                  | 不调用                                     |
-| `invoke --dry-run`    | 只解析并展示 mcpId、精确工具名和参数 |             0 | 0                                                                                         | 0                                          |
-| 未带确认的 invoke     | 本地参数 JSON 校验后停在确认门       |             0 | 0                                                                                         | 0                                          |
-| 已确认 invoke         | 确认完成后开始一个总操作             |          1 次 | 紧邻调用前在该 endpoint 拉取全部分页，精确且唯一匹配工具名，要求非空 `inputSchema` 并校验 | 在同一 endpoint 发出恰好 1 次 `tools/call` |
+| 路径 | 本地解析/确认 | endpoint 解析 | 发现 | 调用 |
+|---|---|---:|---|---|
+| `mcp published tools` | 校验 mcpId | 1 次 | 在该 endpoint 拉取全部 `tools/list` 分页 | 不调用 |
+| `invoke --dry-run` | 只解析并展示 mcpId、精确工具名和参数 | 0 | 0 | 0 |
+| 未带确认的 invoke | 本地参数 JSON 校验后停在确认门 | 0 | 0 | 0 |
+| 已确认 invoke | 确认完成后开始一个总操作 | 1 次 | 紧邻调用前在该 endpoint 拉取全部分页，精确且唯一匹配工具名，要求非空 `inputSchema` 并校验 | 在同一 endpoint 发出恰好 1 次 `tools/call` |
 
 根 `--timeout` 是 `tools` 或已确认 invoke 的一个**总时限**，覆盖 endpoint 解析、鉴权/客户端构造、所有分页、Schema 校验和调用；它不是每页重新计时。短于或长于默认值的自定义时限同时配置上下文 deadline 和发布端 HTTP client timeout。
 

@@ -6,10 +6,10 @@
 
 ## 字段说明
 
-| 字段      | 类型    | 必填 | 说明                         |
-| --------- | ------- | ---- | ---------------------------- |
-| `type`    | string  | 是   | 固定值 `"target_originator"` |
-| `isEmpty` | boolean | 是   | 固定 `false`                 |
+| 字段 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `type` | string | 是 | 固定值 `"target_originator"` |
+| `isEmpty` | boolean | 是 | 固定 `false` |
 
 ## 使用场景
 

@@ -8,18 +8,18 @@ Favorite、Pin 和 reaction。只读任务优先使用 Shortcut；只有 Shortcu
 
 ## 入口选择
 
-| 用户终点                                                                                                    | 唯一推荐入口                                                         |
-| ----------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| <!-- dws-intent: chat.read.conversation -->浏览或导出一个指定群聊/单聊                                      | `dws chat +chat-messages`                                            |
-| <!-- dws-intent: chat.read.reactions -->筛选指定会话中存在 reaction 的消息                                  | `dws chat +search-msg --group <群名或ID> --has-reactions --page-all` |
-| <!-- dws-intent: chat.search.filtered -->发送者、关键词、@对象或消息类型是主要条件                          | `dws chat +search-msg`                                               |
-| <!-- dws-intent: chat.conversation.active-since -->最近 24 小时或指定时间以来哪些会话有新消息，只要会话摘要 | `dws chat +recent-conversations`；可选 `--start/--end`               |
-| 跨全部可见会话读取、总结或统计时间范围                                                                      | `dws chat message list-all`                                          |
-| 已知消息 IDs 读取详情                                                                                       | `dws chat +messages-mget`                                            |
-| 查看 @我的消息                                                                                              | `dws chat +at-me`                                                    |
-| 查看未读消息所在会话                                                                                        | `dws chat +unread-chats`                                             |
-| 查看 Favorite                                                                                               | `dws chat +flag-list`                                                |
-| 已知话题主消息或 thread/topic ID 读取回复                                                                   | `dws chat +thread-replies`                                           |
+| 用户终点 | 唯一推荐入口 |
+|---|---|
+| <!-- dws-intent: chat.read.conversation -->浏览或导出一个指定群聊/单聊 | `dws chat +chat-messages` |
+| <!-- dws-intent: chat.read.reactions -->筛选指定会话中存在 reaction 的消息 | `dws chat +search-msg --group <群名或ID> --has-reactions --page-all` |
+| <!-- dws-intent: chat.search.filtered -->发送者、关键词、@对象或消息类型是主要条件 | `dws chat +search-msg` |
+| <!-- dws-intent: chat.conversation.active-since -->最近 24 小时或指定时间以来哪些会话有新消息，只要会话摘要 | `dws chat +recent-conversations`；可选 `--start/--end` |
+| 跨全部可见会话读取、总结或统计时间范围 | `dws chat message list-all` |
+| 已知消息 IDs 读取详情 | `dws chat +messages-mget` |
+| 查看 @我的消息 | `dws chat +at-me` |
+| 查看未读消息所在会话 | `dws chat +unread-chats` |
+| 查看 Favorite | `dws chat +flag-list` |
+| 已知话题主消息或 thread/topic ID 读取回复 | `dws chat +thread-replies` |
 
 `+chat-messages` 是指定会话的粗粒度读取；`+search-msg` 是目标条件明确的单/跨会话检索。
 `chat message list-all` 是跨全部可见会话按时间范围读取的唯一推荐入口；虽然路径不带 `+`，
@@ -143,26 +143,26 @@ dws chat +search-msg --group "项目群" --has-reactions --page-all --format jso
 
 ### Favorite、Pin 与 reaction 查询
 
-| 任务                   | 入口                                                            |
-| ---------------------- | --------------------------------------------------------------- |
-| Favorite 列表          | `+flag-list`；要求全部时加 `--page-all`，页大小 1–30            |
-| 消息 Pin 列表          | `message list-pin-msg --open-conversation-id <cid>`             |
-| 批量 reaction/文字回应 | `message list-emotion-replies --msg-ids <id...>`                |
-| 已读/未读状态          | `message read-status --conversation-id <cid> --message-id <id>` |
+| 任务 | 入口 |
+|---|---|
+| Favorite 列表 | `+flag-list`；要求全部时加 `--page-all`，页大小 1–30 |
+| 消息 Pin 列表 | `message list-pin-msg --open-conversation-id <cid>` |
+| 批量 reaction/文字回应 | `message list-emotion-replies --msg-ids <id...>` |
+| 已读/未读状态 | `message read-status --conversation-id <cid> --message-id <id>` |
 
 Favorite、消息 Pin、消息 Top 和会话 Top 是不同对象。写入或取消这些状态读取
 [message-actions.md](message-actions.md)，这里只负责查询。
 
 ## 原子 fallback
 
-| 原子命令                                 | 仅用于                                                                                            |
-| ---------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| `message list`                           | 指定会话原始响应或显式手工 continuation                                                           |
-| `message list-all`                       | 需要时间范围内全部会话的原始消息明细或手工 continuation；只要会话摘要使用 `+recent-conversations` |
-| `message list-by-sender`                 | 已有稳定发送者 ID 且需要底层原始响应                                                              |
-| `message list-mentions` / `list-focused` | @我或特别关注的原始列表                                                                           |
-| `message search` / `search-advanced`     | Shortcut 未发布的真实过滤字段                                                                     |
-| `message list-by-ids`                    | 已知消息 ID 的原始详情响应                                                                        |
+| 原子命令 | 仅用于 |
+|---|---|
+| `message list` | 指定会话原始响应或显式手工 continuation |
+| `message list-all` | 需要时间范围内全部会话的原始消息明细或手工 continuation；只要会话摘要使用 `+recent-conversations` |
+| `message list-by-sender` | 已有稳定发送者 ID 且需要底层原始响应 |
+| `message list-mentions` / `list-focused` | @我或特别关注的原始列表 |
+| `message search` / `search-advanced` | Shortcut 未发布的真实过滤字段 |
+| `message list-by-ids` | 已知消息 ID 的原始详情响应 |
 
 Typed `chat message` 自动翻页只由 `--page-all` 触发；只传 `--page-limit`、`--max-items`
 或 `--page-delay` 仍是单页。非第一页失败时保留 partial 结果、失败页和 continuation，不能

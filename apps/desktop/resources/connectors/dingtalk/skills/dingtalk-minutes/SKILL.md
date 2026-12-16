@@ -12,7 +12,6 @@ metadata:
 # 钉钉 AI 听记 Skill
 
 <!-- DWS_RUNTIME_CONTRACT_START -->
-
 ## 最小 DWS 执行契约
 
 - 只用 `dws`；结构化读取加 `--format json`，按真实返回判断。
@@ -27,41 +26,39 @@ metadata:
 <!-- DWS_RUNTIME_CONTRACT_END -->
 
 <!-- VISIBLE_SHORTCUTS_START -->
-
 ## Shortcut 发现（按需）
 
 `minutes` 当前有 29 条公开 shortcut，完整清单保留在 Runtime Catalog 与 Schema，不在高频产品根 Skill 中重复展开。已知意图按下方路由/reference 直调；参数/约束/安全不明时读一次 leaf 窄 Schema。仅需且已发布 `result` 时查 outcomes/pagination，字段级再查 `data_schema`；缺失不以 Help/样例推断。Schema 不可用才读一次已知 leaf Help；`unknown flag` 用同 leaf Help 修正一次。`unknown command` 禁 Help：错误 suggestion → 已加载 Skill/reference 明确入口；均无则报漂移。禁全 Catalog/root/parent/product Help；低频 reference 不默认 Help。
 
 仅当现有路由和 reference 都无法定位低频能力时，才执行 `dws shortcut list --service minutes --format json` 做最后回退；不要为已知高频意图加载完整 Shortcut Catalog 或产品级 Schema。
-
 <!-- VISIBLE_SHORTCUTS_END -->
 
 ## Golden Route
 
 以下是当前 Minutes Case 支持的核心路径，用于减少 Agent 选路分叉；它不等同于生产使用频率统计。已有 taskUuid 必须原样传入，禁止解码或重新编码；完整听记 URL 先提取 taskUuid，再原样使用。只有标题或时间线索时先搜索，零命中停止，多候选或候选差异较大时让用户消歧，不默认取第一条。
 
-| 用户意图                                       | 唯一推荐入口                                                                                                                         | 关键边界                                                                                                                                                                                                                                                                   |
-| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| 按标题或时间找听记                             | `dws minutes +search --scope all --query "<关键词>" --page-all`                                                                      | `scope` 可选 `mine/shared/all`；至少提供 query/start/end 之一。`all --page-all` 分别追完 mine/shared 后去重，不把单个 noLimit 端点当完整全集                                                                                                                               |
-| 浏览我创建、共享给我或全部可访问听记           | `+list-mine` / `+list-shared` / `+list-all`                                                                                          | 默认是可续拉预览；要声称完整必须加 `--page-all` 并检查 `complete=true`。用户只说“我的听记”不等于明确 `mine`，范围不清时用 `all`                                                                                                                                            |
-| 读取语音备忘、AI 通话、AI 对话记录             | `dws minutes audio-memo list --format json`                                                                                          | 同一入口查询可见语音记录，无需用户指定 type。按真实 `nextCursor` 续页；`items[].text` 是列表展示文本，不是完整对话原话。实际可见范围以服务端已发布版本为准                                                                                                                 |
-| 按真实标签找听记                               | `dws minutes tag list --format json`，再 `tag query --tag-id <真实tagId>`                                                            | 标签不等于关键词；空标签即结束。按标签查找的分页细节见局部意图                                                                                                                                                                                                             |
-| 创建或删除自定义标签，为听记添加或移除标签     | `tag create` / `tag delete` / `tag add` / `tag remove`                                                                               | 前缀为 `dws minutes`；先锁定真实标签和听记。创建定义不自动关联，删除定义与移除关联含义不同，详见局部意图                                                                                                                                                                   |
-| 查询系统或个人纪要模板，维护个人模板及默认模板 | `template list-system` / `template list-custom` / `template create` / `template update` / `template delete` / `template set-default` | 前缀为 `dws minutes`；系统 templateId 与个人 templateKey 分开，变更不重新生成已有听记，详见局部意图                                                                                                                                                                        |
-| 看我最新创建的一条                             | `dws minutes +latest [--keyword <关键词>]`                                                                                           | 只在用户明确说“最新”时用；不能用它替代具名目标搜索，也不能在录音 start 后拿 latest 猜新录音 ID                                                                                                                                                                             |
-| 读取基础信息、摘要或关键词                     | `dws minutes +detail --id <taskUuid> --artifacts basic,summary,keywords`                                                             | 已有 taskUuid 且只读取现有产物时直接使用，不要进入上传 workflow；任一产物失败都按 partial/非零处理，不把缺失项说成空内容                                                                                                                                                   |
-| 读取逐字稿                                     | `dws minutes +transcript --id <taskUuid> [--direction 1] [--single-page]`                                                            | 已有 taskUuid 且只读取逐字稿时直接使用，不要借 `+upload-and-analyze --resume-id` 代读。默认正序并追完分页；倒序必须传 `--direction 1`，用户明确只要第一页时传 `--single-page`，不得随后自动续页。交付前检查 `data.direction/data.complete/data.pages` 与 `meta.pagination` |
-| 读取行动项                                     | 单条 `+action-items --id <taskUuid>`；批量 `+detail --ids <uuid1,uuid2> --artifacts todos`                                           | 只在 `state=known_empty` 时说“没有待办”；`ready` 才能读取 `items`。`unsupported_shape/failed` 必须非零并保留脱敏 shape 证据，不能翻译为空结果。需要创建钉钉待办时再切 `dingtalk-todo`                                                                                      |
-| 把摘要、关键词、完整逐字稿和行动项归档到本地   | `dws minutes +export-pack --id <taskUuid> --output <新相对目录>`                                                                     | 要带媒体时加 `--include-media`；必须由 `published/path/manifest/files` 证明落盘，只有建目录、计划或文件名不能称已生成                                                                                                                                                      |
-| 修改或预览标题                                 | `dws minutes +update --id <taskUuid> --title "<新标题>"`                                                                             | 真实修改按 Runtime confirmation 执行并读回；用户只要预览时先读 basic，再加 `--dry-run`，展示“当前值 → 目标值”后停止，不追加 `--yes`                                                                                                                                        |
-| 覆盖纪要正文                                   | `dws minutes +summary --id <taskUuid> --content @<相对文件>`                                                                         | `content` 是完整目标正文，不是局部 patch；按 Runtime confirmation 执行，并保护图片引用、读回全文                                                                                                                                                                           |
-| 上传音视频生成听记                             | `dws minutes +upload --file <相对路径>`                                                                                              | 真实执行会上传文件并创建远端听记，必须按 Runtime confirmation；用户明确要闪记卡片时改用 `+upload-and-notify`，需要上传后等待分析产物时用 `+upload-and-analyze`                                                                                                             |
-| 真实开始、暂停、继续或停止录音                 | `+record-start` / `+record-pause` / `+record-resume` / `+record-stop`                                                                | 这组入口会真实执行。start 返回 `accepted=true, bound=false` 或 `controlReady=false` 时，报告“已受理但未绑定”并停止：不得重试 start，也不得用 `+latest`、列表第一条或时间最近项猜 ID。结束并等待产物用 `+record-wrap-up`                                                    |
-| 只预览录音请求，不实际执行                     | `dws minutes record start --dry-run --format json`                                                                                   | 使用对应的原子 `minutes record start                                                                                                                                                                                                                                       | pause | resume                                                               | stop`leaf；start 的`--session-id`可选，pause/resume/stop 必须传真实`--id`。不要把被拒绝的 Shortcut dry-run 描述成预览成功 |
-| 生成或继续查询听记内置思维导图                 | `dws minutes +mindmap --id <taskUuid>`                                                                                               | 创建后有界轮询；超时或未知状态保留恢复信息，用 `--resume` 继续，不重复创建                                                                                                                                                                                                 |
-| 生成或继续发言人洞察                           | `dws minutes +speaker-insights --id <taskUuid>`                                                                                      | 只有 `state=ready/complete=true` 才完成；pending 保留 `taskId` 并同账号 `--resume [--task-id <ID>]`，不重复创建；用户给定等待时长传 `--timeout`                                                                                                                            |
-| 当前用户申请查看/下载/编辑权限                 | `dws minutes +apply-permission --id <taskUuid> --permission view                                                                     | download                                                                                                                                                                                                                                                                   | edit` | 这是“我申请访问”，不是所有者给别人授权；按 Runtime confirmation 执行 |
-| 所有者给成员授权或撤权                         | `dws minutes +share ...` / `dws minutes +unshare ...`                                                                                | 先用通讯录把姓名解析为同组织稳定 UID；撤权是破坏性操作。批量结果必须保留逐成员 ledger 和失败项                                                                                                                                                                             |
+| 用户意图 | 唯一推荐入口 | 关键边界 |
+|---|---|---|
+| 按标题或时间找听记 | `dws minutes +search --scope all --query "<关键词>" --page-all` | `scope` 可选 `mine/shared/all`；至少提供 query/start/end 之一。`all --page-all` 分别追完 mine/shared 后去重，不把单个 noLimit 端点当完整全集 |
+| 浏览我创建、共享给我或全部可访问听记 | `+list-mine` / `+list-shared` / `+list-all` | 默认是可续拉预览；要声称完整必须加 `--page-all` 并检查 `complete=true`。用户只说“我的听记”不等于明确 `mine`，范围不清时用 `all` |
+| 读取语音备忘、AI 通话、AI 对话记录 | `dws minutes audio-memo list --format json` | 同一入口查询可见语音记录，无需用户指定 type。按真实 `nextCursor` 续页；`items[].text` 是列表展示文本，不是完整对话原话。实际可见范围以服务端已发布版本为准 |
+| 按真实标签找听记 | `dws minutes tag list --format json`，再 `tag query --tag-id <真实tagId>` | 标签不等于关键词；空标签即结束。按标签查找的分页细节见局部意图 |
+| 创建或删除自定义标签，为听记添加或移除标签 | `tag create` / `tag delete` / `tag add` / `tag remove` | 前缀为 `dws minutes`；先锁定真实标签和听记。创建定义不自动关联，删除定义与移除关联含义不同，详见局部意图 |
+| 查询系统或个人纪要模板，维护个人模板及默认模板 | `template list-system` / `template list-custom` / `template create` / `template update` / `template delete` / `template set-default` | 前缀为 `dws minutes`；系统 templateId 与个人 templateKey 分开，变更不重新生成已有听记，详见局部意图 |
+| 看我最新创建的一条 | `dws minutes +latest [--keyword <关键词>]` | 只在用户明确说“最新”时用；不能用它替代具名目标搜索，也不能在录音 start 后拿 latest 猜新录音 ID |
+| 读取基础信息、摘要或关键词 | `dws minutes +detail --id <taskUuid> --artifacts basic,summary,keywords` | 已有 taskUuid 且只读取现有产物时直接使用，不要进入上传 workflow；任一产物失败都按 partial/非零处理，不把缺失项说成空内容 |
+| 读取逐字稿 | `dws minutes +transcript --id <taskUuid> [--direction 1] [--single-page]` | 已有 taskUuid 且只读取逐字稿时直接使用，不要借 `+upload-and-analyze --resume-id` 代读。默认正序并追完分页；倒序必须传 `--direction 1`，用户明确只要第一页时传 `--single-page`，不得随后自动续页。交付前检查 `data.direction/data.complete/data.pages` 与 `meta.pagination` |
+| 读取行动项 | 单条 `+action-items --id <taskUuid>`；批量 `+detail --ids <uuid1,uuid2> --artifacts todos` | 只在 `state=known_empty` 时说“没有待办”；`ready` 才能读取 `items`。`unsupported_shape/failed` 必须非零并保留脱敏 shape 证据，不能翻译为空结果。需要创建钉钉待办时再切 `dingtalk-todo` |
+| 把摘要、关键词、完整逐字稿和行动项归档到本地 | `dws minutes +export-pack --id <taskUuid> --output <新相对目录>` | 要带媒体时加 `--include-media`；必须由 `published/path/manifest/files` 证明落盘，只有建目录、计划或文件名不能称已生成 |
+| 修改或预览标题 | `dws minutes +update --id <taskUuid> --title "<新标题>"` | 真实修改按 Runtime confirmation 执行并读回；用户只要预览时先读 basic，再加 `--dry-run`，展示“当前值 → 目标值”后停止，不追加 `--yes` |
+| 覆盖纪要正文 | `dws minutes +summary --id <taskUuid> --content @<相对文件>` | `content` 是完整目标正文，不是局部 patch；按 Runtime confirmation 执行，并保护图片引用、读回全文 |
+| 上传音视频生成听记 | `dws minutes +upload --file <相对路径>` | 真实执行会上传文件并创建远端听记，必须按 Runtime confirmation；用户明确要闪记卡片时改用 `+upload-and-notify`，需要上传后等待分析产物时用 `+upload-and-analyze` |
+| 真实开始、暂停、继续或停止录音 | `+record-start` / `+record-pause` / `+record-resume` / `+record-stop` | 这组入口会真实执行。start 返回 `accepted=true, bound=false` 或 `controlReady=false` 时，报告“已受理但未绑定”并停止：不得重试 start，也不得用 `+latest`、列表第一条或时间最近项猜 ID。结束并等待产物用 `+record-wrap-up` |
+| 只预览录音请求，不实际执行 | `dws minutes record start --dry-run --format json` | 使用对应的原子 `minutes record start|pause|resume|stop` leaf；start 的 `--session-id` 可选，pause/resume/stop 必须传真实 `--id`。不要把被拒绝的 Shortcut dry-run 描述成预览成功 |
+| 生成或继续查询听记内置思维导图 | `dws minutes +mindmap --id <taskUuid>` | 创建后有界轮询；超时或未知状态保留恢复信息，用 `--resume` 继续，不重复创建 |
+| 生成或继续发言人洞察 | `dws minutes +speaker-insights --id <taskUuid>` | 只有 `state=ready/complete=true` 才完成；pending 保留 `taskId` 并同账号 `--resume [--task-id <ID>]`，不重复创建；用户给定等待时长传 `--timeout` |
+| 当前用户申请查看/下载/编辑权限 | `dws minutes +apply-permission --id <taskUuid> --permission view|download|edit` | 这是“我申请访问”，不是所有者给别人授权；按 Runtime confirmation 执行 |
+| 所有者给成员授权或撤权 | `dws minutes +share ...` / `dws minutes +unshare ...` | 先用通讯录把姓名解析为同组织稳定 UID；撤权是破坏性操作。批量结果必须保留逐成员 ledger 和失败项 |
 
 ### 搜索与列表执行胶囊
 
@@ -109,11 +106,11 @@ dws minutes +list-all --page-all --format json
 
 Golden Route 参数足够时直接执行，不预读 Reference。每个 Case 最多先读取一个最精确的文件；参数事实优先读取 compact leaf Schema，不读取产品级全量 Catalog。
 
-| 触发条件                                                                   | Reference                              |
-| -------------------------------------------------------------------------- | -------------------------------------- |
-| ASR 热词、上传会话恢复、复杂异步轮询、批量权限 workflow                    | [复杂流程](references/07-minutes.md)   |
+| 触发条件 | Reference |
+|---|---|
+| ASR 热词、上传会话恢复、复杂异步轮询、批量权限 workflow | [复杂流程](references/07-minutes.md) |
 | 纪要模板、标签维护、发言人替换、批量文本替换、下载媒体、离线导出等低频意图 | [局部意图](references/intent-guide.md) |
-| 必须落到原子命令，或需要 URL/参数/确认事实                                 | [原子命令](references/minutes.md)      |
+| 必须落到原子命令，或需要 URL/参数/确认事实 | [原子命令](references/minutes.md) |
 
 ## 错误最短路径
 

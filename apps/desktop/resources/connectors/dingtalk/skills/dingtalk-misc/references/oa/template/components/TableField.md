@@ -6,14 +6,14 @@
 
 ## JSON Schema
 
-| 字段                  | 类型   | 必填 | 说明                                     |
-| --------------------- | ------ | ---- | ---------------------------------------- |
-| `componentName`       | string | 是   | 固定值 `"TableField"`                    |
-| `props.id`            | string | 是   | 唯一标识，格式 `TableField_{随机字符串}` |
-| `props.label`         | string | 是   | 控件标题                                 |
-| `props.actionName`    | string | 否   | 添加按钮文案，如 `"添加"`                |
-| `props.tableViewMode` | string | 否   | 视图模式，`"table"` 表格模式             |
-| `children`            | array  | 是   | 子控件列表，定义表格的列                 |
+| 字段 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `componentName` | string | 是 | 固定值 `"TableField"` |
+| `props.id` | string | 是 | 唯一标识，格式 `TableField_{随机字符串}` |
+| `props.label` | string | 是 | 控件标题 |
+| `props.actionName` | string | 否 | 添加按钮文案，如 `"添加"` |
+| `props.tableViewMode` | string | 否 | 视图模式，`"table"` 表格模式 |
+| `children` | array | 是 | 子控件列表，定义表格的列 |
 
 ## 限制
 

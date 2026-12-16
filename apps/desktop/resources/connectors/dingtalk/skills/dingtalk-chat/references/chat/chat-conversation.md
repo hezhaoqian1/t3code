@@ -46,29 +46,29 @@ dws chat conversation-file upload --open-dingtalk-id <openDingTalkId> --file ./r
 
 ### 会话列表与红点
 
-| 命令                                | 用途                                   | 参数                                                                                            |
-| ----------------------------------- | -------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| `+conversation-list`                | 获取当前用户会话                       | 要求“全部”时加 `--page-all`；检查 `complete` / `failures`                                       |
-| `+chat-list`                        | 列出当前用户会话（默认群聊，可选单聊） | 默认只返回群聊；`--types group,p2p` 可包含单聊；要求全部时加 `--page-all`，合并去重后再过滤类型 |
-| `+chat-list-all`                    | 获取当前用户加入的全部群               | 要求全部时加 `--page-all`；沿数字 `nextCursor` 去重聚合                                         |
-| `+my-groups`                        | 获取并投影当前用户加入的群             | 要求全部时加 `--page-all`；读完后再应用 `--type` 本地过滤                                       |
-| `+conversation-list-top`            | 获取置顶会话列表                       | 可选 `--limit` `--cursor` `--exclude-muted`；使用稳定 `conversations[]`                         |
-| `+unread-chats`                     | 获取未读会话列表                       | 可选 `--count` `--exclude-muted`                                                                |
-| `+conversation-clear-red-point`     | 清除指定会话红点                       | `--conversation-id`                                                                             |
-| `+conversation-clear-all-red-point` | 清除所有会话红点，一键全部已读         | 无参数                                                                                          |
+| 命令 | 用途 | 参数 |
+|------|------|------|
+| `+conversation-list` | 获取当前用户会话 | 要求“全部”时加 `--page-all`；检查 `complete` / `failures` |
+| `+chat-list` | 列出当前用户会话（默认群聊，可选单聊） | 默认只返回群聊；`--types group,p2p` 可包含单聊；要求全部时加 `--page-all`，合并去重后再过滤类型 |
+| `+chat-list-all` | 获取当前用户加入的全部群 | 要求全部时加 `--page-all`；沿数字 `nextCursor` 去重聚合 |
+| `+my-groups` | 获取并投影当前用户加入的群 | 要求全部时加 `--page-all`；读完后再应用 `--type` 本地过滤 |
+| `+conversation-list-top` | 获取置顶会话列表 | 可选 `--limit` `--cursor` `--exclude-muted`；使用稳定 `conversations[]` |
+| `+unread-chats` | 获取未读会话列表 | 可选 `--count` `--exclude-muted` |
+| `+conversation-clear-red-point` | 清除指定会话红点 | `--conversation-id` |
+| `+conversation-clear-all-red-point` | 清除所有会话红点，一键全部已读 | 无参数 |
 
 翻页时，`hasMore=true` 用返回的 `nextCursor` 作为下次 `--cursor`。Shortcut 全量读取应检查
 `complete`、`stopReason` 和 `failures`；达到 `--page-limit` 时会保留可继续的 `nextCursor`。
 
 ### 会话置顶与通知
 
-| 命令                    | 用途                  | 必填参数                                                            |
-| ----------------------- | --------------------- | ------------------------------------------------------------------- |
-| `+conversation-set-top` | 设置/取消会话置顶     | `--conversation-id` 或 `--conversation-ids`；`--off` 取消           |
-| `+conversation-mute`    | 开启/关闭会话免打扰   | `--conversation-id`；默认开启，`--off` 关闭                         |
-| `+conversation-hide`    | 隐藏会话              | `--conversation-id`                                                 |
-| `mute-at-all`           | 关闭/恢复 @所有人通知 | `--conversation-id`；默认关闭，`--off` 恢复；必须先开启会话总免打扰 |
-| `mute-red-envelope`     | 关闭/恢复红包通知     | `--conversation-id`；默认关闭，`--off` 恢复；必须先开启会话总免打扰 |
+| 命令 | 用途 | 必填参数 |
+|------|------|----------|
+| `+conversation-set-top` | 设置/取消会话置顶 | `--conversation-id` 或 `--conversation-ids`；`--off` 取消 |
+| `+conversation-mute` | 开启/关闭会话免打扰 | `--conversation-id`；默认开启，`--off` 关闭 |
+| `+conversation-hide` | 隐藏会话 | `--conversation-id` |
+| `mute-at-all` | 关闭/恢复 @所有人通知 | `--conversation-id`；默认关闭，`--off` 恢复；必须先开启会话总免打扰 |
+| `mute-red-envelope` | 关闭/恢复红包通知 | `--conversation-id`；默认关闭，`--off` 恢复；必须先开启会话总免打扰 |
 
 若连续操作两个子开关，优先操作红包通知；恢复 @所有人通知后，平台可能清除子开关所需的
 总免打扰状态，此时要先重新开启总免打扰，再操作红包通知。
@@ -83,11 +83,11 @@ dws chat +conversation-hide --conversation-id <openConversationId>
 
 ### 已读未读与清理
 
-| 命令                           | 用途                           | 必填参数                           |
-| ------------------------------ | ------------------------------ | ---------------------------------- |
-| `+conversation-mark-unread`    | 标记指定会话为未读             | `--conversation-id`                |
-| `+conversation-mark-read`      | 将指定消息及之前消息标记为已读 | `--conversation-id` `--message-id` |
-| `+conversation-clear-messages` | 清空当前用户指定会话的消息     | `--conversation-id`                |
+| 命令 | 用途 | 必填参数 |
+|------|------|----------|
+| `+conversation-mark-unread` | 标记指定会话为未读 | `--conversation-id` |
+| `+conversation-mark-read` | 将指定消息及之前消息标记为已读 | `--conversation-id` `--message-id` |
+| `+conversation-clear-messages` | 清空当前用户指定会话的消息 | `--conversation-id` |
 
 ```bash
 dws chat +conversation-mark-unread --conversation-id <openConversationId>
@@ -103,15 +103,15 @@ dws chat +conversation-clear-messages --conversation-id <openConversationId>
 
 会话分组/分类是当前用户的分类容器，统一走 `category`；群聊/聊天群是真实会话对象，统一走 `chat group`。即使分类名含“群”，也不能按聊天群处理。删除分类不会删除其中的真实会话。高频生命周期统一使用 Shortcut：
 
-| 命令                                                                                                                     | 用途                                     | 必填参数                                           |
-| ------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------- | -------------------------------------------------- |
-| `+category-list`                                                                                                         | 获取用户自定义会话分组                   | 无                                                 |
-| `+category-create`                                                                                                       | 创建会话分组                             | `--title`                                          |
-| `+category-add-conversation`                                                                                             | 将会话加入分组                           | `--group` `--category-ids`                         |
+| 命令 | 用途 | 必填参数 |
+|------|------|----------|
+| `+category-list` | 获取用户自定义会话分组 | 无 |
+| `+category-create` | 创建会话分组 | `--title` |
+| `+category-add-conversation` | 将会话加入分组 | `--group` `--category-ids` |
 | <!-- dws-intent: chat.category.list-conversations -->`dws chat +category-list` → `dws chat +category-list-conversations` | 先解析真实分组，再按稳定 ID 列出其中会话 | 第二步必填 `--category-id`；可选 `--exclude-muted` |
-| `+category-remove-conversation`                                                                                          | 将会话移出分组                           | `--group` `--category-ids`                         |
-| `+category-rename`                                                                                                       | 修改分组名称                             | `--category-id` `--title`                          |
-| `+category-delete`                                                                                                       | 删除会话分组                             | `--category-id`                                    |
+| `+category-remove-conversation` | 将会话移出分组 | `--group` `--category-ids` |
+| `+category-rename` | 修改分组名称 | `--category-id` `--title` |
+| `+category-delete` | 删除会话分组 | `--category-id` |
 
 ```bash
 dws chat +category-create --title "工作群" --format json
@@ -127,6 +127,7 @@ dws chat +category-delete --category-id 123 --format json
 `category batch-info`、`category create-smart`。`create-smart --keywords` 是群名关键词列表，
 `--members` 是群成员 openDingTalkId 列表，两者可单独或组合使用。写操作在首次调用前按
 Runtime gate 完成确认；上述示例不代表可以绕过确认。
+
 
 ## 常见工作流
 

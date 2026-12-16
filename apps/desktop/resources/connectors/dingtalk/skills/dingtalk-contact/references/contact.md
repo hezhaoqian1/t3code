@@ -5,7 +5,6 @@
 > 构造命令前必须确认路径在下方「命令总览」中存在；不确定时，**根据意图对照下方「意图判断」选择正确命令**。
 >
 > **CRITICAL — 创建企业 vs 创建企业账号（必须优先匹配长模式）**：
->
 > - 用户说"创建企业**账号** / 新建企业**账号** / 开通企业**账号** / **专属账号** / **企业登录账号**" → **`account create`**（创建企业专属登录账号）
 > - 用户说"创建企业 / 新建企业 / 开通企业 / 初始化企业"（**不含"账号"二字**）→ **`org create`**（创建企业组织本身）
 > - **判断口径**：先检查 query 是否含"账号"关键词；含则必须路由 `account create`，**禁止**路由 `org create`。
@@ -17,7 +16,6 @@
 ### user (人员查询)
 
 #### 获取当前用户信息
-
 ```
 Usage:
   dws contact user get-self [flags]
@@ -36,7 +34,6 @@ Notes:
 ```
 
 #### 按关键词搜索用户
-
 ```
 Usage:
   dws contact user search [flags]
@@ -55,7 +52,6 @@ Returns: (列表，每项包含以下字段)
 > **CAUTION:** 多人同名时禁止默认选第一个 — `user search` 不返回部门信息，须追加 `contact user get --ids userId1,userId2,...` 获取部门/职位后请用户确认。详见 [08-directory.md](08-directory.md)「多命中」。
 
 #### 按手机号搜索用户
-
 ```
 Usage:
   dws contact user search-mobile [flags]
@@ -66,7 +62,6 @@ Flags:
 ```
 
 #### 按开放钉钉号ID获取用户ID
-
 ```
 Usage:
   dws contact user get-by-open-dingtalk-id [flags]
@@ -84,7 +79,6 @@ Notes:
 ```
 
 #### 按手机号或钉钉号获取 openDingTalkId
-
 ```
 Usage:
   dws contact user get-open-dingtalk-id [flags]
@@ -110,7 +104,6 @@ Notes:
 ```
 
 #### 批量获取用户详情
-
 ```
 Usage:
   dws contact user get [flags]
@@ -123,7 +116,6 @@ Notes:
 ```
 
 #### 邀请员工加入企业
-
 ```
 Usage:
   dws contact user invite [flags]
@@ -139,7 +131,6 @@ Notes:
 ```
 
 #### 修改员工信息
-
 ```
 Usage:
   dws contact user update [flags]
@@ -162,7 +153,6 @@ Notes:
 ```
 
 #### 更新自己的 profile 信息
-
 ```
 Usage:
   dws contact user update-self [flags]
@@ -187,7 +177,6 @@ Notes:
 ### profile (用户档案 / 花名册)
 
 #### 查询花名册有权限的字段列表
-
 ```
 Usage:
   dws contact user profile fields
@@ -200,7 +189,6 @@ Flags:
 查询花名册有权限的字段列表，根据当前用户查询花名册有权限的字段列表。认证信息（corpId、optUserId）由系统自动注入，无需手动传入。
 
 #### 查询员工花名册字段信息（个人档案）
-
 ```
 Usage:
   dws contact user profile get [flags]
@@ -220,7 +208,6 @@ Flags:
 ### dismission (离职员工)
 
 #### 分页获取离职员工列表
-
 ```
 Usage:
   dws contact user dismission search [flags]
@@ -246,7 +233,6 @@ Flags:
 ### dept (部门查询与管理)
 
 #### 搜索部门
-
 ```
 Usage:
   dws contact dept search [flags]
@@ -257,7 +243,6 @@ Flags:
 ```
 
 #### 获取部门详情
-
 ```
 Usage:
   dws contact dept get-info [flags]
@@ -270,7 +255,6 @@ Notes:
 ```
 
 #### 查看子部门
-
 ```
 Usage:
   dws contact dept list-children [flags]
@@ -292,7 +276,6 @@ Notes:
 ```
 
 #### 查看部门成员
-
 ```
 Usage:
   dws contact dept list-members [flags]
@@ -309,7 +292,6 @@ Notes:
 ```
 
 #### 创建部门
-
 ```
 Usage:
   dws contact dept create [flags]
@@ -329,7 +311,6 @@ Notes:
 ```
 
 #### 更新部门
-
 ```
 Usage:
   dws contact dept update [flags]
@@ -353,7 +334,6 @@ Notes:
 > **角色ID = labelId**：用户提到"角色ID"时，均指通讯录 label 系统中的角色ID，**不是部门ID也不是userId**。查角色成员用 `label list-members --id <角色ID>`，不要传给 `dept get-info` 或 `user get`。
 
 #### 创建角色/角色组
-
 ```
 Usage:
   dws contact label create [flags]
@@ -373,7 +353,6 @@ Notes:
 ```
 
 #### 获取企业所有角色列表
-
 ```
 Usage:
   dws contact label list
@@ -388,7 +367,6 @@ Notes:
 ```
 
 #### 根据角色名称查询角色
-
 ```
 Usage:
   dws contact label get [flags]
@@ -404,7 +382,6 @@ Notes:
 ```
 
 #### 查询角色下的成员
-
 ```
 Usage:
   dws contact label list-members [flags]
@@ -422,7 +399,6 @@ Notes:
 > **身份键**：好友 shortcut 全部以 **开放钉钉号ID（openDingTalkId）** 为身份键，不是 userId 也不是钉钉号（dingtalkId）。openDingTalkId 是成对编码值，仅在当前登录用户视角下有效；通常来自 `+friend-list` / `+friend-request-list` 的返回、好友事件消息体，或 `user get-by-open-dingtalk-id` 的入参。
 
 #### 查询好友列表
-
 ```
 Usage:
   dws contact +friend-list [flags]
@@ -448,7 +424,6 @@ Notes:
 ```
 
 #### 查询收到的好友申请列表
-
 ```
 Usage:
   dws contact +friend-request-list [flags]
@@ -477,7 +452,6 @@ Notes:
 ```
 
 #### 发送好友申请
-
 ```
 Usage:
   dws contact +friend-request-send [flags]
@@ -493,7 +467,6 @@ Notes:
 ```
 
 #### 同意好友申请
-
 ```
 Usage:
   dws contact +friend-request-accept [flags]
@@ -509,7 +482,6 @@ Notes:
 ```
 
 #### 拒绝（忽略）好友申请
-
 ```
 Usage:
   dws contact +friend-request-reject [flags]
@@ -524,7 +496,6 @@ Notes:
 ```
 
 #### 删除好友（高风险）
-
 ```
 Usage:
   dws contact +friend-remove [flags]
@@ -541,7 +512,6 @@ Notes:
 ### org (企业管理)
 
 #### 创建企业
-
 ```
 Usage:
   dws contact org create [flags]
@@ -558,7 +528,6 @@ Notes:
 ### account (企业账号管理)
 
 #### 创建企业专属账号
-
 ```
 Usage:
   dws contact account create [flags]
@@ -578,7 +547,6 @@ Notes:
 ```
 
 #### 更新企业账号用户信息
-
 ```
 Usage:
   dws contact account update [flags]
@@ -636,14 +604,12 @@ Notes:
 用户说"创建角色/新建角色/添加角色" → `label create --type role`（需角色名称 + 所属角色组ID）；"创建角色组/新建角色组" → `label create --type group`（仅角色组名称，挂在根层级）
 用户说"更新部门/修改部门/改部门名/改部门名称/换部门名/改父部门/换上级部门" → `dept update`（需 deptId + name；parent 可选）
 用户查询涵盖"角色"（主管/管理员/财务/HR/总经理等任意角色名）→ 统一走 `contact label` 链路，按下方决策树选命令：
-
 - 不知道角色名 / 枚举所有角色 → `label list`
 - 已知角色名，查ID或成员 → 先 `label get --names <名>` 拿ID，查成员再调 `label list-members --id <ID>`；**精确匹配无结果时降级 `label list` 模糊匹配**
 - 已知角色ID 查成员 → `label list-members --id <ID>`
 
 > [!IMPORTANT]
 > **角色查询 3 步决策树**（不依赖字串匹配，按语义判定）：
->
 > 1. 不知道角色名 / 要枚举所有角色（列出企业有哪些角色、每个角色的名称和ID、不确定叫什么角色、负责XX的人有哪些等） → `label list`
 > 2. 已知角色名 要查角色ID → `label get --names`
 > 3. 已知角色ID 要查成员 → `label list-members --id`
@@ -652,12 +618,10 @@ Notes:
 
 > [!IMPORTANT]
 > **角色查人 vs 查某人的角色信息 — 判断口径**：先判断用户的终点是"人"还是"属性"：
->
 > - 终点是**人**（"管理员角色有哪些人""管理员下都有谁""查XX角色的成员"）→ 角色维度查人，**必须**走 `contact label` 链路（`label get`/`label list` → `label list-members`），**禁止**通过 `dept list-members` 筛选 `isAdmin` 等字段替代
 > - 终点是**属性**（"张三是不是管理员""查某人的主管/管理员权限"）→ 已知 userId 查个人详情，走 `user get`（返回 isAdmin/leader 等字段）
 >
 > 反例对照：
->
 > - "管理员角色下都有哪些人" → `label get --names 管理员` → `label list-members`（终点=角色下的**人员列表**）
 > - "我想知道管理员这个角色下都有谁" → `label get --names 管理员` → `label list-members`（终点=角色下的**人员列表**）
 > - "张三是不是管理员" → `user get --ids <userId>`（终点=某个人的**属性**）
@@ -665,20 +629,18 @@ Notes:
 > - "角色ID为55808858的角色下有哪些成员" → `label list-members --id 55808858`（已有角色ID直接查成员）
 >
 > **角色 = 通讯录 label**：用户提到"角色"（角色ID/角色成员/角色名称/企业角色/查角色下的人）时，均指通讯录组织角色，应走 `contact label` 链路。OA 审批只管审批流程（待审批/同意/拒绝），**不支持**查询角色成员；群角色(chat group-role)只管群内身份，不涉及企业组织角色。
-> 用户说"我关注了谁/我的特别关注列表/我的星标联系人/特别关注的人有哪些" → `relation list-my-followings`
+用户说"我关注了谁/我的特别关注列表/我的星标联系人/特别关注的人有哪些" → `relation list-my-followings`
 
 > [!IMPORTANT]
 > **易混淆硬规则**：`relation list-my-followings` **只**返回"我特别关注的人员列表"（一组 openDingTalkId），**不**返回任何消息内容。
 >
 > **禁止路由到本命令的场景**（query 中同时包含『关注/特别关注/星标』和以下任一消息域动词/名词时，必须路由到 [`chat message list-focused`](../../dingtalk-chat/references/chat.md)）：
->
 > - 动词类：**发**了什么、**说**了什么/啥、**聊**了什么、**讲**了什么
 > - 名词类：**消息**、**聊天**、**动态**、**最新内容**
 >
 > **判断口径**：先扫描 query 是否含上述动词/名词；含则路由到 `chat message list-focused`，**不论** query 主语是否为"我特别关注的人"。
 >
 > 反例对照：
->
 > - "我特别关注的人有哪些" → `relation list-my-followings`（终点=人员列表）
 > - "我特别关注的人**最近发了什么消息**" → `chat message list-focused`（含"发""消息"）
 > - "我关注的人**最近都说了啥**" → `chat message list-focused`（含"说"）
@@ -780,21 +742,21 @@ dws contact user get-by-open-dingtalk-id --id <openDingTalkId> --format json
 
 ## 上下文传递表
 
-| 操作                           | 提取                    | 用于                                                                     |
-| ------------------------------ | ----------------------- | ------------------------------------------------------------------------ |
-| `user get-self/search`         | `userId`                | 其他产品中的 --users/--executor 参数                                     |
-| `user get-self/search`         | `orgAuthEmail`          | mail message send 的 --to/--cc (跨产品)                                  |
-| `user get-self/search`         | `userId`                | profile get 的 --staff-id                                                |
-| `user profile fields`          | `fieldCode`             | profile get 的 --fields                                                  |
-| `label list`                   | `labelId` / `labelName` | `label get --names` 或 `label list-members --id`                         |
-| `label get`                    | `labelId`               | `label list-members` 的 --id                                             |
-| `dept search/list-children`    | `deptId`                | dept get-info/list-children/update 的 --dept；dept list-members 的 --ids |
-| `dept search/list-children`    | `deptId`                | dismission search 的 --depts                                             |
-| `label create`                 | `labelId`               | `label list-members` 的 --id                                             |
-| `dept create`                  | `deptId`                | dept get-info/list-children/update 的 --dept；dept list-members 的 --ids |
-| `+friend-list`                 | `openDingTalkId`        | +friend-remove 的 --friend；user get-by-open-dingtalk-id 的 --id         |
-| `+friend-request-list`         | `openDingTalkId`        | +friend-request-accept / +friend-request-reject 的 --from                |
-| `user get-by-open-dingtalk-id` | `userId`                | user get / 其他产品的 --users/--executor                                 |
+| 操作 | 提取 | 用于 |
+|------|------|------|
+| `user get-self/search` | `userId` | 其他产品中的 --users/--executor 参数 |
+| `user get-self/search` | `orgAuthEmail` | mail message send 的 --to/--cc (跨产品) |
+| `user get-self/search` | `userId` | profile get 的 --staff-id |
+| `user profile fields` | `fieldCode` | profile get 的 --fields |
+| `label list` | `labelId` / `labelName` | `label get --names` 或 `label list-members --id` |
+| `label get` | `labelId` | `label list-members` 的 --id |
+| `dept search/list-children` | `deptId` | dept get-info/list-children/update 的 --dept；dept list-members 的 --ids |
+| `dept search/list-children` | `deptId` | dismission search 的 --depts |
+| `label create` | `labelId` | `label list-members` 的 --id |
+| `dept create` | `deptId` | dept get-info/list-children/update 的 --dept；dept list-members 的 --ids |
+| `+friend-list` | `openDingTalkId` | +friend-remove 的 --friend；user get-by-open-dingtalk-id 的 --id |
+| `+friend-request-list` | `openDingTalkId` | +friend-request-accept / +friend-request-reject 的 --from |
+| `user get-by-open-dingtalk-id` | `userId` | user get / 其他产品的 --users/--executor |
 
 ## 注意事项
 
@@ -821,6 +783,6 @@ dws contact user get-by-open-dingtalk-id --id <openDingTalkId> --format json
 
 ## 自动化脚本
 
-| 脚本                                                          | 场景                         | 用法                                              |
-| ------------------------------------------------------------- | ---------------------------- | ------------------------------------------------- |
+| 脚本 | 场景 | 用法 |
+|------|------|------|
 | [contact_dept_members.py](../scripts/contact_dept_members.py) | 按部门名称搜索并列出所有成员 | `python contact_dept_members.py --query "技术部"` |

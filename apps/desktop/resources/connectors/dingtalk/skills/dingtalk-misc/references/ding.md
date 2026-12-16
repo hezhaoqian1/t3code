@@ -24,29 +24,29 @@ compact leaf Schema。业务失败不是命令漂移，不能触发命令探索�
 
 ## 意图与入口
 
-| 用户意图                           | 首选入口                           | 身份/边界                             |
-| ---------------------------------- | ---------------------------------- | ------------------------------------- |
-| 查历史、未读、已发、评论或删除记录 | `dws ding message list`            | 按 `openDingId` 识别消息              |
-| 查一个 DING 的接收状态             | `dws ding +receiver-status`        | 必须已有 `openDingId`                 |
-| 发 DING，未指定机器人              | `dws ding message send-personal`   | 当前用户；接收人用 `openDingTalkId`   |
-| 明确用企业机器人发送               | `dws ding message send`            | 接收人用 `userId`；需要 `robot-code`  |
-| 把聊天消息转为 DING                | `dws ding message send-by-message` | 使用目标会话和消息的稳定 ID           |
-| 撤回当前用户 DING                  | `dws ding message recall-personal` | 使用发送回执的 `openDingId`           |
-| 撤回机器人 DING                    | `dws ding message recall`          | 使用同一 `robot-code` 和 `openDingId` |
-| 普通聊天、建群、群消息和解散群     | `dingtalk-chat`                    | Chat 拥有群资源，DING 只负责强提醒    |
+| 用户意图 | 首选入口 | 身份/边界 |
+|---|---|---|
+| 查历史、未读、已发、评论或删除记录 | `dws ding message list` | 按 `openDingId` 识别消息 |
+| 查一个 DING 的接收状态 | `dws ding +receiver-status` | 必须已有 `openDingId` |
+| 发 DING，未指定机器人 | `dws ding message send-personal` | 当前用户；接收人用 `openDingTalkId` |
+| 明确用企业机器人发送 | `dws ding message send` | 接收人用 `userId`；需要 `robot-code` |
+| 把聊天消息转为 DING | `dws ding message send-by-message` | 使用目标会话和消息的稳定 ID |
+| 撤回当前用户 DING | `dws ding message recall-personal` | 使用发送回执的 `openDingId` |
+| 撤回机器人 DING | `dws ding message recall` | 使用同一 `robot-code` 和 `openDingId` |
+| 普通聊天、建群、群消息和解散群 | `dingtalk-chat` | Chat 拥有群资源，DING 只负责强提醒 |
 
 全链使用同一 profile。零/多候选、身份不明或 profile 不一致时停止，禁止取首项或
 按内容猜 ID。成功必须有业务回执；失败、投递未知、未确认状态不得报成功。
 
 ## 完成条件
 
-| 用户要求           | 完整成功必须具备                                          |
-| ------------------ | --------------------------------------------------------- |
-| 发送               | 指定主体/通道的成功回执和真实 `openDingId`                |
-| 发送并查状态       | 同一 `openDingId` 的精确接收状态                          |
-| 发送、查状态并撤回 | 前两项完成，且同一主体的 DING recall 返回成功终态         |
-| 全部/多页列表      | 明确分页终止证据；否则只能报告 partial 和停止原因         |
-| `sms` / `call`     | 实际主体、实际通道、费用属性、`openDingId` 与请求后续终态 |
+| 用户要求 | 完整成功必须具备 |
+|---|---|
+| 发送 | 指定主体/通道的成功回执和真实 `openDingId` |
+| 发送并查状态 | 同一 `openDingId` 的精确接收状态 |
+| 发送、查状态并撤回 | 前两项完成，且同一主体的 DING recall 返回成功终态 |
+| 全部/多页列表 | 明确分页终止证据；否则只能报告 partial 和停止原因 |
+| `sms` / `call` | 实际主体、实际通道、费用属性、`openDingId` 与请求后续终态 |
 
 完整发送—查询—撤回链不得中途缩减；Runtime 再次确认时按结构化停点续接，保留
 待执行动作和稳定 ID。
@@ -56,7 +56,7 @@ compact leaf Schema。业务失败不是命令漂移，不能触发命令探索�
 - 每个姓名只解析一次；同一逻辑请求的 send、status、recall 各最多一次。仅用户明确
   要求等待时，status 才有界轮询。
 - 先用单次响应完整校验，再无损投影；`{actor, channel, openDingId, status, recall,
-pagination}` 只是最小集合，正文、收件人、时间等用户要求字段必须原样保留。
+  pagination}` 只是最小集合，正文、收件人、时间等用户要求字段必须原样保留。
 - 投影只减少重复上下文，不删除业务信息，也不得为恢复已丢字段重发远端请求。最终
   报告所需事实、条数和完整性；禁止为整理输出追加 list、Help 或 Schema。
 
@@ -68,12 +68,12 @@ pagination}` 只是最小集合，正文、收件人、时间等用户要求字�
 dws aisearch person --query "<姓名>" --dimension name --format json
 ```
 
-| 用途                 | 参数                           | 稳定来源                                              |
-| -------------------- | ------------------------------ | ----------------------------------------------------- |
-| 机器人发送           | `--users <userId,...>`         | 人员解析的 `userId`                                   |
-| 个人发送/消息转 DING | `--users <openDingTalkId,...>` | 人员解析的 `openDingTalkId`                           |
-| 消息转 DING          | `--group` / `--message-id`     | 目标聊天回执的 `openConversationId` / `openMessageId` |
-| 状态查询/撤回        | `--ding-id` / `--id`           | 发送回执或真实列表的 `openDingId`                     |
+| 用途 | 参数 | 稳定来源 |
+|---|---|---|
+| 机器人发送 | `--users <userId,...>` | 人员解析的 `userId` |
+| 个人发送/消息转 DING | `--users <openDingTalkId,...>` | 人员解析的 `openDingTalkId` |
+| 消息转 DING | `--group` / `--message-id` | 目标聊天回执的 `openConversationId` / `openMessageId` |
+| 状态查询/撤回 | `--ding-id` / `--id` | 发送回执或真实列表的 `openDingId` |
 
 这些 ID 不可互换；机器人凭据、主体与 profile 按“机器人写前门禁”处理。
 
@@ -82,12 +82,12 @@ dws aisearch person --query "<姓名>" --dimension name --format json
 `send-by-message` 是“源聊天消息 → 新 DING”转换。成功回执同时保存以下身份，禁止
 覆盖到同一个变量：
 
-| 字段                   | 资源类型          | 后续用途                             |
-| ---------------------- | ----------------- | ------------------------------------ |
-| `sourceMessageId`      | chat message      | 仅用于聊天消息查询或撤回             |
-| `sourceConversationId` | chat conversation | 来源审计和会话定位                   |
-| `openDingId`           | ding              | DING 接收状态和撤回                  |
-| `recallTarget`         | ding              | `{resourceType: "ding", openDingId}` |
+| 字段 | 资源类型 | 后续用途 |
+|---|---|---|
+| `sourceMessageId` | chat message | 仅用于聊天消息查询或撤回 |
+| `sourceConversationId` | chat conversation | 来源审计和会话定位 |
+| `openDingId` | ding | DING 接收状态和撤回 |
+| `recallTarget` | ding | `{resourceType: "ding", openDingId}` |
 
 转换后撤回时，只执行：
 
@@ -112,7 +112,7 @@ dws ding message recall-personal --id <OPEN_DING_ID> --format json
 1. `dws chat +chat-create --name "<群名>" --users <OPEN_DINGTALK_IDS> --format json`；
    保留完整回执，后续只使用其中的 `openConversationId`，创建失败不继续。
 2. `dws chat +messages-send --as user --group <OPEN_CONVERSATION_ID> --text "<正文>"
---format json`；保存完整响应及 `sendReceipt`，不要改用只返回粗粒度结果的发送入口。
+   --format json`；保存完整响应及 `sendReceipt`，不要改用只返回粗粒度结果的发送入口。
 3. `sendReceipt.readyForMessageActions=true` 时直接读取
    `messageRef.openMessageId/openConversationId`；否则只用其中的 `openTaskId` 调用一次
    `dws chat +messages-query-send-status --open-task-id <OPEN_TASK_ID> --format json`。
@@ -174,13 +174,11 @@ dws ding message recall --id <OPEN_DING_ID> --format json
 - 跨产品补偿由工作流所有者负责；DING 返回真实失败状态和已产生的稳定资源 ID。
 
 <!-- VISIBLE_SHORTCUTS_START -->
-
 ## Shortcuts（无专用脚本/recipe 时优先）
 
 以下 shortcut 同时进入公开 catalog 与 Runtime Schema。按本 skill/recipe 路由，命中时 Shortcut 优先于原子命令。参数只查 `dws schema --cli-path "ding +<shortcut>" --compact --jq '{cli_path,parameters,constraints,confirmation}' -f json`；仅需且已发布 `result` 时查 `--jq '{cli_path,outcomes:.result.outcomes,pagination}'`，字段级再查 `data_schema`；缺失不以 Help/样例推断。Schema 不可用才读一次已知 leaf Help；`unknown flag` 用同 leaf Help 修正一次。`unknown command` 禁 Help：错误 suggestion → 已加载 Skill/reference 明确入口；均无则报漂移。禁全 Catalog/root/parent/product Help；仅映射、接口或 provenance 审计省略 `--compact`。现有路由和 reference 均无法定位低频能力时，才用 `dws shortcut list --service ding --format json` 发现。
 
-| Shortcut                    | 风险 | 适用场景                     |
-| --------------------------- | ---- | ---------------------------- |
+| Shortcut | 风险 | 适用场景 |
+|---|---|---|
 | `dws ding +receiver-status` | read | 查询 DING 消息接收人已读状态 |
-
 <!-- VISIBLE_SHORTCUTS_END -->

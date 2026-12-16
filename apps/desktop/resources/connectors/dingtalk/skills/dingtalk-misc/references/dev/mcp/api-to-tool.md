@@ -15,12 +15,12 @@
 
 ## 材料提取
 
-| 材料               | 提取规则                                                                                                                                                                                                     |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| OpenAPI / Swagger  | `paths.{path}.{method}` 形成候选动作；`operationId` 作为工具名素材；`parameters` 按 query/path/header 分组；`requestBody` 进入 body；成功响应 Schema 进入 `apiOutputs.body`；`servers[].url + path` 形成 URL |
-| Postman Collection | `item[].request` 提取 method、URL、headers 和 body；item 名称形成标题；example/response 形成调试输入和 `apiOutputs` 素材                                                                                     |
-| curl               | `-X` 提取 method；URL query 拆入 `apiInputs.query`；`-H` 拆入 headers；`-d`、`--data`、`--form` 拆入 body                                                                                                    |
-| 文档文本           | 逐接口提取；字段类型、必填性或响应层级不明确时询问用户                                                                                                                                                       |
+| 材料 | 提取规则 |
+|---|---|
+| OpenAPI / Swagger | `paths.{path}.{method}` 形成候选动作；`operationId` 作为工具名素材；`parameters` 按 query/path/header 分组；`requestBody` 进入 body；成功响应 Schema 进入 `apiOutputs.body`；`servers[].url + path` 形成 URL |
+| Postman Collection | `item[].request` 提取 method、URL、headers 和 body；item 名称形成标题；example/response 形成调试输入和 `apiOutputs` 素材 |
+| curl | `-X` 提取 method；URL query 拆入 `apiInputs.query`；`-H` 拆入 headers；`-d`、`--data`、`--form` 拆入 body |
+| 文档文本 | 逐接口提取；字段类型、必填性或响应层级不明确时询问用户 |
 
 只读接口可先直接取一次样本，用真实响应反推 `apiOutputs`，但不得把响应中的 token、cookie、签名 URL 或个人数据写入文档。
 
@@ -28,11 +28,11 @@
 
 HTTP `tool create/update` 使用三组相互对应的事实：
 
-| 层                                 | 作用                                               |
-| ---------------------------------- | -------------------------------------------------- |
-| `apiInputs` / `apiOutputs`         | 下游 HTTP 接口的真实字段树                         |
-| `toolInputs` / `toolOutputs`       | Agent 可见的稳定字段树，可裁剪、改名并补充防呆描述 |
-| `inputMappings` / `outputMappings` | 工具字段、系统上下文与 HTTP 字段之间的映射         |
+| 层 | 作用 |
+|---|---|
+| `apiInputs` / `apiOutputs` | 下游 HTTP 接口的真实字段树 |
+| `toolInputs` / `toolOutputs` | Agent 可见的稳定字段树，可裁剪、改名并补充防呆描述 |
+| `inputMappings` / `outputMappings` | 工具字段、系统上下文与 HTTP 字段之间的映射 |
 
 字段节点使用 `{key,title,type,required,description,children}`。支持 `string/number/integer/boolean/object/array`；array 的 `children` 必须且只能有一个 `key=items` 节点。
 
@@ -40,7 +40,7 @@ HTTP `tool create/update` 使用三组相互对应的事实：
 
 ```json
 {
-  "query": [{ "key": "name", "type": "string", "description": "城市名" }],
+  "query": [{"key":"name","type":"string","description":"城市名"}],
   "body": [],
   "path": [],
   "headers": []
@@ -62,17 +62,17 @@ HTTP `tool create/update` 使用三组相互对应的事实：
 
 执行写命令前，先向用户展示每个工具的完整设计：
 
-| 项                           | 要求                                                   |
-| ---------------------------- | ------------------------------------------------------ |
-| `name`                       | snake_case，包含明确动作词，最多 32 字符               |
-| `title`                      | 简短中文标题                                           |
-| `description`                | 功能、参数来源、输出、适用场景和副作用                 |
-| `httpInfo`                   | method、URL、内联 NO_AUTH/BASIC 或服务级鉴权关系       |
-| `apiInputs` / `toolInputs`   | 真实字段树与 Agent 投影                                |
-| `inputMappings`              | 每个工具输入、固定值和系统变量的去向                   |
+| 项 | 要求 |
+|---|---|
+| `name` | snake_case，包含明确动作词，最多 32 字符 |
+| `title` | 简短中文标题 |
+| `description` | 功能、参数来源、输出、适用场景和副作用 |
+| `httpInfo` | method、URL、内联 NO_AUTH/BASIC 或服务级鉴权关系 |
+| `apiInputs` / `toolInputs` | 真实字段树与 Agent 投影 |
+| `inputMappings` | 每个工具输入、固定值和系统变量的去向 |
 | `apiOutputs` / `toolOutputs` | 真实响应字段树与 Agent 投影；不精修时 `toolOutputs=[]` |
-| `outputMappings`             | 整体透传或字段级精修，二选一                           |
-| 调试输入                     | 来自材料或用户提供的安全样本，不能用空 `{}` 走过场     |
+| `outputMappings` | 整体透传或字段级精修，二选一 |
+| 调试输入 | 来自材料或用户提供的安全样本，不能用空 `{}` 走过场 |
 
 映射写法见 [mapping-rules.md](mapping-rules.md)。
 

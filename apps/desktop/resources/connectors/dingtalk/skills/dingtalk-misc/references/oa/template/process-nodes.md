@@ -20,15 +20,15 @@
 
 ### 节点总览
 
-| 序号 | 节点名称 | 类型标识 (`type`)     | 分类     | 说明                                            | 详情                        |
-| ---- | -------- | --------------------- | -------- | ----------------------------------------------- | --------------------------- |
-| 1    | 发起人   | `start`               | 发起节点 | 流程起点，不可删除                              | [查看](nodes/originator.md) |
-| 2    | 审批人   | `approver`            | 人工节点 | 核心决策节点                                    | [查看](nodes/approver.md)   |
-| 3    | 办理人   | `handler`             | 人工节点 | 执行具体工作后返回流程                          | [查看](nodes/handler.md)    |
-| 4    | 抄送人   | `notifier`            | 人工节点 | 仅接收通知                                      | [查看](nodes/cc.md)         |
-| 5    | 条件分支 | `route` + `condition` | 分支节点 | `route` 承载 `conditionNodes[]`，按条件分叉流程 | [查看](nodes/condition.md)  |
-| 6    | 并行分支 | `parallel`            | 分支节点 | 并行执行多条分支                                | [查看](nodes/parallel.md)   |
-| 7    | 付款人   | `payer`               | 套件节点 | 财务套件节点                                    | [查看](nodes/payer.md)      |
+| 序号 | 节点名称 | 类型标识 (`type`) | 分类 | 说明 | 详情 |
+|------|---------|-------------------|------|------|------|
+| 1 | 发起人 | `start` | 发起节点 | 流程起点，不可删除 | [查看](nodes/originator.md) |
+| 2 | 审批人 | `approver` | 人工节点 | 核心决策节点 | [查看](nodes/approver.md) |
+| 3 | 办理人 | `handler` | 人工节点 | 执行具体工作后返回流程 | [查看](nodes/handler.md) |
+| 4 | 抄送人 | `notifier` | 人工节点 | 仅接收通知 | [查看](nodes/cc.md) |
+| 5 | 条件分支 | `route` + `condition` | 分支节点 | `route` 承载 `conditionNodes[]`，按条件分叉流程 | [查看](nodes/condition.md) |
+| 6 | 并行分支 | `parallel` | 分支节点 | 并行执行多条分支 | [查看](nodes/parallel.md) |
+| 7 | 付款人 | `payer` | 套件节点 | 财务套件节点 | [查看](nodes/payer.md) |
 
 ---
 
@@ -69,15 +69,15 @@
 
 ### 节点通用字段
 
-| 字段            | 类型    | 必填 | 说明                                                                                                                                                           |
-| --------------- | ------- | ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `name`          | string  | 是   | 节点显示名称                                                                                                                                                   |
-| `type`          | string  | 是   | 节点类型标识                                                                                                                                                   |
-| `nodeId`        | string  | 是   | 节点唯一标识。发起节点固定为 `sid-startevent`，其他节点通过 [`generate_node_id.py`](../../../scripts/generate_node_id.py) 脚本生成，格式为 `{4位hex}_{4位hex}` |
-| `prevId`        | string  | 是   | 上一个节点的 `nodeId`（发起节点无此字段）                                                                                                                      |
-| `isDefaultName` | boolean | 否   | 是否为系统默认名称                                                                                                                                             |
-| `properties`    | object  | 是   | 节点配置属性（各类型不同）                                                                                                                                     |
-| `childNode`     | object  | 否   | 下一个节点。**无后续节点时直接省略该字段**，禁止输出 `"childNode": null`                                                                                       |
+| 字段 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `name` | string | 是 | 节点显示名称 |
+| `type` | string | 是 | 节点类型标识 |
+| `nodeId` | string | 是 | 节点唯一标识。发起节点固定为 `sid-startevent`，其他节点通过 [`generate_node_id.py`](../../../scripts/generate_node_id.py) 脚本生成，格式为 `{4位hex}_{4位hex}` |
+| `prevId` | string | 是 | 上一个节点的 `nodeId`（发起节点无此字段） |
+| `isDefaultName` | boolean | 否 | 是否为系统默认名称 |
+| `properties` | object | 是 | 节点配置属性（各类型不同） |
+| `childNode` | object | 否 | 下一个节点。**无后续节点时直接省略该字段**，禁止输出 `"childNode": null` |
 
 > ⚠️ **`childNode` 硬性规则**：节点有后续时 `childNode` 为对象；**没有后续时必须省略 `childNode` 字段**，不得写成 `null`。同样适用于条件分支中的 `conditionNodes[].childNode` 与 `route.childNode`（无子节点时省略）。
 
@@ -89,20 +89,19 @@
 
 每种规则的详细说明和示例请参阅 `rules/` 目录下对应文件。
 
-| 序号 | 规则名称     | 类型标识 (`type`)                    | 适用节点  | 说明                   | 详情                                              |
-| ---- | ------------ | ------------------------------------ | --------- | ---------------------- | ------------------------------------------------- |
-| 1    | 指定成员     | `target_approval`                    | 全部      | 固定指定具体人员       | [查看](rules/target_approval.md)                  |
-| 2    | 直属主管     | `target_formula` (reportLineManager) | 全部      | 从汇报线获取主管       | [查看](rules/target_formula_reportLineManager.md) |
-| 3    | 发起人自己   | `target_originator`                  | 审批/办理 | 发起人本人             | [查看](rules/target_originator.md)                |
-| 4    | 部门主管     | `target_management`                  | 全部      | 发起人所在部门的主管   | [查看](rules/target_management.md)                |
-| 5    | 表单部门主管 | `target_formula` (managerOfDept)     | 审批/办理 | 表单中选择的部门的主管 | [查看](rules/target_formula_managerOfDept.md)     |
-| 6    | 发起人自选   | `target_select`                      | 全部      | 提交时自行选择人员     | [查看](rules/target_select.md)                    |
-| 7    | 角色标签主管 | `target_managers_labels`             | 审批/办理 | 拥有指定角色标签的主管 | [查看](rules/target_managers_labels.md)           |
-| 8    | 表单内联系人 | `target_formcomponent_approval`      | 审批/办理 | 从表单联系人控件获取   | [查看](rules/target_formcomponent_approval.md)    |
-| 9    | 角色标签     | `target_label`                       | 全部      | 拥有指定角色标签的人员 | [查看](rules/target_label.md)                     |
-| 10   | 审批矩阵     | `target_matrix_approval`             | 审批      | 从审批矩阵获取         | [查看](rules/target_matrix_approval.md)           |
-| 11   | 从连接器获取 | `target_connect_approval`            | 审批/办理 | 通过连接器动态获取     | [查看](rules/target_connect_approval.md)          |
-
+| 序号 | 规则名称 | 类型标识 (`type`) | 适用节点 | 说明 | 详情 |
+|------|---------|-------------------|---------|------|------|
+| 1 | 指定成员 | `target_approval` | 全部 | 固定指定具体人员 | [查看](rules/target_approval.md) |
+| 2 | 直属主管 | `target_formula` (reportLineManager) | 全部 | 从汇报线获取主管 | [查看](rules/target_formula_reportLineManager.md) |
+| 3 | 发起人自己 | `target_originator` | 审批/办理 | 发起人本人 | [查看](rules/target_originator.md) |
+| 4 | 部门主管 | `target_management` | 全部 | 发起人所在部门的主管 | [查看](rules/target_management.md) |
+| 5 | 表单部门主管 | `target_formula` (managerOfDept) | 审批/办理 | 表单中选择的部门的主管 | [查看](rules/target_formula_managerOfDept.md) |
+| 6 | 发起人自选 | `target_select` | 全部 | 提交时自行选择人员 | [查看](rules/target_select.md) |
+| 7 | 角色标签主管 | `target_managers_labels` | 审批/办理 | 拥有指定角色标签的主管 | [查看](rules/target_managers_labels.md) |
+| 8 | 表单内联系人 | `target_formcomponent_approval` | 审批/办理 | 从表单联系人控件获取 | [查看](rules/target_formcomponent_approval.md) |
+| 9 | 角色标签 | `target_label` | 全部 | 拥有指定角色标签的人员 | [查看](rules/target_label.md) |
+| 10 | 审批矩阵 | `target_matrix_approval` | 审批 | 从审批矩阵获取 | [查看](rules/target_matrix_approval.md) |
+| 11 | 从连接器获取 | `target_connect_approval` | 审批/办理 | 通过连接器动态获取 | [查看](rules/target_connect_approval.md) |
 ---
 
 ## Agent 生成流程
@@ -117,14 +116,14 @@
 
 ### 约束速查
 
-| 约束项                   | 限制值                             |
-| ------------------------ | ---------------------------------- |
-| 每个流程至少一个审批节点 | 是                                 |
-| 发起节点不可删除         | 是                                 |
-| 单节点审批人最多         | 100 个                             |
-| 条件分支控件锁定         | 已作为分支条件的控件不可修改或删除 |
-| 节点 ID 唯一性           | 同一流程内不可重复                 |
-| 企业模板上限             | 200                                |
+| 约束项 | 限制值 |
+|--------|--------|
+| 每个流程至少一个审批节点 | 是 |
+| 发起节点不可删除 | 是 |
+| 单节点审批人最多 | 100 个 |
+| 条件分支控件锁定 | 已作为分支条件的控件不可修改或删除 |
+| 节点 ID 唯一性 | 同一流程内不可重复 |
+| 企业模板上限 | 200 |
 
 ---
 

@@ -3,7 +3,6 @@
 ## 使用场景
 
 用户说"搜索/查找/找单元格/搜内容/精确搜索/精确匹配/完全匹配/全字匹配":
-
 - 搜索单元格 → `find`
 - 精确匹配（只匹配完全等于的，不匹配包含的） → `find --match-entire-cell`
 - 正则搜索 → `find --use-regexp`
@@ -11,7 +10,6 @@
 - 不要用 `range read` 读取全量数据后在客户端过滤来替代 `find`，必须使用 `find` 命令的服务端搜索能力
 
 用户说"替换/查找替换/全局替换/批量替换/把A替换成B/把所有的X改成Y":
-
 - 查找替换 → `replace`
 - 精确匹配后替换（只替换内容完全等于的单元格） → `replace --match-entire-cell`
 - 正则替换 → `replace --use-regexp`
@@ -22,7 +20,6 @@
 ## 命令详细参考
 
 ### 在工作表中搜索单元格内容
-
 ```
 Usage:
   dws sheet find [flags]
@@ -54,7 +51,6 @@ Flags:
 ```
 
 ### 全局查找替换
-
 ```
 Usage:
   dws sheet replace [flags]
@@ -105,11 +101,11 @@ dws sheet find --node <NODE_ID> --sheet-id <SHEET_ID> --find "SUM" --match-formu
 
 ## 上下文传递
 
-| 操作      | 从返回中提取                      | 用于                                           |
-| --------- | --------------------------------- | ---------------------------------------------- |
-| `list`    | 工作表的 `sheetId`                | find / replace 的 --sheet-id                   |
-| `find`    | `matchedCells` 中的 `a1Notation`  | 定位目标单元格，用于 range read / range update |
-| `replace` | `replaceCount` 被替换的单元格数量 | 确认替换结果                                   |
+| 操作 | 从返回中提取 | 用于 |
+|------|-------------|------|
+| `list` | 工作表的 `sheetId` | find / replace 的 --sheet-id |
+| `find` | `matchedCells` 中的 `a1Notation` | 定位目标单元格，用于 range read / range update |
+| `replace` | `replaceCount` 被替换的单元格数量 | 确认替换结果 |
 
 ## 注意事项
 

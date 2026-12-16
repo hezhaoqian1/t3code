@@ -16,7 +16,6 @@ metadata:
 已知指令时直接执行。已知产品但需要选择内置指令时，查一次 `dws schema <产品> --summary`。
 
 <!-- DWS_RUNTIME_CONTRACT_START -->
-
 ## 最小 DWS 执行契约
 
 - 只用 `dws`；结构化读取加 `--format json`，按真实返回判断。
@@ -38,21 +37,21 @@ metadata:
 
 只读取当前任务需要的文件，不要一次性加载全部 shared references：
 
-| 当前情况                                                                               | 必读内容                                                                     |
-| -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| 已明确单一产品                                                                         | 对应 `../dingtalk-*/SKILL.md`；不读路由 reference                            |
-| 泛称 DWS、需要选择产品                                                                 | [routing.md](references/routing.md)                                          |
-| 跨产品、多步骤、汇总或报告                                                             | [workflow-routing.md](references/workflow-routing.md)                        |
+| 当前情况 | 必读内容 |
+|---|---|
+| 已明确单一产品 | 对应 `../dingtalk-*/SKILL.md`；不读路由 reference |
+| 泛称 DWS、需要选择产品 | [routing.md](references/routing.md) |
+| 跨产品、多步骤、汇总或报告 | [workflow-routing.md](references/workflow-routing.md) |
 | 输入含用户直接提供的 alidocs `/i/nodes/` URL 或来源未验证的 nodeId（即使产品意图明确） | [url-patterns.md](references/url-patterns.md)；先规范化 dlink 再进入目标产品 |
-| 输入含其他 alidocs、shanji 等钉钉 URL 且类型不明                                       | [url-patterns.md](references/url-patterns.md)                                |
-| 产品边界仍然难以判断                                                                   | [intent-guide.md](references/intent-guide.md) 的相关章节                     |
-| 认证、全局 flag 或输出格式问题                                                         | [global-reference.md](references/global-reference.md)                        |
-| 命令已经返回错误                                                                       | [error-codes.md](references/error-codes.md)；只查错误对应章节                |
-| `confirmation_required` / 写操作确认                                                   | [confirmation.md](references/confirmation.md)                                |
-| 命令发现、Schema / `--compact` / `--all`                                               | [schema-usage.md](references/schema-usage.md)                                |
-| 怀疑能力不支持                                                                         | [capability-limits.md](references/capability-limits.md)                      |
-| 批量/多源采集                                                                          | [conventions.md](references/recipes/conventions.md)                          |
-| 固定短流程                                                                             | [lite-catalog.md](references/recipes/lite-catalog.md) 对应章节               |
+| 输入含其他 alidocs、shanji 等钉钉 URL 且类型不明 | [url-patterns.md](references/url-patterns.md) |
+| 产品边界仍然难以判断 | [intent-guide.md](references/intent-guide.md) 的相关章节 |
+| 认证、全局 flag 或输出格式问题 | [global-reference.md](references/global-reference.md) |
+| 命令已经返回错误 | [error-codes.md](references/error-codes.md)；只查错误对应章节 |
+| `confirmation_required` / 写操作确认 | [confirmation.md](references/confirmation.md) |
+| 命令发现、Schema / `--compact` / `--all` | [schema-usage.md](references/schema-usage.md) |
+| 怀疑能力不支持 | [capability-limits.md](references/capability-limits.md) |
+| 批量/多源采集 | [conventions.md](references/recipes/conventions.md) |
+| 固定短流程 | [lite-catalog.md](references/recipes/lite-catalog.md) 对应章节 |
 
 产品命令、脚本和字段细节位于对应产品 skill，不在 `dingtalk-shared` 重复维护。
 

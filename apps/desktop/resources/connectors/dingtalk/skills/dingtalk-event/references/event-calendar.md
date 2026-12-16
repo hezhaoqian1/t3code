@@ -1,7 +1,6 @@
 # 日历个人事件
 
 <!-- dws-intent: event.listen.calendar -->实时日程变化使用 `dws event consume` 个人事件长连接。当前事件码为
-
 `user_calendar_event_changed`，支持主日历创建及新增参与 `eventCreated`、修改
 `eventUpdated`、取消 `eventCancelled`。创建覆盖普通日程、循环主日程，以及邀请或主动
 加入产生的新增参与用户；不补发历史。其他日历本和循环例外等范围以服务端实际支持为准。
@@ -25,7 +24,7 @@ dws event consume user_calendar_event_changed --calendar-ids primary --change-ty
 JSON 对象序列化为 **String 类型**的 `filterRule`：
 
 ```json
-{ "calendarIds": ["primary"], "changeTypes": ["eventCancelled", "eventCreated", "eventUpdated"] }
+{"calendarIds":["primary"],"changeTypes":["eventCancelled","eventCreated","eventUpdated"]}
 ```
 
 - 省略其中一个维度，该维度通配；全部省略下发 `{}`。通配可自然覆盖服务端后续能力。
@@ -42,17 +41,17 @@ JSON 对象序列化为 **String 类型**的 `filterRule`：
 
 ## 扁平输出
 
-| 字段                     | 含义                                                             |
-| ------------------------ | ---------------------------------------------------------------- |
-| `type`                   | 固定为事件码                                                     |
-| `event_id` / `timestamp` | 事件中心事件 ID 和时间                                           |
-| `subscribe_id`           | 本次接收的个人事件订阅 ID                                        |
-| `biz_id`                 | 业务投递唯一 ID；按此幂等，重试不变                              |
-| `event_time`             | 业务时间戳（毫秒），重试不变，不表示消息顺序                     |
-| `change_type`            | `eventCreated`、`eventUpdated`、`eventCancelled`；保留未来类型   |
-| `calendar_id`            | OpenAPI 日历本 ID，`primary` 按目标用户解释                      |
-| `calendar_event_id`      | OpenAPI 日程资源 ID；取消后可能已不可查询                        |
-| `operator_uid`           | 可选操作人内部 uid；源载荷字符串或整数均输出为字符串，缺失时省略 |
+| 字段 | 含义 |
+|---|---|
+| `type` | 固定为事件码 |
+| `event_id` / `timestamp` | 事件中心事件 ID 和时间 |
+| `subscribe_id` | 本次接收的个人事件订阅 ID |
+| `biz_id` | 业务投递唯一 ID；按此幂等，重试不变 |
+| `event_time` | 业务时间戳（毫秒），重试不变，不表示消息顺序 |
+| `change_type` | `eventCreated`、`eventUpdated`、`eventCancelled`；保留未来类型 |
+| `calendar_id` | OpenAPI 日历本 ID，`primary` 按目标用户解释 |
+| `calendar_event_id` | OpenAPI 日程资源 ID；取消后可能已不可查询 |
+| `operator_uid` | 可选操作人内部 uid；源载荷字符串或整数均输出为字符串，缺失时省略 |
 
 `calendar_event_id` 不能用于投递去重：同一日程可以命中多个订阅并产生不同的
 `biz_id`。消息可能重复或乱序；按资源 ID 通过已授权的日历 API 查询最新状态。

@@ -2,15 +2,15 @@
 
 Agent 默认使用 `--flatten -f ndjson`，顶层直接读取字段，不再 `fromjson`。消息接收常见字段：
 
-| 字段                                     | 语义                      |
-| ---------------------------------------- | ------------------------- |
-| `type` / `event_id` / `timestamp`        | 事件类型、去重 ID、时间   |
-| `subscribe_id`                           | 个人订阅与本地输出隔离键  |
-| `message_id` / `conversation_id`         | 稳定消息与会话 ID         |
-| `sender` / `sender_open_dingtalk_id`     | 展示名与稳定发送人开放 ID |
-| `content` / `create_time` / `event_time` | 正文及时间                |
-| `quoted_message`                         | 可选引用原消息            |
-| `forward_messages`                       | 可选合并转发子消息数组    |
+| 字段 | 语义 |
+|---|---|
+| `type` / `event_id` / `timestamp` | 事件类型、去重 ID、时间 |
+| `subscribe_id` | 个人订阅与本地输出隔离键 |
+| `message_id` / `conversation_id` | 稳定消息与会话 ID |
+| `sender` / `sender_open_dingtalk_id` | 展示名与稳定发送人开放 ID |
+| `content` / `create_time` / `event_time` | 正文及时间 |
+| `quoted_message` | 可选引用原消息 |
+| `forward_messages` | 可选合并转发子消息数组 |
 
 引用和转发子消息字段为 `message_id`、`conversation_id`、`sender`、
 `sender_open_dingtalk_id`、`content`、`create_time`。按结构识别转发，不匹配本地化摘要。
@@ -34,12 +34,10 @@ Agent 默认使用 `--flatten -f ndjson`，顶层直接读取字段，不再 `fr
 下表是普通文本回复的目标映射；A2UI 创建和更新使用上述参考中的命令。
 
 <!-- DWS_EVENT_CHAT_HANDOFF_START -->
-
-| event field               | exact chat target                                                                |
-| ------------------------- | -------------------------------------------------------------------------------- |
-| `conversation_id`         | `dws chat +messages-send --as user --group <conversation_id>`                    |
+| event field | exact chat target |
+|---|---|
+| `conversation_id` | `dws chat +messages-send --as user --group <conversation_id>` |
 | `sender_open_dingtalk_id` | `dws chat +messages-send --as user --open-dingtalk-id <sender_open_dingtalk_id>` |
-
 <!-- DWS_EVENT_CHAT_HANDOFF_END -->
 
 在上述命令后追加真实 `--text`/`--markdown` 和必要 confirmation。禁止使用 `sender` 再做

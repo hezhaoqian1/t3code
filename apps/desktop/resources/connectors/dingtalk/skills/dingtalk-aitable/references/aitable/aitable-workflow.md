@@ -5,17 +5,17 @@
 
 ## 命令一览
 
-| 命令                    | 用途                                                           |
-| ----------------------- | -------------------------------------------------------------- |
-| `workflow edit-example` | 获取工作流编辑文档与 workflow-dsl/v1 示例                      |
-| `workflow create`       | 创建并发布自动化工作流                                         |
-| `workflow update`       | 更新并发布已有自动化工作流                                     |
-| `workflow list`         | 列出 Base 下所有工作流（含状态/创建人/最后修改时间），支持分页 |
-| `workflow get`          | 获取单个工作流详情（含 flowSchema 完整节点定义）               |
-| `workflow enable`       | 启用指定工作流（按配置的触发条件自动执行）                     |
-| `workflow disable`      | 禁用指定工作流（高危，必须先取得用户明确确认）                 |
-| `workflow run`          | 立即执行指定工作流（会产生真实副作用，需确认）                 |
-| `workflow history`      | 按状态、时间和分页条件查询工作流执行历史                       |
+| 命令 | 用途 |
+|------|------|
+| `workflow edit-example` | 获取工作流编辑文档与 workflow-dsl/v1 示例 |
+| `workflow create` | 创建并发布自动化工作流 |
+| `workflow update` | 更新并发布已有自动化工作流 |
+| `workflow list` | 列出 Base 下所有工作流（含状态/创建人/最后修改时间），支持分页 |
+| `workflow get` | 获取单个工作流详情（含 flowSchema 完整节点定义） |
+| `workflow enable` | 启用指定工作流（按配置的触发条件自动执行） |
+| `workflow disable` | 禁用指定工作流（高危，必须先取得用户明确确认） |
+| `workflow run` | 立即执行指定工作流（会产生真实副作用，需确认） |
+| `workflow history` | 按状态、时间和分页条件查询工作流执行历史 |
 
 > `workflow edit-example` 无参数；其他子命令的 `--base-id` 必填（可用隐藏别名 `--base`）。
 
@@ -52,7 +52,7 @@
       "data": {
         "title": "定时任务已触发",
         "to": {
-          "users": [{ "ref": "$.system_node.ownerUserId" }]
+          "users": [{"ref": "$.system_node.ownerUserId"}]
         }
       }
     }
@@ -107,11 +107,11 @@ dws aitable workflow create \
 cat workflow.json | dws aitable workflow create --base-id BASE_ID --dsl - --format json
 ```
 
-| flag        | 必填 | 说明                                                               |
-| ----------- | ---- | ------------------------------------------------------------------ |
-| `--base-id` | 是   | 所属 Base ID                                                       |
-| `--dsl`     | 是   | workflow-dsl/v1 JSON object；支持内联 JSON、`@filepath`、`-` stdin |
-| `--locale`  | 否   | 请求语言，如 `zh-CN` / `zh_CN`                                     |
+| flag | 必填 | 说明 |
+|------|------|------|
+| `--base-id` | 是 | 所属 Base ID |
+| `--dsl` | 是 | workflow-dsl/v1 JSON object；支持内联 JSON、`@filepath`、`-` stdin |
+| `--locale` | 否 | 请求语言，如 `zh-CN` / `zh_CN` |
 
 创建成功返回发布结果：
 
@@ -148,12 +148,12 @@ dws aitable workflow update \
   --format json
 ```
 
-| flag            | 必填 | 说明                                                                   |
-| --------------- | ---- | ---------------------------------------------------------------------- |
-| `--base-id`     | 是   | 所属 Base ID                                                           |
-| `--workflow-id` | 是   | 目标工作流 ID，对应 list 的 `flowId`                                   |
-| `--dsl`         | 是   | 完整目标 workflow-dsl/v1 JSON object；支持内联、`@filepath`、`-` stdin |
-| `--locale`      | 否   | 请求语言，如 `zh-CN` / `zh_CN`                                         |
+| flag | 必填 | 说明 |
+|------|------|------|
+| `--base-id` | 是 | 所属 Base ID |
+| `--workflow-id` | 是 | 目标工作流 ID，对应 list 的 `flowId` |
+| `--dsl` | 是 | 完整目标 workflow-dsl/v1 JSON object；支持内联、`@filepath`、`-` stdin |
+| `--locale` | 否 | 请求语言，如 `zh-CN` / `zh_CN` |
 
 返回结构与 create 相同，成功时 `flowId` 应为目标工作流。update 使用 AI 表格瞬态错误重试；最终仍必须检查 `data.valid` 和 `issues`，并用 `workflow get/list` 验证发布结果与运行状态。
 
@@ -168,12 +168,12 @@ dws aitable workflow run --base-id BASE_ID --workflow-id WORKFLOW_ID \
 dws aitable workflow run --base-id BASE_ID --workflow-id WORKFLOW_ID
 ```
 
-| flag            | 必填     | 说明                                              |
-| --------------- | -------- | ------------------------------------------------- |
-| `--base-id`     | 是       | 所属 Base ID                                      |
-| `--workflow-id` | 是       | 目标工作流 ID                                     |
-| `--table-id`    | 条件必填 | 记录类触发器绑定的数据表；必须与触发器配置一致    |
-| `--record-ids`  | 条件必填 | 记录类触发器的记录 ID，1–5 个、逗号分隔且不可重复 |
+| flag | 必填 | 说明 |
+|------|------|------|
+| `--base-id` | 是 | 所属 Base ID |
+| `--workflow-id` | 是 | 目标工作流 ID |
+| `--table-id` | 条件必填 | 记录类触发器绑定的数据表；必须与触发器配置一致 |
+| `--record-ids` | 条件必填 | 记录类触发器的记录 ID，1–5 个、逗号分隔且不可重复 |
 
 `run` 启动真实异步执行，工作流中的发消息、写记录等动作会实际发生；执行前必须取得用户确认。返回项中的 `executionId` 是本次执行标识，可与 `workflow history` 项目的 `instanceId` 匹配。网络结果不确定时不要直接重复执行，先按该标识查询历史。
 
@@ -185,15 +185,15 @@ dws aitable workflow history --base-id BASE_ID --workflow-id WORKFLOW_ID \
   --page 0 --size 50
 ```
 
-| flag            | 说明                                                           |
-| --------------- | -------------------------------------------------------------- |
-| `--base-id`     | 必填                                                           |
-| `--workflow-id` | 必填；CLI 会映射为 MCP 的 `flowId`                             |
-| `--status`      | 可选：`success` / `failed` / `running` / `break` / `untrigger` |
-| `--after-time`  | 可选，Unix 毫秒开始时间                                        |
-| `--before-time` | 可选，Unix 毫秒结束时间；与 after-time 同传时必须更大          |
-| `--page`        | 可选，从 0 开始，默认 0                                        |
-| `--size`        | 可选，默认 20，范围 `[1, 100]`                                 |
+| flag | 说明 |
+|------|------|
+| `--base-id` | 必填 |
+| `--workflow-id` | 必填；CLI 会映射为 MCP 的 `flowId` |
+| `--status` | 可选：`success` / `failed` / `running` / `break` / `untrigger` |
+| `--after-time` | 可选，Unix 毫秒开始时间 |
+| `--before-time` | 可选，Unix 毫秒结束时间；与 after-time 同传时必须更大 |
+| `--page` | 可选，从 0 开始，默认 0 |
+| `--size` | 可选，默认 20，范围 `[1, 100]` |
 
 返回 `totalCount` 和 `list`。`running` 是非终态；`success`、`failed`、`break`、`untrigger` 是终态。
 
@@ -204,11 +204,11 @@ dws aitable workflow list --base-id BASE_ID --format json
 dws aitable workflow list --base-id BASE_ID --limit 50 --offset 100
 ```
 
-| flag        | 说明                                           |
-| ----------- | ---------------------------------------------- |
-| `--base-id` | 必填                                           |
-| `--limit`   | 可选，分页大小 `[1, 100]`，不传走服务端默认 20 |
-| `--offset`  | 可选，分页偏移量 `>= 0`，不传走服务端默认 0    |
+| flag | 说明 |
+|------|------|
+| `--base-id` | 必填 |
+| `--limit` | 可选，分页大小 `[1, 100]`，不传走服务端默认 20 |
+| `--offset` | 可选，分页偏移量 `>= 0`，不传走服务端默认 0 |
 
 返回结构：
 
@@ -217,27 +217,26 @@ dws aitable workflow list --base-id BASE_ID --limit 50 --offset 100
   "data": {
     "list": [
       {
-        "flowId": "G-FLOW-XXXXXX", // ★ 注意字段名是 flowId
+        "flowId": "G-FLOW-XXXXXX",            // ★ 注意字段名是 flowId
         "name": "流程1",
         "description": "当创建记录时，就更新记录",
-        "status": "RUNNING", // RUNNING / STOP
+        "status": "RUNNING",                  // RUNNING / STOP
         "creatorStaffId": "281493",
         "lastModifier": { "name": "李普阳", "staffId": "281493" },
         "gmtModified": 1780318540000,
         "versionId": "G-FLOW-VER-XXXXXX",
-        "icons": ["..."], // 触发器+动作的图标
+        "icons": ["..."],                     // 触发器+动作的图标
         "isSubFlow": false,
         "opPermissions": { "canEdit": true }
       }
     ],
-    "recordCount": 1, // Base 下总数
-    "runningCount": 1 // RUNNING 状态的数量
+    "recordCount": 1,                         // Base 下总数
+    "runningCount": 1                         // RUNNING 状态的数量
   }
 }
 ```
 
 **注意**：
-
 - 标识字段服务端在 `list` 里叫 **`flowId`**，但在 `enable` / `disable` 出参里叫 **`workflowId`**。CLI `--workflow-id` 传任一即可（同值）。
 - `status` 是字符串枚举：`RUNNING`（启用中）/ `STOP`（已禁用），**不是** boolean。
 - `runningCount` 是当前 Base 下 status=RUNNING 的工作流数，方便快速判断「有几个流程在跑」。
@@ -248,9 +247,9 @@ dws aitable workflow list --base-id BASE_ID --limit 50 --offset 100
 dws aitable workflow get --base-id BASE_ID --workflow-id WORKFLOW_ID --format json
 ```
 
-| flag            | 说明                              |
-| --------------- | --------------------------------- |
-| `--base-id`     | 必填                              |
+| flag | 说明 |
+|------|------|
+| `--base-id` | 必填 |
 | `--workflow-id` | 必填，对应 list 出参里的 `flowId` |
 
 返回完整工作流配置：
@@ -293,35 +292,34 @@ dws aitable workflow disable --base-id BASE_ID --workflow-id WORKFLOW_ID --forma
 返回 `{workflowId, disabled: true}` —— 同样是动作确认。禁用后该工作流不再自动触发。
 
 **风险**：直接影响业务自动化（如停掉「记录创建后自动发通知」会让通知断流）。建议：
-
 - 操作前先 `workflow get` 留底当前配置
 - 首次调用保留 Runtime 确认门禁；收到 `confirmation_required` 后说明目标和影响，只有取得本次明确确认才按 Runtime 指引重试
 
 ## 能力边界
 
-| 能力                          | 状态                        |
-| ----------------------------- | --------------------------- |
-| 新建工作流                    | ✅ 创建并发布               |
-| 修改工作流配置                | ✅ 更新并发布               |
-| 列出工作流                    | ✅                          |
-| 看工作流详情（含 flowSchema） | ✅                          |
-| 启用/禁用                     | ✅                          |
-| 查看运行历史/执行日志         | ✅ `workflow history`       |
-| 手动触发/单次运行             | ✅ `workflow run`（需确认） |
-| 删除工作流                    | ❌ 暂未开放                 |
+| 能力 | 状态 |
+|------|------|
+| 新建工作流 | ✅ 创建并发布 |
+| 修改工作流配置 | ✅ 更新并发布 |
+| 列出工作流 | ✅ |
+| 看工作流详情（含 flowSchema） | ✅ |
+| 启用/禁用 | ✅ |
+| 查看运行历史/执行日志 | ✅ `workflow history` |
+| 手动触发/单次运行 | ✅ `workflow run`（需确认） |
+| 删除工作流 | ❌ 暂未开放 |
 
 ## 错误码速查
 
-| 场景                             | code                     | type             | 备注                                                         |
-| -------------------------------- | ------------------------ | ---------------- | ------------------------------------------------------------ |
-| create/update 返回 `valid=false` | —                        | success envelope | 读取 `data.issues` 修正 DSL，不能当作发布成功                |
-| create 下游失败                  | `CREATE_WORKFLOW_ERROR`  | `SYSTEM_ERROR`   | create 不自动重试；先 list 排查是否已创建                    |
-| update 下游失败                  | `UPDATE_WORKFLOW_ERROR`  | `SYSTEM_ERROR`   | update 会重试瞬态错误，最终失败时保留 DSL 和 workflowId 排查 |
-| `workflow-id` 不存在调 get       | `GET_WORKFLOW_ERROR`     | `SYSTEM_ERROR`   | message 可能为 null，先 `workflow list` 核对 ID              |
-| `workflow-id` 不存在调 enable    | `ENABLE_WORKFLOW_ERROR`  | `SYSTEM_ERROR`   | message 含 "场域中不存在该 namespace"                        |
-| `workflow-id` 不存在调 disable   | `DISABLE_WORKFLOW_ERROR` | `SYSTEM_ERROR`   | 同上                                                         |
-| `--limit` < 1 或 > 100           | （CLI 层拦截）           | —                | `--limit 必须在 [1, 100] 范围内，got N`                      |
-| `--offset` < 0                   | （CLI 层拦截）           | —                | `--offset 必须 >= 0，got N`                                  |
+| 场景 | code | type | 备注 |
+|------|------|------|------|
+| create/update 返回 `valid=false` | — | success envelope | 读取 `data.issues` 修正 DSL，不能当作发布成功 |
+| create 下游失败 | `CREATE_WORKFLOW_ERROR` | `SYSTEM_ERROR` | create 不自动重试；先 list 排查是否已创建 |
+| update 下游失败 | `UPDATE_WORKFLOW_ERROR` | `SYSTEM_ERROR` | update 会重试瞬态错误，最终失败时保留 DSL 和 workflowId 排查 |
+| `workflow-id` 不存在调 get | `GET_WORKFLOW_ERROR` | `SYSTEM_ERROR` | message 可能为 null，先 `workflow list` 核对 ID |
+| `workflow-id` 不存在调 enable | `ENABLE_WORKFLOW_ERROR` | `SYSTEM_ERROR` | message 含 "场域中不存在该 namespace" |
+| `workflow-id` 不存在调 disable | `DISABLE_WORKFLOW_ERROR` | `SYSTEM_ERROR` | 同上 |
+| `--limit` < 1 或 > 100 | （CLI 层拦截） | — | `--limit 必须在 [1, 100] 范围内，got N` |
+| `--offset` < 0 | （CLI 层拦截） | — | `--offset 必须 >= 0，got N` |
 
 > 拿到 `*_WORKFLOW_ERROR / SYSTEM_ERROR` 时，先 `workflow list` 自查目标 ID 是否还存在、是否在当前 Base 下。
 

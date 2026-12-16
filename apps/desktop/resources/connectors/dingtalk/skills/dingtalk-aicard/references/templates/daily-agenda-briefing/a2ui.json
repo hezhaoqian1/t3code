@@ -49,7 +49,10 @@
         {
           "id": "title",
           "component": "Column",
-          "children": ["title-tabbed", "title-overview"],
+          "children": [
+            "title-tabbed",
+            "title-overview"
+          ],
           "padding": 0,
           "gap": 0,
           "align": "stretch"
@@ -74,7 +77,10 @@
         {
           "id": "intro",
           "component": "Column",
-          "children": ["title", "intro-copy"],
+          "children": [
+            "title",
+            "intro-copy"
+          ],
           "gap": 12,
           "align": "stretch",
           "padding": 0
@@ -91,7 +97,10 @@
         {
           "id": "today-heading",
           "component": "Column",
-          "children": ["today-title", "section-chips"],
+          "children": [
+            "today-title",
+            "section-chips"
+          ],
           "gap": 10,
           "align": "stretch",
           "padding": 0,
@@ -861,7 +870,10 @@
         {
           "id": "timeline-scale",
           "component": "Row",
-          "children": ["timeline-start", "timeline-end"],
+          "children": [
+            "timeline-start",
+            "timeline-end"
+          ],
           "gap": 0,
           "align": "center",
           "padding": 0,
@@ -870,7 +882,10 @@
         {
           "id": "timeline",
           "component": "Column",
-          "children": ["timeline-bar", "timeline-scale"],
+          "children": [
+            "timeline-bar",
+            "timeline-scale"
+          ],
           "gap": 2,
           "align": "stretch",
           "padding": 0
@@ -924,7 +939,9 @@
         {
           "id": "agenda-rail__0",
           "component": "Row",
-          "children": ["agenda-rail-size__0"],
+          "children": [
+            "agenda-rail-size__0"
+          ],
           "padding": 0,
           "gap": 0,
           "align": "stretch",
@@ -934,7 +951,10 @@
         {
           "id": "agenda-rail-inset__0",
           "component": "Row",
-          "children": ["agenda-rail-leading-space__0", "agenda-rail__0"],
+          "children": [
+            "agenda-rail-leading-space__0",
+            "agenda-rail__0"
+          ],
           "padding": 0,
           "gap": 0,
           "align": "stretch"
@@ -963,7 +983,10 @@
         {
           "id": "agenda-location__0",
           "component": "Row",
-          "children": ["agenda-location-icon__0", "agenda-location-text__0"],
+          "children": [
+            "agenda-location-icon__0",
+            "agenda-location-text__0"
+          ],
           "gap": 4,
           "padding": 0,
           "align": "center",
@@ -973,7 +996,10 @@
         {
           "id": "agenda-metadata__0",
           "component": "Row",
-          "children": ["agenda-time__0", "agenda-location__0"],
+          "children": [
+            "agenda-time__0",
+            "agenda-location__0"
+          ],
           "gap": 12,
           "align": "center",
           "padding": 0
@@ -981,7 +1007,10 @@
         {
           "id": "agenda-event-body__0",
           "component": "Column",
-          "children": ["agenda-title__0", "agenda-metadata__0"],
+          "children": [
+            "agenda-title__0",
+            "agenda-metadata__0"
+          ],
           "gap": 4,
           "align": "stretch",
           "padding": 0,
@@ -990,7 +1019,10 @@
         {
           "id": "agenda-event-line__0",
           "component": "Row",
-          "children": ["agenda-rail-inset__0", "agenda-event-body__0"],
+          "children": [
+            "agenda-rail-inset__0",
+            "agenda-event-body__0"
+          ],
           "gap": 8,
           "align": "stretch",
           "padding": 0
@@ -1017,7 +1049,10 @@
         {
           "id": "agenda-reject-content__0",
           "component": "Row",
-          "children": ["agenda-reject-icon__0", "agenda-reject-label__0"],
+          "children": [
+            "agenda-reject-icon__0",
+            "agenda-reject-label__0"
+          ],
           "gap": 0,
           "align": "center",
           "padding": 6,
@@ -1026,7 +1061,9 @@
         {
           "id": "agenda-reject__0",
           "component": "Row",
-          "children": ["agenda-reject-content__0"],
+          "children": [
+            "agenda-reject-content__0"
+          ],
           "gap": 0,
           "align": "center",
           "padding": 0,
@@ -1074,7 +1111,10 @@
         {
           "id": "agenda-accept-content__0",
           "component": "Row",
-          "children": ["agenda-accept-icon__0", "agenda-accept-label__0"],
+          "children": [
+            "agenda-accept-icon__0",
+            "agenda-accept-label__0"
+          ],
           "gap": 0,
           "align": "center",
           "padding": 6,
@@ -1083,7 +1123,9 @@
         {
           "id": "agenda-accept__0",
           "component": "Row",
-          "children": ["agenda-accept-content__0"],
+          "children": [
+            "agenda-accept-content__0"
+          ],
           "gap": 0,
           "align": "center",
           "padding": 0,
@@ -1112,7 +1154,10 @@
         {
           "id": "agenda-response__0",
           "component": "Row",
-          "children": ["agenda-reject__0", "agenda-accept__0"],
+          "children": [
+            "agenda-reject__0",
+            "agenda-accept__0"
+          ],
           "gap": 8,
           "align": "center",
           "padding": 0,
@@ -1186,7 +1231,9 @@
         {
           "id": "agenda-rail__1",
           "component": "Row",
-          "children": ["agenda-rail-size__1"],
+          "children": [
+            "agenda-rail-size__1"
+          ],
           "padding": 0,
           "gap": 0,
           "align": "stretch",
@@ -1196,7 +1243,10 @@
         {
           "id": "agenda-rail-inset__1",
           "component": "Row",
-          "children": ["agenda-rail-leading-space__1", "agenda-rail__1"],
+          "children": [
+            "agenda-rail-leading-space__1",
+            "agenda-rail__1"
+          ],
           "padding": 0,
           "gap": 0,
           "align": "stretch"
@@ -1225,7 +1275,10 @@
         {
           "id": "agenda-location__1",
           "component": "Row",
-          "children": ["agenda-location-icon__1", "agenda-location-text__1"],
+          "children": [
+            "agenda-location-icon__1",
+            "agenda-location-text__1"
+          ],
           "gap": 4,
           "padding": 0,
           "align": "center",
@@ -1235,7 +1288,10 @@
         {
           "id": "agenda-metadata__1",
           "component": "Row",
-          "children": ["agenda-time__1", "agenda-location__1"],
+          "children": [
+            "agenda-time__1",
+            "agenda-location__1"
+          ],
           "gap": 12,
           "align": "center",
           "padding": 0
@@ -1243,7 +1299,10 @@
         {
           "id": "agenda-event-body__1",
           "component": "Column",
-          "children": ["agenda-title__1", "agenda-metadata__1"],
+          "children": [
+            "agenda-title__1",
+            "agenda-metadata__1"
+          ],
           "gap": 4,
           "align": "stretch",
           "padding": 0,
@@ -1252,7 +1311,10 @@
         {
           "id": "agenda-event-line__1",
           "component": "Row",
-          "children": ["agenda-rail-inset__1", "agenda-event-body__1"],
+          "children": [
+            "agenda-rail-inset__1",
+            "agenda-event-body__1"
+          ],
           "gap": 8,
           "align": "stretch",
           "padding": 0
@@ -1279,7 +1341,10 @@
         {
           "id": "agenda-reject-content__1",
           "component": "Row",
-          "children": ["agenda-reject-icon__1", "agenda-reject-label__1"],
+          "children": [
+            "agenda-reject-icon__1",
+            "agenda-reject-label__1"
+          ],
           "gap": 0,
           "align": "center",
           "padding": 6,
@@ -1288,7 +1353,9 @@
         {
           "id": "agenda-reject__1",
           "component": "Row",
-          "children": ["agenda-reject-content__1"],
+          "children": [
+            "agenda-reject-content__1"
+          ],
           "gap": 0,
           "align": "center",
           "padding": 0,
@@ -1336,7 +1403,10 @@
         {
           "id": "agenda-accept-content__1",
           "component": "Row",
-          "children": ["agenda-accept-icon__1", "agenda-accept-label__1"],
+          "children": [
+            "agenda-accept-icon__1",
+            "agenda-accept-label__1"
+          ],
           "gap": 0,
           "align": "center",
           "padding": 6,
@@ -1345,7 +1415,9 @@
         {
           "id": "agenda-accept__1",
           "component": "Row",
-          "children": ["agenda-accept-content__1"],
+          "children": [
+            "agenda-accept-content__1"
+          ],
           "gap": 0,
           "align": "center",
           "padding": 0,
@@ -1374,7 +1446,10 @@
         {
           "id": "agenda-response__1",
           "component": "Row",
-          "children": ["agenda-reject__1", "agenda-accept__1"],
+          "children": [
+            "agenda-reject__1",
+            "agenda-accept__1"
+          ],
           "gap": 8,
           "align": "center",
           "padding": 0,
@@ -1448,7 +1523,9 @@
         {
           "id": "agenda-rail__2",
           "component": "Row",
-          "children": ["agenda-rail-size__2"],
+          "children": [
+            "agenda-rail-size__2"
+          ],
           "padding": 0,
           "gap": 0,
           "align": "stretch",
@@ -1458,7 +1535,10 @@
         {
           "id": "agenda-rail-inset__2",
           "component": "Row",
-          "children": ["agenda-rail-leading-space__2", "agenda-rail__2"],
+          "children": [
+            "agenda-rail-leading-space__2",
+            "agenda-rail__2"
+          ],
           "padding": 0,
           "gap": 0,
           "align": "stretch"
@@ -1487,7 +1567,10 @@
         {
           "id": "agenda-location__2",
           "component": "Row",
-          "children": ["agenda-location-icon__2", "agenda-location-text__2"],
+          "children": [
+            "agenda-location-icon__2",
+            "agenda-location-text__2"
+          ],
           "gap": 4,
           "padding": 0,
           "align": "center",
@@ -1497,7 +1580,10 @@
         {
           "id": "agenda-metadata__2",
           "component": "Row",
-          "children": ["agenda-time__2", "agenda-location__2"],
+          "children": [
+            "agenda-time__2",
+            "agenda-location__2"
+          ],
           "gap": 12,
           "align": "center",
           "padding": 0
@@ -1505,7 +1591,10 @@
         {
           "id": "agenda-event-body__2",
           "component": "Column",
-          "children": ["agenda-title__2", "agenda-metadata__2"],
+          "children": [
+            "agenda-title__2",
+            "agenda-metadata__2"
+          ],
           "gap": 4,
           "align": "stretch",
           "padding": 0,
@@ -1514,7 +1603,10 @@
         {
           "id": "agenda-event-line__2",
           "component": "Row",
-          "children": ["agenda-rail-inset__2", "agenda-event-body__2"],
+          "children": [
+            "agenda-rail-inset__2",
+            "agenda-event-body__2"
+          ],
           "gap": 8,
           "align": "stretch",
           "padding": 0
@@ -1541,7 +1633,10 @@
         {
           "id": "agenda-reject-content__2",
           "component": "Row",
-          "children": ["agenda-reject-icon__2", "agenda-reject-label__2"],
+          "children": [
+            "agenda-reject-icon__2",
+            "agenda-reject-label__2"
+          ],
           "gap": 0,
           "align": "center",
           "padding": 6,
@@ -1550,7 +1645,9 @@
         {
           "id": "agenda-reject__2",
           "component": "Row",
-          "children": ["agenda-reject-content__2"],
+          "children": [
+            "agenda-reject-content__2"
+          ],
           "gap": 0,
           "align": "center",
           "padding": 0,
@@ -1598,7 +1695,10 @@
         {
           "id": "agenda-accept-content__2",
           "component": "Row",
-          "children": ["agenda-accept-icon__2", "agenda-accept-label__2"],
+          "children": [
+            "agenda-accept-icon__2",
+            "agenda-accept-label__2"
+          ],
           "gap": 0,
           "align": "center",
           "padding": 6,
@@ -1607,7 +1707,9 @@
         {
           "id": "agenda-accept__2",
           "component": "Row",
-          "children": ["agenda-accept-content__2"],
+          "children": [
+            "agenda-accept-content__2"
+          ],
           "gap": 0,
           "align": "center",
           "padding": 0,
@@ -1636,7 +1738,10 @@
         {
           "id": "agenda-response__2",
           "component": "Row",
-          "children": ["agenda-reject__2", "agenda-accept__2"],
+          "children": [
+            "agenda-reject__2",
+            "agenda-accept__2"
+          ],
           "gap": 8,
           "align": "center",
           "padding": 0,
@@ -1710,7 +1815,9 @@
         {
           "id": "agenda-rail__3",
           "component": "Row",
-          "children": ["agenda-rail-size__3"],
+          "children": [
+            "agenda-rail-size__3"
+          ],
           "padding": 0,
           "gap": 0,
           "align": "stretch",
@@ -1720,7 +1827,10 @@
         {
           "id": "agenda-rail-inset__3",
           "component": "Row",
-          "children": ["agenda-rail-leading-space__3", "agenda-rail__3"],
+          "children": [
+            "agenda-rail-leading-space__3",
+            "agenda-rail__3"
+          ],
           "padding": 0,
           "gap": 0,
           "align": "stretch"
@@ -1749,7 +1859,10 @@
         {
           "id": "agenda-location__3",
           "component": "Row",
-          "children": ["agenda-location-icon__3", "agenda-location-text__3"],
+          "children": [
+            "agenda-location-icon__3",
+            "agenda-location-text__3"
+          ],
           "gap": 4,
           "padding": 0,
           "align": "center",
@@ -1759,7 +1872,10 @@
         {
           "id": "agenda-metadata__3",
           "component": "Row",
-          "children": ["agenda-time__3", "agenda-location__3"],
+          "children": [
+            "agenda-time__3",
+            "agenda-location__3"
+          ],
           "gap": 12,
           "align": "center",
           "padding": 0
@@ -1767,7 +1883,10 @@
         {
           "id": "agenda-event-body__3",
           "component": "Column",
-          "children": ["agenda-title__3", "agenda-metadata__3"],
+          "children": [
+            "agenda-title__3",
+            "agenda-metadata__3"
+          ],
           "gap": 4,
           "align": "stretch",
           "padding": 0,
@@ -1776,7 +1895,10 @@
         {
           "id": "agenda-event-line__3",
           "component": "Row",
-          "children": ["agenda-rail-inset__3", "agenda-event-body__3"],
+          "children": [
+            "agenda-rail-inset__3",
+            "agenda-event-body__3"
+          ],
           "gap": 8,
           "align": "stretch",
           "padding": 0
@@ -1803,7 +1925,10 @@
         {
           "id": "agenda-reject-content__3",
           "component": "Row",
-          "children": ["agenda-reject-icon__3", "agenda-reject-label__3"],
+          "children": [
+            "agenda-reject-icon__3",
+            "agenda-reject-label__3"
+          ],
           "gap": 0,
           "align": "center",
           "padding": 6,
@@ -1812,7 +1937,9 @@
         {
           "id": "agenda-reject__3",
           "component": "Row",
-          "children": ["agenda-reject-content__3"],
+          "children": [
+            "agenda-reject-content__3"
+          ],
           "gap": 0,
           "align": "center",
           "padding": 0,
@@ -1860,7 +1987,10 @@
         {
           "id": "agenda-accept-content__3",
           "component": "Row",
-          "children": ["agenda-accept-icon__3", "agenda-accept-label__3"],
+          "children": [
+            "agenda-accept-icon__3",
+            "agenda-accept-label__3"
+          ],
           "gap": 0,
           "align": "center",
           "padding": 6,
@@ -1869,7 +1999,9 @@
         {
           "id": "agenda-accept__3",
           "component": "Row",
-          "children": ["agenda-accept-content__3"],
+          "children": [
+            "agenda-accept-content__3"
+          ],
           "gap": 0,
           "align": "center",
           "padding": 0,
@@ -1898,7 +2030,10 @@
         {
           "id": "agenda-response__3",
           "component": "Row",
-          "children": ["agenda-reject__3", "agenda-accept__3"],
+          "children": [
+            "agenda-reject__3",
+            "agenda-accept__3"
+          ],
           "gap": 8,
           "align": "center",
           "padding": 0,
@@ -1926,7 +2061,12 @@
         {
           "id": "agenda-events",
           "component": "Column",
-          "children": ["agenda-panel__0", "agenda-panel__1", "agenda-panel__2", "agenda-panel__3"],
+          "children": [
+            "agenda-panel__0",
+            "agenda-panel__1",
+            "agenda-panel__2",
+            "agenda-panel__3"
+          ],
           "gap": 9,
           "align": "stretch",
           "padding": 0
@@ -1934,7 +2074,10 @@
         {
           "id": "agenda-section",
           "component": "Column",
-          "children": ["timeline", "agenda-events"],
+          "children": [
+            "timeline",
+            "agenda-events"
+          ],
           "gap": 10,
           "align": "stretch",
           "padding": 0,
@@ -2049,7 +2192,9 @@
         {
           "id": "approval-reject-content__0",
           "component": "Column",
-          "children": ["approval-reject-label__0"],
+          "children": [
+            "approval-reject-label__0"
+          ],
           "gap": 0,
           "align": "center",
           "padding": 6
@@ -2057,7 +2202,9 @@
         {
           "id": "approval-reject__0",
           "component": "Row",
-          "children": ["approval-reject-content__0"],
+          "children": [
+            "approval-reject-content__0"
+          ],
           "gap": 0,
           "align": "center",
           "padding": 0,
@@ -2094,7 +2241,9 @@
         {
           "id": "approval-approve-content__0",
           "component": "Column",
-          "children": ["approval-approve-label__0"],
+          "children": [
+            "approval-approve-label__0"
+          ],
           "gap": 0,
           "align": "center",
           "padding": 6
@@ -2102,7 +2251,9 @@
         {
           "id": "approval-approve__0",
           "component": "Row",
-          "children": ["approval-approve-content__0"],
+          "children": [
+            "approval-approve-content__0"
+          ],
           "gap": 0,
           "align": "center",
           "padding": 0,
@@ -2131,7 +2282,10 @@
         {
           "id": "approval-operations__0",
           "component": "Row",
-          "children": ["approval-reject__0", "approval-approve__0"],
+          "children": [
+            "approval-reject__0",
+            "approval-approve__0"
+          ],
           "gap": 8,
           "align": "center",
           "padding": 0,
@@ -2142,7 +2296,11 @@
         {
           "id": "approval-panel__0",
           "component": "Column",
-          "children": ["approval-title-line__0", "approval-details__0", "approval-operations__0"],
+          "children": [
+            "approval-title-line__0",
+            "approval-details__0",
+            "approval-operations__0"
+          ],
           "gap": 12,
           "align": "stretch",
           "padding": 12,
@@ -2236,7 +2394,9 @@
         {
           "id": "approval-reject-content__1",
           "component": "Column",
-          "children": ["approval-reject-label__1"],
+          "children": [
+            "approval-reject-label__1"
+          ],
           "gap": 0,
           "align": "center",
           "padding": 6
@@ -2244,7 +2404,9 @@
         {
           "id": "approval-reject__1",
           "component": "Row",
-          "children": ["approval-reject-content__1"],
+          "children": [
+            "approval-reject-content__1"
+          ],
           "gap": 0,
           "align": "center",
           "padding": 0,
@@ -2281,7 +2443,9 @@
         {
           "id": "approval-approve-content__1",
           "component": "Column",
-          "children": ["approval-approve-label__1"],
+          "children": [
+            "approval-approve-label__1"
+          ],
           "gap": 0,
           "align": "center",
           "padding": 6
@@ -2289,7 +2453,9 @@
         {
           "id": "approval-approve__1",
           "component": "Row",
-          "children": ["approval-approve-content__1"],
+          "children": [
+            "approval-approve-content__1"
+          ],
           "gap": 0,
           "align": "center",
           "padding": 0,
@@ -2318,7 +2484,10 @@
         {
           "id": "approval-operations__1",
           "component": "Row",
-          "children": ["approval-reject__1", "approval-approve__1"],
+          "children": [
+            "approval-reject__1",
+            "approval-approve__1"
+          ],
           "gap": 8,
           "align": "center",
           "padding": 0,
@@ -2329,7 +2498,11 @@
         {
           "id": "approval-panel__1",
           "component": "Column",
-          "children": ["approval-title-line__1", "approval-details__1", "approval-operations__1"],
+          "children": [
+            "approval-title-line__1",
+            "approval-details__1",
+            "approval-operations__1"
+          ],
           "gap": 12,
           "align": "stretch",
           "padding": 12,
@@ -2341,7 +2514,10 @@
         {
           "id": "approval-section",
           "component": "Column",
-          "children": ["approval-panel__0", "approval-panel__1"],
+          "children": [
+            "approval-panel__0",
+            "approval-panel__1"
+          ],
           "gap": 10,
           "align": "stretch",
           "padding": 0,
@@ -2374,7 +2550,11 @@
         {
           "id": "todo-section",
           "component": "Column",
-          "children": ["todo-panel__0", "todo-panel__1", "todo-panel__2"],
+          "children": [
+            "todo-panel__0",
+            "todo-panel__1",
+            "todo-panel__2"
+          ],
           "gap": 8,
           "align": "stretch",
           "padding": 0,
@@ -2408,7 +2588,10 @@
         {
           "id": "focus-section",
           "component": "Column",
-          "children": ["focus-heading", "focus-list"],
+          "children": [
+            "focus-heading",
+            "focus-list"
+          ],
           "gap": 6,
           "align": "stretch",
           "padding": 0,
@@ -2436,7 +2619,10 @@
         {
           "id": "preparation-section",
           "component": "Column",
-          "children": ["preparation-heading", "preparation-list"],
+          "children": [
+            "preparation-heading",
+            "preparation-list"
+          ],
           "gap": 8,
           "align": "stretch",
           "padding": 0,
@@ -2479,7 +2665,10 @@
         {
           "id": "attention-item__0",
           "component": "Row",
-          "children": ["attention-number__0", "attention-text__0"],
+          "children": [
+            "attention-number__0",
+            "attention-text__0"
+          ],
           "gap": 10,
           "align": "start",
           "padding": 0
@@ -2508,7 +2697,10 @@
         {
           "id": "attention-item__1",
           "component": "Row",
-          "children": ["attention-number__1", "attention-text__1"],
+          "children": [
+            "attention-number__1",
+            "attention-text__1"
+          ],
           "gap": 10,
           "align": "start",
           "padding": 0
@@ -2516,7 +2708,10 @@
         {
           "id": "attention-list",
           "component": "Column",
-          "children": ["attention-item__0", "attention-item__1"],
+          "children": [
+            "attention-item__0",
+            "attention-item__1"
+          ],
           "gap": 4,
           "align": "stretch",
           "padding": 0
@@ -2524,7 +2719,10 @@
         {
           "id": "attention-section",
           "component": "Column",
-          "children": ["attention-heading", "attention-list"],
+          "children": [
+            "attention-heading",
+            "attention-list"
+          ],
           "gap": 8,
           "align": "stretch",
           "padding": 0
@@ -2540,7 +2738,9 @@
         {
           "id": "skip-content",
           "component": "Column",
-          "children": ["skip-label"],
+          "children": [
+            "skip-label"
+          ],
           "gap": 0,
           "align": "center",
           "padding": 7
@@ -2548,7 +2748,9 @@
         {
           "id": "skip",
           "component": "Row",
-          "children": ["skip-content"],
+          "children": [
+            "skip-content"
+          ],
           "gap": 0,
           "align": "center",
           "padding": 0,
@@ -2582,7 +2784,9 @@
         {
           "id": "start-processing-content",
           "component": "Column",
-          "children": ["start-processing-label"],
+          "children": [
+            "start-processing-label"
+          ],
           "gap": 0,
           "align": "center",
           "padding": 7
@@ -2590,7 +2794,9 @@
         {
           "id": "start-processing",
           "component": "Row",
-          "children": ["start-processing-content"],
+          "children": [
+            "start-processing-content"
+          ],
           "gap": 0,
           "align": "center",
           "padding": 0,
@@ -2616,7 +2822,10 @@
         {
           "id": "footer",
           "component": "Row",
-          "children": ["skip", "start-processing"],
+          "children": [
+            "skip",
+            "start-processing"
+          ],
           "gap": 10,
           "align": "center",
           "padding": 0,
@@ -2647,7 +2856,9 @@
         {
           "id": "root",
           "component": "Column",
-          "children": ["body"],
+          "children": [
+            "body"
+          ],
           "gap": 0,
           "align": "stretch",
           "padding": 0
@@ -2655,7 +2866,10 @@
         {
           "id": "intro-copy",
           "component": "Column",
-          "children": ["source-note", "summary"],
+          "children": [
+            "source-note",
+            "summary"
+          ],
           "gap": 0,
           "padding": 0,
           "align": "stretch"
@@ -2663,7 +2877,11 @@
         {
           "id": "todo-panel__0",
           "component": "Column",
-          "children": ["todo-title__0", "todo-details__0", "todo-status__0"],
+          "children": [
+            "todo-title__0",
+            "todo-details__0",
+            "todo-status__0"
+          ],
           "gap": 8,
           "align": "stretch",
           "padding": 12,
@@ -2701,7 +2919,11 @@
         {
           "id": "todo-panel__1",
           "component": "Column",
-          "children": ["todo-title__1", "todo-details__1", "todo-status__1"],
+          "children": [
+            "todo-title__1",
+            "todo-details__1",
+            "todo-status__1"
+          ],
           "gap": 8,
           "align": "stretch",
           "padding": 12,
@@ -2739,7 +2961,11 @@
         {
           "id": "todo-panel__2",
           "component": "Column",
-          "children": ["todo-title__2", "todo-details__2", "todo-status__2"],
+          "children": [
+            "todo-title__2",
+            "todo-details__2",
+            "todo-status__2"
+          ],
           "gap": 8,
           "align": "stretch",
           "padding": 12,
@@ -2952,7 +3178,10 @@
         {
           "id": "agenda-chip-body",
           "component": "Column",
-          "children": ["agenda-chip-normal", "agenda-chip-active"],
+          "children": [
+            "agenda-chip-normal",
+            "agenda-chip-active"
+          ],
           "gap": 0,
           "align": "center",
           "padding": 6
@@ -2960,7 +3189,9 @@
         {
           "id": "agenda-chip",
           "component": "Row",
-          "children": ["agenda-chip-body"],
+          "children": [
+            "agenda-chip-body"
+          ],
           "gap": 0,
           "align": "center",
           "padding": 0,
@@ -3023,7 +3254,10 @@
         {
           "id": "approval-chip-body",
           "component": "Column",
-          "children": ["approval-chip-normal", "approval-chip-active"],
+          "children": [
+            "approval-chip-normal",
+            "approval-chip-active"
+          ],
           "gap": 0,
           "align": "center",
           "padding": 6
@@ -3031,7 +3265,9 @@
         {
           "id": "approval-chip",
           "component": "Row",
-          "children": ["approval-chip-body"],
+          "children": [
+            "approval-chip-body"
+          ],
           "gap": 0,
           "align": "center",
           "padding": 0,
@@ -3094,7 +3330,10 @@
         {
           "id": "todo-chip-body",
           "component": "Column",
-          "children": ["todo-chip-normal", "todo-chip-active"],
+          "children": [
+            "todo-chip-normal",
+            "todo-chip-active"
+          ],
           "gap": 0,
           "align": "center",
           "padding": 6
@@ -3102,7 +3341,9 @@
         {
           "id": "todo-chip",
           "component": "Row",
-          "children": ["todo-chip-body"],
+          "children": [
+            "todo-chip-body"
+          ],
           "gap": 0,
           "align": "center",
           "padding": 0,
@@ -3126,7 +3367,11 @@
         {
           "id": "section-chips",
           "component": "Row",
-          "children": ["agenda-chip", "approval-chip", "todo-chip"],
+          "children": [
+            "agenda-chip",
+            "approval-chip",
+            "todo-chip"
+          ],
           "gap": 10,
           "align": "center",
           "padding": 0

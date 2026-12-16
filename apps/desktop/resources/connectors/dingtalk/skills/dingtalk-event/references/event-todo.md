@@ -4,8 +4,8 @@
 
 ## EventKey 与订阅范围
 
-| EventKey                | 触发时机                 | 典型入口                                                                            |
-| ----------------------- | ------------------------ | ----------------------------------------------------------------------------------- |
+| EventKey | 触发时机 | 典型入口 |
+|---|---|---|
 | `user_todo_task_create` | 当前用户相关的待办被创建 | `dws event consume user_todo_task_create --role-types executor --flatten -f ndjson` |
 | `user_todo_task_update` | 当前用户相关的待办被更新 | `dws event consume user_todo_task_update --role-types executor --flatten -f ndjson` |
 | `user_todo_task_delete` | 当前用户相关的待办被删除 | `dws event consume user_todo_task_delete --role-types executor --flatten -f ndjson` |
@@ -15,7 +15,7 @@
 CLI 将角色范围规范化后下发为：
 
 ```json
-{ "roleTypes": ["creator", "executor", "participant"] }
+{"roleTypes":["creator","executor","participant"]}
 ```
 
 该对象就是订阅控制面的 `filterRule`。Todo 事件不接受 `--user`、`--open-dingtalk-id`、`--group`、`--query` 或 `--filter-json`；这些参数不会替代 `roleTypes`。

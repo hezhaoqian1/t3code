@@ -1,7 +1,6 @@
 # devdoc — 开放平台文档
 
 ## 搜索开放平台文档
-
 ```
 Usage:
   dws devdoc article search [flags]
@@ -29,8 +28,8 @@ Flags:
 
 ## 上下文传递
 
-| 操作                    | 从返回中提取               | 用于                                           |
-| ----------------------- | -------------------------- | ---------------------------------------------- |
+| 操作 | 从返回中提取 | 用于 |
+|------|-------------|------|
 | `devdoc article search` | 实际标题、摘要、链接及页码 | 判断相关性、去重后展示；无相关命中则明确未找到 |
 
 ---
@@ -39,16 +38,15 @@ Flags:
 
 ## 意图表
 
-| 用户说               | 命令                                                 |
-| -------------------- | ---------------------------------------------------- |
-| "查 OAuth2 接入文档" | `dws devdoc article search --query "OAuth2 接入"`    |
-| "API 调用报错怎么办" | `dws devdoc article search --query "<报错关键词>"`   |
-| "开放接口文档"       | `dws devdoc article search --query "<接口名或场景>"` |
+| 用户说 | 命令 |
+|--------|------|
+| "查 OAuth2 接入文档" | `dws devdoc article search --query "OAuth2 接入"` |
+| "API 调用报错怎么办" | `dws devdoc article search --query "<报错关键词>"` |
+| "开放接口文档" | `dws devdoc article search --query "<接口名或场景>"` |
 
 ## 跨产品协作
 
 - 钉钉云文档（个人 / 企业内文档）→ 切到 `dingtalk-doc`
-
 ## 局部意图与 Recipe
 
 - [局部意图消歧](devdoc-intent-guide.md)。

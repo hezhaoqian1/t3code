@@ -22,16 +22,16 @@
 
 ### 记录、结果与统计
 
-| 用户意图                                          | 推荐入口                         | 关键参数/边界                                                                                                             |
-| ------------------------------------------------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| 某人某天个人考勤详情                              | `dws attendance record get`      | `--user <userId> --date YYYY-MM-DD`；返回详情，不替代跨日统计                                                             |
-| 原始打卡流水：实际时间、地点、定位方式            | `dws attendance +check-record`   | `--users <ids> --start YYYY-MM-DD --end YYYY-MM-DD`；区间不超过 1 个月                                                    |
-| 打卡判定：Normal/Late/Early/NotSigned/Absenteeism | `dws attendance +check-result`   | 同上；最多 100 人；`--limit 1..1000 --offset >=0`                                                                         |
-| 周/月摘要                                         | `dws attendance summary`         | `--user <id> --date <日期> --stats-type week\|month`                                                                      |
-| 当天适用考勤组、范围与规则                        | `dws attendance rules`           | `--date YYYY-MM-DD` 或 `YYYY-MM-DD HH:mm:ss`                                                                              |
-| 未来 7 天内计划班次                               | `dws attendance shift list`      | `--users <ids> --start YYYY-MM-DD --end YYYY-MM-DD`；最多 50 人、最多 7 天                                                |
-| 已导入的排班记录                                  | `dws attendance schedule get`    | `--users <ids> --start <日期> --end <日期>`；只查看/对照时直接用，不强制导出 Excel                                        |
-| 签到/外勤签到记录                                 | `dws attendance checkin records` | `--operator-corp-id`、`--operator-staff-id`、`--staff-ids`、`--start/--end "YYYY-MM-DD HH:mm:ss"`；最多 100 人、最多 7 天 |
+| 用户意图 | 推荐入口 | 关键参数/边界 |
+|---|---|---|
+| 某人某天个人考勤详情 | `dws attendance record get` | `--user <userId> --date YYYY-MM-DD`；返回详情，不替代跨日统计 |
+| 原始打卡流水：实际时间、地点、定位方式 | `dws attendance +check-record` | `--users <ids> --start YYYY-MM-DD --end YYYY-MM-DD`；区间不超过 1 个月 |
+| 打卡判定：Normal/Late/Early/NotSigned/Absenteeism | `dws attendance +check-result` | 同上；最多 100 人；`--limit 1..1000 --offset >=0` |
+| 周/月摘要 | `dws attendance summary` | `--user <id> --date <日期> --stats-type week\|month` |
+| 当天适用考勤组、范围与规则 | `dws attendance rules` | `--date YYYY-MM-DD` 或 `YYYY-MM-DD HH:mm:ss` |
+| 未来 7 天内计划班次 | `dws attendance shift list` | `--users <ids> --start YYYY-MM-DD --end YYYY-MM-DD`；最多 50 人、最多 7 天 |
+| 已导入的排班记录 | `dws attendance schedule get` | `--users <ids> --start <日期> --end <日期>`；只查看/对照时直接用，不强制导出 Excel |
+| 签到/外勤签到记录 | `dws attendance checkin records` | `--operator-corp-id`、`--operator-staff-id`、`--staff-ids`、`--start/--end "YYYY-MM-DD HH:mm:ss"`；最多 100 人、最多 7 天 |
 
 `签到` 是外勤签到，走 `checkin records`；`打卡流水` 走 `+check-record`；`打卡结果/迟到/缺卡/旷工` 走 `+check-result`。三者不能互换。
 
@@ -43,18 +43,18 @@
 
 ### 考勤审批
 
-| 用户意图                              | 推荐入口                                       | 关键参数/边界                                                                                                                                                                                  |
-| ------------------------------------- | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 查已提交的请假/加班/出差外出/补卡记录 | `dws attendance +list-approve`                 | `--users <ids> --types overtime,trip,leave,patch --start YYYY-MM-DD --end YYYY-MM-DD`                                                                                                          |
-| 获取可提交表单入口                    | `dws attendance +get-approve-template`         | `--type leave\|overtime\|repair-check\|travel\|out`；只返回入口，不代填提交                                                                                                                    |
-| 计算考勤审批时长                      | `dws attendance +calculate-approve-duration`   | `--biz-type 1..8 --duration-mode 1..5 --start <时间> --end <时间>`；半天模式补 `--half-start/--half-end AM\|PM`；只计算，不提交                                                                |
-| 校验出差/外出同行人班次               | `dws attendance +check-companion-schedules`    | `--approve-type 1\|2 --starts <时间列表> --ends <时间列表> --duration-unit DAY\|HOUR`；有同行人时传 `--principal-users`；`valid=false` 是业务拒绝                                              |
-| 查询员工适用的复杂加班规则            | `dws attendance +get-complex-overtime-setting` | `--users <ids> [--work-date <日期>]`；不传日期时由服务端使用当前时间                                                                                                                           |
-| 查可用假期类型与余额（请假套件前置）  | `dws attendance approve leave-types`           | `--user <userId>` 可选；返回 `leaveCode`/`leaveViewUnit`/余额；哺乳假判定以 `bizType === "breastfeeding_leave_new"` 为准（缺失时回退名称含「哺乳」），判定细则见 [oa-leave.md](oa/oa-leave.md) |
-| 计算请假时长（服务端口径）            | `dws attendance approve leave-duration`        | `--leave-code --start --end` 必填；时长禁止本地估算                                                                                                                                            |
-| 请假提交前资格校验                    | `dws attendance approve leave-check`           | 时长必须取自 leave-duration 输出；`success=false` 非零退出并转告 `errorMsg` 后终止                                                                                                             |
-| 匹配补卡目标异常班次                  | `dws attendance approve supply-plans`          | `--time "YYYY-MM-DD HH:mm"` 必填；`plans` 空数组属正常结果；多班次须用户选择                                                                                                                   |
-| 补卡提交前资格校验                    | `dws attendance approve supply-check`          | `--timestamp` 必须取自 supply-plans 输出的 `supplyDate`；`qualify=false` 非零退出并转告 `title`/`desc` 后终止                                                                                  |
+| 用户意图 | 推荐入口 | 关键参数/边界 |
+|---|---|---|
+| 查已提交的请假/加班/出差外出/补卡记录 | `dws attendance +list-approve` | `--users <ids> --types overtime,trip,leave,patch --start YYYY-MM-DD --end YYYY-MM-DD` |
+| 获取可提交表单入口 | `dws attendance +get-approve-template` | `--type leave\|overtime\|repair-check\|travel\|out`；只返回入口，不代填提交 |
+| 计算考勤审批时长 | `dws attendance +calculate-approve-duration` | `--biz-type 1..8 --duration-mode 1..5 --start <时间> --end <时间>`；半天模式补 `--half-start/--half-end AM\|PM`；只计算，不提交 |
+| 校验出差/外出同行人班次 | `dws attendance +check-companion-schedules` | `--approve-type 1\|2 --starts <时间列表> --ends <时间列表> --duration-unit DAY\|HOUR`；有同行人时传 `--principal-users`；`valid=false` 是业务拒绝 |
+| 查询员工适用的复杂加班规则 | `dws attendance +get-complex-overtime-setting` | `--users <ids> [--work-date <日期>]`；不传日期时由服务端使用当前时间 |
+| 查可用假期类型与余额（请假套件前置） | `dws attendance approve leave-types` | `--user <userId>` 可选；返回 `leaveCode`/`leaveViewUnit`/余额；哺乳假判定以 `bizType === "breastfeeding_leave_new"` 为准（缺失时回退名称含「哺乳」），判定细则见 [oa-leave.md](oa/oa-leave.md) |
+| 计算请假时长（服务端口径） | `dws attendance approve leave-duration` | `--leave-code --start --end` 必填；时长禁止本地估算 |
+| 请假提交前资格校验 | `dws attendance approve leave-check` | 时长必须取自 leave-duration 输出；`success=false` 非零退出并转告 `errorMsg` 后终止 |
+| 匹配补卡目标异常班次 | `dws attendance approve supply-plans` | `--time "YYYY-MM-DD HH:mm"` 必填；`plans` 空数组属正常结果；多班次须用户选择 |
+| 补卡提交前资格校验 | `dws attendance approve supply-check` | `--timestamp` 必须取自 supply-plans 输出的 `supplyDate`；`qualify=false` 非零退出并转告 `title`/`desc` 后终止 |
 
 查询接口把出差和外出合并为 `trip`；表单入口必须区分外出 `travel` 与出差 `out`。多个模板全部返回，将名称最匹配者置前，并用 `[表单名称](submitUrl)` 展示，禁止裸露 URL 或只返回一个模板。
 
@@ -64,31 +64,31 @@
 
 ### 补卡规则、加班规则与班次定义
 
-| 用户意图                   | 推荐入口                                               | 关键参数/边界                                                                 |
-| -------------------------- | ------------------------------------------------------ | ----------------------------------------------------------------------------- |
-| 补卡规则候选 ID/名称       | `dws attendance +search-adjustment-rule`               | `--query <名称> --page <n> --limit <=200`；投影只保证 ID/名称                 |
-| 补卡规则完整列表字段       | `dws attendance adjustment search`                     | 同样使用 `--query/--page/--limit`；需要有效期、次数、适用范围时用此原子入口   |
-| 已知补卡规则 ID 取详情     | `dws attendance adjustment get --adjustment-id <id>`   | 当前下游可能返回空详情；空 result 必须报告 unavailable，不把搜索摘要冒充详情  |
-| 加班规则候选 ID/名称       | `dws attendance +search-overtime-rule`                 | `--query <名称> --page <n> --limit <=200`                                     |
-| 加班规则完整列表字段       | `dws attendance overtime search`                       | 比较工作日/休息日/节假日计算方式时使用                                        |
-| 已知加班规则 ID 取完整详情 | `dws attendance +get-overtime-rule --overtime-id <id>` | 响应 ID 必须匹配请求 ID                                                       |
-| 班次候选 ID/名称           | `dws attendance +search-class`                         | `--query <名称> --filter-type ALL\|MINE_OWN --page <n> --limit <=200`；窄投影 |
-| 班次完整配置列表           | `dws attendance class search`                          | 需要上下班、休息段或完整配置时使用；分页参数仍是 `--page/--limit`             |
-| 已知班次 ID 精确详情       | `dws attendance class get --class-id <id>`             | 仅对当轮真实 ID 使用                                                          |
+| 用户意图 | 推荐入口 | 关键参数/边界 |
+|---|---|---|
+| 补卡规则候选 ID/名称 | `dws attendance +search-adjustment-rule` | `--query <名称> --page <n> --limit <=200`；投影只保证 ID/名称 |
+| 补卡规则完整列表字段 | `dws attendance adjustment search` | 同样使用 `--query/--page/--limit`；需要有效期、次数、适用范围时用此原子入口 |
+| 已知补卡规则 ID 取详情 | `dws attendance adjustment get --adjustment-id <id>` | 当前下游可能返回空详情；空 result 必须报告 unavailable，不把搜索摘要冒充详情 |
+| 加班规则候选 ID/名称 | `dws attendance +search-overtime-rule` | `--query <名称> --page <n> --limit <=200` |
+| 加班规则完整列表字段 | `dws attendance overtime search` | 比较工作日/休息日/节假日计算方式时使用 |
+| 已知加班规则 ID 取完整详情 | `dws attendance +get-overtime-rule --overtime-id <id>` | 响应 ID 必须匹配请求 ID |
+| 班次候选 ID/名称 | `dws attendance +search-class` | `--query <名称> --filter-type ALL\|MINE_OWN --page <n> --limit <=200`；窄投影 |
+| 班次完整配置列表 | `dws attendance class search` | 需要上下班、休息段或完整配置时使用；分页参数仍是 `--page/--limit` |
+| 已知班次 ID 精确详情 | `dws attendance class get --class-id <id>` | 仅对当轮真实 ID 使用 |
 
 按名称搜索时，严格使用 `--query`，不要猜 `--name` 或 `--page-size`。用户指定“前两页”时只读 page 1 和 page 2；若需唯一目标，零命中停止，多候选先消歧。
 
 ### 考勤组与设置
 
-| 用户意图                                     | 推荐入口                                              | 关键参数/边界                                                                                |
-| -------------------------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| 搜索考勤组                                   | `dws attendance group search`                         | `--query`、`--type FIXED\|TURN\|NONE`、`--page/--limit`；按需 `--query-position/--query-ble` |
-| 考勤组完整配置                               | `dws attendance group get --group-id <id>`            | 完整配置、负责人、班次与范围                                                                 |
-| 只取成员/地址/Wifi/蓝牙                      | `dws attendance group filtered-get`                   | `--group-id` 加 `--member/--position/--wifi/--bles`；避免全量读取                            |
-| 当前登录用户本人的个人提醒/极速打卡/通知设置 | `dws attendance selfsetting get`                      | `--user <本人 userId> --setting-scene <scene>`；不支持查询其他员工，管理员也不能代查         |
-| 企业全局设置（管理员）                       | `dws attendance globalsetting get`                    | `--scope 企业\|全公司\|所有人 --setting-scene <scene>`                                       |
-| 简单报表字段查询（非 Excel）                 | `dws attendance report columns` → `report query-data` | 先取有权字段 ID；`query-data` 最多 20 人、32 天                                              |
-| 简单假期报表查询（非 Excel）                 | `dws attendance report query-leave`                   | `--users --leave-names --start/--end "YYYY-MM-DD HH:mm:ss"`                                  |
+| 用户意图 | 推荐入口 | 关键参数/边界 |
+|---|---|---|
+| 搜索考勤组 | `dws attendance group search` | `--query`、`--type FIXED\|TURN\|NONE`、`--page/--limit`；按需 `--query-position/--query-ble` |
+| 考勤组完整配置 | `dws attendance group get --group-id <id>` | 完整配置、负责人、班次与范围 |
+| 只取成员/地址/Wifi/蓝牙 | `dws attendance group filtered-get` | `--group-id` 加 `--member/--position/--wifi/--bles`；避免全量读取 |
+| 当前登录用户本人的个人提醒/极速打卡/通知设置 | `dws attendance selfsetting get` | `--user <本人 userId> --setting-scene <scene>`；不支持查询其他员工，管理员也不能代查 |
+| 企业全局设置（管理员） | `dws attendance globalsetting get` | `--scope 企业\|全公司\|所有人 --setting-scene <scene>` |
+| 简单报表字段查询（非 Excel） | `dws attendance report columns` → `report query-data` | 先取有权字段 ID；`query-data` 最多 20 人、32 天 |
+| 简单假期报表查询（非 Excel） | `dws attendance report query-leave` | `--users --leave-names --start/--end "YYYY-MM-DD HH:mm:ss"` |
 
 `setting-scene` 只取：`checkRemind`、`fastCheck`、`checkResultNotify`、`lackRemind`、`personalAttendStatNotify`、`bossAttendStatNotify`。只查询用户指定的 scene，不默认把六类全部读取。
 
@@ -98,16 +98,16 @@
 
 下列命令均为 `confirmation=user_required`：
 
-| 操作             | 命令                                                                                                      | 写前/写后要求                                                                              |
-| ---------------- | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| 创建班次         | `attendance class create --name --class-vo`                                                               | `class-vo.sections[].times` 明确上下班；先按同名 search 防重复，写后按返回 ID/唯一名称回读 |
-| 更新班次         | `attendance class update --class-id [--name/--owner/--class-vo]`                                          | 先 `class get` 保存完整原值；只改目标字段；写后回读                                        |
-| 创建考勤组       | `attendance group create --name --type [--owner/--group-vo]`                                              | 同名 search 防重复；FIXED 的 `group-vo` 必须含 `defaultClassId` 和 7 天 `workDayClassList` |
-| 更新考勤组       | `attendance group update --group-id [--name/--type/--owner/--enable-outside-check/--classIds/--group-vo]` | 先 `group get` 保存原值；复杂对象以当前配置为基线，禁止凭空全量覆盖                        |
-| 更新成员         | `attendance group update-members --group-id --member-join-policy SPECIFIC_USERS` 加至少一个增删 flag      | 每类最多 20 个 ID；写前 `filtered-get --member`，写后回查目标差异                          |
-| 更新本人个人设置 | `attendance selfsetting save --user <本人 userId> --setting-scene <scene> <scene字段>`                    | 仅当前登录用户本人；先同 scene `get`；禁止把不同 scene 字段混用                            |
-| 更新全局设置     | `attendance globalsetting save --scope --setting-scene <scene> <scene字段>`                               | 仅管理员；先同 scope/scene `get`，写后回读                                                 |
-| 管理员修正打卡   | `attendance boss-check --plan-id <id>` 或 `--result-id <id>`                                              | 两种 ID 至少一个；先定位唯一记录并展示 `当前值 → 新值`，写后重新查询结果                   |
+| 操作 | 命令 | 写前/写后要求 |
+|---|---|---|
+| 创建班次 | `attendance class create --name --class-vo` | `class-vo.sections[].times` 明确上下班；先按同名 search 防重复，写后按返回 ID/唯一名称回读 |
+| 更新班次 | `attendance class update --class-id [--name/--owner/--class-vo]` | 先 `class get` 保存完整原值；只改目标字段；写后回读 |
+| 创建考勤组 | `attendance group create --name --type [--owner/--group-vo]` | 同名 search 防重复；FIXED 的 `group-vo` 必须含 `defaultClassId` 和 7 天 `workDayClassList` |
+| 更新考勤组 | `attendance group update --group-id [--name/--type/--owner/--enable-outside-check/--classIds/--group-vo]` | 先 `group get` 保存原值；复杂对象以当前配置为基线，禁止凭空全量覆盖 |
+| 更新成员 | `attendance group update-members --group-id --member-join-policy SPECIFIC_USERS` 加至少一个增删 flag | 每类最多 20 个 ID；写前 `filtered-get --member`，写后回查目标差异 |
+| 更新本人个人设置 | `attendance selfsetting save --user <本人 userId> --setting-scene <scene> <scene字段>` | 仅当前登录用户本人；先同 scene `get`；禁止把不同 scene 字段混用 |
+| 更新全局设置 | `attendance globalsetting save --scope --setting-scene <scene> <scene字段>` | 仅管理员；先同 scope/scene `get`，写后回读 |
+| 管理员修正打卡 | `attendance boss-check --plan-id <id>` 或 `--result-id <id>` | 两种 ID 至少一个；先定位唯一记录并展示 `当前值 → 新值`，写后重新查询结果 |
 
 `--member-join-policy`：所有人员、部门增删操作均必须显式传 `SPECIFIC_USERS`（拉入指定员工）。
 
@@ -116,25 +116,23 @@
 复杂 payload、枚举和罕见字段只在精确 leaf Schema 中读取，禁止为已知简单 flag 加载产品级 Schema。班次/考勤组复杂 JSON 必须基于写前真实对象做最小变更。
 
 <!-- VISIBLE_SHORTCUTS_START -->
-
 ## Shortcuts（无专用脚本/recipe 时优先）
 
 以下 shortcut 同时进入公开 catalog 与 Runtime Schema。按本 skill/recipe 路由，命中时 Shortcut 优先于原子命令。参数只查 `dws schema --cli-path "attendance +<shortcut>" --compact --jq '{cli_path,parameters,constraints,confirmation}' -f json`；仅需且已发布 `result` 时查 `--jq '{cli_path,outcomes:.result.outcomes,pagination}'`，字段级再查 `data_schema`；缺失不以 Help/样例推断。Schema 不可用才读一次已知 leaf Help；`unknown flag` 用同 leaf Help 修正一次。`unknown command` 禁 Help：错误 suggestion → 已加载 Skill/reference 明确入口；均无则报漂移。禁全 Catalog/root/parent/product Help；仅映射、接口或 provenance 审计省略 `--compact`。现有路由和 reference 均无法定位低频能力时，才用 `dws shortcut list --service attendance --format json` 发现。
 
-| Shortcut                                       | 风险 | 适用场景                                      |
-| ---------------------------------------------- | ---- | --------------------------------------------- |
-| `dws attendance +calculate-approve-duration`   | read | 计算加班/请假/外出等考勤审批时长              |
-| `dws attendance +check-companion-schedules`    | read | 校验出差/外出同行人的班次是否允许一起提交     |
-| `dws attendance +check-record`                 | read | 查询用户打卡流水（打卡时间/地点/定位方式）    |
-| `dws attendance +check-result`                 | read | 查询用户打卡结果（迟到/早退/缺卡等）          |
-| `dws attendance +get-approve-template`         | read | 查询补卡/请假/加班/外出/出差审批提交链接      |
-| `dws attendance +get-complex-overtime-setting` | read | 查询员工在指定日期适用的复杂加班规则          |
-| `dws attendance +get-overtime-rule`            | read | 根据加班规则主键 ID 查询加班规则详情          |
-| `dws attendance +list-approve`                 | read | 查询用户考勤审批单（补卡/加班/请假/出差外出） |
-| `dws attendance +search-adjustment-rule`       | read | 查询当前用户可管理的补卡规则列表              |
-| `dws attendance +search-class`                 | read | 查询当前用户可管理的班次详情列表              |
-| `dws attendance +search-overtime-rule`         | read | 查询当前用户可管理的加班规则列表              |
-
+| Shortcut | 风险 | 适用场景 |
+|---|---|---|
+| `dws attendance +calculate-approve-duration` | read | 计算加班/请假/外出等考勤审批时长 |
+| `dws attendance +check-companion-schedules` | read | 校验出差/外出同行人的班次是否允许一起提交 |
+| `dws attendance +check-record` | read | 查询用户打卡流水（打卡时间/地点/定位方式） |
+| `dws attendance +check-result` | read | 查询用户打卡结果（迟到/早退/缺卡等） |
+| `dws attendance +get-approve-template` | read | 查询补卡/请假/加班/外出/出差审批提交链接 |
+| `dws attendance +get-complex-overtime-setting` | read | 查询员工在指定日期适用的复杂加班规则 |
+| `dws attendance +get-overtime-rule` | read | 根据加班规则主键 ID 查询加班规则详情 |
+| `dws attendance +list-approve` | read | 查询用户考勤审批单（补卡/加班/请假/出差外出） |
+| `dws attendance +search-adjustment-rule` | read | 查询当前用户可管理的补卡规则列表 |
+| `dws attendance +search-class` | read | 查询当前用户可管理的班次详情列表 |
+| `dws attendance +search-overtime-rule` | read | 查询当前用户可管理的加班规则列表 |
 <!-- VISIBLE_SHORTCUTS_END -->
 
 ## 复用脚本

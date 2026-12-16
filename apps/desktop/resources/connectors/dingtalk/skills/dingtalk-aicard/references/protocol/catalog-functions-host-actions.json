@@ -34,7 +34,9 @@
               ]
             }
           },
-          "required": ["text"],
+          "required": [
+            "text"
+          ],
           "type": "object",
           "anyOf": [
             {
@@ -46,7 +48,10 @@
           ]
         }
       },
-      "required": ["call", "args"],
+      "required": [
+        "call",
+        "args"
+      ],
       "allowedCallers": "rendererOnly"
     },
     "openChat": {
@@ -76,7 +81,9 @@
               ]
             }
           },
-          "required": ["openConversationId"],
+          "required": [
+            "openConversationId"
+          ],
           "type": "object",
           "anyOf": [
             {
@@ -88,7 +95,10 @@
           ]
         }
       },
-      "required": ["call", "args"],
+      "required": [
+        "call",
+        "args"
+      ],
       "allowedCallers": "rendererOnly"
     },
     "previewImages": {
@@ -148,7 +158,9 @@
               ]
             }
           },
-          "required": ["urls"],
+          "required": [
+            "urls"
+          ],
           "type": "object",
           "anyOf": [
             {
@@ -161,7 +173,9 @@
           "allOf": [
             {
               "if": {
-                "required": ["current"]
+                "required": [
+                  "current"
+                ]
               },
               "then": {
                 "properties": {
@@ -194,7 +208,10 @@
           ]
         }
       },
-      "required": ["call", "args"],
+      "required": [
+        "call",
+        "args"
+      ],
       "allowedCallers": "rendererOnly"
     },
     "previewVideo": {
@@ -238,7 +255,9 @@
               ]
             }
           },
-          "required": ["url"],
+          "required": [
+            "url"
+          ],
           "type": "object",
           "anyOf": [
             {
@@ -250,7 +269,10 @@
           ]
         }
       },
-      "required": ["call", "args"],
+      "required": [
+        "call",
+        "args"
+      ],
       "allowedCallers": "rendererOnly"
     },
     "promptText": {
@@ -319,7 +341,9 @@
           ]
         }
       },
-      "required": ["call"],
+      "required": [
+        "call"
+      ],
       "allowedCallers": "rendererOnly"
     },
     "showConfirm": {
@@ -390,7 +414,9 @@
               ]
             }
           },
-          "required": ["message"],
+          "required": [
+            "message"
+          ],
           "type": "object",
           "anyOf": [
             {
@@ -408,16 +434,23 @@
                     "const": ""
                   }
                 },
-                "required": ["message"]
+                "required": [
+                  "message"
+                ]
               },
               "then": {
-                "required": ["title"]
+                "required": [
+                  "title"
+                ]
               }
             }
           ]
         }
       },
-      "required": ["call", "args"],
+      "required": [
+        "call",
+        "args"
+      ],
       "allowedCallers": "rendererOnly"
     },
     "showModal": {
@@ -469,7 +502,10 @@
                             ]
                           }
                         },
-                        "required": ["id", "title"],
+                        "required": [
+                          "id",
+                          "title"
+                        ],
                         "type": "object"
                       },
                       {
@@ -521,7 +557,10 @@
               ]
             }
           },
-          "required": ["message", "buttons"],
+          "required": [
+            "message",
+            "buttons"
+          ],
           "type": "object",
           "allOf": [
             {
@@ -530,7 +569,10 @@
           ]
         }
       },
-      "required": ["call", "args"],
+      "required": [
+        "call",
+        "args"
+      ],
       "allowedCallers": "rendererOnly"
     }
   },

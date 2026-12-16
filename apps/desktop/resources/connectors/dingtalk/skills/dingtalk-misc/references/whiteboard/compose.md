@@ -43,15 +43,13 @@ connector 只能引用同一请求内的临时节点 ID：
         "width": 160,
         "height": 72,
         "geometry": "dml:roundRect",
-        "style": { "fill": { "type": "solid", "color": "#DBEAFE" } },
+        "style": {"fill": {"type": "solid", "color": "#DBEAFE"}},
         "text": {
-          "blocks": [
-            {
-              "type": "paragraph",
-              "horizontalAlign": "center",
-              "runs": [{ "text": "开始", "marks": { "bold": true } }]
-            }
-          ],
+          "blocks": [{
+            "type": "paragraph",
+            "horizontalAlign": "center",
+            "runs": [{"text": "开始", "marks": {"bold": true}}]
+          }],
           "verticalAlign": "center"
         }
       },
@@ -63,15 +61,13 @@ connector 只能引用同一请求内的临时节点 ID：
         "width": 160,
         "height": 72,
         "geometry": "dml:roundRect",
-        "style": { "fill": { "type": "solid", "color": "#A7F3D0" } },
+        "style": {"fill": {"type": "solid", "color": "#A7F3D0"}},
         "text": {
-          "blocks": [
-            {
-              "type": "paragraph",
-              "horizontalAlign": "center",
-              "runs": [{ "text": "完成", "marks": { "bold": true } }]
-            }
-          ],
+          "blocks": [{
+            "type": "paragraph",
+            "horizontalAlign": "center",
+            "runs": [{"text": "完成", "marks": {"bold": true}}]
+          }],
           "verticalAlign": "center"
         }
       },
@@ -80,14 +76,14 @@ connector 只能引用同一请求内的临时节点 ID：
         "type": "connector",
         "start": {
           "type": "node",
-          "nodeRef": { "scope": "request", "id": "start" },
-          "anchor": { "mode": "fixed", "side": "right" }
+          "nodeRef": {"scope": "request", "id": "start"},
+          "anchor": {"mode": "fixed", "side": "right"}
         },
         "end": {
           "type": "node",
-          "nodeRef": { "scope": "request", "id": "finish" },
-          "anchor": { "mode": "fixed", "side": "left" },
-          "marker": { "catalogId": "arrow.filled" }
+          "nodeRef": {"scope": "request", "id": "finish"},
+          "anchor": {"mode": "fixed", "side": "left"},
+          "marker": {"catalogId": "arrow.filled"}
         },
         "routing": "straight"
       }
@@ -115,24 +111,22 @@ connector 只能引用同一请求内的临时节点 ID：
         "type": "linearGradient",
         "angle": 35,
         "stops": [
-          { "offset": 0, "color": "#3B82F6" },
-          { "offset": 100, "color": "#10B981" }
+          {"offset": 0, "color": "#3B82F6"},
+          {"offset": 100, "color": "#10B981"}
         ]
       },
       "stroke": {
-        "paint": { "type": "solid", "color": "#2563EB" },
+        "paint": {"type": "solid", "color": "#2563EB"},
         "width": 2
       },
-      "effects": [
-        {
-          "type": "shadow",
-          "offsetX": 5,
-          "offsetY": 7,
-          "blur": 18,
-          "color": "#0F172A",
-          "opacity": 0.22
-        }
-      ]
+      "effects": [{
+        "type": "shadow",
+        "offsetX": 5,
+        "offsetY": 7,
+        "blur": 18,
+        "color": "#0F172A",
+        "opacity": 0.22
+      }]
     }
   },
   {
@@ -157,9 +151,9 @@ connector 只能引用同一请求内的临时节点 ID：
       "intrinsicHeight": 30
     },
     "style": {
-      "fill": { "type": "none" },
+      "fill": {"type": "none"},
       "stroke": {
-        "paint": { "type": "solid", "color": "#2563EB" },
+        "paint": {"type": "solid", "color": "#2563EB"},
         "width": 6,
         "lineCap": "round",
         "lineJoin": "round"
@@ -185,12 +179,10 @@ Frame 页面直属，子节点坐标相对其左上角；connector 不放入 Fra
     "height": 300,
     "title": {
       "text": {
-        "blocks": [
-          {
-            "type": "paragraph",
-            "runs": [{ "text": "流程阶段", "marks": { "bold": true } }]
-          }
-        ]
+        "blocks": [{
+          "type": "paragraph",
+          "runs": [{"text": "流程阶段", "marks": {"bold": true}}]
+        }]
       }
     }
   },

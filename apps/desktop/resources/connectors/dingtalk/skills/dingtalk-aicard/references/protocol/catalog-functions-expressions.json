@@ -26,11 +26,17 @@
               "$ref": "./common-types-basic.json#/$defs/DynamicNumber"
             }
           },
-          "required": ["a", "b"],
+          "required": [
+            "a",
+            "b"
+          ],
           "additionalProperties": false
         }
       },
-      "required": ["call", "args"],
+      "required": [
+        "call",
+        "args"
+      ],
       "allowedCallers": "rendererOnly"
     },
     "sub": {
@@ -51,11 +57,17 @@
               "$ref": "./common-types-basic.json#/$defs/DynamicNumber"
             }
           },
-          "required": ["a", "b"],
+          "required": [
+            "a",
+            "b"
+          ],
           "additionalProperties": false
         }
       },
-      "required": ["call", "args"],
+      "required": [
+        "call",
+        "args"
+      ],
       "allowedCallers": "rendererOnly"
     },
     "mul": {
@@ -76,11 +88,17 @@
               "$ref": "./common-types-basic.json#/$defs/DynamicNumber"
             }
           },
-          "required": ["a", "b"],
+          "required": [
+            "a",
+            "b"
+          ],
           "additionalProperties": false
         }
       },
-      "required": ["call", "args"],
+      "required": [
+        "call",
+        "args"
+      ],
       "allowedCallers": "rendererOnly"
     },
     "div": {
@@ -101,11 +119,17 @@
               "$ref": "./common-types-basic.json#/$defs/DynamicNumber"
             }
           },
-          "required": ["a", "b"],
+          "required": [
+            "a",
+            "b"
+          ],
           "additionalProperties": false
         }
       },
-      "required": ["call", "args"],
+      "required": [
+        "call",
+        "args"
+      ],
       "allowedCallers": "rendererOnly"
     },
     "mod": {
@@ -126,11 +150,17 @@
               "$ref": "./common-types-basic.json#/$defs/DynamicNumber"
             }
           },
-          "required": ["a", "b"],
+          "required": [
+            "a",
+            "b"
+          ],
           "additionalProperties": false
         }
       },
-      "required": ["call", "args"],
+      "required": [
+        "call",
+        "args"
+      ],
       "allowedCallers": "rendererOnly"
     },
     "eq": {
@@ -151,11 +181,17 @@
               "$ref": "./common-types-basic.json#/$defs/DynamicValue"
             }
           },
-          "required": ["a", "b"],
+          "required": [
+            "a",
+            "b"
+          ],
           "additionalProperties": false
         }
       },
-      "required": ["call", "args"],
+      "required": [
+        "call",
+        "args"
+      ],
       "allowedCallers": "rendererOnly"
     },
     "ne": {
@@ -176,11 +212,17 @@
               "$ref": "./common-types-basic.json#/$defs/DynamicValue"
             }
           },
-          "required": ["a", "b"],
+          "required": [
+            "a",
+            "b"
+          ],
           "additionalProperties": false
         }
       },
-      "required": ["call", "args"],
+      "required": [
+        "call",
+        "args"
+      ],
       "allowedCallers": "rendererOnly"
     },
     "lt": {
@@ -201,11 +243,17 @@
               "$ref": "./common-types-basic.json#/$defs/DynamicNumber"
             }
           },
-          "required": ["a", "b"],
+          "required": [
+            "a",
+            "b"
+          ],
           "additionalProperties": false
         }
       },
-      "required": ["call", "args"],
+      "required": [
+        "call",
+        "args"
+      ],
       "allowedCallers": "rendererOnly"
     },
     "lte": {
@@ -226,11 +274,17 @@
               "$ref": "./common-types-basic.json#/$defs/DynamicNumber"
             }
           },
-          "required": ["a", "b"],
+          "required": [
+            "a",
+            "b"
+          ],
           "additionalProperties": false
         }
       },
-      "required": ["call", "args"],
+      "required": [
+        "call",
+        "args"
+      ],
       "allowedCallers": "rendererOnly"
     },
     "gt": {
@@ -251,11 +305,17 @@
               "$ref": "./common-types-basic.json#/$defs/DynamicNumber"
             }
           },
-          "required": ["a", "b"],
+          "required": [
+            "a",
+            "b"
+          ],
           "additionalProperties": false
         }
       },
-      "required": ["call", "args"],
+      "required": [
+        "call",
+        "args"
+      ],
       "allowedCallers": "rendererOnly"
     },
     "gte": {
@@ -276,11 +336,17 @@
               "$ref": "./common-types-basic.json#/$defs/DynamicNumber"
             }
           },
-          "required": ["a", "b"],
+          "required": [
+            "a",
+            "b"
+          ],
           "additionalProperties": false
         }
       },
-      "required": ["call", "args"],
+      "required": [
+        "call",
+        "args"
+      ],
       "allowedCallers": "rendererOnly"
     },
     "cond": {
@@ -304,11 +370,18 @@
               "$ref": "./common-types-basic.json#/$defs/DynamicValue"
             }
           },
-          "required": ["else", "if", "then"],
+          "required": [
+            "else",
+            "if",
+            "then"
+          ],
           "additionalProperties": false
         }
       },
-      "required": ["call", "args"],
+      "required": [
+        "call",
+        "args"
+      ],
       "allowedCallers": "rendererOnly"
     },
     "toDouble": {
@@ -326,11 +399,16 @@
               "$ref": "./common-types-basic.json#/$defs/DynamicValue"
             }
           },
-          "required": ["value"],
+          "required": [
+            "value"
+          ],
           "additionalProperties": false
         }
       },
-      "required": ["call", "args"],
+      "required": [
+        "call",
+        "args"
+      ],
       "allowedCallers": "rendererOnly"
     },
     "toLong": {
@@ -348,11 +426,16 @@
               "$ref": "./common-types-basic.json#/$defs/DynamicValue"
             }
           },
-          "required": ["value"],
+          "required": [
+            "value"
+          ],
           "additionalProperties": false
         }
       },
-      "required": ["call", "args"],
+      "required": [
+        "call",
+        "args"
+      ],
       "allowedCallers": "rendererOnly"
     },
     "objectGet": {
@@ -373,11 +456,17 @@
               "$ref": "./common-types-basic.json#/$defs/DynamicString"
             }
           },
-          "required": ["key", "value"],
+          "required": [
+            "key",
+            "value"
+          ],
           "additionalProperties": false
         }
       },
-      "required": ["call", "args"],
+      "required": [
+        "call",
+        "args"
+      ],
       "allowedCallers": "rendererOnly"
     },
     "arrayGet": {
@@ -398,11 +487,17 @@
               "$ref": "./common-types-basic.json#/$defs/DynamicNumber"
             }
           },
-          "required": ["index", "value"],
+          "required": [
+            "index",
+            "value"
+          ],
           "additionalProperties": false
         }
       },
-      "required": ["call", "args"],
+      "required": [
+        "call",
+        "args"
+      ],
       "allowedCallers": "rendererOnly"
     },
     "arrayFind": {
@@ -423,11 +518,17 @@
               "$ref": "./common-types-basic.json#/$defs/DynamicValue"
             }
           },
-          "required": ["target", "value"],
+          "required": [
+            "target",
+            "value"
+          ],
           "additionalProperties": false
         }
       },
-      "required": ["call", "args"],
+      "required": [
+        "call",
+        "args"
+      ],
       "allowedCallers": "rendererOnly"
     },
     "getLength": {
@@ -445,11 +546,16 @@
               "$ref": "./common-types-basic.json#/$defs/DynamicValue"
             }
           },
-          "required": ["value"],
+          "required": [
+            "value"
+          ],
           "additionalProperties": false
         }
       },
-      "required": ["call", "args"],
+      "required": [
+        "call",
+        "args"
+      ],
       "allowedCallers": "rendererOnly"
     }
   },

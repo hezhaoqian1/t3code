@@ -20,19 +20,9 @@ JSONML 是文档内容树的序列化格式：
 文档 body 是一个以 `"root"` 为根的 JSONML 节点，`dws doc read --content-format jsonml` 返回此格式：
 
 ```json
-[
-  "root",
-  { "sectPr": { "pgSz": { "w": 11906, "h": 16838 } } },
-  [
-    "p",
-    { "uuid": "p1" },
-    ["span", { "data-type": "text" }, ["span", { "data-type": "leaf" }, "第一段"]]
-  ],
-  [
-    "p",
-    { "uuid": "p2" },
-    ["span", { "data-type": "text" }, ["span", { "data-type": "leaf" }, "第二段"]]
-  ]
+["root", {"sectPr": {"pgSz": {"w": 11906, "h": 16838}}},
+  ["p", {"uuid": "p1"}, ["span", {"data-type": "text"}, ["span", {"data-type": "leaf"}, "第一段"]]],
+  ["p", {"uuid": "p2"}, ["span", {"data-type": "text"}, ["span", {"data-type": "leaf"}, "第二段"]]]
 ]
 ```
 
@@ -49,12 +39,12 @@ JSONML 是文档内容树的序列化格式：
 
 写入端（`doc create/update`、`block insert/update`）走 **validate** 一步，不做结构修复：
 
-| 行为                                   | 缺省 | `--fix-jsonml`    |
-| -------------------------------------- | ---- | ----------------- |
-| JSON 语法修复（括号/逗号补全）         | ✗    | ✓（打印 `[FIX]`） |
-| validator 阻断（HasErrors → 拒绝发送） | ✓    | ✓                 |
-| validator 警告（warnings → 仅 stderr） | ✓    | ✓                 |
-| root 校验（仅 doc create/update）      | ✓    | ✓                 |
+| 行为 | 缺省 | `--fix-jsonml` |
+|------|------|----------------|
+| JSON 语法修复（括号/逗号补全） | ✗ | ✓（打印 `[FIX]`） |
+| validator 阻断（HasErrors → 拒绝发送） | ✓ | ✓ |
+| validator 警告（warnings → 仅 stderr） | ✓ | ✓ |
+| root 校验（仅 doc create/update） | ✓ | ✓ |
 
 > `doc create/update` 要求 body 必须以 `["root", {attrs?}, ...blocks]` 为根节点。缺少 root 会报错而非自动包装。`doc block insert/update` 不要求 root。
 
@@ -72,11 +62,9 @@ Suggestion: ["span",{"data-type":"text"},["span",{"data-type":"leaf"},"<your tex
 **Canonical 形式**（服务端 serialize 输出、`doc read --content-format jsonml` 返回的就是这个）：
 
 ```json
-[
-  "span",
-  { "data-type": "text" },
-  ["span", { "data-type": "leaf", "bold": true }, "加粗文本"],
-  ["span", { "data-type": "leaf" }, "普通文本"]
+["span", {"data-type": "text"},
+  ["span", {"data-type": "leaf", "bold": true}, "加粗文本"],
+  ["span", {"data-type": "leaf"}, "普通文本"]
 ]
 ```
 
@@ -89,21 +77,21 @@ Suggestion: ["span",{"data-type":"text"},["span",{"data-type":"leaf"},"<your tex
 
 所有 marks 均为 optional，按需组合。
 
-| 属性        | 类型      | 格式/枚举                                        | 说明                                                                        |
-| ----------- | --------- | ------------------------------------------------ | --------------------------------------------------------------------------- |
-| `bold`      | `boolean` | `true` / `false`                                 | 加粗。`false` 可反向取消继承                                                |
-| `italic`    | `boolean` | `true`                                           | 斜体                                                                        |
-| `strike`    | `boolean` | `true` / `false`                                 | 单删除线                                                                    |
-| `dstrike`   | `boolean` | `true` / `false`                                 | 双删除线（独立于 strike）                                                   |
-| `underline` | `object`  | `{value, color?}`                                | 下划线。value: `"single"` \| `"dash"` \| `"wave"` \| `"double"` \| `"none"` |
-| `color`     | `string`  | `"#rrggbb"`                                      | 文字颜色                                                                    |
-| `highlight` | `string`  | CSS 颜色                                         | 文字高亮背景色                                                              |
-| `shd`       | `object`  | `{val?, color?, fill?}`                          | OOXML 底纹（Word 导入保留）                                                 |
-| `sz`        | `number`  | 数值                                             | 字号，配合 `szUnit`                                                         |
-| `szUnit`    | `string`  | `"px"` \| `"pt"`                                 | 字号单位，默认 `"px"`                                                       |
-| `fonts`     | `object`  | `{ascii, hAnsi, cs, eastAsia}`                   | OOXML 四分区字体，值为 font-family 名称（如 `SimHei`），不能写中文名        |
-| `vertAlign` | `string`  | `"superscript"` \| `"subscript"` \| `"baseline"` | 上标/下标/基线                                                              |
-| `spacing`   | `number`  | 数值（pt）                                       | 字间距                                                                      |
+| 属性 | 类型 | 格式/枚举 | 说明 |
+|------|------|-----------|------|
+| `bold` | `boolean` | `true` / `false` | 加粗。`false` 可反向取消继承 |
+| `italic` | `boolean` | `true` | 斜体 |
+| `strike` | `boolean` | `true` / `false` | 单删除线 |
+| `dstrike` | `boolean` | `true` / `false` | 双删除线（独立于 strike） |
+| `underline` | `object` | `{value, color?}` | 下划线。value: `"single"` \| `"dash"` \| `"wave"` \| `"double"` \| `"none"` |
+| `color` | `string` | `"#rrggbb"` | 文字颜色 |
+| `highlight` | `string` | CSS 颜色 | 文字高亮背景色 |
+| `shd` | `object` | `{val?, color?, fill?}` | OOXML 底纹（Word 导入保留） |
+| `sz` | `number` | 数值 | 字号，配合 `szUnit` |
+| `szUnit` | `string` | `"px"` \| `"pt"` | 字号单位，默认 `"px"` |
+| `fonts` | `object` | `{ascii, hAnsi, cs, eastAsia}` | OOXML 四分区字体，值为 font-family 名称（如 `SimHei`），不能写中文名 |
+| `vertAlign` | `string` | `"superscript"` \| `"subscript"` \| `"baseline"` | 上标/下标/基线 |
+| `spacing` | `number` | 数值（pt） | 字间距 |
 
 示例：
 
@@ -129,11 +117,11 @@ Suggestion: ["span",{"data-type":"text"},["span",{"data-type":"leaf"},"<your tex
 
 ### 历史/兼容形式
 
-| 写法                                                                  | validator                         | 服务端    | 建议                                                                                                        |
-| --------------------------------------------------------------------- | --------------------------------- | --------- | ----------------------------------------------------------------------------------------------------------- |
-| `["span", {"data-type":"text"}, ["span", {"data-type":"leaf"}, "x"]]` | ✓ canonical                       | ✓         | ✅ 新内容首选                                                                                               |
-| `["text", {marks}, "x"]`                                              | ✓（`text` 在 inline 白名单中）    | ✓（兼容） | ⚠️ 历史 inline tag。`doc read` 不会输出这种形式；如需复制粘贴回写、保持与现有内容一致，建议改写为 canonical |
-| `"raw string"` 作为 block 子节点                                      | ✗ 报错 `段落子节点不能是裸字符串` | —         | 不要直接写。validator 会报错，请手动包成 canonical 形式                                                     |
+| 写法 | validator | 服务端 | 建议 |
+|------|-----------|--------|------|
+| `["span", {"data-type":"text"}, ["span", {"data-type":"leaf"}, "x"]]` | ✓ canonical | ✓ | ✅ 新内容首选 |
+| `["text", {marks}, "x"]` | ✓（`text` 在 inline 白名单中） | ✓（兼容） | ⚠️ 历史 inline tag。`doc read` 不会输出这种形式；如需复制粘贴回写、保持与现有内容一致，建议改写为 canonical |
+| `"raw string"` 作为 block 子节点 | ✗ 报错 `段落子节点不能是裸字符串` | — | 不要直接写。validator 会报错，请手动包成 canonical 形式 |
 
 > Marks 表的属性集对 canonical 的 leaf 和 legacy 的 text 都适用；差别仅在承载位置（leaf 的 attrs vs text 的 attrs）。
 
@@ -252,30 +240,12 @@ Suggestion: ["span",{"data-type":"text"},["span",{"data-type":"leaf"},"<your tex
 - **示例**:
 
 ```json
-[
-  "table",
-  { "uuid": "tb1", "colsWidth": [200, 200] },
-  [
-    "tr",
-    { "uuid": "tr1" },
-    [
-      "tc",
-      { "uuid": "tc1", "colSpan": 1, "rowSpan": 1 },
-      [
-        "p",
-        { "uuid": "tcp1" },
-        ["span", { "data-type": "text" }, ["span", { "data-type": "leaf" }, "单元格1"]]
-      ]
-    ],
-    [
-      "tc",
-      { "uuid": "tc2", "colSpan": 1, "rowSpan": 1 },
-      [
-        "p",
-        { "uuid": "tcp2" },
-        ["span", { "data-type": "text" }, ["span", { "data-type": "leaf" }, "单元格2"]]
-      ]
-    ]
+["table", {"uuid": "tb1", "colsWidth": [200, 200]},
+  ["tr", {"uuid": "tr1"},
+    ["tc", {"uuid": "tc1", "colSpan": 1, "rowSpan": 1},
+      ["p", {"uuid": "tcp1"}, ["span", {"data-type": "text"}, ["span", {"data-type": "leaf"}, "单元格1"]]]],
+    ["tc", {"uuid": "tc2", "colSpan": 1, "rowSpan": 1},
+      ["p", {"uuid": "tcp2"}, ["span", {"data-type": "text"}, ["span", {"data-type": "leaf"}, "单元格2"]]]]
   ]
 ]
 ```
@@ -325,18 +295,8 @@ Suggestion: ["span",{"data-type":"text"},["span",{"data-type":"leaf"},"<your tex
 - **示例（callout）**:
 
 ```json
-[
-  "container",
-  {
-    "uuid": "co1",
-    "subType": "colorBlocks",
-    "metadata": { "bgcolor": "#E8F2FE", "border": "#B3D4FC" }
-  },
-  [
-    "p",
-    { "uuid": "co1p1" },
-    ["span", { "data-type": "text" }, ["span", { "data-type": "leaf" }, "这是一段提示内容"]]
-  ]
+["container", {"uuid": "co1", "subType": "colorBlocks", "metadata": {"bgcolor": "#E8F2FE", "border": "#B3D4FC"}},
+  ["p", {"uuid": "co1p1"}, ["span", {"data-type": "text"}, ["span", {"data-type": "leaf"}, "这是一段提示内容"]]]
 ]
 ```
 
@@ -351,30 +311,12 @@ Suggestion: ["span",{"data-type":"text"},["span",{"data-type":"leaf"},"<your tex
 - **示例**:
 
 ```json
-[
-  "table",
-  { "uuid": "col1", "sr": true, "colsWidth": [300, 300] },
-  [
-    "tr",
-    { "uuid": "colr" },
-    [
-      "tc",
-      { "uuid": "colc1" },
-      [
-        "p",
-        { "uuid": "colp1" },
-        ["span", { "data-type": "text" }, ["span", { "data-type": "leaf" }, "左栏"]]
-      ]
-    ],
-    [
-      "tc",
-      { "uuid": "colc2" },
-      [
-        "p",
-        { "uuid": "colp2" },
-        ["span", { "data-type": "text" }, ["span", { "data-type": "leaf" }, "右栏"]]
-      ]
-    ]
+["table", {"uuid": "col1", "sr": true, "colsWidth": [300, 300]},
+  ["tr", {"uuid": "colr"},
+    ["tc", {"uuid": "colc1"},
+      ["p", {"uuid": "colp1"}, ["span", {"data-type": "text"}, ["span", {"data-type": "leaf"}, "左栏"]]]],
+    ["tc", {"uuid": "colc2"},
+      ["p", {"uuid": "colp2"}, ["span", {"data-type": "text"}, ["span", {"data-type": "leaf"}, "右栏"]]]]
   ]
 ]
 ```
@@ -393,18 +335,7 @@ Suggestion: ["span",{"data-type":"text"},["span",{"data-type":"leaf"},"<your tex
 - **示例**:
 
 ```json
-[
-  "embed",
-  {
-    "uuid": "em1",
-    "name": "report.pdf",
-    "type": "pdf",
-    "src": "https://example.com/report.pdf",
-    "size": 2048,
-    "viewType": "preview",
-    "previewSize": { "height": 600 }
-  }
-]
+["embed", {"uuid": "em1", "name": "report.pdf", "type": "pdf", "src": "https://example.com/report.pdf", "size": 2048, "viewType": "preview", "previewSize": {"height": 600}}]
 ```
 
 ### onlineVideo（在线视频）
@@ -433,11 +364,8 @@ Suggestion: ["span",{"data-type":"text"},["span",{"data-type":"leaf"},"<your tex
 - **示例**:
 
 ```json
-[
-  "card",
-  { "uuid": "cd1", "cardType": "vote", "metadata": { "id": "card_abc123" } },
-  ["span", { "data-type": "text" }, ["span", { "data-type": "leaf" }, ""]]
-]
+["card", {"uuid": "cd1", "cardType": "vote", "metadata": {"id": "card_abc123"}},
+  ["span", {"data-type": "text"}, ["span", {"data-type": "leaf"}, ""]]]
 ```
 
 - **注意**: card 节点的重数据存储在独立 parts 层，body 中只存轻量引用
@@ -458,20 +386,14 @@ Suggestion: ["span",{"data-type":"text"},["span",{"data-type":"leaf"},"<your tex
 - **示例**:
 
 ```json
-[
-  "toc",
-  {
-    "uuid": "toc1",
-    "title": "目录",
-    "mode": "outline",
-    "styles": {
-      "global": { "maxLevel": 5, "bgColor": "#F0EBF7", "css": {} },
-      "title": { "font": "", "color": "#000", "numbering": false, "css": {} },
-      "item": { "symbol": "disc", "css": {} }
-    },
-    "content": []
-  }
-]
+["toc", {"uuid": "toc1", "title": "目录", "mode": "outline",
+  "styles": {
+    "global": {"maxLevel": 5, "bgColor": "#F0EBF7", "css": {}},
+    "title": {"font": "", "color": "#000", "numbering": false, "css": {}},
+    "item": {"symbol": "disc", "css": {}}
+  },
+  "content": []
+}]
 ```
 
 ### refblock（引用块）
@@ -484,18 +406,8 @@ Suggestion: ["span",{"data-type":"text"},["span",{"data-type":"leaf"},"<your tex
 - **示例**:
 
 ```json
-[
-  "refblock",
-  { "uuid": "rb1", "docKey": "doc123", "refblockUUID": "block456" },
-  [
-    "p",
-    { "uuid": "rb1p1" },
-    [
-      "span",
-      { "data-type": "text" },
-      ["span", { "data-type": "leaf" }, "（引用预览内容，服务端会回填）"]
-    ]
-  ]
+["refblock", {"uuid": "rb1", "docKey": "doc123", "refblockUUID": "block456"},
+  ["p", {"uuid": "rb1p1"}, ["span", {"data-type": "text"}, ["span", {"data-type": "leaf"}, "（引用预览内容，服务端会回填）"]]]
 ]
 ```
 
@@ -523,11 +435,9 @@ block tag 也可出现在 inline 上下文（如 `img` 既是 block 又是 inlin
 - **示例**（作为 paragraph 的 inline 子节点）:
 
 ```json
-[
-  "p",
-  { "uuid": "p1" },
-  ["span", { "data-type": "text" }, ["span", { "data-type": "leaf" }, "请访问"]],
-  ["a", { "href": "https://example.com" }, "链接文字"]
+["p", {"uuid": "p1"},
+  ["span", {"data-type": "text"}, ["span", {"data-type": "leaf"}, "请访问"]],
+  ["a", {"href": "https://example.com"}, "链接文字"]
 ]
 ```
 
@@ -547,10 +457,10 @@ block tag 也可出现在 inline 上下文（如 `img` 既是 block 又是 inlin
 - **示例**:
 
 ```json
-["img", { "uuid": "img1", "src": "https://example.com/photo.png", "width": 400, "height": 300 }]
+["img", {"uuid": "img1", "src": "https://example.com/photo.png", "width": 400, "height": 300}]
 ```
 
-- **注意**:
+- **注意**: 
   - 不存在 `layout` 属性，布局由 UI 层控制
   - `img` 是 inline 元素，必须包裹在 `p` 段落中
 
@@ -567,7 +477,7 @@ block tag 也可出现在 inline 上下文（如 `img` 既是 block 又是 inlin
 - **示例**:
 
 ```json
-["span", { "data-type": "mention", "id": "user123", "name": "张三" }, "@张三"]
+["span", {"data-type": "mention", "id": "user123", "name": "张三"}, "@张三"]
 ```
 
 ### tag（通用标签节点）
@@ -579,7 +489,7 @@ block tag 也可出现在 inline 上下文（如 `img` 既是 block 又是 inlin
 - **示例**:
 
 ```json
-["tag", { "tagType": "imTag", "text": "#标签名" }]
+["tag", {"tagType": "imTag", "text": "#标签名"}]
 ```
 
 ### formula（公式）— `tag` 节点的特化
@@ -592,7 +502,7 @@ block tag 也可出现在 inline 上下文（如 `img` 既是 block 又是 inlin
 - **示例**:
 
 ```json
-["tag", { "tagType": "formula", "metadata": { "formula": "E=mc^2" } }]
+["tag", {"tagType": "formula", "metadata": {"formula": "E=mc^2"}}]
 ```
 
 ### sticker（表情贴纸）
@@ -611,10 +521,7 @@ block tag 也可出现在 inline 上下文（如 `img` 既是 block 又是 inlin
 - **示例**:
 
 ```json
-[
-  "span",
-  { "data-type": "emoji", "code": "[微笑]", "newCode": { "type": "unicode", "value": "😊" } }
-]
+["span", {"data-type": "emoji", "code": "[微笑]", "newCode": {"type": "unicode", "value": "😊"}}]
 ```
 
 ### inlineCode（行内代码）
@@ -648,7 +555,7 @@ block tag 也可出现在 inline 上下文（如 `img` 既是 block 又是 inlin
 - **示例**:
 
 ```json
-["span", { "data-type": "refer", "docId": "xxx", "blockId": "yyy" }, "引用内容"]
+["span", {"data-type": "refer", "docId": "xxx", "blockId": "yyy"}, "引用内容"]
 ```
 
 ---
@@ -667,16 +574,7 @@ block tag 也可出现在 inline 上下文（如 `img` 既是 block 又是 inlin
 - **示例**:
 
 ```json
-[
-  "cangjie-voidblock",
-  {
-    "subType": "attachment",
-    "data": {
-      "viewType": "abstractCard",
-      "fileData": { "name": "report.pdf", "src": "https://...", "size": 2048, "category": "file" }
-    }
-  }
-]
+["cangjie-voidblock", {"subType": "attachment", "data": {"viewType": "abstractCard", "fileData": {"name": "report.pdf", "src": "https://...", "size": 2048, "category": "file"}}}]
 ```
 
 - **注意**: 反序列化时匹配 `"embed"` tag 并转换为 attachment
@@ -688,11 +586,8 @@ block tag 也可出现在 inline 上下文（如 `img` 既是 block 又是 inlin
 - **示例**:
 
 ```json
-[
-  "p",
-  { "uuid": "fn1", "refs": ["footnote-id-1"] },
-  ["span", { "data-type": "text" }, ["span", { "data-type": "leaf" }, "正文文本"]]
-]
+["p", {"uuid": "fn1", "refs": ["footnote-id-1"]},
+  ["span", {"data-type": "text"}, ["span", {"data-type": "leaf"}, "正文文本"]]]
 ```
 
 - **注意**: footnote 将 `refs` 属性注入到宿主 block 节点中，类似 blockquote 的属性装饰模式
@@ -709,18 +604,7 @@ block tag 也可出现在 inline 上下文（如 `img` 既是 block 又是 inlin
 - **示例**:
 
 ```json
-[
-  "cangjie-voidinline",
-  {
-    "subType": "calendar",
-    "data": {
-      "viewType": "inlineCalendar",
-      "calendarId": "cal-001",
-      "subject": "周会",
-      "detailUrl": "https://..."
-    }
-  }
-]
+["cangjie-voidinline", {"subType": "calendar", "data": {"viewType": "inlineCalendar", "calendarId": "cal-001", "subject": "周会", "detailUrl": "https://..."}}]
 ```
 
 ### label（标签）
@@ -735,14 +619,7 @@ block tag 也可出现在 inline 上下文（如 `img` 既是 block 又是 inlin
 - **示例**:
 
 ```json
-[
-  "cangjie-textinline",
-  {
-    "subType": "label",
-    "data": { "bgColor": "#FFE8CC", "color": "#D46B08", "labelType": "normal" }
-  },
-  "重要"
-]
+["cangjie-textinline", {"subType": "label", "data": {"bgColor": "#FFE8CC", "color": "#D46B08", "labelType": "normal"}}, "重要"]
 ```
 
 ### templateButton（模板按钮）
@@ -757,26 +634,9 @@ block tag 也可出现在 inline 上下文（如 `img` 既是 block 又是 inlin
 - **示例**:
 
 ```json
-[
-  "cangjie-container",
-  {
-    "subType": "templateButton",
-    "metadata": { "direction": "bottom", "isOnce": false, "title": "添加待办" }
-  },
-  [
-    "p",
-    {
-      "uuid": "tb1p1",
-      "list": {
-        "level": 0,
-        "isChecked": false,
-        "isOrdered": false,
-        "isTaskList": true,
-        "listId": "abc"
-      }
-    },
-    ["span", { "data-type": "text" }, ["span", { "data-type": "leaf" }, ""]]
-  ]
+["cangjie-container", {"subType": "templateButton", "metadata": {"direction": "bottom", "isOnce": false, "title": "添加待办"}},
+  ["p", {"uuid": "tb1p1", "list": {"level": 0, "isChecked": false, "isOrdered": false, "isTaskList": true, "listId": "abc"}},
+    ["span", {"data-type": "text"}, ["span", {"data-type": "leaf"}, ""]]]
 ]
 ```
 
@@ -790,11 +650,7 @@ block tag 也可出现在 inline 上下文（如 `img` 既是 block 又是 inlin
 - **示例**:
 
 ```json
-[
-  "cangjie-textinline",
-  { "subType": "textSlot", "data": { "slotInfo": { "style": { "color": "#1890ff" } } } },
-  "插槽文本"
-]
+["cangjie-textinline", {"subType": "textSlot", "data": {"slotInfo": {"style": {"color": "#1890ff"}}}}, "插槽文本"]
 ```
 
 ---
@@ -802,91 +658,41 @@ block tag 也可出现在 inline 上下文（如 `img` 既是 block 又是 inlin
 ## 完整文档示例
 
 ```json
-[
-  "root",
-  { "sectPr": { "pgSz": { "w": 11906, "h": 16838 } } },
-  [
-    "h1",
-    { "uuid": "h1" },
-    ["span", { "data-type": "text" }, ["span", { "data-type": "leaf" }, "文档标题"]]
-  ],
+["root", {"sectPr": {"pgSz": {"w": 11906, "h": 16838}}},
+  ["h1", {"uuid": "h1"},
+    ["span", {"data-type": "text"}, ["span", {"data-type": "leaf"}, "文档标题"]]],
 
-  [
-    "p",
-    { "uuid": "p1" },
-    [
-      "span",
-      { "data-type": "text" },
-      ["span", { "data-type": "leaf" }, "这是一段普通文本，包含"],
-      ["span", { "data-type": "leaf", "bold": true }, "加粗"],
-      ["span", { "data-type": "leaf" }, "和"]
-    ],
-    ["a", { "href": "https://example.com" }, "链接"],
-    ["span", { "data-type": "text" }, ["span", { "data-type": "leaf" }, "。"]]
-  ],
+  ["p", {"uuid": "p1"},
+    ["span", {"data-type": "text"},
+      ["span", {"data-type": "leaf"}, "这是一段普通文本，包含"],
+      ["span", {"data-type": "leaf", "bold": true}, "加粗"],
+      ["span", {"data-type": "leaf"}, "和"]],
+    ["a", {"href": "https://example.com"}, "链接"],
+    ["span", {"data-type": "text"}, ["span", {"data-type": "leaf"}, "。"]]],
 
-  [
-    "h2",
-    { "uuid": "h2" },
-    ["span", { "data-type": "text" }, ["span", { "data-type": "leaf" }, "列表示例"]]
-  ],
-  [
-    "p",
-    { "uuid": "li1", "list": { "listId": "l1", "level": 0, "isOrdered": true, "start": 1 } },
-    ["span", { "data-type": "text" }, ["span", { "data-type": "leaf" }, "第一项"]]
-  ],
-  [
-    "p",
-    { "uuid": "li2", "list": { "listId": "l1", "level": 0, "isOrdered": true } },
-    ["span", { "data-type": "text" }, ["span", { "data-type": "leaf" }, "第二项"]]
-  ],
-  [
-    "p",
-    { "uuid": "li3", "list": { "listId": "l1", "level": 1, "isOrdered": false } },
-    ["span", { "data-type": "text" }, ["span", { "data-type": "leaf" }, "子项"]]
-  ],
+  ["h2", {"uuid": "h2"},
+    ["span", {"data-type": "text"}, ["span", {"data-type": "leaf"}, "列表示例"]]],
+  ["p", {"uuid": "li1", "list": {"listId": "l1", "level": 0, "isOrdered": true, "start": 1}},
+    ["span", {"data-type": "text"}, ["span", {"data-type": "leaf"}, "第一项"]]],
+  ["p", {"uuid": "li2", "list": {"listId": "l1", "level": 0, "isOrdered": true}},
+    ["span", {"data-type": "text"}, ["span", {"data-type": "leaf"}, "第二项"]]],
+  ["p", {"uuid": "li3", "list": {"listId": "l1", "level": 1, "isOrdered": false}},
+    ["span", {"data-type": "text"}, ["span", {"data-type": "leaf"}, "子项"]]],
 
-  ["hr", { "uuid": "hr1" }],
+  ["hr", {"uuid": "hr1"}],
 
-  [
-    "code",
-    { "uuid": "cd1", "syntax": "javascript", "code": "function hello() {\n  return 'world';\n}" }
-  ],
+  ["code", {"uuid": "cd1", "syntax": "javascript", "code": "function hello() {\n  return 'world';\n}"}],
 
-  [
-    "container",
-    { "uuid": "co1", "subType": "colorBlocks", "metadata": { "bgcolor": "#E8F2FE" } },
-    [
-      "p",
-      { "uuid": "co1p1" },
-      ["span", { "data-type": "text" }, ["span", { "data-type": "leaf" }, "这是一个提示块"]]
-    ]
-  ],
+  ["container", {"uuid": "co1", "subType": "colorBlocks", "metadata": {"bgcolor": "#E8F2FE"}},
+    ["p", {"uuid": "co1p1"},
+      ["span", {"data-type": "text"}, ["span", {"data-type": "leaf"}, "这是一个提示块"]]]],
 
-  [
-    "table",
-    { "uuid": "tb1", "colsWidth": [200, 200] },
-    [
-      "tr",
-      { "uuid": "tr1" },
-      [
-        "tc",
-        { "uuid": "tc1", "colSpan": 1, "rowSpan": 1 },
-        [
-          "p",
-          { "uuid": "tcp1" },
-          ["span", { "data-type": "text" }, ["span", { "data-type": "leaf" }, "A"]]
-        ]
-      ],
-      [
-        "tc",
-        { "uuid": "tc2", "colSpan": 1, "rowSpan": 1 },
-        [
-          "p",
-          { "uuid": "tcp2" },
-          ["span", { "data-type": "text" }, ["span", { "data-type": "leaf" }, "B"]]
-        ]
-      ]
+  ["table", {"uuid": "tb1", "colsWidth": [200, 200]},
+    ["tr", {"uuid": "tr1"},
+      ["tc", {"uuid": "tc1", "colSpan": 1, "rowSpan": 1},
+        ["p", {"uuid": "tcp1"}, ["span", {"data-type": "text"}, ["span", {"data-type": "leaf"}, "A"]]]],
+      ["tc", {"uuid": "tc2", "colSpan": 1, "rowSpan": 1},
+        ["p", {"uuid": "tcp2"}, ["span", {"data-type": "text"}, ["span", {"data-type": "leaf"}, "B"]]]]
     ]
   ]
 ]

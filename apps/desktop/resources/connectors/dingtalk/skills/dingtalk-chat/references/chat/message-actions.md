@@ -8,16 +8,16 @@
 
 ## 入口选择
 
-| 用户终点                                      | 推荐入口                                                                      |
-| --------------------------------------------- | ----------------------------------------------------------------------------- |
-| 撤回当前用户消息                              | `dws chat +messages-recall --msg-id <openMessageId>`                          |
-| <!-- dws-intent: chat.reply.quote -->引用回复 | `dws chat +messages-reply`                                                    |
-| 编辑已发送消息                                | `dws chat message edit`                                                       |
-| 单条/合并/话题转发                            | `+messages-forward` / `+messages-combine-forward` / `+messages-forward-topic` |
-| Pin / Unpin                                   | `+messages-set-pin` / `+messages-unset-pin`                                   |
-| 消息 Top / 取消 Top                           | `+messages-set-top` / `+messages-unset-top`                                   |
-| Favorite / 取消 Favorite                      | `+flag-create` / `+flag-cancel`                                               |
-| 默认 emoji 回应                               | `+messages-add-emoji` / `+messages-remove-emoji`                              |
+| 用户终点 | 推荐入口 |
+|---|---|
+| 撤回当前用户消息 | `dws chat +messages-recall --msg-id <openMessageId>` |
+| <!-- dws-intent: chat.reply.quote -->引用回复 | `dws chat +messages-reply` |
+| 编辑已发送消息 | `dws chat message edit` |
+| 单条/合并/话题转发 | `+messages-forward` / `+messages-combine-forward` / `+messages-forward-topic` |
+| Pin / Unpin | `+messages-set-pin` / `+messages-unset-pin` |
+| 消息 Top / 取消 Top | `+messages-set-top` / `+messages-unset-top` |
+| Favorite / 取消 Favorite | `+flag-create` / `+flag-cancel` |
+| 默认 emoji 回应 | `+messages-add-emoji` / `+messages-remove-emoji` |
 
 所有写操作以最终 Runtime gate 和精确 leaf Schema 为准。确认对象、消息和影响后再执行；
 不要因为文档示例自行制造或省略 confirmation。
@@ -72,23 +72,23 @@ dws chat +messages-reply --group <openConversationId> \
   --message-id <openMessageId> --content "收到" --format json
 ```
 
-| 动作     | 入口                        | 关键上下文                          |
-| -------- | --------------------------- | ----------------------------------- |
-| 单条转发 | `+messages-forward`         | 源消息 ID、源会话、目标会话         |
-| 合并转发 | `+messages-combine-forward` | 多个真实消息 ID、源/目标会话        |
-| 话题转发 | `+messages-forward-topic`   | 源消息、源会话、源 thread、目标会话 |
+| 动作 | 入口 | 关键上下文 |
+|---|---|---|
+| 单条转发 | `+messages-forward` | 源消息 ID、源会话、目标会话 |
+| 合并转发 | `+messages-combine-forward` | 多个真实消息 ID、源/目标会话 |
+| 话题转发 | `+messages-forward-topic` | 源消息、源会话、源 thread、目标会话 |
 
 只有 Shortcut 尚未发布真实必需字段时，才评估原子 `message reply`、`forward`、
 `combine-forward` 或 `forward-topic`，并先读取精确 leaf Schema。不要复制正文伪装原生转发。
 
 ## Pin、Top 与 Favorite
 
-| 对象     | 写入入口                                    | 说明                         |
-| -------- | ------------------------------------------- | ---------------------------- |
-| 消息 Pin | `+messages-set-pin` / `+messages-unset-pin` | 作用于一条消息               |
-| 消息 Top | `+messages-set-top` / `+messages-unset-top` | 作用于会话内一条消息         |
-| Favorite | `+flag-create` / `+flag-cancel`             | 当前用户收藏                 |
-| 会话 Top | `+conversation-set-top`                     | 作用于整个会话，不属于本文件 |
+| 对象 | 写入入口 | 说明 |
+|---|---|---|
+| 消息 Pin | `+messages-set-pin` / `+messages-unset-pin` | 作用于一条消息 |
+| 消息 Top | `+messages-set-top` / `+messages-unset-top` | 作用于会话内一条消息 |
+| Favorite | `+flag-create` / `+flag-cancel` | 当前用户收藏 |
+| 会话 Top | `+conversation-set-top` | 作用于整个会话，不属于本文件 |
 
 用户要求确认 Pin 已生效时，使用 `+messages-list-pin` 检查真实结果中的 `messageId`；取消 Pin
 后仅在用户要求确认取消结果时再次查询。典型短链为：`+messages-set-pin` →
@@ -102,12 +102,12 @@ dws chat +messages-reply --group <openConversationId> \
 
 优先在 [chat-emoji-list.md](../chat-emoji-list.md) 按表情名称查默认 emoji，不必全文理解表格。
 
-| 场景                           | 入口                                                           |
-| ------------------------------ | -------------------------------------------------------------- |
-| 添加/移除默认 emoji            | `+messages-add-emoji` / `+messages-remove-emoji`               |
-| 默认表情无合适项时创建文字表情 | `+messages-create-text-emotion`                                |
-| 添加/移除文字表情              | `+messages-add-text-emotion` / `+messages-remove-text-emotion` |
-| 替换文字表情                   | `message update-text-emotion`                                  |
+| 场景 | 入口 |
+|---|---|
+| 添加/移除默认 emoji | `+messages-add-emoji` / `+messages-remove-emoji` |
+| 默认表情无合适项时创建文字表情 | `+messages-create-text-emotion` |
+| 添加/移除文字表情 | `+messages-add-text-emotion` / `+messages-remove-text-emotion` |
+| 替换文字表情 | `message update-text-emotion` |
 
 reaction 查询属于 [message-query.md](message-query.md)，不要为了查看回应执行写命令。
 

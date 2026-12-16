@@ -2,12 +2,12 @@
 
 实时监听使用 `event`；查询、创建或修改当前数据使用 `aitable`。复用当前 OAuth 和同一 profile，不跨组织复用订阅 ID。
 
-| 对象   | 创建                             | 修改                             | 删除                             |
-| ------ | -------------------------------- | -------------------------------- | -------------------------------- |
-| 记录   | `user_aitable_record_created`    | `user_aitable_record_updated`    | `user_aitable_record_deleted`    |
-| 字段   | `user_aitable_field_created`     | `user_aitable_field_updated`     | `user_aitable_field_deleted`     |
-| 视图   | `user_aitable_view_created`      | `user_aitable_view_updated`      | `user_aitable_view_deleted`      |
-| 内部表 | `user_aitable_table_created`     | `user_aitable_table_updated`     | `user_aitable_table_deleted`     |
+| 对象 | 创建 | 修改 | 删除 |
+| --- | --- | --- | --- |
+| 记录 | `user_aitable_record_created` | `user_aitable_record_updated` | `user_aitable_record_deleted` |
+| 字段 | `user_aitable_field_created` | `user_aitable_field_updated` | `user_aitable_field_deleted` |
+| 视图 | `user_aitable_view_created` | `user_aitable_view_updated` | `user_aitable_view_deleted` |
+| 内部表 | `user_aitable_table_created` | `user_aitable_table_updated` | `user_aitable_table_deleted` |
 | 仪表盘 | `user_aitable_dashboard_created` | `user_aitable_dashboard_updated` | `user_aitable_dashboard_deleted` |
 
 ```bash

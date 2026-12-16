@@ -19,24 +19,24 @@ Avoid when：
 
 ## 意图路由
 
-| 用户意图                                     | 命令族                                                                                                         |
-| -------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| 查步数榜是否开通                             | `dws sport org status`                                                                                         |
-| 判断当前用户是否企业管理员（受限操作前预判） | `dws sport org admin`                                                                                          |
-| 企业步数概况、区间总步数                     | `dws sport step org-info` / `dws sport step org-total`                                                         |
-| 员工/部门/部门内员工步数排行                 | `dws sport step emp-ranking` / `dept-ranking` / `dept-emp-ranking`                                             |
-| 某员工/某部门多日步数明细                    | `dws sport step emp-info` / `emp-infos` / `dept-infos`                                                         |
-| 列出企业启用中的比赛、找 ruleCode            | `dws sport competition list`                                                                                   |
-| 我的比赛、可参与数量、参与过的期次与总数     | `dws sport competition my-list` / `my-can-join-count` / `my-participated` / `my-participated-count`            |
-| 活动详情与我的报名状态、我的达标进度         | `dws sport competition activity-detail` / `my-achievement`                                                     |
-| 比赛 TopN 榜 / 全员分页排行榜                | `dws sport competition rank-top` / `ranking`                                                                   |
-| 创建比赛、查配置/规则/期次                   | `dws sport competition create` / `config` / `rule-detail` / `instances` / `current-instance` / `next-instance` |
-| 开赛群播报                                   | `dws sport competition announce`                                                                               |
-| 邀请员工或目标群参赛                         | `dws sport competition invite`                                                                                 |
-| 编辑、删除、审批比赛                         | `dws sport competition update` / `delete` / `audit`                                                            |
-| 比赛导出与任务查询                           | `dws sport competition export` / `export-task`                                                                 |
-| 历史步数报表导出                             | `dws sport step export`                                                                                        |
-| 报名/参与/达标/趋势统计                      | `dws sport stats signup` / `participants-daily` / `participants` / `reached` / `trend`                         |
+| 用户意图 | 命令族 |
+|---|---|
+| 查步数榜是否开通 | `dws sport org status` |
+| 判断当前用户是否企业管理员（受限操作前预判） | `dws sport org admin` |
+| 企业步数概况、区间总步数 | `dws sport step org-info` / `dws sport step org-total` |
+| 员工/部门/部门内员工步数排行 | `dws sport step emp-ranking` / `dept-ranking` / `dept-emp-ranking` |
+| 某员工/某部门多日步数明细 | `dws sport step emp-info` / `emp-infos` / `dept-infos` |
+| 列出企业启用中的比赛、找 ruleCode | `dws sport competition list` |
+| 我的比赛、可参与数量、参与过的期次与总数 | `dws sport competition my-list` / `my-can-join-count` / `my-participated` / `my-participated-count` |
+| 活动详情与我的报名状态、我的达标进度 | `dws sport competition activity-detail` / `my-achievement` |
+| 比赛 TopN 榜 / 全员分页排行榜 | `dws sport competition rank-top` / `ranking` |
+| 创建比赛、查配置/规则/期次 | `dws sport competition create` / `config` / `rule-detail` / `instances` / `current-instance` / `next-instance` |
+| 开赛群播报 | `dws sport competition announce` |
+| 邀请员工或目标群参赛 | `dws sport competition invite` |
+| 编辑、删除、审批比赛 | `dws sport competition update` / `delete` / `audit` |
+| 比赛导出与任务查询 | `dws sport competition export` / `export-task` |
+| 历史步数报表导出 | `dws sport step export` |
+| 报名/参与/达标/趋势统计 | `dws sport stats signup` / `participants-daily` / `participants` / `reached` / `trend` |
 
 ## 执行规则
 
@@ -49,7 +49,7 @@ Avoid when：
 7. 创建或查询后优先用返回的真实 `ruleCode` 回读 `competition config` 验证。
 8. 新增 invite/update/delete/audit/export/export-task 和 step export 不接受操作人 `--user-id` 或 `--corp-id`，身份由平台注入；邀请中的 `--receiver-user-id` 与导出的 `--staff-ids` 是业务工号，须保持字符串及前导零。旧 create/rule-detail/announce 仍按各自 Schema 提供原有参数。
 9. 所有写操作先确认。`invite` 的 `--receiver-user-id` 与 `--target-group-id` 至少一个，可同时传；无幂等，成功不保证送达，待审批比赛可能改发群主审批提醒。
-10. 新增的 list/rank-top/ranking/my-\*/activity-detail 均为只读，不需 `--yes`；企业与“我”的身份由平台注入，不接受 `--user-id`/`--corp-id`，也不能查询他人的个人视角数据。空列表、0、`rankNo=-1` 都是正常结果，不要当失败重试。
+10. 新增的 list/rank-top/ranking/my-*/activity-detail 均为只读，不需 `--yes`；企业与“我”的身份由平台注入，不接受 `--user-id`/`--corp-id`，也不能查询他人的个人视角数据。空列表、0、`rankNo=-1` 都是正常结果，不要当失败重试。
 11. `org admin` 只读无入参，身份平台注入：result=true=管理员，result=false=确认非管理员；调用失败（success=false，组织服务查询不可用）时命令返回错误而不是 false，绝不能把失败当非管理员回复，应提示用户稍后重试。可在导出/删除/审批等受限操作前预判并提前话术分流；预判与执行之间有权限变化窗口，受限工具仍会服务端复查，结论以受限工具为准。
 
 ## 比赛创建约束（CLI 本地校验）
@@ -113,46 +113,46 @@ Avoid when：
 
 ## 命令目录
 
-| 命令                                          | 必填参数                                                                                                                                                                                                                                   | 用途                                             |
-| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------ |
-| `dws sport org status`                        | 无                                                                                                                                                                                                                                         | 查询当前企业是否开通步数榜                       |
-| `dws sport org admin`                         | 无                                                                                                                                                                                                                                         | 判断当前用户是否企业管理员（失败不等于非管理员） |
-| `dws sport step org-info`                     | `--stat-date`                                                                                                                                                                                                                              | 企业当日步数概况（人数、总步数）                 |
-| `dws sport step org-total`                    | `--begin-date`, `--end-date`                                                                                                                                                                                                               | 企业区间总步数                                   |
-| `dws sport step emp-ranking`                  | `--stat-date`, `--stat-type`                                                                                                                                                                                                               | 员工步数排行（D/W/M），cursor 分页               |
-| `dws sport step dept-ranking`                 | `--stat-date`, `--stat-type`(W/M)                                                                                                                                                                                                          | 部门步数排行（无日榜）                           |
-| `dws sport step dept-emp-ranking`             | `--dept-id`, `--stat-date`, `--stat-type`                                                                                                                                                                                                  | 指定部门内员工排行                               |
-| `dws sport step emp-info`                     | `--user-id`, `--stat-date`                                                                                                                                                                                                                 | 单员工单日步数扩展信息                           |
-| `dws sport step emp-infos`                    | `--user-id`, `--stat-dates`                                                                                                                                                                                                                | 单员工多日（1~30 天）步数明细                    |
-| `dws sport step dept-infos`                   | `--dept-id`, `--stat-dates`                                                                                                                                                                                                                | 部门多日（1~30 天）步数明细                      |
-| `dws sport competition create`                | `--user-id`, `--name`, `--sport-type`, `--competition-type`, `--start-date`, `--end-date`, `--goal-value`, `--target-day-value`, `--group-id`/`--open-conversation-id` 至少一个, `--need-signup`, `--allow-free-join`, `--cover-image-url` | 创建 FIXED 比赛（写操作，需 `--yes`）            |
-| `dws sport competition list`                  | 无（`--cursor` 首页0，`--size` 1~100）                                                                                                                                                                                                     | 企业启用中的比赛配置分页                         |
-| `dws sport competition my-list`               | 无（`--list-scope` 缺省 JOINED，`--size` 1~50）                                                                                                                                                                                            | 我的比赛规则分页                                 |
-| `dws sport competition my-can-join-count`     | 无                                                                                                                                                                                                                                         | 我可参与的比赛数                                 |
-| `dws sport competition my-participated`       | 无（`--page-size` 1~50）                                                                                                                                                                                                                   | 我参与过的比赛期次分页                           |
-| `dws sport competition my-participated-count` | 无                                                                                                                                                                                                                                         | 我参与过的比赛总数                               |
-| `dws sport competition activity-detail`       | `--rule-code`（`--competition-code` 可选）                                                                                                                                                                                                 | 活动详情与我的报名状态                           |
-| `dws sport competition my-achievement`        | `--competition-code`                                                                                                                                                                                                                       | 我的达标进度与本周记录                           |
-| `dws sport competition rank-top`              | `--rule-code`, `--rank-type`                                                                                                                                                                                                               | TopN 榜（`--top-n` 1~50）                        |
-| `dws sport competition ranking`               | `--competition-code`                                                                                                                                                                                                                       | 全员排行榜分页（`--size` 1~50）                  |
-| `dws sport competition config`                | `--rule-code`                                                                                                                                                                                                                              | 比赛配置                                         |
-| `dws sport competition rule-detail`           | `--rule-code`, `--user-id`                                                                                                                                                                                                                 | 比赛规则详情（创建人身份）                       |
-| `dws sport competition instances`             | `--rule-code`                                                                                                                                                                                                                              | 比赛期次列表                                     |
-| `dws sport competition current-instance`      | `--rule-code`                                                                                                                                                                                                                              | 当前进行中期次                                   |
-| `dws sport competition next-instance`         | `--rule-code`                                                                                                                                                                                                                              | 下一期次                                         |
-| `dws sport competition announce`              | `--rule-code`, `--user-id`                                                                                                                                                                                                                 | 向绑定群播报开赛（写操作，无幂等，需 `--yes`）   |
-| `dws sport competition invite`                | `--rule-code`，`--receiver-user-id` / `--target-group-id` 至少一个                                                                                                                                                                         | 邀请私聊/目标群（需确认）                        |
-| `dws sport competition update`                | `--request`                                                                                                                                                                                                                                | 全量编辑12键对象（仅创建人，需确认）             |
-| `dws sport competition delete`                | `--rule-code`                                                                                                                                                                                                                              | 删除比赛（不可恢复，需确认）                     |
-| `dws sport competition audit`                 | `--rule-code`, `--approved=true/false`                                                                                                                                                                                                     | 群主审批（同意有广播副作用，需确认）             |
-| `dws sport competition export`                | `--competition-code`；STAFF 时 `--staff-ids`                                                                                                                                                                                               | 异步提交导出（需确认）                           |
-| `dws sport competition export-task`           | `--task-id`                                                                                                                                                                                                                                | 查询任务，不重复提交                             |
-| `dws sport step export`                       | `--stat-date`, `--end-date`                                                                                                                                                                                                                | 提交步数报表，钉钉异步投递（需确认）             |
-| `dws sport stats signup`                      | `--rule-code`                                                                                                                                                                                                                              | 报名人数                                         |
-| `dws sport stats participants-daily`          | `--rule-code`（`--stat-date` 可选，缺省今天）                                                                                                                                                                                              | 指定日参与人数                                   |
-| `dws sport stats participants`                | `--rule-code`（`--competition-code` 可选）                                                                                                                                                                                                 | 累计参与人数                                     |
-| `dws sport stats reached`                     | `--rule-code`, `--competition-code`, `--query-date`, `--rank-type`                                                                                                                                                                         | 达标人数                                         |
-| `dws sport stats trend`                       | `--rule-code`（`--competition-code` 可选）                                                                                                                                                                                                 | 开赛至今逐日参与/达标趋势                        |
+| 命令 | 必填参数 | 用途 |
+|---|---|---|
+| `dws sport org status` | 无 | 查询当前企业是否开通步数榜 |
+| `dws sport org admin` | 无 | 判断当前用户是否企业管理员（失败不等于非管理员） |
+| `dws sport step org-info` | `--stat-date` | 企业当日步数概况（人数、总步数） |
+| `dws sport step org-total` | `--begin-date`, `--end-date` | 企业区间总步数 |
+| `dws sport step emp-ranking` | `--stat-date`, `--stat-type` | 员工步数排行（D/W/M），cursor 分页 |
+| `dws sport step dept-ranking` | `--stat-date`, `--stat-type`(W/M) | 部门步数排行（无日榜） |
+| `dws sport step dept-emp-ranking` | `--dept-id`, `--stat-date`, `--stat-type` | 指定部门内员工排行 |
+| `dws sport step emp-info` | `--user-id`, `--stat-date` | 单员工单日步数扩展信息 |
+| `dws sport step emp-infos` | `--user-id`, `--stat-dates` | 单员工多日（1~30 天）步数明细 |
+| `dws sport step dept-infos` | `--dept-id`, `--stat-dates` | 部门多日（1~30 天）步数明细 |
+| `dws sport competition create` | `--user-id`, `--name`, `--sport-type`, `--competition-type`, `--start-date`, `--end-date`, `--goal-value`, `--target-day-value`, `--group-id`/`--open-conversation-id` 至少一个, `--need-signup`, `--allow-free-join`, `--cover-image-url` | 创建 FIXED 比赛（写操作，需 `--yes`） |
+| `dws sport competition list` | 无（`--cursor` 首页0，`--size` 1~100） | 企业启用中的比赛配置分页 |
+| `dws sport competition my-list` | 无（`--list-scope` 缺省 JOINED，`--size` 1~50） | 我的比赛规则分页 |
+| `dws sport competition my-can-join-count` | 无 | 我可参与的比赛数 |
+| `dws sport competition my-participated` | 无（`--page-size` 1~50） | 我参与过的比赛期次分页 |
+| `dws sport competition my-participated-count` | 无 | 我参与过的比赛总数 |
+| `dws sport competition activity-detail` | `--rule-code`（`--competition-code` 可选） | 活动详情与我的报名状态 |
+| `dws sport competition my-achievement` | `--competition-code` | 我的达标进度与本周记录 |
+| `dws sport competition rank-top` | `--rule-code`, `--rank-type` | TopN 榜（`--top-n` 1~50） |
+| `dws sport competition ranking` | `--competition-code` | 全员排行榜分页（`--size` 1~50） |
+| `dws sport competition config` | `--rule-code` | 比赛配置 |
+| `dws sport competition rule-detail` | `--rule-code`, `--user-id` | 比赛规则详情（创建人身份） |
+| `dws sport competition instances` | `--rule-code` | 比赛期次列表 |
+| `dws sport competition current-instance` | `--rule-code` | 当前进行中期次 |
+| `dws sport competition next-instance` | `--rule-code` | 下一期次 |
+| `dws sport competition announce` | `--rule-code`, `--user-id` | 向绑定群播报开赛（写操作，无幂等，需 `--yes`） |
+| `dws sport competition invite` | `--rule-code`，`--receiver-user-id` / `--target-group-id` 至少一个 | 邀请私聊/目标群（需确认） |
+| `dws sport competition update` | `--request` | 全量编辑12键对象（仅创建人，需确认） |
+| `dws sport competition delete` | `--rule-code` | 删除比赛（不可恢复，需确认） |
+| `dws sport competition audit` | `--rule-code`, `--approved=true/false` | 群主审批（同意有广播副作用，需确认） |
+| `dws sport competition export` | `--competition-code`；STAFF 时 `--staff-ids` | 异步提交导出（需确认） |
+| `dws sport competition export-task` | `--task-id` | 查询任务，不重复提交 |
+| `dws sport step export` | `--stat-date`, `--end-date` | 提交步数报表，钉钉异步投递（需确认） |
+| `dws sport stats signup` | `--rule-code` | 报名人数 |
+| `dws sport stats participants-daily` | `--rule-code`（`--stat-date` 可选，缺省今天） | 指定日参与人数 |
+| `dws sport stats participants` | `--rule-code`（`--competition-code` 可选） | 累计参与人数 |
+| `dws sport stats reached` | `--rule-code`, `--competition-code`, `--query-date`, `--rank-type` | 达标人数 |
+| `dws sport stats trend` | `--rule-code`（`--competition-code` 可选） | 开赛至今逐日参与/达标趋势 |
 
 ## 权限、确认与错误处理
 
@@ -167,20 +167,20 @@ Avoid when：
 
 仅用于诊断和维护，不应绕过 CLI 直接调用（server ID=sport）：
 
-| CLI 命令                                                                     | MCP 工具                                                                                                                                |
-| ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `org status`                                                                 | `get_org_step_participate_status`                                                                                                       |
-| `org admin`                                                                  | `is_org_admin`                                                                                                                          |
-| `step org-info` / `step org-total`                                           | `get_org_health_step_info` / `get_org_total_step_count`                                                                                 |
-| `step emp-ranking` / `dept-ranking` / `dept-emp-ranking`                     | `list_emp_step_ranking` / `list_dept_step_ranking` / `list_emp_ranking_in_dept`                                                         |
-| `step emp-info` / `emp-infos` / `dept-infos`                                 | `get_emp_step_ext_info` / `get_emp_step_infos` / `get_dept_step_infos_by_dept_id`                                                       |
-| `competition list` / `rank-top` / `ranking`                                  | `list_competition_configs` / `get_competition_rank_top_n` / `list_competition_rank`                                                     |
-| `competition my-list` / `my-can-join-count` / `activity-detail`              | `list_my_competition_rules` / `count_my_can_join_competitions` / `get_competition_activity_detail`                                      |
-| `competition my-achievement` / `my-participated` / `my-participated-count`   | `get_personal_achievement` / `list_my_participated_comp` / `count_my_participated_comp`                                                 |
-| `competition create` / `config` / `rule-detail`                              | `create_competition` / `get_competition_config` / `get_competition_rule_detail`                                                         |
-| `competition instances` / `current-instance` / `next-instance`               | `list_competition_instances` / `get_current_competition_instance` / `get_next_competition_instance`                                     |
-| `competition announce`                                                       | `send_competition_group_msg`                                                                                                            |
-| `competition invite` / `update` / `delete` / `audit`                         | `send_competition_invite_msg` / `update_competition` / `delete_competition` / `audit_competition`                                       |
-| `competition export` / `export-task`                                         | `submit_competition_export` / `get_competition_export_task`                                                                             |
-| `step export`                                                                | `submit_step_report_export`                                                                                                             |
+| CLI 命令 | MCP 工具 |
+|---|---|
+| `org status` | `get_org_step_participate_status` |
+| `org admin` | `is_org_admin` |
+| `step org-info` / `step org-total` | `get_org_health_step_info` / `get_org_total_step_count` |
+| `step emp-ranking` / `dept-ranking` / `dept-emp-ranking` | `list_emp_step_ranking` / `list_dept_step_ranking` / `list_emp_ranking_in_dept` |
+| `step emp-info` / `emp-infos` / `dept-infos` | `get_emp_step_ext_info` / `get_emp_step_infos` / `get_dept_step_infos_by_dept_id` |
+| `competition list` / `rank-top` / `ranking` | `list_competition_configs` / `get_competition_rank_top_n` / `list_competition_rank` |
+| `competition my-list` / `my-can-join-count` / `activity-detail` | `list_my_competition_rules` / `count_my_can_join_competitions` / `get_competition_activity_detail` |
+| `competition my-achievement` / `my-participated` / `my-participated-count` | `get_personal_achievement` / `list_my_participated_comp` / `count_my_participated_comp` |
+| `competition create` / `config` / `rule-detail` | `create_competition` / `get_competition_config` / `get_competition_rule_detail` |
+| `competition instances` / `current-instance` / `next-instance` | `list_competition_instances` / `get_current_competition_instance` / `get_next_competition_instance` |
+| `competition announce` | `send_competition_group_msg` |
+| `competition invite` / `update` / `delete` / `audit` | `send_competition_invite_msg` / `update_competition` / `delete_competition` / `audit_competition` |
+| `competition export` / `export-task` | `submit_competition_export` / `get_competition_export_task` |
+| `step export` | `submit_step_report_export` |
 | `stats signup` / `participants-daily` / `participants` / `reached` / `trend` | `get_signup_count` / `count_daily_participants` / `count_total_participants` / `count_reached_users` / `list_daily_participation_trend` |

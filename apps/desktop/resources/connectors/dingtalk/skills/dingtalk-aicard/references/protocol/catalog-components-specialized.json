@@ -29,7 +29,13 @@
         },
         "fit": {
           "type": "string",
-          "enum": ["contain", "cover", "fill", "none", "scaleDown"],
+          "enum": [
+            "contain",
+            "cover",
+            "fill",
+            "none",
+            "scaleDown"
+          ],
           "description": "Image scaling using the CSS `object-fit` vocabulary. Omitted means containment, corresponding to `contain`, unlike Image's omitted crop-to-fill behavior. `contain`/`scaleDown`/`none` map to containment, `cover` to cropping, and `fill` to stretching. Do not send internal renderer scaling names."
         },
         "cornerRadius": {
@@ -49,7 +55,10 @@
           "description": "Visibility control (boolean expression or literal)."
         }
       },
-      "required": ["component", "images"]
+      "required": [
+        "component",
+        "images"
+      ]
     },
     "Avatar": {
       "type": "object",
@@ -65,12 +74,19 @@
         },
         "sizeType": {
           "type": "string",
-          "enum": ["Standard", "Custom"],
+          "enum": [
+            "Standard",
+            "Custom"
+          ],
           "description": "Size type. Set it to `Standard` to use the `size` preset. Set it to `Custom`, or omit it, to use `customSize`; if `customSize` is also omitted, the runtime uses 48px. Other values do not conform to the public Schema."
         },
         "size": {
           "type": "string",
-          "enum": ["extraSmall", "small", "middle"],
+          "enum": [
+            "extraSmall",
+            "small",
+            "middle"
+          ],
           "description": "Size preset, effective only when `sizeType` is `Standard`: `extraSmall` = 20px, `small` = 30px, and `middle` = 48px. If omitted, `middle` is used. Values outside this vocabulary do not conform to the public Schema."
         },
         "customSize": {
@@ -90,7 +106,9 @@
           "description": "Visibility control (boolean expression or literal)."
         }
       },
-      "required": ["component"]
+      "required": [
+        "component"
+      ]
     },
     "AvatarGroup": {
       "type": "object",
@@ -134,7 +152,10 @@
           "description": "Visibility control (boolean expression or literal)."
         }
       },
-      "required": ["component", "items"]
+      "required": [
+        "component",
+        "items"
+      ]
     },
     "Table": {
       "type": "object",
@@ -184,7 +205,11 @@
                         "description": "Column rendering types. It is recommended to use `text`, `tag`, `link`, `microApp`, `button`; other values are used for compatibility with existing cards. For numeric cells, use `text` or `STRING`. The cell value can be directly filled with a JSON number, and the renderer will convert it to text for display; `NUMBER` is not supported."
                       }
                     },
-                    "required": ["colKey", "colName", "type"]
+                    "required": [
+                      "colKey",
+                      "colName",
+                      "type"
+                    ]
                   },
                   "minItems": 1,
                   "maxItems": 100,
@@ -201,7 +226,10 @@
                   "description": "Row data, up to 1000 rows; each row must be an object whose keys correspond to `colKey` in `meta`. An empty array is allowed and renders a header-only table, but the field itself must still be sent."
                 }
               },
-              "required": ["meta", "data"]
+              "required": [
+                "meta",
+                "data"
+              ]
             }
           ],
           "description": "Table data with meta (columns) and data (rows)."
@@ -251,7 +279,10 @@
           "description": "Visibility control (boolean expression or literal)."
         }
       },
-      "required": ["component", "data"]
+      "required": [
+        "component",
+        "data"
+      ]
     },
     "Chart": {
       "type": "object",
@@ -298,7 +329,10 @@
                         "description": "Optional series name."
                       }
                     },
-                    "required": ["x", "y"]
+                    "required": [
+                      "x",
+                      "y"
+                    ]
                   },
                   "description": "Uses the type and constraints defined by the corresponding catalog Schema."
                 },
@@ -308,7 +342,10 @@
                   "properties": {}
                 }
               },
-              "required": ["type", "data"]
+              "required": [
+                "type",
+                "data"
+              ]
             },
             {
               "type": "object",
@@ -331,28 +368,43 @@
                         "maxItems": 2000
                       }
                     },
-                    "required": ["type", "data"],
+                    "required": [
+                      "type",
+                      "data"
+                    ],
                     "additionalProperties": true
                   }
                 }
               },
-              "required": ["series"],
+              "required": [
+                "series"
+              ],
               "not": {
                 "anyOf": [
                   {
-                    "required": ["type"]
+                    "required": [
+                      "type"
+                    ]
                   },
                   {
-                    "required": ["data"]
+                    "required": [
+                      "data"
+                    ]
                   },
                   {
-                    "required": ["config"]
+                    "required": [
+                      "config"
+                    ]
                   },
                   {
-                    "required": ["dataset"]
+                    "required": [
+                      "dataset"
+                    ]
                   },
                   {
-                    "required": ["encode"]
+                    "required": [
+                      "encode"
+                    ]
                   }
                 ]
               },
@@ -363,7 +415,12 @@
         },
         "aspectRatio": {
           "type": "string",
-          "enum": ["1:1", "2:1", "4:3", "16:9"],
+          "enum": [
+            "1:1",
+            "2:1",
+            "4:3",
+            "16:9"
+          ],
           "description": "Responsive aspect ratio. Mutually exclusive with height; effective when height is not configured. When both height and aspectRatio are omitted, `2:1` is used. Do not automatically add this field when a fixed height is already configured."
         },
         "height": {
@@ -383,7 +440,10 @@
           "description": "Visibility control (boolean expression or literal)."
         }
       },
-      "required": ["component", "data"]
+      "required": [
+        "component",
+        "data"
+      ]
     },
     "ProgressBar": {
       "type": "object",
@@ -395,7 +455,10 @@
         },
         "variant": {
           "type": "string",
-          "enum": ["bar", "block"],
+          "enum": [
+            "bar",
+            "block"
+          ],
           "description": "bar is for a continuous progress bar; block is for a compact block-style progress. The renderer displays continuous or block progress according to this mode. Omitted means `bar`."
         },
         "value": {
@@ -408,7 +471,11 @@
         },
         "labelPosition": {
           "type": "string",
-          "enum": ["start", "inside", "end"],
+          "enum": [
+            "start",
+            "inside",
+            "end"
+          ],
           "description": "Only effective in bar mode; the position of the percentage text is relative to the track, default `end` (right side of the track, spacing 12px). `start` places it on the left side, `inside` overlays it within the filled segment without taking additional horizontal space."
         },
         "colorToken": {
@@ -429,7 +496,10 @@
         },
         "size": {
           "type": "string",
-          "enum": ["medium", "small"],
+          "enum": [
+            "medium",
+            "small"
+          ],
           "description": "Effective only in `bar` mode: according to the design mock, `medium` uses a 6px track and `small` uses a 4px track. When `rounded` is `true`, the corner radius is half the track height. `block` mode is fixed at 32×32. Omitted means `medium`."
         },
         "weight": {
@@ -445,7 +515,10 @@
           "description": "Visibility control (boolean expression or literal)."
         }
       },
-      "required": ["component", "value"]
+      "required": [
+        "component",
+        "value"
+      ]
     },
     "ElapsedTime": {
       "type": "object",
@@ -469,7 +542,11 @@
         },
         "gravity": {
           "type": "string",
-          "enum": ["left", "center", "right"],
+          "enum": [
+            "left",
+            "center",
+            "right"
+          ],
           "description": "Alignment. Omitted means `left`."
         },
         "textStyleType": {
@@ -493,7 +570,9 @@
           "description": "Visibility control (boolean expression or literal)."
         }
       },
-      "required": ["component"]
+      "required": [
+        "component"
+      ]
     },
     "Countdown": {
       "type": "object",
@@ -517,7 +596,11 @@
         },
         "gravity": {
           "type": "string",
-          "enum": ["left", "center", "right"],
+          "enum": [
+            "left",
+            "center",
+            "right"
+          ],
           "description": "Alignment (left/center/right). Omitted means `left`."
         },
         "textStyleType": {
@@ -549,7 +632,10 @@
           "description": "Visibility control (boolean expression or literal)."
         }
       },
-      "required": ["component", "endTime"]
+      "required": [
+        "component",
+        "endTime"
+      ]
     },
     "Video": {
       "type": "object",
@@ -580,7 +666,10 @@
           "description": "Visibility control (boolean expression or literal)."
         }
       },
-      "required": ["component", "url"]
+      "required": [
+        "component",
+        "url"
+      ]
     },
     "AudioPlayer": {
       "type": "object",
@@ -619,7 +708,10 @@
           "description": "Visibility control (boolean expression or literal)."
         }
       },
-      "required": ["component", "url"]
+      "required": [
+        "component",
+        "url"
+      ]
     },
     "File": {
       "type": "object",
@@ -666,7 +758,11 @@
           "description": "Visibility control (boolean expression or literal)."
         }
       },
-      "required": ["component", "fileName", "url"]
+      "required": [
+        "component",
+        "fileName",
+        "url"
+      ]
     },
     "ImageCarousel": {
       "type": "object",
@@ -698,7 +794,9 @@
                 "description": "Uses the type and constraints defined by the corresponding catalog Schema."
               }
             },
-            "required": ["url"]
+            "required": [
+              "url"
+            ]
           },
           "description": "Carousel item. `url` is required; `linkUrl`, title, and description are optional."
         },
@@ -716,7 +814,13 @@
         },
         "fit": {
           "type": "string",
-          "enum": ["contain", "cover", "fill", "none", "scaleDown"],
+          "enum": [
+            "contain",
+            "cover",
+            "fill",
+            "none",
+            "scaleDown"
+          ],
           "description": "Image scaling method, the vocabulary is consistent with CSS `object-fit` (`contain`/`scaleDown`/`none` → full display, `cover` → cropped to fill, `fill` → stretched to fill). **Only sent when explicitly provided**; values outside the vocabulary (including internal names like `fitCenter`/`fitXY`/`centerCrop`) will be silently reverted to the default."
         },
         "weight": {
@@ -732,7 +836,10 @@
           "description": "Visibility control (boolean expression or literal)."
         }
       },
-      "required": ["component", "items"]
+      "required": [
+        "component",
+        "items"
+      ]
     }
   },
   "functions": {},

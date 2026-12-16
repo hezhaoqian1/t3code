@@ -14,7 +14,6 @@ metadata:
 脑图创建边界：`wiki node create --type amind` 只创建空白文件，不携带初始化主题内容。用户要求按已有内容或层级创建脑图时，转 [独立脑图](../dingtalk-misc/references/mind.md) 的 `dws mind create`；不向 wiki 命令猜传 source。
 
 <!-- DWS_RUNTIME_CONTRACT_START -->
-
 ## 最小 DWS 执行契约
 
 - 只用 `dws`；结构化读取加 `--format json`，按真实返回判断。
@@ -31,38 +30,36 @@ metadata:
 下方自动清单的“唯一”仅指单页匹配；`+resolve-space/+wiki-new-doc` 不承担写入前的权威唯一解析，按 Golden Route 解析后使用真实 workspaceId。
 
 <!-- VISIBLE_SHORTCUTS_START -->
-
 ## Shortcuts（无专用脚本/recipe 时优先）
 
 以下 shortcut 同时进入公开 catalog 与 Runtime Schema。按本 skill/recipe 路由，命中时 Shortcut 优先于原子命令。参数只查 `dws schema --cli-path "wiki +<shortcut>" --compact --jq '{cli_path,parameters,constraints,confirmation}' -f json`；仅需且已发布 `result` 时查 `--jq '{cli_path,outcomes:.result.outcomes,pagination}'`，字段级再查 `data_schema`；缺失不以 Help/样例推断。Schema 不可用才读一次已知 leaf Help；`unknown flag` 用同 leaf Help 修正一次。`unknown command` 禁 Help：错误 suggestion → 已加载 Skill/reference 明确入口；均无则报漂移。禁全 Catalog/root/parent/product Help；仅映射、接口或 provenance 审计省略 `--compact`。现有路由和 reference 均无法定位低频能力时，才用 `dws shortcut list --service wiki --format json` 发现。
 
-| Shortcut                  | 风险  | 适用场景                                                               |
-| ------------------------- | ----- | ---------------------------------------------------------------------- |
-| `dws wiki +resolve-space` | read  | 按名称搜索知识空间并解析单次结果中的唯一 spaceId（只读）               |
-| `dws wiki +wiki-new-doc`  | write | 在指定名称的知识库下新建一个文档节点（按单次名称搜索解析 workspaceId） |
-
+| Shortcut | 风险 | 适用场景 |
+|---|---|---|
+| `dws wiki +resolve-space` | read | 按名称搜索知识空间并解析单次结果中的唯一 spaceId（只读） |
+| `dws wiki +wiki-new-doc` | write | 在指定名称的知识库下新建一个文档节点（按单次名称搜索解析 workspaceId） |
 <!-- VISIBLE_SHORTCUTS_END -->
 
 ## Golden Route
 
-| 用户意图                                           | 唯一推荐入口                                                                                                                                     | 关键边界                                                                                                                                                       |
-| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 按名称解析唯一知识库                               | `+space-list --type <orgWikiSpace\|myWikiSpace> --limit 50 --page-all` 后精确匹配名称                                                            | 先明确组织/个人范围；结果的 requestedType 必须等于请求范围；仅 `autoPageComplete=true` 且全量中恰好一个同名项时取 workspaceId                                  |
-| 搜索或列出知识库                                   | `+space-search --query <关键词>` / `+space-list [--type orgWikiSpace\|myWikiSpace]`                                                              | 用户要求全部时加 `--page-all`；个人知识库必须明确语义                                                                                                          |
-| 为 Drive 发现钉盘存储空间                          | `dws wiki space list --type <orgSpace\|mySpace> --format json`                                                                                   | managed 只读前置；返回 spaceId/rootFolderId 后切回 Drive，不进入 Wiki node/member 路由                                                                         |
-| 已知 workspace 查看详情                            | `dws wiki +space-get --workspace <ID或URL>`                                                                                                      | 已知 ID 不重复搜索                                                                                                                                             |
-| 创建或删除知识库                                   | `+space-create --name <名称>` / `+delete-space --workspace <ID>`                                                                                 | 创建会读回并验证空间类型；仅 `spaceTypeVerified=true` 时可断言类型。删除整个空间是高风险操作                                                                   |
-| 浏览或搜索库内节点                                 | `+node-list --workspace <ID> [--folder <ID>]` / `+node-search --workspace <ID> --query <词>`                                                     | 列目录与关键词搜索分开；需要完整列表或完整搜索结果都加 `--page-all`                                                                                            |
-| 查看节点元数据                                     | `dws wiki +node-get --node <ID或URL>`                                                                                                            | 正文读写随后切 Doc                                                                                                                                             |
-| 已知 workspace 创建节点                            | `+node-create --workspace <ID> --name <名称> [--type <类型>]`                                                                                    | 支持 adoc/axls/able/appt/adraw/amind/folder；创建后验证 ID、workspace、名称、类型及显式父文件夹                                                                |
-| 只有知识库名称时新建空文档                         | 先按全量 `+space-list` 唯一解析，再 `+node-create --workspace <ID> --name <标题> --type adoc`                                                    | 不用单页 `+wiki-new-doc` 猜空间；正文另走 Doc                                                                                                                  |
-| 用本地文件在新知识库建文档后移到“我的文档”         | `+space-create` → `doc +import --file <相对路径> --workspace <新workspaceId>` → `+move-to-drive --workspace <新workspaceId> --node <导入nodeId>` | 必须先把文档真实导入新知识库再移出；禁止先查 `mySpace`、禁止 `doc +create` 在个人域创建后用 `drive +move` 冒充该流程                                           |
-| 复制、移入知识库或将 Wiki 在线节点移出到“我的文档” | `+node-copy` / `+move` / `+move-to-drive`                                                                                                        | “Wiki 节点 → 我的文档”固定使用 `+move-to-drive`，已知来源 workspace 时可传 `--workspace` 作写前归属断言；不可改用 mySpace/rootFolderId + `drive +move`         |
-| 知识库首页放独立普通附件                           | `dws drive upload --file <本地文件> --workspace <ID> --format json`                                                                              | 不加 `--convert`；子目录加 `--folder <目录nodeId>`。正文内附件切 Doc 媒体，转换在线文档切 Doc 导入                                                             |
-| 删除库内节点                                       | `+node-delete --workspace <ID> --node <ID>`                                                                                                      | 删除前核对归属并确认                                                                                                                                           |
-| 列出、添加、修改或移除知识库成员                   | `member list` / `+member-add` / `+member-update` / `+member-remove`                                                                              | 写入 users 为 1-30 个；添加/修改须指定角色，移除不传角色；多类型、逐成员角色或通知用原生 member                                                                |
-| 设置知识库空间分享范围                             | `dws wiki permission set-share-scope --workspace <ID> --visibility <PRIVATE\|ORGANIZATION\|PUBLIC>`                                              | [危险] 作用于整个空间及其下未打断继承节点；PRIVATE 关闭会抹除未打断继承节点原有档位，空间如需恢复公开须重设；PUBLIC 仅 READER/DOWNLOADER；返回体已回显写入结果 |
-| 查看知识库动态                                     | `+feed-list --workspace <ID> [--exclude-file]`                                                                                                   | 全部动态加 `--page-all`；仅用户明确要求核对过滤效果时比较两组结果，未过滤结果须实际包含该文件事件                                                              |
+| 用户意图 | 唯一推荐入口 | 关键边界 |
+|---|---|---|
+| 按名称解析唯一知识库 | `+space-list --type <orgWikiSpace\|myWikiSpace> --limit 50 --page-all` 后精确匹配名称 | 先明确组织/个人范围；结果的 requestedType 必须等于请求范围；仅 `autoPageComplete=true` 且全量中恰好一个同名项时取 workspaceId |
+| 搜索或列出知识库 | `+space-search --query <关键词>` / `+space-list [--type orgWikiSpace\|myWikiSpace]` | 用户要求全部时加 `--page-all`；个人知识库必须明确语义 |
+| 为 Drive 发现钉盘存储空间 | `dws wiki space list --type <orgSpace\|mySpace> --format json` | managed 只读前置；返回 spaceId/rootFolderId 后切回 Drive，不进入 Wiki node/member 路由 |
+| 已知 workspace 查看详情 | `dws wiki +space-get --workspace <ID或URL>` | 已知 ID 不重复搜索 |
+| 创建或删除知识库 | `+space-create --name <名称>` / `+delete-space --workspace <ID>` | 创建会读回并验证空间类型；仅 `spaceTypeVerified=true` 时可断言类型。删除整个空间是高风险操作 |
+| 浏览或搜索库内节点 | `+node-list --workspace <ID> [--folder <ID>]` / `+node-search --workspace <ID> --query <词>` | 列目录与关键词搜索分开；需要完整列表或完整搜索结果都加 `--page-all` |
+| 查看节点元数据 | `dws wiki +node-get --node <ID或URL>` | 正文读写随后切 Doc |
+| 已知 workspace 创建节点 | `+node-create --workspace <ID> --name <名称> [--type <类型>]` | 支持 adoc/axls/able/appt/adraw/amind/folder；创建后验证 ID、workspace、名称、类型及显式父文件夹 |
+| 只有知识库名称时新建空文档 | 先按全量 `+space-list` 唯一解析，再 `+node-create --workspace <ID> --name <标题> --type adoc` | 不用单页 `+wiki-new-doc` 猜空间；正文另走 Doc |
+| 用本地文件在新知识库建文档后移到“我的文档” | `+space-create` → `doc +import --file <相对路径> --workspace <新workspaceId>` → `+move-to-drive --workspace <新workspaceId> --node <导入nodeId>` | 必须先把文档真实导入新知识库再移出；禁止先查 `mySpace`、禁止 `doc +create` 在个人域创建后用 `drive +move` 冒充该流程 |
+| 复制、移入知识库或将 Wiki 在线节点移出到“我的文档” | `+node-copy` / `+move` / `+move-to-drive` | “Wiki 节点 → 我的文档”固定使用 `+move-to-drive`，已知来源 workspace 时可传 `--workspace` 作写前归属断言；不可改用 mySpace/rootFolderId + `drive +move` |
+| 知识库首页放独立普通附件 | `dws drive upload --file <本地文件> --workspace <ID> --format json` | 不加 `--convert`；子目录加 `--folder <目录nodeId>`。正文内附件切 Doc 媒体，转换在线文档切 Doc 导入 |
+| 删除库内节点 | `+node-delete --workspace <ID> --node <ID>` | 删除前核对归属并确认 |
+| 列出、添加、修改或移除知识库成员 | `member list` / `+member-add` / `+member-update` / `+member-remove` | 写入 users 为 1-30 个；添加/修改须指定角色，移除不传角色；多类型、逐成员角色或通知用原生 member |
+| 设置知识库空间分享范围 | `dws wiki permission set-share-scope --workspace <ID> --visibility <PRIVATE\|ORGANIZATION\|PUBLIC>` | [危险] 作用于整个空间及其下未打断继承节点；PRIVATE 关闭会抹除未打断继承节点原有档位，空间如需恢复公开须重设；PUBLIC 仅 READER/DOWNLOADER；返回体已回显写入结果 |
+| 查看知识库动态 | `+feed-list --workspace <ID> [--exclude-file]` | 全部动态加 `--page-all`；仅用户明确要求核对过滤效果时比较两组结果，未过滤结果须实际包含该文件事件 |
 
 ## 当前最短路径
 
@@ -101,13 +98,13 @@ metadata:
 
 Golden Route 参数足够时不读 reference；否则最多读取一个：
 
-| 触发条件                             | Reference                                  |
-| ------------------------------------ | ------------------------------------------ |
+| 触发条件 | Reference |
+|---|---|
 | 文档空间、知识库、Drive/Doc 边界不明 | [intent-guide](references/intent-guide.md) |
-| 节点类型、复制、移动、移出或删除细节 | [node-ops](references/wiki-node-ops.md)    |
-| 成员角色、上限与验证语义             | [members](references/wiki-members.md)      |
-| 分页、空间、动态、分享范围及低频错误 | [wiki reference](references/wiki.md)       |
-| 跨产品创建/写正文短流程              | [lite-recipes](references/lite-recipes.md) |
+| 节点类型、复制、移动、移出或删除细节 | [node-ops](references/wiki-node-ops.md) |
+| 成员角色、上限与验证语义 | [members](references/wiki-members.md) |
+| 分页、空间、动态、分享范围及低频错误 | [wiki reference](references/wiki.md) |
+| 跨产品创建/写正文短流程 | [lite-recipes](references/lite-recipes.md) |
 
 ## 错误最短路径
 

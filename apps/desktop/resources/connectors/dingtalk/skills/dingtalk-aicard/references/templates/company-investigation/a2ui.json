@@ -28,7 +28,10 @@
         {
           "id": "summary-title",
           "component": "Row",
-          "children": ["summary-title-icon", "summary-title-label"],
+          "children": [
+            "summary-title-icon",
+            "summary-title-label"
+          ],
           "gap": 4,
           "align": "center",
           "weight": 1
@@ -44,7 +47,10 @@
         {
           "id": "summary-heading",
           "component": "Row",
-          "children": ["summary-title", "risk-tag"],
+          "children": [
+            "summary-title",
+            "risk-tag"
+          ],
           "gap": 8,
           "align": "center"
         },
@@ -58,7 +64,10 @@
         {
           "id": "summary-card-content",
           "component": "Column",
-          "children": ["summary-heading", "summary"],
+          "children": [
+            "summary-heading",
+            "summary"
+          ],
           "gap": 8,
           "align": "stretch"
         },
@@ -96,7 +105,10 @@
         {
           "id": "company-facts-0",
           "component": "Row",
-          "children": ["company-facts-0-label", "company-facts-0-value"],
+          "children": [
+            "company-facts-0-label",
+            "company-facts-0-value"
+          ],
           "gap": 6,
           "align": "center"
         },
@@ -123,7 +135,10 @@
         {
           "id": "company-facts-1",
           "component": "Row",
-          "children": ["company-facts-1-label", "company-facts-1-value"],
+          "children": [
+            "company-facts-1-label",
+            "company-facts-1-value"
+          ],
           "gap": 6,
           "align": "center"
         },
@@ -150,7 +165,10 @@
         {
           "id": "company-facts-2",
           "component": "Row",
-          "children": ["company-facts-2-label", "company-facts-2-value"],
+          "children": [
+            "company-facts-2-label",
+            "company-facts-2-value"
+          ],
           "gap": 6,
           "align": "center"
         },
@@ -177,7 +195,10 @@
         {
           "id": "company-facts-3",
           "component": "Row",
-          "children": ["company-facts-3-label", "company-facts-3-value"],
+          "children": [
+            "company-facts-3-label",
+            "company-facts-3-value"
+          ],
           "gap": 6,
           "align": "center"
         },
@@ -204,7 +225,10 @@
         {
           "id": "company-facts-4",
           "component": "Row",
-          "children": ["company-facts-4-label", "company-facts-4-value"],
+          "children": [
+            "company-facts-4-label",
+            "company-facts-4-value"
+          ],
           "gap": 6,
           "align": "center"
         },
@@ -231,7 +255,10 @@
         {
           "id": "company-facts-5",
           "component": "Row",
-          "children": ["company-facts-5-label", "company-facts-5-value"],
+          "children": [
+            "company-facts-5-label",
+            "company-facts-5-value"
+          ],
           "gap": 6,
           "align": "center"
         },
@@ -258,7 +285,10 @@
         {
           "id": "company-facts-6",
           "component": "Row",
-          "children": ["company-facts-6-label", "company-facts-6-value"],
+          "children": [
+            "company-facts-6-label",
+            "company-facts-6-value"
+          ],
           "gap": 6,
           "align": "center"
         },
@@ -285,7 +315,10 @@
         {
           "id": "company-facts-7",
           "component": "Row",
-          "children": ["company-facts-7-label", "company-facts-7-value"],
+          "children": [
+            "company-facts-7-label",
+            "company-facts-7-value"
+          ],
           "gap": 6,
           "align": "center"
         },
@@ -327,14 +360,20 @@
         {
           "id": "facts-title",
           "component": "Row",
-          "children": ["facts-title-icon", "facts-title-label"],
+          "children": [
+            "facts-title-icon",
+            "facts-title-label"
+          ],
           "gap": 4,
           "align": "center"
         },
         {
           "id": "company-card-content",
           "component": "Column",
-          "children": ["facts-title", "company-facts"],
+          "children": [
+            "facts-title",
+            "company-facts"
+          ],
           "gap": 8,
           "align": "stretch"
         },
@@ -370,7 +409,10 @@
         {
           "id": "risk-title",
           "component": "Row",
-          "children": ["risk-title-icon", "risk-title-label"],
+          "children": [
+            "risk-title-icon",
+            "risk-title-label"
+          ],
           "gap": 4,
           "align": "center"
         },
@@ -396,14 +438,19 @@
         {
           "id": "risk-detail",
           "component": "Row",
-          "children": ["risk-detail-icon", "risk-detail-label"],
+          "children": [
+            "risk-detail-icon",
+            "risk-detail-label"
+          ],
           "gap": 4,
           "align": "start"
         },
         {
           "id": "risk-callout-content",
           "component": "Column",
-          "children": ["risk-detail"],
+          "children": [
+            "risk-detail"
+          ],
           "gap": 8,
           "align": "stretch"
         },
@@ -459,7 +506,11 @@
         {
           "id": "risk-card-content",
           "component": "Column",
-          "children": ["risk-title", "risk-callout", "risk-details-group"],
+          "children": [
+            "risk-title",
+            "risk-callout",
+            "risk-details-group"
+          ],
           "gap": 8,
           "align": "stretch"
         },
@@ -495,7 +546,10 @@
         {
           "id": "transactions-section",
           "component": "Row",
-          "children": ["transactions-section-icon", "transactions-section-label"],
+          "children": [
+            "transactions-section-icon",
+            "transactions-section-label"
+          ],
           "gap": 4,
           "align": "center"
         },
@@ -519,7 +573,11 @@
         {
           "id": "transactions-card-content",
           "component": "Column",
-          "children": ["transactions-section", "transactions-title", "transactions"],
+          "children": [
+            "transactions-section",
+            "transactions-title",
+            "transactions"
+          ],
           "gap": 8,
           "align": "stretch"
         },
@@ -569,7 +627,10 @@
         {
           "id": "attachment-details",
           "component": "Column",
-          "children": ["attachment-name", "attachment-description"],
+          "children": [
+            "attachment-name",
+            "attachment-description"
+          ],
           "gap": 2,
           "align": "stretch",
           "weight": 1
@@ -586,7 +647,9 @@
         {
           "id": "attachment-preview",
           "component": "Row",
-          "children": ["attachment-preview-icon"],
+          "children": [
+            "attachment-preview-icon"
+          ],
           "gap": 0,
           "align": "center",
           "action": {
@@ -612,7 +675,9 @@
         {
           "id": "attachment-download",
           "component": "Row",
-          "children": ["attachment-download-icon"],
+          "children": [
+            "attachment-download-icon"
+          ],
           "gap": 0,
           "align": "center",
           "action": {
@@ -675,7 +740,9 @@
         {
           "id": "frame",
           "component": "Column",
-          "children": ["body"],
+          "children": [
+            "body"
+          ],
           "gap": 0,
           "align": "stretch",
           "padding": 0,
@@ -684,7 +751,9 @@
         {
           "id": "root",
           "component": "Column",
-          "children": ["frame"],
+          "children": [
+            "frame"
+          ],
           "gap": 0,
           "align": "stretch",
           "padding": 0
@@ -692,21 +761,30 @@
         {
           "id": "findings-section",
           "component": "Column",
-          "children": ["findings-title", "findings"],
+          "children": [
+            "findings-title",
+            "findings"
+          ],
           "gap": 8,
           "align": "stretch"
         },
         {
           "id": "background-section",
           "component": "Column",
-          "children": ["background-title", "background"],
+          "children": [
+            "background-title",
+            "background"
+          ],
           "gap": 8,
           "align": "stretch"
         },
         {
           "id": "risk-details-group",
           "component": "Column",
-          "children": ["findings-section", "background-section"],
+          "children": [
+            "findings-section",
+            "background-section"
+          ],
           "gap": 16,
           "align": "stretch"
         },
@@ -748,7 +826,10 @@
         {
           "id": "findings-item",
           "component": "Row",
-          "children": ["findings-bullet", "findings-text"],
+          "children": [
+            "findings-bullet",
+            "findings-text"
+          ],
           "gap": 12,
           "align": "start"
         },
@@ -774,7 +855,10 @@
         {
           "id": "background-item",
           "component": "Row",
-          "children": ["background-bullet", "background-text"],
+          "children": [
+            "background-bullet",
+            "background-text"
+          ],
           "gap": 12,
           "align": "start"
         }

@@ -7,12 +7,12 @@
 ## 支持矩阵
 
 | viewType | card | timebar | aggregate |
-| -------- | :--: | :-----: | :-------: |
-| Grid     |      |         |    ✅     |
-| Kanban   |  ✅  |         |           |
-| Gallery  |  ✅  |         |           |
-| Gantt    |      |   ✅    |           |
-| Calendar |      |         |           |
+|---|:---:|:---:|:---:|
+| Grid |  |  | ✅ |
+| Kanban | ✅ |  |  |
+| Gallery | ✅ |  |  |
+| Gantt |  | ✅ |  |
+| Calendar |  |  |  |
 
 ## 读取专属属性
 
@@ -26,15 +26,15 @@ dws aitable view get aggregate --base-id <B> --table-id <T> --view-id <V> --form
 
 服务端按 viewType 分发到 `kanbanCard` 或 `galleryCard`。typed flag 与 `--json` 同时存在时 typed flag 优先；`--no-cover` 与 `--cover-field-id` 互斥。
 
-| flag                   | 适用范围         | 说明                            |
-| ---------------------- | ---------------- | ------------------------------- |
-| `--cover-field-id`     | Kanban / Gallery | 封面字段 ID                     |
-| `--no-cover`           | Kanban / Gallery | 清除封面                        |
-| `--cover-resize-mode`  | Kanban / Gallery | `cover` / `contain` / `stretch` |
-| `--hidden-field-title` | Kanban           | 隐藏字段名标题                  |
-| `--cover-mode`         | Gallery          | `none` / `auto` / `custom`      |
-| `--display-field-name` | Gallery          | 是否显示字段名                  |
-| `--json`               | Kanban / Gallery | 完整 card 子块对象              |
+| flag | 适用范围 | 说明 |
+|---|---|---|
+| `--cover-field-id` | Kanban / Gallery | 封面字段 ID |
+| `--no-cover` | Kanban / Gallery | 清除封面 |
+| `--cover-resize-mode` | Kanban / Gallery | `cover` / `contain` / `stretch` |
+| `--hidden-field-title` | Kanban | 隐藏字段名标题 |
+| `--cover-mode` | Gallery | `none` / `auto` / `custom` |
+| `--display-field-name` | Gallery | 是否显示字段名 |
+| `--json` | Kanban / Gallery | 完整 card 子块对象 |
 
 ```bash
 dws aitable view update card --base-id <B> --table-id <T> --view-id <KANBAN_V> \
@@ -51,15 +51,15 @@ dws aitable view update card --base-id <B> --table-id <T> --view-id <GALLERY_V> 
 
 `view create --view-type Gantt` 只创建空壳，必须紧跟 `view update timebar --start-field <日期字段ID>`；`view create --config` 不接受 `ganttTimebar`。
 
-| flag                 | 说明                                                                                                                                                           |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--start-field`      | 开始日期 fieldId                                                                                                                                               |
-| `--end-field`        | 结束日期 fieldId                                                                                                                                               |
-| `--display-field-id` | 时间条标题 fieldId                                                                                                                                             |
-| `--timeline-scale`   | `year` / `quarter` / `month` / `weeks`                                                                                                                         |
-| `--color-configs`    | `colorConfigs` 规则数组：`type=FILTER` 时 `value` 为视图筛选条件数组，`[]` 匹配全部；`type=SINGLE_OPTION` 时 `value` 为单选 fieldId，跟随选项颜色。清空传 `[]` |
-| `--official-holiday` | 是否标注法定节假日                                                                                                                                             |
-| `--json`             | 完整 ganttTimebar 子块                                                                                                                                         |
+| flag | 说明 |
+|---|---|
+| `--start-field` | 开始日期 fieldId |
+| `--end-field` | 结束日期 fieldId |
+| `--display-field-id` | 时间条标题 fieldId |
+| `--timeline-scale` | `year` / `quarter` / `month` / `weeks` |
+| `--color-configs` | `colorConfigs` 规则数组：`type=FILTER` 时 `value` 为视图筛选条件数组，`[]` 匹配全部；`type=SINGLE_OPTION` 时 `value` 为单选 fieldId，跟随选项颜色。清空传 `[]` |
+| `--official-holiday` | 是否标注法定节假日 |
+| `--json` | 完整 ganttTimebar 子块 |
 
 固定红色使用 `[{"type":"FILTER","value":[],"color":"#FFFFFF","bgColor":"","bgColorKey":"red_5"}]`；跟随单选字段使用 `[{"type":"SINGLE_OPTION","value":"fldStatus"}]`，按数组顺序匹配。`bgColorKey` 使用 `red/orange/yellow/lime/green/teal/lightblue/blue/purple/pink/grey` 加 `_0` 至 `_6`（0 最浅、6 最浓，实际色值跟随主题），不使用条件填色语义名、数字字符串或 HEX。精确背景色用 `bgColor="#FFF1F0"` 并将 `bgColorKey` 留空。
 

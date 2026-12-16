@@ -13,12 +13,12 @@
 
 ## 选路
 
-| 用户目标                       | 命令                                            | 成功含义                             |
-| ------------------------------ | ----------------------------------------------- | ------------------------------------ |
-| 获取单个附件临时下载链接       | `dws oa approval attachment download-url`       | 返回可用的临时 URL；不会保存文件     |
-| 为当前用户开通钉盘文件下载权限 | `dws oa approval attachment authorize-download` | 授权接口明确成功；不会返回下载链接   |
-| 在审批场景内授权预览附件       | `dws oa approval attachment authorize-preview`  | 预览授权明确成功；不等于下载权限     |
-| 上传本地文件作为待提交审批附件 | `dws oa approval attachment upload`             | 返回完整附件元数据；不等于审批已创建 |
+| 用户目标 | 命令 | 成功含义 |
+|---|---|---|
+| 获取单个附件临时下载链接 | `dws oa approval attachment download-url` | 返回可用的临时 URL；不会保存文件 |
+| 为当前用户开通钉盘文件下载权限 | `dws oa approval attachment authorize-download` | 授权接口明确成功；不会返回下载链接 |
+| 在审批场景内授权预览附件 | `dws oa approval attachment authorize-preview` | 预览授权明确成功；不等于下载权限 |
+| 上传本地文件作为待提交审批附件 | `dws oa approval attachment upload` | 返回完整附件元数据；不等于审批已创建 |
 
 不要因为相邻能力成功就宣称目标能力成功。`download-url`、`authorize-download` 和 `authorize-preview` 是三种不同结果。
 

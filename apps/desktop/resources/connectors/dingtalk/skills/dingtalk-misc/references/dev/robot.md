@@ -17,11 +17,11 @@ dws dev app robot disable --unified-app-id <id> --dry-run --format json
 
 ## 字段与恢复路径
 
-| 用户要求       | 写入位置                   | 回读核对               |
-| -------------- | -------------------------- | ---------------------- |
-| 应用说明       | `app update --desc`        | `app get` 的 `desc`    |
-| 机器人简介     | `app robot config --brief` | `robot get` 的 `brief` |
-| 机器人详细描述 | `app robot config --desc`  | `robot get` 的 `desc`  |
+| 用户要求 | 写入位置 | 回读核对 |
+|---|---|---|
+| 应用说明 | `app update --desc` | `app get` 的 `desc` |
+| 机器人简介 | `app robot config --brief` | `robot get` 的 `brief` |
+| 机器人详细描述 | `app robot config --desc` | `robot get` 的 `desc` |
 
 简介与描述不是别名；同时要求时分别传值。只改简介就只传 ID 和 `--brief`，不重传名称、模式或应用说明。明确禁止自动加权限/关闭证书校验时，不擅自开启对应开关；要求核实的字段未返回时标明无法核实，不能用未传参数证明远端状态。
 

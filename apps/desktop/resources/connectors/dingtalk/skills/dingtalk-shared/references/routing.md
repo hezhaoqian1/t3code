@@ -5,31 +5,31 @@
 
 ## 一级产品选择
 
-| 用户目标                                                                                     | 读取目标                                                                                                                                                            |
-| -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| AI 表格、多维表、字段、记录、视图、仪表盘                                                    | [`dingtalk-aitable`](../../dingtalk-aitable/SKILL.md)                                                                                                               |
-| 日程、参会人、会议室、闲忙                                                                   | [`dingtalk-calendar`](../../dingtalk-calendar/SKILL.md)                                                                                                             |
-| 群聊、消息、机器人、Webhook、群成员                                                          | [`dingtalk-chat`](../../dingtalk-chat/SKILL.md)                                                                                                                     |
-| 实时监听未来 IM 消息、reaction、已读、撤回、群生命周期或 OA 审批变化                         | [`dingtalk-event`](../../dingtalk-event/SKILL.md)                                                                                                                   |
-| 监听宜搭审批或普通表单的后续变化                                                             | [`dingtalk-event`](../../dingtalk-event/SKILL.md)                                                                                                                   |
-| 已有 userId 的用户详情、部门、角色、组织关系                                                 | [`dingtalk-contact`](../../dingtalk-contact/SKILL.md)                                                                                                               |
-| 白板文件、独立白板、保存到白板、独立白板课表/流程图及内容修改                                | [`dingtalk-misc`](../../dingtalk-misc/SKILL.md) → [`whiteboard.md`](../../dingtalk-misc/references/whiteboard.md)（`dws whiteboard`）                               |
-| 文档正文读取、创建、更新、块编辑、媒体、导出，以及文档内白板卡片容器的插入、定位、删除       | [`dingtalk-doc`](../../dingtalk-doc/SKILL.md)                                                                                                                       |
-| 已有承载文档 nodeId 和 partId 的文档内嵌白板图形内容读写                                     | [`dingtalk-misc`](../../dingtalk-misc/SKILL.md) → [`whiteboard.md`](../../dingtalk-misc/references/whiteboard.md)（`dws whiteboard --node ... --part-id ...`）      |
-| 文件搜索、上传下载、复制移动、重命名、权限                                                   | [`dingtalk-drive`](../../dingtalk-drive/SKILL.md)                                                                                                                   |
-| 邮件查询、搜索、读取和发送                                                                   | [`dingtalk-mail`](../../dingtalk-mail/SKILL.md)                                                                                                                     |
-| 听记列表、摘要、转写、关键字和标题                                                           | [`dingtalk-minutes`](../../dingtalk-minutes/SKILL.md)                                                                                                               |
-| 待办创建、查询、更新、完成和删除                                                             | [`dingtalk-todo`](../../dingtalk-todo/SKILL.md)                                                                                                                     |
-| 知识库/钉盘空间、空间节点和成员管理                                                          | [`dingtalk-wiki`](../../dingtalk-wiki/SKILL.md)                                                                                                                     |
-| 姓名模糊找人、负责人、上下级、工号、手机号语义线索、企业知识和行为记录搜索                   | [`dingtalk-aisearch`](../../dingtalk-aisearch/SKILL.md)                                                                                                             |
-| 完整手机号精确反查，或已有 userId 后查人员详情、部门和角色                                   | [`dingtalk-contact`](../../dingtalk-contact/SKILL.md)                                                                                                               |
-| 合同台账、起草、归档、项目、相对方或账款管理                                                 | [`dingtalk-misc`](../../dingtalk-misc/SKILL.md) → [`contract.md`](../../dingtalk-misc/references/contract.md)                                                       |
-| Markdown / `.md` 内容读取、创建、覆盖、局部修改或版本差异比较                                | [`dingtalk-misc`](../../dingtalk-misc/SKILL.md) → [`markdown.md`](../../dingtalk-misc/references/markdown.md)                                                       |
-| 组织大脑、人才池、员工档案专项、职业历程、绩效、结构化人才搜索                               | [`dingtalk-misc`](../../dingtalk-misc/SKILL.md) → [`hrbrain.md`](../../dingtalk-misc/references/hrbrain.md)                                                         |
-| PAT 行为授权、scope 授权、授权浏览器策略                                                     | [`dingtalk-misc`](../../dingtalk-misc/SKILL.md) → [`pat.md`](../../dingtalk-misc/references/pat.md)                                                                 |
-| 切换组织、跨组织、多组织、profile 管理                                                       | [`dingtalk-misc`](../../dingtalk-misc/SKILL.md) → [`profile.md`](../../dingtalk-misc/references/profile.md)                                                         |
-| 审批查询与处理、考勤、会议、电子表格、日志、DING、直播、开放平台应用、技能市场安装等长尾产品 | [`dingtalk-misc`](../../dingtalk-misc/SKILL.md)                                                                                                                     |
-| 创建或配置宜搭表单、查询已有记录 / AI 应用创建脚本 / 财务辅助脚本（无稳定产品面）            | [`dingtalk-misc`](../../dingtalk-misc/SKILL.md) → [`unsupported-scripts.md`](../../dingtalk-misc/references/unsupported-scripts.md)；默认说明未产品化，勿当正式 CLI |
+| 用户目标 | 读取目标 |
+|---|---|
+| AI 表格、多维表、字段、记录、视图、仪表盘 | [`dingtalk-aitable`](../../dingtalk-aitable/SKILL.md) |
+| 日程、参会人、会议室、闲忙 | [`dingtalk-calendar`](../../dingtalk-calendar/SKILL.md) |
+| 群聊、消息、机器人、Webhook、群成员 | [`dingtalk-chat`](../../dingtalk-chat/SKILL.md) |
+| 实时监听未来 IM 消息、reaction、已读、撤回、群生命周期或 OA 审批变化 | [`dingtalk-event`](../../dingtalk-event/SKILL.md) |
+| 监听宜搭审批或普通表单的后续变化 | [`dingtalk-event`](../../dingtalk-event/SKILL.md) |
+| 已有 userId 的用户详情、部门、角色、组织关系 | [`dingtalk-contact`](../../dingtalk-contact/SKILL.md) |
+| 白板文件、独立白板、保存到白板、独立白板课表/流程图及内容修改 | [`dingtalk-misc`](../../dingtalk-misc/SKILL.md) → [`whiteboard.md`](../../dingtalk-misc/references/whiteboard.md)（`dws whiteboard`） |
+| 文档正文读取、创建、更新、块编辑、媒体、导出，以及文档内白板卡片容器的插入、定位、删除 | [`dingtalk-doc`](../../dingtalk-doc/SKILL.md) |
+| 已有承载文档 nodeId 和 partId 的文档内嵌白板图形内容读写 | [`dingtalk-misc`](../../dingtalk-misc/SKILL.md) → [`whiteboard.md`](../../dingtalk-misc/references/whiteboard.md)（`dws whiteboard --node ... --part-id ...`） |
+| 文件搜索、上传下载、复制移动、重命名、权限 | [`dingtalk-drive`](../../dingtalk-drive/SKILL.md) |
+| 邮件查询、搜索、读取和发送 | [`dingtalk-mail`](../../dingtalk-mail/SKILL.md) |
+| 听记列表、摘要、转写、关键字和标题 | [`dingtalk-minutes`](../../dingtalk-minutes/SKILL.md) |
+| 待办创建、查询、更新、完成和删除 | [`dingtalk-todo`](../../dingtalk-todo/SKILL.md) |
+| 知识库/钉盘空间、空间节点和成员管理 | [`dingtalk-wiki`](../../dingtalk-wiki/SKILL.md) |
+| 姓名模糊找人、负责人、上下级、工号、手机号语义线索、企业知识和行为记录搜索 | [`dingtalk-aisearch`](../../dingtalk-aisearch/SKILL.md) |
+| 完整手机号精确反查，或已有 userId 后查人员详情、部门和角色 | [`dingtalk-contact`](../../dingtalk-contact/SKILL.md) |
+| 合同台账、起草、归档、项目、相对方或账款管理 | [`dingtalk-misc`](../../dingtalk-misc/SKILL.md) → [`contract.md`](../../dingtalk-misc/references/contract.md) |
+| Markdown / `.md` 内容读取、创建、覆盖、局部修改或版本差异比较 | [`dingtalk-misc`](../../dingtalk-misc/SKILL.md) → [`markdown.md`](../../dingtalk-misc/references/markdown.md) |
+| 组织大脑、人才池、员工档案专项、职业历程、绩效、结构化人才搜索 | [`dingtalk-misc`](../../dingtalk-misc/SKILL.md) → [`hrbrain.md`](../../dingtalk-misc/references/hrbrain.md) |
+| PAT 行为授权、scope 授权、授权浏览器策略 | [`dingtalk-misc`](../../dingtalk-misc/SKILL.md) → [`pat.md`](../../dingtalk-misc/references/pat.md) |
+| 切换组织、跨组织、多组织、profile 管理 | [`dingtalk-misc`](../../dingtalk-misc/SKILL.md) → [`profile.md`](../../dingtalk-misc/references/profile.md) |
+| 审批查询与处理、考勤、会议、电子表格、日志、DING、直播、开放平台应用、技能市场安装等长尾产品 | [`dingtalk-misc`](../../dingtalk-misc/SKILL.md) |
+| 创建或配置宜搭表单、查询已有记录 / AI 应用创建脚本 / 财务辅助脚本（无稳定产品面） | [`dingtalk-misc`](../../dingtalk-misc/SKILL.md) → [`unsupported-scripts.md`](../../dingtalk-misc/references/unsupported-scripts.md)；默认说明未产品化，勿当正式 CLI |
 
 选择 `dingtalk-misc` 后，先读取其 `SKILL.md` 产品索引，再只读取命中产品的单个
 reference，不要加载全部长尾产品文档。

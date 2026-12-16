@@ -87,10 +87,7 @@
     "paragraphAttrs": {
       "type": "object",
       "properties": {
-        "jc": {
-          "type": "string",
-          "enum": ["left", "center", "right", "both", "distribute", "justify"]
-        },
+        "jc": { "type": "string", "enum": ["left", "center", "right", "both", "distribute", "justify"] },
         "ind": {
           "type": "object",
           "properties": {
@@ -151,24 +148,9 @@
         "listStyle": {
           "type": "object",
           "properties": {
-            "format": {
-              "type": "string",
-              "enum": [
-                "bullet",
-                "decimal",
-                "decimalZero",
-                "lowerLetter",
-                "lowerRoman",
-                "upperLetter",
-                "upperRoman",
-                "chineseCountingThousand"
-              ]
-            },
+            "format": { "type": "string", "enum": ["bullet", "decimal", "decimalZero", "lowerLetter", "lowerRoman", "upperLetter", "upperRoman", "chineseCountingThousand"] },
             "text": { "type": "string" },
-            "align": {
-              "type": "string",
-              "enum": ["left", "start", "end", "center", "both", "right", "distribute"]
-            }
+            "align": { "type": "string", "enum": ["left", "start", "end", "center", "both", "right", "distribute"] }
           },
           "required": ["format", "text", "align"]
         }
@@ -178,7 +160,10 @@
     "paragraph": {
       "type": "array",
       "minItems": 2,
-      "items": [{ "type": "string", "const": "p" }, { "$ref": "#/definitions/paragraphAttrs" }],
+      "items": [
+        { "type": "string", "const": "p" },
+        { "$ref": "#/definitions/paragraphAttrs" }
+      ],
       "additionalItems": { "$ref": "#/definitions/inlineContent" }
     },
     "heading": {
@@ -199,27 +184,7 @@
         {
           "type": "object",
           "properties": {
-            "type": {
-              "type": "string",
-              "enum": [
-                "single",
-                "dotted",
-                "dashed",
-                "double",
-                "wave",
-                "doubleWave",
-                "dotDash",
-                "dotDotDash",
-                "custom",
-                "thickThinSmallGap",
-                "thinThickThinMediumGap",
-                "dashStroked",
-                "dashDotStroked",
-                "widthDoubleWave",
-                "widthWave",
-                "roundDot"
-              ]
-            },
+            "type": { "type": "string", "enum": ["single", "dotted", "dashed", "double", "wave", "doubleWave", "dotDash", "dotDotDash", "custom", "thickThinSmallGap", "thinThickThinMediumGap", "dashStroked", "dashDotStroked", "widthDoubleWave", "widthWave", "roundDot"] },
             "sz": { "type": "number", "default": 1 },
             "color": { "type": "string" },
             "width": { "oneOf": [{ "type": "number" }, { "type": "string" }] }
@@ -248,7 +213,10 @@
     "tableRow": {
       "type": "array",
       "minItems": 2,
-      "items": [{ "type": "string", "const": "tr" }, { "type": "object" }],
+      "items": [
+        { "type": "string", "const": "tr" },
+        { "type": "object" }
+      ],
       "additionalItems": { "$ref": "#/definitions/tableCell" }
     },
     "tableCell": {
@@ -280,22 +248,7 @@
           "properties": {
             "code": { "type": "string", "default": "" },
             "syntax": { "type": "string", "default": "plaintext" },
-            "theme": {
-              "type": "string",
-              "enum": [
-                "default",
-                "light",
-                "dracula",
-                "github",
-                "cobalt",
-                "atomOneDark",
-                "oneLightPro",
-                "nightOwl",
-                "githubDark",
-                "realDracula"
-              ],
-              "default": "default"
-            },
+            "theme": { "type": "string", "enum": ["default", "light", "dracula", "github", "cobalt", "atomOneDark", "oneLightPro", "nightOwl", "githubDark", "realDracula"], "default": "default" },
             "wrap": { "type": "boolean", "default": true },
             "showLineNumber": { "type": "boolean", "default": true },
             "title": { "type": "string", "maxLength": 1000 },
@@ -555,11 +508,7 @@
       "minItems": 2,
       "items": [
         { "type": "string", "const": "inlineCode" },
-        {
-          "type": "object",
-          "properties": { "bgColor": { "type": "string" } },
-          "additionalProperties": true
-        }
+        { "type": "object", "properties": { "bgColor": { "type": "string" } }, "additionalProperties": true }
       ],
       "additionalItems": { "$ref": "#/definitions/inlineContent" }
     },
@@ -567,7 +516,11 @@
       "type": "array",
       "minItems": 2,
       "maxItems": 3,
-      "items": [{ "type": "string", "const": "br" }, { "type": "object" }, { "type": "string" }]
+      "items": [
+        { "type": "string", "const": "br" },
+        { "type": "object" },
+        { "type": "string" }
+      ]
     }
   }
 }

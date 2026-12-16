@@ -6,12 +6,12 @@
 
 ## 命令总览
 
-| 命令             | 用途                                                                         |
-| ---------------- | ---------------------------------------------------------------------------- |
-| `html fetch`     | 读取远程 `.html` / `.htm` 文件内容（默认输出正文，可选 `--output` 保存本地） |
-| `html create`    | 创建原生 `.html` / `.htm` 文件                                               |
-| `html overwrite` | 全量覆盖已有 `.html` / `.htm` 文件                                           |
-| `html patch`     | 按字面量或 RE2 正则局部替换                                                  |
+| 命令 | 用途 |
+|------|------|
+| `html fetch` | 读取远程 `.html` / `.htm` 文件内容（默认输出正文，可选 `--output` 保存本地） |
+| `html create` | 创建原生 `.html` / `.htm` 文件 |
+| `html overwrite` | 全量覆盖已有 `.html` / `.htm` 文件 |
+| `html patch` | 按字面量或 RE2 正则局部替换 |
 
 > 历史版本列表、下载指定版本、回滚与文件评论使用 [`dingtalk-drive`](../../dingtalk-drive/references/drive.md)。
 

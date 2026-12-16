@@ -72,12 +72,12 @@ dws schema --cli-path "chat +recent-conversations" --compact --jq '{cli_path,dat
 ```jsonc
 {
   "cli_path": "calendar event create",
-  "effect": "write", // read | write | destructive
-  "risk": "medium", // low | medium | high
+  "effect": "write",              // read | write | destructive
+  "risk": "medium",               // low | medium | high
   "confirmation": "not_required", // not_required | user_required
   "availability": "available",
   "parameters": { "title": { "type": "string", "required": true } },
-  "constraints": { "require_together": [["a", "b"]] },
+  "constraints": { "require_together": [["a", "b"]] }
 }
 ```
 
@@ -88,15 +88,15 @@ dws schema --cli-path "chat +recent-conversations" --compact --jq '{cli_path,dat
 
 ## Schema、Help 与业务数据边界
 
-| 信息                                                                | 事实源                                                                                                          |
-| ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| 命令是否存在、Cobra 接受哪些 flags、required/约束、安全与已发布结果 | `dws schema --cli-path "<cli_path>" --compact` 的窄 `--jq` 投影                                                 |
-| Schema 不可用                                                       | 一次已知 leaf 的 `dws <cli_path> --help`                                                                        |
-| 执行返回 `unknown flag`                                             | 一次同 leaf Help，最多修正一次                                                                                  |
-| 执行返回 `unknown command`                                          | 不查 Help；先用错误的明确 suggestion，再用已加载 Skill/reference 的明确兼容入口；否则报告漂移，不枚举全 Catalog |
-| CLI↔RPC 参数映射、接口绑定或 provenance 审计                        | full leaf 配合 `--jq` / `--fields` 精确投影；不要把整个 full leaf 注入 Agent 上下文                             |
-| shortcut 同上                                                       | 已知路径：`dws schema --cli-path "<service> +<shortcut>" --compact --format json`                               |
-| 钉钉业务数据                                                        | 真实 `read` / `search` / `list` 等命令                                                                          |
+| 信息 | 事实源 |
+|---|---|
+| 命令是否存在、Cobra 接受哪些 flags、required/约束、安全与已发布结果 | `dws schema --cli-path "<cli_path>" --compact` 的窄 `--jq` 投影 |
+| Schema 不可用 | 一次已知 leaf 的 `dws <cli_path> --help` |
+| 执行返回 `unknown flag` | 一次同 leaf Help，最多修正一次 |
+| 执行返回 `unknown command` | 不查 Help；先用错误的明确 suggestion，再用已加载 Skill/reference 的明确兼容入口；否则报告漂移，不枚举全 Catalog |
+| CLI↔RPC 参数映射、接口绑定或 provenance 审计 | full leaf 配合 `--jq` / `--fields` 精确投影；不要把整个 full leaf 注入 Agent 上下文 |
+| shortcut 同上 | 已知路径：`dws schema --cli-path "<service> +<shortcut>" --compact --format json` |
+| 钉钉业务数据 | 真实 `read` / `search` / `list` 等命令 |
 
 Schema 与 Help 冲突是**契约漂移**：执行参数只用 Cobra 接受的 flags；安全语义冲突时采用更保守确认，无法确认则停止并报告。
 

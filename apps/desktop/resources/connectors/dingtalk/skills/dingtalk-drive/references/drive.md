@@ -61,12 +61,12 @@ dws drive +recycle-restore --id <recycleItemId>
 
 ## 普通文件历史版本
 
-| 意图     | 入口                | 完成证据                     |
-| -------- | ------------------- | ---------------------------- |
-| 列版本   | `+version-history`  | 版本集合与分页字段           |
-| 查看版本 | `+version-get`      | 请求的 version               |
+| 意图 | 入口 | 完成证据 |
+|---|---|---|
+| 列版本 | `+version-history` | 版本集合与分页字段 |
+| 查看版本 | `+version-get` | 请求的 version |
 | 下载版本 | `+version-download` | 相对路径存在且 sizeBytes > 0 |
-| 回滚版本 | `+version-revert`   | Runtime 确认后读回最新版本   |
+| 回滚版本 | `+version-revert` | Runtime 确认后读回最新版本 |
 
 这些入口只用于普通文件。adoc 版本走 Doc，axls 版本走 Sheet。
 
@@ -101,15 +101,15 @@ dws drive +publish-unset --node <dentryUuid>
 
 ## 权限
 
-| 意图                                       | managed leaf                           |
-| ------------------------------------------ | -------------------------------------- |
-| 查看成员权限                               | `drive permission list`                |
-| 查询节点权限设置（权限模式/分享范围/策略） | `permission get-setting`               |
-| 添加、修改、移除成员                       | `permission add` / `update` / `remove` |
-| 设置节点分享范围（可见性）                 | `permission set-share-scope`           |
-| 转移所有者                                 | `permission transfer-owner`            |
-| 查看可申请权限和审批人                     | `permission apply-info`                |
-| 发起权限申请                               | `permission apply`                     |
+| 意图 | managed leaf |
+|---|---|
+| 查看成员权限 | `drive permission list` |
+| 查询节点权限设置（权限模式/分享范围/策略） | `permission get-setting` |
+| 添加、修改、移除成员 | `permission add` / `update` / `remove` |
+| 设置节点分享范围（可见性） | `permission set-share-scope` |
+| 转移所有者 | `permission transfer-owner` |
+| 查看可申请权限和审批人 | `permission apply-info` |
+| 发起权限申请 | `permission apply` |
 
 只在意图命中时读取一个精确 leaf Schema。成员变更、转移所有者、发起申请和公开状态变更必须明确节点、用户、角色与影响范围。转移所有者时，在构造最终命令前必须让用户分别明确决定 `--reserve-role <MANAGER|EDITOR|DOWNLOADER|READER|NONE>` 和 `--recursive=<true|false>`；Agent 不得根据默认值、对象类型或便捷性自行选择任一项。两项决策与目标、新所有者均明确后，才按 Runtime confirmation 构造首次正式调用。
 

@@ -17,16 +17,16 @@
 
 ## 按需依赖
 
-| 阶段                                                                       | 必读内容                                                                                           |
-| -------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| 常规表单与自选审批节点                                                     | 只使用本文件与 `scripts/oa_create_preflight.py` 的紧凑输出，不再加载控件/节点全集                  |
-| 请假审批                                                                   | 先用 `dws attendance +get-approve-template --type leave` 定位模板，再按本文件“请假”闭环执行        |
-| 补卡审批                                                                   | 先用 `dws attendance +get-approve-template --type repair-check` 定位模板，再按本文件“补卡”闭环执行 |
-| 外出审批                                                                   | 先用 `dws attendance +get-approve-template --type travel` 定位模板，再按本文件“外出”闭环执行       |
-| 加班审批                                                                   | 先用 `dws attendance +get-approve-template --type overtime` 定位模板，再按本文件“加班”闭环执行     |
-| 紧凑表单输出出现 `needsComponentReference=true`                            | 只在 [oa-form-components.md](oa/oa-form-components.md) 中定位对应 `componentName` 小节             |
-| 紧凑预测输出出现 `needsNodeReference=true`，或用户明确要求覆盖模板默认流程 | 只读取 [oa-process-nodes.md](oa/oa-process-nodes.md) 的对应节点或参数映射小节                      |
-| 表单包含本地附件                                                           | [oa-attachments.md](oa-attachments.md)                                                             |
+| 阶段 | 必读内容 |
+|---|---|
+| 常规表单与自选审批节点 | 只使用本文件与 `scripts/oa_create_preflight.py` 的紧凑输出，不再加载控件/节点全集 |
+| 请假审批 | 先用 `dws attendance +get-approve-template --type leave` 定位模板，再按本文件“请假”闭环执行 |
+| 补卡审批 | 先用 `dws attendance +get-approve-template --type repair-check` 定位模板，再按本文件“补卡”闭环执行 |
+| 外出审批 | 先用 `dws attendance +get-approve-template --type travel` 定位模板，再按本文件“外出”闭环执行 |
+| 加班审批 | 先用 `dws attendance +get-approve-template --type overtime` 定位模板，再按本文件“加班”闭环执行 |
+| 紧凑表单输出出现 `needsComponentReference=true` | 只在 [oa-form-components.md](oa/oa-form-components.md) 中定位对应 `componentName` 小节 |
+| 紧凑预测输出出现 `needsNodeReference=true`，或用户明确要求覆盖模板默认流程 | 只读取 [oa-process-nodes.md](oa/oa-process-nodes.md) 的对应节点或参数映射小节 |
+| 表单包含本地附件 | [oa-attachments.md](oa-attachments.md) |
 
 不要默认同时加载控件、节点和附件全集。先运行投影脚本，再根据其显式布尔字段选择一份精确依赖；禁止为常见 `TextField`、`TableField`、`target_select` 预读完整 reference。需要定位控件时先用 `rg -n '<componentName>|^### ' references/oa/oa-form-components.md` 找到小节，只读取命中范围；零命中即按未知控件边界处理，不打开全文。
 
@@ -157,6 +157,7 @@ dws oa approval detail --instance-id <processInstanceId> --format json
 3. `dws attendance +calculate-approve-duration --biz-type 1 --new-overtime` 计算时长；歧义窗口（班中起始/跨天）按两阶段确认传逐日明细，**时长结果须经用户手动确认后方可组装发起**。
 4. 按 [加班套件](oa/oa-form-components.md#ddbizsuite--attendancebatchovertime加班套件) 的容器包裹形态组装子控件条目（与外出/补卡的展平形态相反）。
 5. 完整工作流、时长计算口径与组装细则见 [oa/oa-overtime.md](oa/oa-overtime.md)「发起加班审批」。
+
 
 ## 流程预测与选人
 

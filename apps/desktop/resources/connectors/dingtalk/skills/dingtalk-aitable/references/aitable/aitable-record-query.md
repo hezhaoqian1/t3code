@@ -35,16 +35,16 @@ Flags:
 
 ## 与 psql 的正反边界案例
 
-| 用户请求或结果需求                                                                                           | 应选                                  | 不应选 / 原因                                                                                  |
-| ------------------------------------------------------------------------------------------------------------ | ------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| “给我 rec1、rec2 的完整 cells”“按已知字段条件看前 30 条”“继续下一页”                                         | `record query`                        | 需要 `recordId`、`cells`、字段类型或 cursor 的少量结构化记录，不需要统计接口或 psql。          |
-| “找出符合条件的记录后逐条更新、删除、分享或写回”                                                             | `record query`                        | 仅拉取实际要操作的有限记录，并用 `field-ids`、filters 和 limit 缩小范围。                      |
-| “金额最高的 10 条记录”                                                                                       | `record query --sort ... --limit 10`  | 排序对象是原始记录；不要仅因 psql 也能执行 `ORDER BY` 就改走 SQL。                             |
-| “本月订单总金额”“各状态分别多少条”“满足条件的唯一门店数”                                                     | `record stats` / `record group-stats` | 这是单表直接标量、分组或去重统计；禁止 `record query --all` 后本地聚合。                       |
-| “各门店销售额占总额比例”“销售额最高的 10 个门店并排名”                                                       | `psql`                                | 需要先聚合，再计算占比、排序或排名；不能依赖 group-stats 的 limit 产生 Top N。                 |
-| “跨表匹配、关联、派生指标或窗口计算”                                                                         | `psql`                                | record query 不支持 SQL JOIN 或 PostgreSQL 类型语义，不能靠多次读取后拼接。                    |
-| “交付完整原始数据文件”                                                                                       | `export data`                         | record query 不是导出接口；psql 也不承担无界文件导出。                                         |
-| psql 已明确失败且非认证/权限拒绝，且回看原始意图后完全是有限单表非分析记录读取、筛选、排序、Top N 或逐条操作 | `record query`                        | 丢弃 psql 未完成结果，说明切换原因并重新以记录模型查询；不得复用 psql 输出或借此模拟复杂分析。 |
+| 用户请求或结果需求 | 应选 | 不应选 / 原因 |
+|---|---|---|
+| “给我 rec1、rec2 的完整 cells”“按已知字段条件看前 30 条”“继续下一页” | `record query` | 需要 `recordId`、`cells`、字段类型或 cursor 的少量结构化记录，不需要统计接口或 psql。 |
+| “找出符合条件的记录后逐条更新、删除、分享或写回” | `record query` | 仅拉取实际要操作的有限记录，并用 `field-ids`、filters 和 limit 缩小范围。 |
+| “金额最高的 10 条记录” | `record query --sort ... --limit 10` | 排序对象是原始记录；不要仅因 psql 也能执行 `ORDER BY` 就改走 SQL。 |
+| “本月订单总金额”“各状态分别多少条”“满足条件的唯一门店数” | `record stats` / `record group-stats` | 这是单表直接标量、分组或去重统计；禁止 `record query --all` 后本地聚合。 |
+| “各门店销售额占总额比例”“销售额最高的 10 个门店并排名” | `psql` | 需要先聚合，再计算占比、排序或排名；不能依赖 group-stats 的 limit 产生 Top N。 |
+| “跨表匹配、关联、派生指标或窗口计算” | `psql` | record query 不支持 SQL JOIN 或 PostgreSQL 类型语义，不能靠多次读取后拼接。 |
+| “交付完整原始数据文件” | `export data` | record query 不是导出接口；psql 也不承担无界文件导出。 |
+| psql 已明确失败且非认证/权限拒绝，且回看原始意图后完全是有限单表非分析记录读取、筛选、排序、Top N 或逐条操作 | `record query` | 丢弃 psql 未完成结果，说明切换原因并重新以记录模型查询；不得复用 psql 输出或借此模拟复杂分析。 |
 
 上述案例与下文路由均不改变 ask-first：自然语言分析（含写表/看板所需计算）先执行 `dws aitable ask -d <baseId> -q '<原问题>' --format json`；仅明确执行已写 SQL/指定底层命令，或 ask 明确失败且非认证/权限拒绝并说明原因后，才按原意图使用 stats/group-stats 或 psql。JSON `outcome=pending` 或 `data.status=pending` 时只按 `meta.operation.next_command` 用同一 `askId` 续等并保持 JSON，缺少命令保留 pending 并说明缺口，不重新问、不降级；超时或状态未知不作为明确失败。任一入口认证/权限失败均停止并修复，不跨入口规避。范围依赖计算时先 ask 等待完成，下游记录操作仍须获取真实 `recordId`，未返回时按已确认唯一键定向查询，不用名称或行号代替。只有用户明确需要非分析完整逐行明细时才用 `record query --all`，需要完整原始文件时使用 `export data`。
 
@@ -90,7 +90,6 @@ dws aitable record query --base-id X --table-id Y --filters '<原 filters>' --so
 `--sort` 需要传 JSON 数组，排序方向字段必须是 `direction`（`asc` 或 `desc`），不要使用 `order`。
 
 正确示例：
-
 ```bash
 --sort '[{"fieldId":"wm8ns9bw2vmucb45xj3ix","direction":"desc"}]'
 ```
@@ -102,9 +101,8 @@ dws aitable record query --base-id X --table-id Y --filters '<原 filters>' --so
 > **查询指定数据前先读表头**：先用 `dws aitable field get --base-id <BASE_ID> --table-id <TABLE_ID> --format json`（不加 `--field-ids`）完整读一遍表头，拿到所有字段的 `fieldId`/`name`/`type`/`config`；从表头中确定用户条件对应哪个字段，再按该字段类型解析值并传入 filters/sort，禁止跳过读表头凭猜测选字段。
 
 快速模板：
-
 ```json
-{ "operator": "and", "operands": [{ "operator": "eq", "operands": ["<fieldId>", "<value>"] }] }
+{"operator":"and","operands":[{"operator":"eq","operands":["<fieldId>","<value>"]}]}
 ```
 
 > **singleSelect/multipleSelect 过滤**：先通过 `field get` 或 `field search-options` 将用户输入唯一解析到现有选项，filter 优先传稳定 option ID；当条件涉及 multipleSelect 或其他数组型字段时，第二个 operand 必须是 option ID/稳定 ID 数组（如 `"operands":["fldMulti",["optA"]]`），不能传裸字符串；`record create/update` 仍传 option name。不要把模糊名称或未确认的原始文本直接透传。
@@ -133,12 +131,12 @@ dws aitable record query --base-id X --table-id Y --filters '<原 filters>' --so
 dws aitable record query-empty --base-id BASE_ID --table-id TABLE_ID
 ```
 
-| flag                   | 说明                                                                                         |
-| ---------------------- | -------------------------------------------------------------------------------------------- |
-| `--base-id` / `--base` | 必填                                                                                         |
-| `--table-id`           | 必填                                                                                         |
-| `--limit`              | 单次**扫描预算**（不是返回数）；范围 [1, 100]，默认 100                                      |
-| `--cursor`             | 分页游标。响应中 `nextCursor` 非空 → 用它翻页继续扫；nextCursor 为空（或不存在）→ 已扫完整表 |
+| flag | 说明 |
+|------|------|
+| `--base-id` / `--base` | 必填 |
+| `--table-id` | 必填 |
+| `--limit` | 单次**扫描预算**（不是返回数）；范围 [1, 100]，默认 100 |
+| `--cursor` | 分页游标。响应中 `nextCursor` 非空 → 用它翻页继续扫；nextCursor 为空（或不存在）→ 已扫完整表 |
 
 返回结构：
 

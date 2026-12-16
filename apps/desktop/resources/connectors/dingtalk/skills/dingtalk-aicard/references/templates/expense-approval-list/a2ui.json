@@ -91,7 +91,10 @@
         {
           "id": "applicant-value",
           "component": "Row",
-          "children": ["pending-title", "pending-recommendation"],
+          "children": [
+            "pending-title",
+            "pending-recommendation"
+          ],
           "gap": 8,
           "align": "center"
         },
@@ -108,7 +111,9 @@
         {
           "id": "pending-divider",
           "component": "Row",
-          "children": ["pending-divider-line"],
+          "children": [
+            "pending-divider-line"
+          ],
           "gap": 0,
           "align": "center",
           "visible": {
@@ -127,7 +132,9 @@
           "id": "pending-reject",
           "component": "Row",
           "weight": 1,
-          "children": ["pending-reject-label"],
+          "children": [
+            "pending-reject-label"
+          ],
           "justify": "center",
           "align": "center",
           "padding": 8,
@@ -146,7 +153,9 @@
           "id": "pending-approve",
           "component": "Row",
           "weight": 1,
-          "children": ["pending-approve-label"],
+          "children": [
+            "pending-approve-label"
+          ],
           "justify": "center",
           "align": "center",
           "padding": 8,
@@ -156,7 +165,10 @@
         {
           "id": "pending-actions",
           "component": "Row",
-          "children": ["pending-reject", "pending-approve"],
+          "children": [
+            "pending-reject",
+            "pending-approve"
+          ],
           "gap": 10,
           "align": "center",
           "visible": {
@@ -200,14 +212,19 @@
           "borderWidth": 0.5,
           "borderColorToken": "common_line_light_color",
           "backgroundColorToken": "common_fg_z1_color",
-          "children": ["pending-list"],
+          "children": [
+            "pending-list"
+          ],
           "gap": 0,
           "align": "stretch"
         },
         {
           "id": "root",
           "component": "Column",
-          "children": ["intro", "pending-panel"],
+          "children": [
+            "intro",
+            "pending-panel"
+          ],
           "gap": 10,
           "align": "stretch"
         },
@@ -225,7 +242,9 @@
           "id": "pending-result",
           "component": "Row",
           "weight": 1,
-          "children": ["pending-status"],
+          "children": [
+            "pending-status"
+          ],
           "justify": "center",
           "align": "center",
           "padding": 8,
@@ -235,7 +254,9 @@
         {
           "id": "pending-result-row",
           "component": "Row",
-          "children": ["pending-result"],
+          "children": [
+            "pending-result"
+          ],
           "gap": 0,
           "align": "center",
           "visible": {

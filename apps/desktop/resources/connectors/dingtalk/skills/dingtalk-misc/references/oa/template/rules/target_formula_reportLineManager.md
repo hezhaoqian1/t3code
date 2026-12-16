@@ -6,12 +6,12 @@
 
 ## 字段说明
 
-| 字段      | 类型    | 必填 | 说明                                                           |
-| --------- | ------- | ---- | -------------------------------------------------------------- |
-| `type`    | string  | 是   | 固定值 `"target_formula"`                                      |
-| `subType` | string  | 是   | 固定值 `"reportLineManager"`                                   |
-| `formula` | string  | 是   | 公式：`"ReportLineManager(corpId,originator,N)"`，N 为主管层级 |
-| `isEmpty` | boolean | 是   | 固定 `false`                                                   |
+| 字段 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `type` | string | 是 | 固定值 `"target_formula"` |
+| `subType` | string | 是 | 固定值 `"reportLineManager"` |
+| `formula` | string | 是 | 公式：`"ReportLineManager(corpId,originator,N)"`，N 为主管层级 |
+| `isEmpty` | boolean | 是 | 固定 `false` |
 
 ## 使用场景
 
@@ -23,7 +23,6 @@
 ## formula 参数说明
 
 `ReportLineManager(corpId,originator,N)` 中：
-
 - `corpId`：固定参数，表示企业 ID
 - `originator`：固定参数，表示发起人
 - `N`：主管层级，`1` = 直接主管，`2` = 主管的主管，依此类推

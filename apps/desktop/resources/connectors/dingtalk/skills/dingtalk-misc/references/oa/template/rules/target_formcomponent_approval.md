@@ -6,13 +6,13 @@
 
 ## 字段说明
 
-| 字段       | 类型    | 必填 | 说明                                        |
-| ---------- | ------- | ---- | ------------------------------------------- |
-| `type`     | string  | 是   | 固定值 `"target_formcomponent_approval"`    |
-| `paramKey` | string  | 是   | 联系人控件 ID（如 `InnerContactField_XXX`） |
-| `label`    | string  | 否   | 控件标签名（显示用）                        |
-| `isEmpty`  | boolean | 是   | 固定 `false`                                |
-| `actType`  | string  | 否   | `""`                                        |
+| 字段 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `type` | string | 是 | 固定值 `"target_formcomponent_approval"` |
+| `paramKey` | string | 是 | 联系人控件 ID（如 `InnerContactField_XXX`） |
+| `label` | string | 否 | 控件标签名（显示用） |
+| `isEmpty` | boolean | 是 | 固定 `false` |
+| `actType` | string | 否 | `""` |
 
 ## 使用场景
 

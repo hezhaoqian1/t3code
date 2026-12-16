@@ -41,7 +41,9 @@
         },
         "metadata": {}
       },
-      "required": ["id"],
+      "required": [
+        "id"
+      ],
       "allOf": [
         {
           "$ref": "./common-types-extended.json#/$defs/HostActionOwner"
@@ -73,7 +75,10 @@
               "description": "The path to the list of component property objects in the data model."
             }
           },
-          "required": ["componentId", "path"],
+          "required": [
+            "componentId",
+            "path"
+          ],
           "additionalProperties": false
         }
       ]
@@ -87,7 +92,9 @@
           "pattern": "^(?:[^~]|~[01])*$"
         }
       },
-      "required": ["path"],
+      "required": [
+        "path"
+      ],
       "additionalProperties": false
     },
     "DynamicValue": {
@@ -194,7 +201,9 @@
                 "const": "copyText"
               }
             },
-            "required": ["call"]
+            "required": [
+              "call"
+            ]
           },
           "then": {
             "properties": {
@@ -203,7 +212,9 @@
                 "description": "Required. Explicitly specifies the DingTalk host Function catalog. The public catalog HTTP identifier of the containing surface or component cannot replace this value."
               }
             },
-            "required": ["catalogId"]
+            "required": [
+              "catalogId"
+            ]
           }
         },
         {
@@ -213,7 +224,9 @@
                 "const": "openChat"
               }
             },
-            "required": ["call"]
+            "required": [
+              "call"
+            ]
           },
           "then": {
             "properties": {
@@ -222,7 +235,9 @@
                 "description": "Required. Explicitly specifies the DingTalk host Function catalog. The public catalog HTTP identifier of the containing surface or component cannot replace this value."
               }
             },
-            "required": ["catalogId"]
+            "required": [
+              "catalogId"
+            ]
           }
         },
         {
@@ -232,7 +247,9 @@
                 "const": "previewImages"
               }
             },
-            "required": ["call"]
+            "required": [
+              "call"
+            ]
           },
           "then": {
             "properties": {
@@ -241,7 +258,9 @@
                 "description": "Required. Explicitly specifies the DingTalk host Function catalog. The public catalog HTTP identifier of the containing surface or component cannot replace this value."
               }
             },
-            "required": ["catalogId"]
+            "required": [
+              "catalogId"
+            ]
           }
         },
         {
@@ -251,7 +270,9 @@
                 "const": "previewVideo"
               }
             },
-            "required": ["call"]
+            "required": [
+              "call"
+            ]
           },
           "then": {
             "properties": {
@@ -260,7 +281,9 @@
                 "description": "Required. Explicitly specifies the DingTalk host Function catalog. The public catalog HTTP identifier of the containing surface or component cannot replace this value."
               }
             },
-            "required": ["catalogId"]
+            "required": [
+              "catalogId"
+            ]
           }
         },
         {
@@ -270,7 +293,9 @@
                 "const": "promptText"
               }
             },
-            "required": ["call"]
+            "required": [
+              "call"
+            ]
           },
           "then": {
             "properties": {
@@ -279,7 +304,9 @@
                 "description": "Required. Explicitly specifies the DingTalk host Function catalog. The public catalog HTTP identifier of the containing surface or component cannot replace this value."
               }
             },
-            "required": ["catalogId"]
+            "required": [
+              "catalogId"
+            ]
           }
         },
         {
@@ -289,7 +316,9 @@
                 "const": "showConfirm"
               }
             },
-            "required": ["call"]
+            "required": [
+              "call"
+            ]
           },
           "then": {
             "properties": {
@@ -298,7 +327,9 @@
                 "description": "Required. Explicitly specifies the DingTalk host Function catalog. The public catalog HTTP identifier of the containing surface or component cannot replace this value."
               }
             },
-            "required": ["catalogId"]
+            "required": [
+              "catalogId"
+            ]
           }
         },
         {
@@ -308,7 +339,9 @@
                 "const": "showModal"
               }
             },
-            "required": ["call"]
+            "required": [
+              "call"
+            ]
           },
           "then": {
             "properties": {
@@ -317,7 +350,9 @@
                 "description": "Required. Explicitly specifies the DingTalk host Function catalog. The public catalog HTTP identifier of the containing surface or component cannot replace this value."
               }
             },
-            "required": ["catalogId"]
+            "required": [
+              "catalogId"
+            ]
           }
         }
       ]
@@ -350,7 +385,9 @@
           }
         }
       },
-      "required": ["call"],
+      "required": [
+        "call"
+      ],
       "unevaluatedProperties": false,
       "oneOf": [
         {
@@ -384,7 +421,10 @@
           "description": "The error message to display if the check fails."
         }
       },
-      "required": ["condition", "message"],
+      "required": [
+        "condition",
+        "message"
+      ],
       "additionalProperties": false
     },
     "Action": {
@@ -419,11 +459,15 @@
                   "description": "Standard event-response-path metadata. The current public integration does not guarantee automatic write-back. Host-function results use `metadata.extensions.dt_actionBindingsV1`; business updates use `updateDataModel` or `updateComponents`."
                 }
               },
-              "required": ["name"],
+              "required": [
+                "name"
+              ],
               "additionalProperties": false
             }
           },
-          "required": ["event"],
+          "required": [
+            "event"
+          ],
           "additionalProperties": false
         },
         {
@@ -434,7 +478,9 @@
               "$ref": "./common-types-basic.json#/$defs/FunctionCall"
             }
           },
-          "required": ["functionCall"],
+          "required": [
+            "functionCall"
+          ],
           "additionalProperties": false
         }
       ]
@@ -474,7 +520,9 @@
           "unevaluatedProperties": false
         }
       },
-      "required": ["call"],
+      "required": [
+        "call"
+      ],
       "unevaluatedProperties": false
     },
     "Extensions": {

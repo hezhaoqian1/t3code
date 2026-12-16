@@ -6,14 +6,14 @@
 
 ## JSON Schema
 
-| 字段                 | 类型          | 必填 | 说明                                         |
-| -------------------- | ------------- | ---- | -------------------------------------------- |
-| `componentName`      | string        | 是   | 固定值 `"SeqNumberField"`                    |
-| `props.id`           | string        | 是   | 唯一标识，格式 `SeqNumberField_{随机字符串}` |
-| `props.label`        | string        | 是   | 控件标题                                     |
-| `props.rule`         | array         | 是   | 流水号规则                                   |
-| `props.rule[].type`  | string        | 是   | 规则类型：`"date"` 日期 / `"counter"` 计数器 |
-| `props.rule[].value` | string/object | 是   | 日期格式或计数器配置                         |
+| 字段 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `componentName` | string | 是 | 固定值 `"SeqNumberField"` |
+| `props.id` | string | 是 | 唯一标识，格式 `SeqNumberField_{随机字符串}` |
+| `props.label` | string | 是 | 控件标题 |
+| `props.rule` | array | 是 | 流水号规则 |
+| `props.rule[].type` | string | 是 | 规则类型：`"date"` 日期 / `"counter"` 计数器 |
+| `props.rule[].value` | string/object | 是 | 日期格式或计数器配置 |
 
 ## 规则说明
 

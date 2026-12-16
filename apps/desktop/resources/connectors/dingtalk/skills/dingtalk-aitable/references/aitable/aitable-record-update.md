@@ -21,6 +21,7 @@ Flags:
 
 `+record-update` 对只含 `null`、没有实际字段变更的输入不发起写入，返回 `status=success`、`executed=false` 和 `verification.status=skipped`；这表示无需修改，不表示字段已清空。
 
+
 ## cells key：优先使用 fieldId，也支持唯一字段名
 
 `cells` 的 key 有两种写法：
@@ -44,11 +45,11 @@ dws aitable record update --base-id <BASE_ID> --table-id <TABLE_ID> \
 
 公开、稳定的批量入口是 `--records`（或 `--records-file`），格式为 JSON 数组；即使只改一条记录，推荐也包在数组里。CLI 仍保留隐藏的 `--record-id` + `--cells` 兼容入口，但它不会出现在常规帮助中，自动化脚本应优先使用 `--records`。
 
-| 不推荐或无效写法                                             | 推荐写法                                                    |
-| ------------------------------------------------------------ | ----------------------------------------------------------- |
+| 不推荐或无效写法 | 推荐写法 |
+|---|---|
 | `--record-id recXXX --cells '{"fldX":"值"}'`（隐藏兼容入口） | `--records '[{"recordId":"recXXX","cells":{"fldX":"值"}}]'` |
-| `--id recXXX --data '{"fldX":"值"}'`                         | 同上                                                        |
-| `--record-id recXXX --field fldX --value "新值"`             | 同上                                                        |
+| `--id recXXX --data '{"fldX":"值"}'` | 同上 |
+| `--record-id recXXX --field fldX --value "新值"` | 同上 |
 
 ## 单条更新模板（直接复制）
 

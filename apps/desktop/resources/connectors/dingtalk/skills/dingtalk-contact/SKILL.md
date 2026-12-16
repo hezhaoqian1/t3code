@@ -18,56 +18,54 @@ metadata:
 > 命令参考：[contact.md](references/contact.md)；剧本：[08-directory.md](references/08-directory.md)。
 
 <!-- VISIBLE_SHORTCUTS_START -->
-
 ## Shortcuts（无专用脚本/recipe 时优先）
 
 以下 shortcut 同时进入公开 catalog 与 Runtime Schema。按本 skill/recipe 路由，命中时 Shortcut 优先于原子命令。参数只查 `dws schema --cli-path "contact +<shortcut>" --compact --jq '{cli_path,parameters,constraints,confirmation}' -f json`；仅需且已发布 `result` 时查 `--jq '{cli_path,outcomes:.result.outcomes,pagination}'`，字段级再查 `data_schema`；缺失不以 Help/样例推断。Schema 不可用才读一次已知 leaf Help；`unknown flag` 用同 leaf Help 修正一次。`unknown command` 禁 Help：错误 suggestion → 已加载 Skill/reference 明确入口；均无则报漂移。禁全 Catalog/root/parent/product Help；仅映射、接口或 provenance 审计省略 `--compact`。现有路由和 reference 均无法定位低频能力时，才用 `dws shortcut list --service contact --format json` 发现。
 
-| Shortcut                             | 风险            | 适用场景                                                       |
-| ------------------------------------ | --------------- | -------------------------------------------------------------- |
-| `dws contact +by-mobile`             | read            | 按手机号查询某人的完整资料（自动解析 userId 后取详情）         |
-| `dws contact +dept-members`          | read            | 按部门名列出部门成员（自动解析 deptId）                        |
-| `dws contact +friend-list`           | read            | 查询当前用户的好友列表                                         |
-| `dws contact +friend-remove`         | high-risk-write | 删除指定好友                                                   |
-| `dws contact +friend-request-accept` | write           | 同意指定用户发来的好友申请                                     |
-| `dws contact +friend-request-list`   | read            | 查询当前用户收到的好友申请列表                                 |
-| `dws contact +friend-request-reject` | write           | 删除（忽略）指定用户发来的好友申请                             |
-| `dws contact +friend-request-send`   | write           | 向指定用户发起好友申请                                         |
-| `dws contact +list-dept-members`     | read            | 查看部门成员（仅本部门，不含下级）                             |
-| `dws contact +list-followings`       | read            | 获取当前用户的特别关注列表                                     |
-| `dws contact +list-role-members`     | read            | 查询角色下的成员列表                                           |
-| `dws contact +list-sub-depts`        | read            | 查看指定部门的子部门                                           |
-| `dws contact +lookup`                | read            | 按姓名查询某人的完整资料（自动解析 userId 后取详情）           |
-| `dws contact +me`                    | read            | 查看我自己的通讯录资料（姓名/userId/手机/部门/组织，干净投影） |
-| `dws contact +org`                   | read            | 按姓名查某人所在部门的详情（自动解析 userId 与 deptId）        |
-| `dws contact +resolve-dept`          | read            | 按名称搜索部门并解析出唯一 deptId（只读）                      |
-| `dws contact +search-mobile`         | read            | 按手机号搜索通讯录用户                                         |
-| `dws contact +search-user`           | read            | 按关键词搜索通讯录用户                                         |
-| `dws contact +team`                  | read            | 按姓名列出某人所在部门的成员（自动解析 userId 与 deptId）      |
-
+| Shortcut | 风险 | 适用场景 |
+|---|---|---|
+| `dws contact +by-mobile` | read | 按手机号查询某人的完整资料（自动解析 userId 后取详情） |
+| `dws contact +dept-members` | read | 按部门名列出部门成员（自动解析 deptId） |
+| `dws contact +friend-list` | read | 查询当前用户的好友列表 |
+| `dws contact +friend-remove` | high-risk-write | 删除指定好友 |
+| `dws contact +friend-request-accept` | write | 同意指定用户发来的好友申请 |
+| `dws contact +friend-request-list` | read | 查询当前用户收到的好友申请列表 |
+| `dws contact +friend-request-reject` | write | 删除（忽略）指定用户发来的好友申请 |
+| `dws contact +friend-request-send` | write | 向指定用户发起好友申请 |
+| `dws contact +list-dept-members` | read | 查看部门成员（仅本部门，不含下级） |
+| `dws contact +list-followings` | read | 获取当前用户的特别关注列表 |
+| `dws contact +list-role-members` | read | 查询角色下的成员列表 |
+| `dws contact +list-sub-depts` | read | 查看指定部门的子部门 |
+| `dws contact +lookup` | read | 按姓名查询某人的完整资料（自动解析 userId 后取详情） |
+| `dws contact +me` | read | 查看我自己的通讯录资料（姓名/userId/手机/部门/组织，干净投影） |
+| `dws contact +org` | read | 按姓名查某人所在部门的详情（自动解析 userId 与 deptId） |
+| `dws contact +resolve-dept` | read | 按名称搜索部门并解析出唯一 deptId（只读） |
+| `dws contact +search-mobile` | read | 按手机号搜索通讯录用户 |
+| `dws contact +search-user` | read | 按关键词搜索通讯录用户 |
+| `dws contact +team` | read | 按姓名列出某人所在部门的成员（自动解析 userId 与 deptId） |
 <!-- VISIBLE_SHORTCUTS_END -->
 
 ## 意图表
 
-| 用户说                                      | 命令                                                                         |
-| ------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------- |
-| "查我自己的信息"                            | `dws contact user get-self`                                                  |
-| "按 userId 查详情"                          | `dws contact user get --ids <userId1>,<userId2>,...`（多个并行）             |
-| "完整手机号反查用户"                        | `dws contact user search-mobile --mobile <手机号>`                           |
-| "按开放钉钉号ID（openDingTalkId）取 userId" | `dws contact user get-by-open-dingtalk-id --id <openDingTalkId>`             |
-| "按手机号或钉钉号查 openDingTalkId"         | `dws contact user get-open-dingtalk-id --keyword <手机号                     | 钉钉号>`（企业需在能力灰度名单内） |
-| "我的好友 / 好友列表 / 有哪些好友"          | `dws contact +friend-list`                                                   |
-| "好友申请 / 谁加我 / pending 好友请求"      | `dws contact +friend-request-list`                                           |
-| "加好友 / 发送好友申请 / 添加某人为好友"    | `dws contact +friend-request-send --to <openDingTalkId>`                     |
-| "同意好友申请 / 接受加好友"                 | `dws contact +friend-request-accept --from <openDingTalkId>`                 |
-| "拒绝好友申请 / 忽略好友申请"               | `dws contact +friend-request-reject --from <openDingTalkId>`                 |
-| "删除好友 / 移除好友"                       | `dws contact +friend-remove --friend <openDingTalkId>`（高风险，需用户确认） |
-| "按部门名拉成员"                            | `python scripts/contact_dept_members.py --query "<部门名>"`                  |
-| "搜部门"                                    | `dws contact dept search --query "<关键词>"`                                 |
-| "部门成员列表"                              | `dws contact dept list-members --ids <deptId>`                               |
-| "列出企业角色 / 有哪些角色"                 | `dws contact label list`                                                     |
-| "按角色名查角色ID"                          | `dws contact label get --names "<角色名>"`                                   |
-| "查某角色下有哪些成员"                      | `dws contact label list-members --id <labelId>`                              |
+| 用户说 | 命令 |
+|--------|------|
+| "查我自己的信息" | `dws contact user get-self` |
+| "按 userId 查详情" | `dws contact user get --ids <userId1>,<userId2>,...`（多个并行） |
+| "完整手机号反查用户" | `dws contact user search-mobile --mobile <手机号>` |
+| "按开放钉钉号ID（openDingTalkId）取 userId" | `dws contact user get-by-open-dingtalk-id --id <openDingTalkId>` |
+| "按手机号或钉钉号查 openDingTalkId" | `dws contact user get-open-dingtalk-id --keyword <手机号|钉钉号>`（企业需在能力灰度名单内） |
+| "我的好友 / 好友列表 / 有哪些好友" | `dws contact +friend-list` |
+| "好友申请 / 谁加我 /  pending 好友请求" | `dws contact +friend-request-list` |
+| "加好友 / 发送好友申请 / 添加某人为好友" | `dws contact +friend-request-send --to <openDingTalkId>` |
+| "同意好友申请 / 接受加好友" | `dws contact +friend-request-accept --from <openDingTalkId>` |
+| "拒绝好友申请 / 忽略好友申请" | `dws contact +friend-request-reject --from <openDingTalkId>` |
+| "删除好友 / 移除好友" | `dws contact +friend-remove --friend <openDingTalkId>`（高风险，需用户确认） |
+| "按部门名拉成员" | `python scripts/contact_dept_members.py --query "<部门名>"` |
+| "搜部门" | `dws contact dept search --query "<关键词>"` |
+| "部门成员列表" | `dws contact dept list-members --ids <deptId>` |
+| "列出企业角色 / 有哪些角色" | `dws contact label list` |
+| "按角色名查角色ID" | `dws contact label get --names "<角色名>"` |
+| "查某角色下有哪些成员" | `dws contact label list-members --id <labelId>` |
 
 ## 标准 SOP（必遵流程）
 
@@ -145,7 +143,6 @@ metadata:
 - 完整手机号精确反查 → `dws contact user search-mobile`
 - 拿到 email 发邮件 → 切到 `dingtalk-mail`
 - 拿到 userId 发消息 → 切到 `dingtalk-chat`
-
 ## 局部意图与短流程
 
 - [局部意图消歧](references/intent-guide.md)；[短流程](references/lite-recipes.md)。

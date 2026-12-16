@@ -4,13 +4,13 @@
 
 ## 按需加载
 
-| 当前任务                                                             | 读取范围                                                                                |
-| -------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| 查询表单、待处理、我发起、我处理、抄送、详情、任务、记录、管理员列表 | 只读本文件                                                                              |
-| 同意、拒绝、转交、评论、追加抄送、撤销                               | 本文件足够；遇到错误再按 shared 契约读取对应错误 reference                              |
-| 发起审批、预测流程、组装表单字段                                     | 继续读 [oa-create.md](oa-create.md)；按其中条件加载控件和节点 reference                 |
-| 下载链接、下载/预览授权、上传审批附件                                | 继续读 [oa-attachments.md](oa-attachments.md)                                           |
-| 创建审批模板、更新审批模板、模板 JSON 文档模式                       | 继续读 [oa-template-write.md](oa-template-write.md)；按其中索引加载控件和节点 reference |
+| 当前任务 | 读取范围 |
+|---|---|
+| 查询表单、待处理、我发起、我处理、抄送、详情、任务、记录、管理员列表 | 只读本文件 |
+| 同意、拒绝、转交、评论、追加抄送、撤销 | 本文件足够；遇到错误再按 shared 契约读取对应错误 reference |
+| 发起审批、预测流程、组装表单字段 | 继续读 [oa-create.md](oa-create.md)；按其中条件加载控件和节点 reference |
+| 下载链接、下载/预览授权、上传审批附件 | 继续读 [oa-attachments.md](oa-attachments.md) |
+| 创建审批模板、更新审批模板、模板 JSON 文档模式 | 继续读 [oa-template-write.md](oa-template-write.md)；按其中索引加载控件和节点 reference |
 
 不要为普通查询预读创建、控件、节点、附件或模板写入全文。
 
@@ -18,14 +18,14 @@
 
 先固定用户要求的业务来源，后续 `processInstanceId` 和 `taskId` 必须继承该来源证明。
 
-| 用户意图                           | 唯一主来源                       | 说明                                                  |
-| ---------------------------------- | -------------------------------- | ----------------------------------------------------- |
-| 待我处理、我要审批                 | `dws oa approval list-pending`   | 只有这里返回的当前任务可作为审批人操作对象            |
-| 抄送我的、CC 我的                  | `dws oa approval list-cc`        | 不得用 pending、executed、submitted 或 admin 实例替代 |
-| 我发起/提交过的审批                | `dws oa approval list-submitted` | 支持可选关键词；适合个人全景和模糊定位                |
-| 已知模板和时间范围，查我发起的实例 | `dws oa approval list-initiated` | `processCode` 来自真实表单或详情                      |
-| 我处理过的审批                     | `dws oa approval list-executed`  | 不等于当前待处理，也不等于抄送关系                    |
-| 企业内某模板的审批、管理员统计     | `dws oa approval list-by-admin`  | 仅在用户明确管理员意图且当前账号有权限时使用          |
+| 用户意图 | 唯一主来源 | 说明 |
+|---|---|---|
+| 待我处理、我要审批 | `dws oa approval list-pending` | 只有这里返回的当前任务可作为审批人操作对象 |
+| 抄送我的、CC 我的 | `dws oa approval list-cc` | 不得用 pending、executed、submitted 或 admin 实例替代 |
+| 我发起/提交过的审批 | `dws oa approval list-submitted` | 支持可选关键词；适合个人全景和模糊定位 |
+| 已知模板和时间范围，查我发起的实例 | `dws oa approval list-initiated` | `processCode` 来自真实表单或详情 |
+| 我处理过的审批 | `dws oa approval list-executed` | 不等于当前待处理，也不等于抄送关系 |
+| 企业内某模板的审批、管理员统计 | `dws oa approval list-by-admin` | 仅在用户明确管理员意图且当前账号有权限时使用 |
 
 实例可被 `detail` 访问只证明“可访问”，不证明它属于用户指定的角色关系。主来源无目标时，不得静默切换来源寻找相似对象；管理员权限失败时也不得用个人列表冒充管理员结果。
 
@@ -125,14 +125,14 @@ dws oa approval list-by-admin --process-code <processCode> --start "<ISO-8601>" 
 
 ## 审批处理闭环
 
-| 意图             | 前置                                  | 写命令                                                                                                       | 写后验证                                                    |
-| ---------------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------- |
-| 同意             | `list-pending → detail/tasks/records` | `dws oa approval approve --instance-id <id> --task-id <taskId> --remark "<意见>" --format json`              | `detail` + `records` + 必要时 `list-executed`               |
-| 拒绝             | 同上                                  | `dws oa approval reject --instance-id <id> --task-id <taskId> --remark "<原因>" --format json`               | `detail` + `records` + 必要时 `list-executed`               |
-| 转交             | 当前 `taskId` + 真实目标 userId       | `dws oa approval redirect-task --task-id <taskId> --to-actioner-id <userId> --remark "<说明>" --format json` | `tasks` + `records`                                         |
-| 撤销我发起的审批 | 从 submitted/initiated 核对为本人发起 | `dws oa approval revoke --instance-id <id> --remark "<说明>" --format json`                                  | `detail` + `records`                                        |
-| 评论             | 核对实例及来源                        | `dws oa approval oa-comments --instance-id <id> --content "<评论>" --format json`                            | 用能展示评论的真实返回/读取结果验证；无法独立回读时明确说明 |
-| 追加抄送         | 核对实例 + 真实 userId                | `dws oa approval oa-cc-noticer --instance-id <id> --users <userId1,userId2> --format json`                   | `detail` 或对应真实返回验证                                 |
+| 意图 | 前置 | 写命令 | 写后验证 |
+|---|---|---|---|
+| 同意 | `list-pending → detail/tasks/records` | `dws oa approval approve --instance-id <id> --task-id <taskId> --remark "<意见>" --format json` | `detail` + `records` + 必要时 `list-executed` |
+| 拒绝 | 同上 | `dws oa approval reject --instance-id <id> --task-id <taskId> --remark "<原因>" --format json` | `detail` + `records` + 必要时 `list-executed` |
+| 转交 | 当前 `taskId` + 真实目标 userId | `dws oa approval redirect-task --task-id <taskId> --to-actioner-id <userId> --remark "<说明>" --format json` | `tasks` + `records` |
+| 撤销我发起的审批 | 从 submitted/initiated 核对为本人发起 | `dws oa approval revoke --instance-id <id> --remark "<说明>" --format json` | `detail` + `records` |
+| 评论 | 核对实例及来源 | `dws oa approval oa-comments --instance-id <id> --content "<评论>" --format json` | 用能展示评论的真实返回/读取结果验证；无法独立回读时明确说明 |
+| 追加抄送 | 核对实例 + 真实 userId | `dws oa approval oa-cc-noticer --instance-id <id> --users <userId1,userId2> --format json` | `detail` 或对应真实返回验证 |
 
 姓名先用 `dws aisearch person --query "<姓名>" --dimension name --format json` 解析并消歧，禁止把姓名直接当 userId。
 
@@ -144,13 +144,13 @@ dws oa approval list-by-admin --process-code <processCode> --start "<ISO-8601>" 
 
 处理附件时继续读取 [oa-attachments.md](oa-attachments.md)。核心能力边界如下，保留这些语义用于快速选路：
 
-| 目标                     | 命令                                            | 关键边界                                           |
-| ------------------------ | ----------------------------------------------- | -------------------------------------------------- |
-| 获取单个附件临时下载链接 | `dws oa approval attachment download-url`       | 只返回链接，不保存文件                             |
-| 为当前用户授权下载       | `dws oa approval attachment authorize-download` | `fileInfos` 最多 10 项；不返回下载链接             |
-| 授权审批内预览           | `dws oa approval attachment authorize-preview`  | `fileIds` 最多 20 项；不等于下载授权               |
-| 上传本地审批附件         | `dws oa approval attachment upload`             | 返回附件元数据，供创建审批字段使用                 |
-| 上传本地审批图片         | `dws oa approval image upload`                  | 返回 mediaIdV2，供组装 DDPhotoField 图片控件 value |
+| 目标 | 命令 | 关键边界 |
+|---|---|---|
+| 获取单个附件临时下载链接 | `dws oa approval attachment download-url` | 只返回链接，不保存文件 |
+| 为当前用户授权下载 | `dws oa approval attachment authorize-download` | `fileInfos` 最多 10 项；不返回下载链接 |
+| 授权审批内预览 | `dws oa approval attachment authorize-preview` | `fileIds` 最多 20 项；不等于下载授权 |
+| 上传本地审批附件 | `dws oa approval attachment upload` | 返回附件元数据，供创建审批字段使用 |
+| 上传本地审批图片 | `dws oa approval image upload` | 返回 mediaIdV2，供组装 DDPhotoField 图片控件 value |
 
 附件实例也必须来自用户指定的角色来源。生成下载链接成功不能证明下载授权成功，反之亦然。
 
@@ -164,23 +164,21 @@ dws oa approval list-by-admin --process-code <processCode> --start "<ISO-8601>" 
 
 ## 自动化脚本
 
-| 场景                          | 用法                                                           |
-| ----------------------------- | -------------------------------------------------------------- |
-| 查看 7 天待审批并逐条显示详情 | `python scripts/oa_pending_review.py --days 7`                 |
-| 批量同意/拒绝                 | `python scripts/oa_batch_approve.py --action approve --days 7` |
+| 场景 | 用法 |
+|---|---|
+| 查看 7 天待审批并逐条显示详情 | `python scripts/oa_pending_review.py --days 7` |
+| 批量同意/拒绝 | `python scripts/oa_batch_approve.py --action approve --days 7` |
 
 批量决策仍需逐项核对对象、业务前提和最终 Schema 的确认要求；不要因脚本批量执行而跳过验证。
 
 <!-- VISIBLE_SHORTCUTS_START -->
-
 ## Shortcuts（无专用脚本/recipe 时优先）
 
 以下 shortcut 同时进入公开 catalog 与 Runtime Schema。按本 skill/recipe 路由，命中时 Shortcut 优先于原子命令。参数只查 `dws schema --cli-path "oa +<shortcut>" --compact --jq '{cli_path,parameters,constraints,confirmation}' -f json`；仅需且已发布 `result` 时查 `--jq '{cli_path,outcomes:.result.outcomes,pagination}'`，字段级再查 `data_schema`；缺失不以 Help/样例推断。Schema 不可用才读一次已知 leaf Help；`unknown flag` 用同 leaf Help 修正一次。`unknown command` 禁 Help：错误 suggestion → 已加载 Skill/reference 明确入口；均无则报漂移。禁全 Catalog/root/parent/product Help；仅映射、接口或 provenance 审计省略 `--compact`。现有路由和 reference 均无法定位低频能力时，才用 `dws shortcut list --service oa --format json` 发现。
 
-| Shortcut               | 风险 | 适用场景                               |
-| ---------------------- | ---- | -------------------------------------- |
+| Shortcut | 风险 | 适用场景 |
+|---|---|---|
 | `dws oa +search-forms` | read | 按关键字模糊搜索当前用户可见的审批表单 |
-
 <!-- VISIBLE_SHORTCUTS_END -->
 
 ### 创建和更新模板路由

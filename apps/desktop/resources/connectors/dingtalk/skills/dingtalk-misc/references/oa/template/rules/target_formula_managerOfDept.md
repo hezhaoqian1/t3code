@@ -6,13 +6,13 @@
 
 ## 字段说明
 
-| 字段      | 类型    | 必填 | 说明                                                      |
-| --------- | ------- | ---- | --------------------------------------------------------- |
-| `type`    | string  | 是   | 固定值 `"target_formula"`                                 |
-| `subType` | string  | 是   | 固定值 `"managerOfDept"`                                  |
-| `formula` | string  | 是   | 公式：`"ManagerOfDept(corpId,$('DepartmentField_ID'),N)"` |
-| `isEmpty` | boolean | 是   | 固定 `false`                                              |
-| `actType` | string  | 否   | `""`                                                      |
+| 字段 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `type` | string | 是 | 固定值 `"target_formula"` |
+| `subType` | string | 是 | 固定值 `"managerOfDept"` |
+| `formula` | string | 是 | 公式：`"ManagerOfDept(corpId,$('DepartmentField_ID'),N)"` |
+| `isEmpty` | boolean | 是 | 固定 `false` |
+| `actType` | string | 否 | `""` |
 
 ## 使用场景
 
@@ -22,7 +22,6 @@
 ## formula 参数说明
 
 `ManagerOfDept(corpId,$('DepartmentField_ID'),N)` 中：
-
 - `corpId`：固定参数，表示企业 ID
 - `$('DepartmentField_ID')`：引用表单中的部门控件 ID
 - `N`：主管层级，`1` = 该部门直接主管

@@ -16,20 +16,20 @@ metadata:
 
 ## 路由
 
-| 用户意图                                          | 命令                                                                                             |
-| ------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ---------- | ------ | ------ | ---- | ---------- |
-| 创建草稿 / 创建并发布 / 查询 / 修改 / 上线 / 删除 | `dws dingtalk-tag manage ...`                                                                    |
-| 下线                                              | 当前版本无独立下线命令；明确说明限制，不得用 delete 冒充下线                                     |
-| A2A 或其他仅登录场景                              | `dws dingtalk-tag manage login --agent-uuid ...`                                                 |
-| 只登录数字员工并保存本地 Profile                  | `dws dingtalk-tag manage login --agent-uuid ...`                                                 |
-| 把已有、已发布的本地数字员工接入 DSH              | `dws dingtalk-tag connect --agent-uuid ... --channel dsh`                                        |
-| 把数字员工接入当前本地 Agent                      | `dws dingtalk-tag connect --agent-uuid ... --channel auto --daemon --alwayson`                   |
-| 查询、停止或重启数字员工本地连接                  | `dws dingtalk-tag connect list/status/stop/restart`                                              |
-| 在新机器接管（先在旧机器完成解绑）                | 旧机器 `connect unbind` 成功后，新机器 `dws dingtalk-tag connect --agent-uuid ... --channel ...` |
-| 解除本机连接，但保留员工和 Profile                | `dws dingtalk-tag connect unbind --agent-uuid ...`                                               |
-| 将已有连接换为其他本地 Agent 或 DSH               | 先 `connect unbind --agent-uuid ...`，再 `connect --agent-uuid ... --channel ...`                |
-| 创建、更新、删除或查询 Skill / MCP 资源           | `dws dingtalk-tag capability skill                                                               | mcp create | update | delete | list | query ...` |
-| 查一次执行的状态或完整 trace                      | `dws dingtalk-tag run ...`                                                                       |
+| 用户意图 | 命令 |
+|---|---|
+| 创建草稿 / 创建并发布 / 查询 / 修改 / 上线 / 删除 | `dws dingtalk-tag manage ...` |
+| 下线 | 当前版本无独立下线命令；明确说明限制，不得用 delete 冒充下线 |
+| A2A 或其他仅登录场景 | `dws dingtalk-tag manage login --agent-uuid ...` |
+| 只登录数字员工并保存本地 Profile | `dws dingtalk-tag manage login --agent-uuid ...` |
+| 把已有、已发布的本地数字员工接入 DSH | `dws dingtalk-tag connect --agent-uuid ... --channel dsh` |
+| 把数字员工接入当前本地 Agent | `dws dingtalk-tag connect --agent-uuid ... --channel auto --daemon --alwayson` |
+| 查询、停止或重启数字员工本地连接 | `dws dingtalk-tag connect list/status/stop/restart` |
+| 在新机器接管（先在旧机器完成解绑） | 旧机器 `connect unbind` 成功后，新机器 `dws dingtalk-tag connect --agent-uuid ... --channel ...` |
+| 解除本机连接，但保留员工和 Profile | `dws dingtalk-tag connect unbind --agent-uuid ...` |
+| 将已有连接换为其他本地 Agent 或 DSH | 先 `connect unbind --agent-uuid ...`，再 `connect --agent-uuid ... --channel ...` |
+| 创建、更新、删除或查询 Skill / MCP 资源 | `dws dingtalk-tag capability skill|mcp create|update|delete|list|query ...` |
+| 查一次执行的状态或完整 trace | `dws dingtalk-tag run ...` |
 
 ## 自然语言编排硬约束
 

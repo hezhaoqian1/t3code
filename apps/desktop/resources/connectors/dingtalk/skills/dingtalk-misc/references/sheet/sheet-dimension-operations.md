@@ -2,14 +2,14 @@
 
 ## 适用命令
 
-| 目标                 | 命令                                |
-| -------------------- | ----------------------------------- |
-| 在位置前插入         | insert-dimension                    |
-| 删除连续行/列        | delete-dimension                    |
-| 隐藏、显示、调整尺寸 | update-dimension                    |
-| 移动连续行/列        | move-dimension                      |
-| 末尾追加空行/列      | add-dimension                       |
-| 创建/取消分组        | group-dimension / ungroup-dimension |
+| 目标 | 命令 |
+|---|---|
+| 在位置前插入 | insert-dimension |
+| 删除连续行/列 | delete-dimension |
+| 隐藏、显示、调整尺寸 | update-dimension |
+| 移动连续行/列 | move-dimension |
+| 末尾追加空行/列 | add-dimension |
+| 创建/取消分组 | group-dimension / ungroup-dimension |
 
 所有命令前缀均为 dws sheet，并要求当前任务真实 nodeId、sheetId。
 

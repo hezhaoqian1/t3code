@@ -6,13 +6,13 @@
 
 ## JSON Schema
 
-| 字段         | 类型        | 必填 | 说明                      |
-| ------------ | ----------- | ---- | ------------------------- |
-| `name`       | string      | 是   | 节点名称，默认 `"发起人"` |
-| `type`       | string      | 是   | 固定值 `"start"`          |
-| `nodeId`     | string      | 是   | 固定值 `"sid-startevent"` |
-| `properties` | object      | 是   | 空对象 `{}`               |
-| `childNode`  | object/null | 是   | 下一个节点                |
+| 字段 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `name` | string | 是 | 节点名称，默认 `"发起人"` |
+| `type` | string | 是 | 固定值 `"start"` |
+| `nodeId` | string | 是 | 固定值 `"sid-startevent"` |
+| `properties` | object | 是 | 空对象 `{}` |
+| `childNode` | object/null | 是 | 下一个节点 |
 
 ## 示例
 

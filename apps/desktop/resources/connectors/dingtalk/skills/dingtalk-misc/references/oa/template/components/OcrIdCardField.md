@@ -6,17 +6,17 @@ OCR 识别身份证，通过 children 映射字段。
 
 ## JSON Schema
 
-| 字段                | 类型    | 必填 | 说明                                                  |
-| ------------------- | ------- | ---- | ----------------------------------------------------- |
-| `componentName`     | string  | 是   | 固定值 `"OcrIdCardField"`                             |
-| `props.id`          | string  | 是   | 唯一标识，格式 `OcrIdCardField_{随机字符串}`          |
-| `props.label`       | string  | 是   | 控件标题                                              |
-| `props.placeholder` | string  | 否   | 占位提示文字                                          |
-| `props.required`    | boolean | 否   | 是否必填                                              |
-| `props.type`        | string  | 是   | 固定值 `"ocr"`                                        |
-| `props.ocrType`     | string  | 是   | 固定值 `"idcard"`                                     |
-| `props.options`     | array   | 是   | OCR 识别字段列表，如 `["name", "idCardNo", "gender"]` |
-| `children`          | array   | 是   | 映射子控件列表                                        |
+| 字段 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `componentName` | string | 是 | 固定值 `"OcrIdCardField"` |
+| `props.id` | string | 是 | 唯一标识，格式 `OcrIdCardField_{随机字符串}` |
+| `props.label` | string | 是 | 控件标题 |
+| `props.placeholder` | string | 否 | 占位提示文字 |
+| `props.required` | boolean | 否 | 是否必填 |
+| `props.type` | string | 是 | 固定值 `"ocr"` |
+| `props.ocrType` | string | 是 | 固定值 `"idcard"` |
+| `props.options` | array | 是 | OCR 识别字段列表，如 `["name", "idCardNo", "gender"]` |
+| `children` | array | 是 | 映射子控件列表 |
 
 ## 关键机制
 

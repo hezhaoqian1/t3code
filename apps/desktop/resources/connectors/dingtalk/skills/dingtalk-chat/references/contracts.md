@@ -10,7 +10,6 @@
 字段可能为空，但不能换名猜测；全量任务必须结合完整性 ledger 判断。
 
 <!-- DWS_MESSAGE_RESULT_CONTRACT_START -->
-
 - `version`: `im.message-list.v1`
 - `message_fields`: `messageId`, `conversationId`, `threadId`, `sender`, `senderId`, `senderType`, `messageType`, `messageAiSendFlag`, `text`, `createTime`, `updateTime`, `reactions`, `quotedMessage`, `forwarded`, `resourceRefs`
 - `envelope_fields`: `contractVersion`, `messages`, `count`, `resolvedFilters`, `queryRange`, `pagesFetched`, `paginationKnown`, `complete`, `hasMore`, `nextPage`, `stopReason`, `truncated`, `truncatedByPageLimit`, `truncatedByResultLimit`, `failedCount`, `failures`, `partial`, `scope`, `resourceDownloads`
@@ -28,13 +27,11 @@
 ## `+messages-send` 身份矩阵
 
 <!-- DWS_IDENTITY_CAPABILITY_CONTRACT_START -->
-
-| identity  | targets                                                             | content types                                                                                                                   | natural targets              | mention targets                          | idempotency keys | batch ledger |
-| --------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- | ---------------------------------------- | ---------------: | -----------: |
-| `user`    | `group`<br>`direct-user`<br>`direct-open-dingtalk-id`               | `text`<br>`markdown`<br>`image-media-id`<br>`file`<br>`audio-as-file`<br>`video-as-file`<br>`profile`<br>`share-chat`<br>`a2ui` | `chat-query`<br>`user-query` | `open-dingtalk-id`<br>`all`              |           `true` |      `false` |
-| `bot`     | `group`<br>`groups`<br>`direct-users`<br>`direct-open-dingtalk-ids` | `text`<br>`markdown`<br>`image-url`<br>`file`                                                                                   | —                            | `user-id`<br>`open-dingtalk-id`<br>`all` |          `false` |       `true` |
-| `webhook` | `token-owned-group`                                                 | `text`<br>`markdown`                                                                                                            | —                            | `user-id`<br>`mobile`<br>`all`           |          `false` |      `false` |
-
+| identity | targets | content types | natural targets | mention targets | idempotency keys | batch ledger |
+|---|---|---|---|---|---:|---:|
+| `user` | `group`<br>`direct-user`<br>`direct-open-dingtalk-id` | `text`<br>`markdown`<br>`image-media-id`<br>`file`<br>`audio-as-file`<br>`video-as-file`<br>`profile`<br>`share-chat`<br>`a2ui` | `chat-query`<br>`user-query` | `open-dingtalk-id`<br>`all` | `true` | `false` |
+| `bot` | `group`<br>`groups`<br>`direct-users`<br>`direct-open-dingtalk-ids` | `text`<br>`markdown`<br>`image-url`<br>`file` | — | `user-id`<br>`open-dingtalk-id`<br>`all` | `false` | `true` |
+| `webhook` | `token-owned-group` | `text`<br>`markdown` | — | `user-id`<br>`mobile`<br>`all` | `false` | `false` |
 <!-- DWS_IDENTITY_CAPABILITY_CONTRACT_END -->
 
 Bot 多群用 `--groups` 或 `--groups-file`，Runtime 去重后输出
@@ -46,7 +43,6 @@ Bot 图片使用 `--image-url`；本地文件只接受单个群或单个 `--user
 ## 流式卡片
 
 <!-- DWS_CARD_WORKFLOW_CONTRACT_START -->
-
 - `version`: `im.streaming-card.v1`
 - `targets`: `group`, `direct-user`, `direct-open-dingtalk-id`
 - `content_types`: `streaming-text`
@@ -60,16 +56,14 @@ Bot 图片使用 `--image-url`；本地文件只接受单个群或单个 `--user
 ## 正向能力与负向边界
 
 <!-- DWS_CAPABILITY_BOUNDARY_CONTRACT_START -->
-
-| capability                     | supported | current route / boundary                                                                                                      |
-| ------------------------------ | --------: | ----------------------------------------------------------------------------------------------------------------------------- |
-| `thread-write`                 |    `true` | personal +messages-reply --reply-in-thread; original chat thread reply remains available; Bot Thread write unsupported        |
-| `bot-rich-media`               |    `true` | bot image-url and single-target local file via +messages-send; native audio/video and arbitrary interactive cards unsupported |
-| `card-action-callback`         |   `false` | streaming text card create/update only                                                                                        |
-| `resource-resume`              |   `false` | atomic whole-file download with explicit retry                                                                                |
-| `group-member-full-pagination` |    `true` | +chat-members-list or +group-members                                                                                          |
-| `group-owner-selection`        |    `true` | +chat-create owner flags                                                                                                      |
-
+| capability | supported | current route / boundary |
+|---|---:|---|
+| `thread-write` | `true` | personal +messages-reply --reply-in-thread; original chat thread reply remains available; Bot Thread write unsupported |
+| `bot-rich-media` | `true` | bot image-url and single-target local file via +messages-send; native audio/video and arbitrary interactive cards unsupported |
+| `card-action-callback` | `false` | streaming text card create/update only |
+| `resource-resume` | `false` | atomic whole-file download with explicit retry |
+| `group-member-full-pagination` | `true` | +chat-members-list or +group-members |
+| `group-owner-selection` | `true` | +chat-create owner flags |
 <!-- DWS_CAPABILITY_BOUNDARY_CONTRACT_END -->
 
 `supported=false` 是执行门禁，不是待猜测字段。只有 lower interface、Runtime、测试、Schema 和

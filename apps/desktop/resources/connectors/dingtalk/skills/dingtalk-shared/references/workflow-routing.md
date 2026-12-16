@@ -13,16 +13,16 @@ skill 完成。
 
 ## 产品行动指南
 
-| 场景       | 典型目标                                  | 读取目标                                                                         |
-| ---------- | ----------------------------------------- | -------------------------------------------------------------------------------- |
-| 消息沟通   | 发消息、查聊天、建群、机器人/Webhook 推送 | [`01-messaging.md`](../../dingtalk-chat/references/01-messaging.md)              |
-| 任务管理   | 创建/查询/完成待办、从来源提取任务        | [`02-task.md`](../../dingtalk-todo/references/02-task.md)                        |
-| 会议日程   | 日程、会议室、闲忙、改期                  | [`03-meeting.md`](../../dingtalk-calendar/references/03-meeting.md)              |
-| 文档知识   | 搜索、创建、编辑、分享文档和知识库分流    | [`04-document.md`](../../dingtalk-doc/references/04-document.md)                 |
-| 工作汇报   | 日报周报、日志、多源会议或项目报告        | [`05-reporting.md`](../../dingtalk-misc/references/05-reporting.md)              |
-| 数据分析   | AI 表格读写、模板建表、统计报告           | [`06-data-analytics.md`](../../dingtalk-aitable/references/06-data-analytics.md) |
-| 听记与会后 | 摘要、转写、会后待办和通知                | [`07-minutes.md`](../../dingtalk-minutes/references/07-minutes.md)               |
-| 通讯录     | 找人、部门、上下级、负责人和精确用户信息  | [`08-directory.md`](../../dingtalk-contact/references/08-directory.md)           |
+| 场景 | 典型目标 | 读取目标 |
+|---|---|---|
+| 消息沟通 | 发消息、查聊天、建群、机器人/Webhook 推送 | [`01-messaging.md`](../../dingtalk-chat/references/01-messaging.md) |
+| 任务管理 | 创建/查询/完成待办、从来源提取任务 | [`02-task.md`](../../dingtalk-todo/references/02-task.md) |
+| 会议日程 | 日程、会议室、闲忙、改期 | [`03-meeting.md`](../../dingtalk-calendar/references/03-meeting.md) |
+| 文档知识 | 搜索、创建、编辑、分享文档和知识库分流 | [`04-document.md`](../../dingtalk-doc/references/04-document.md) |
+| 工作汇报 | 日报周报、日志、多源会议或项目报告 | [`05-reporting.md`](../../dingtalk-misc/references/05-reporting.md) |
+| 数据分析 | AI 表格读写、模板建表、统计报告 | [`06-data-analytics.md`](../../dingtalk-aitable/references/06-data-analytics.md) |
+| 听记与会后 | 摘要、转写、会后待办和通知 | [`07-minutes.md`](../../dingtalk-minutes/references/07-minutes.md) |
+| 通讯录 | 找人、部门、上下级、负责人和精确用户信息 | [`08-directory.md`](../../dingtalk-contact/references/08-directory.md) |
 
 ## Lite 与 Full
 

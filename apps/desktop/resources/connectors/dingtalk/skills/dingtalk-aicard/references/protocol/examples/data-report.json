@@ -82,7 +82,10 @@
         {
           "id": "root",
           "component": "Column",
-          "children": ["tabs", "summary"]
+          "children": [
+            "tabs",
+            "summary"
+          ]
         },
         {
           "id": "tabs",

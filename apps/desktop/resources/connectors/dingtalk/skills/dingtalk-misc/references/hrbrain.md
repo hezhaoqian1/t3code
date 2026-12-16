@@ -12,31 +12,31 @@ Hrbrain 是钉钉组织大脑，提供人才池管理、员工档案查询、人
 
 ### talent-pool (人才池管理)
 
-| 命令                       | 用途                 | 必填参数                                 | 备注                                                                                                                                         |
-| -------------------------- | -------------------- | ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| `talent-pool list`         | 查询人才池列表       | -                                        | 可选 `--keyword`、`--pool-type`、`--creator`、`--labels`（逗号分隔）、`--page`、`--page-size`                                                |
-| `talent-pool detail`       | 获取人才池详情       | `--pool-code`                            | -                                                                                                                                            |
-| `talent-pool employees`    | 查询人才池内人员列表 | `--pool-code`                            | 可选 `--page`、`--page-size`                                                                                                                 |
-| `talent-pool save`         | 创建或更新人才池     | `--pool-name`                            | 写操作，需 `--yes`。无 `--pool-code` 新建，有 `--pool-code` 更新；可选 `--pool-desc`、`--rule-json`（JSON 对象）、`--pool-tags`（JSON 数组） |
-| `talent-pool move-members` | 人才池人员出入池     | `--pool-code` `--opt-type` `--staff-ids` | 写操作，需 `--yes`。`--opt-type`=`ENTERING`/`LEAVING`；`--staff-ids` 逗号分隔；可选 `--remark`                                               |
+| 命令 | 用途 | 必填参数 | 备注 |
+|------|------|----------|------|
+| `talent-pool list` | 查询人才池列表 | - | 可选 `--keyword`、`--pool-type`、`--creator`、`--labels`（逗号分隔）、`--page`、`--page-size` |
+| `talent-pool detail` | 获取人才池详情 | `--pool-code` | - |
+| `talent-pool employees` | 查询人才池内人员列表 | `--pool-code` | 可选 `--page`、`--page-size` |
+| `talent-pool save` | 创建或更新人才池 | `--pool-name` | 写操作，需 `--yes`。无 `--pool-code` 新建，有 `--pool-code` 更新；可选 `--pool-desc`、`--rule-json`（JSON 对象）、`--pool-tags`（JSON 数组） |
+| `talent-pool move-members` | 人才池人员出入池 | `--pool-code` `--opt-type` `--staff-ids` | 写操作，需 `--yes`。`--opt-type`=`ENTERING`/`LEAVING`；`--staff-ids` 逗号分隔；可选 `--remark` |
 
 ### profile (员工档案管理)
 
-| 命令                  | 用途                       | 必填参数                     | 备注                                                        |
-| --------------------- | -------------------------- | ---------------------------- | ----------------------------------------------------------- |
-| `profile metadata`    | 查询员工档案元数据结构     | `--work-no`                  | 用于构造 `profile query` 的 `--data-queries`                |
-| `profile query`       | 按模块批量查询员工档案数据 | `--work-no` `--data-queries` | `--data-queries` 为 JSON 数组，每项含 `modelCode`、`fields` |
-| `profile labels`      | 获取员工标签               | `--staff-ids`                | 逗号分隔工号列表；可选 `--all-label`                        |
-| `profile career`      | 查询员工公司内职业历程     | `--work-no`                  | -                                                           |
-| `profile performance` | 查询员工绩效记录           | `--work-no`                  | -                                                           |
+| 命令 | 用途 | 必填参数 | 备注 |
+|------|------|----------|------|
+| `profile metadata` | 查询员工档案元数据结构 | `--work-no` | 用于构造 `profile query` 的 `--data-queries` |
+| `profile query` | 按模块批量查询员工档案数据 | `--work-no` `--data-queries` | `--data-queries` 为 JSON 数组，每项含 `modelCode`、`fields` |
+| `profile labels` | 获取员工标签 | `--staff-ids` | 逗号分隔工号列表；可选 `--all-label` |
+| `profile career` | 查询员工公司内职业历程 | `--work-no` | - |
+| `profile performance` | 查询员工绩效记录 | `--work-no` | - |
 
 ### search (人才搜索)
 
-| 命令                          | 用途                 | 必填参数                   |
-| ----------------------------- | -------------------- | -------------------------- |
-| `search employees`            | 人才搜索（简单条件） | -                          |
-| `search employees-structured` | 高级结构化搜索       | `--origin-json` `--fields` |
-| `search fields`               | 获取高级搜索字段列表 | -                          |
+| 命令 | 用途 | 必填参数 |
+|------|------|----------|
+| `search employees` | 人才搜索（简单条件） | - |
+| `search employees-structured` | 高级结构化搜索 | `--origin-json` `--fields` |
+| `search fields` | 获取高级搜索字段列表 | - |
 
 ## 意图判断
 

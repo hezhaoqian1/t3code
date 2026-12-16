@@ -28,30 +28,30 @@ Follow the requested lookup, file, send, or update; references are not a mandato
 
 Read only the relevant references: design defines visual hierarchy, patterns define composition and behavior, and templates provide reusable card frames. Do not preload the full protocol or every pattern.
 
-| Intent                                           | Start with                                                                                                                           | Optional follow-up                                                  |
-| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------- |
-| Set up lookup and validation                     | [Execution environment](#execution-environment)                                                                                      | Installed command help                                              |
-| Reuse a bundled template                         | Its [reuse boundary](references/templates/README.md) and selected JSON                                                               | Components outside the data model; pattern for changed behavior     |
-| Create or redesign from requirements             | [Visual focus and layout](references/design.md)                                                                                      | One [pattern](#composition-patterns); a template only if compatible |
-| Reconstruct an image                             | [Image reconstruction](references/design.md#image-reconstruction)                                                                    | Selected component contracts                                        |
-| Query a known name                               | [Query a named contract](#query-a-named-contract)                                                                                    | The result's source pointer                                         |
-| Find an unknown name                             | [Component](references/index/components.md), [function](references/index/functions.md), or [Token](references/index/tokens.md) index | Query only the selected names                                       |
-| Construct or repair a card, or prepare an update | Current messages and [Construct and validate](#construct-and-validate)                                                               | Affected guidance, diagnostic pointer, and named contract           |
-| Create a new single-chart card                   | [Native chart preset workflow](references/dws/chart.md)                                                                              | Named Chart contract and selected data family                       |
-| Send, preview, or deliver an update              | [Delivery boundary](#delivery-boundary)                                                                                              | Installed command help                                              |
+| Intent | Start with | Optional follow-up |
+|---|---|---|
+| Set up lookup and validation | [Execution environment](#execution-environment) | Installed command help |
+| Reuse a bundled template | Its [reuse boundary](references/templates/README.md) and selected JSON | Components outside the data model; pattern for changed behavior |
+| Create or redesign from requirements | [Visual focus and layout](references/design.md) | One [pattern](#composition-patterns); a template only if compatible |
+| Reconstruct an image | [Image reconstruction](references/design.md#image-reconstruction) | Selected component contracts |
+| Query a known name | [Query a named contract](#query-a-named-contract) | The result's source pointer |
+| Find an unknown name | [Component](references/index/components.md), [function](references/index/functions.md), or [Token](references/index/tokens.md) index | Query only the selected names |
+| Construct or repair a card, or prepare an update | Current messages and [Construct and validate](#construct-and-validate) | Affected guidance, diagnostic pointer, and named contract |
+| Create a new single-chart card | [Native chart preset workflow](references/dws/chart.md) | Named Chart contract and selected data family |
+| Send, preview, or deliver an update | [Delivery boundary](#delivery-boundary) | Installed command help |
 
 Use patterns for composition guidance and linked JSON for message shapes. Read a named capability example directly; use the [example index](references/protocol/examples/README.md) only to choose one. Template reuse must match structure, collection sizes, and interactions.
 
 ## Composition patterns
 
-| Content                             | Reference                                                                |
-| ----------------------------------- | ------------------------------------------------------------------------ |
-| Notifications and reminders         | [Short notifications](references/patterns/detail.md#short-notifications) |
-| Object facts and decisions          | [Detail](references/patterns/detail.md)                                  |
-| Illustrated content and attachments | [Content](references/patterns/content.md)                                |
-| Metrics and reports                 | [Report](references/patterns/report.md)                                  |
-| Editable inputs and submission      | [Form](references/patterns/form.md)                                      |
-| Generation and execution updates    | [Progress](references/patterns/progress.md)                              |
+| Content | Reference |
+|---|---|
+| Notifications and reminders | [Short notifications](references/patterns/detail.md#short-notifications) |
+| Object facts and decisions | [Detail](references/patterns/detail.md) |
+| Illustrated content and attachments | [Content](references/patterns/content.md) |
+| Metrics and reports | [Report](references/patterns/report.md) |
+| Editable inputs and submission | [Form](references/patterns/form.md) |
+| Generation and execution updates | [Progress](references/patterns/progress.md) |
 
 For editable inputs, also consult the form pattern for bindings and submission,
 even when another pattern describes the card.
@@ -67,11 +67,11 @@ Use only documented flags or flags confirmed by installed help, including in com
 
 If help is unavailable, the documented command forms below may be planned without claiming execution or verification. Keep unresolved Profile/environment mappings and any undocumented options as prose prerequisites. Do not append guessed options to a runnable-looking command, even when labeled provisional; do not silently drop the requested context or use a default service.
 
-| Intent                      | Command                                                                                                                     |
-| --------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| Save a validated card       | `dws --profile <profile> aicard template create --mcp-id <service-id> --file <file>`                                        |
+| Intent | Command |
+|---|---|
+| Save a validated card | `dws --profile <profile> aicard template create --mcp-id <service-id> --file <file>` |
 | Read a known ID and version | `dws --profile <profile> aicard template get --mcp-id <service-id> --template-id <id> --version <version> --out <new-file>` |
-| Revise a template           | `dws --profile <profile> aicard template update --mcp-id <service-id> --template-id <id> --file <file>`                     |
+| Revise a template | `dws --profile <profile> aicard template update --mcp-id <service-id> --template-id <id> --file <file>` |
 
 For `get`, the output path must not exist; write planning notes elsewhere, not to a placeholder file at `--out`.
 
@@ -100,24 +100,9 @@ The recommended explicit form is:
 
 ```json
 [
-  {
-    "version": "v1.0",
-    "createSurface": {
-      "surfaceId": "example-surface",
-      "catalogId": "https://dingtalk.com/card/a2ui/catalogs/public/catalog.json"
-    }
-  },
-  {
-    "version": "v1.0",
-    "updateDataModel": { "surfaceId": "example-surface", "path": "/", "value": {} }
-  },
-  {
-    "version": "v1.0",
-    "updateComponents": {
-      "surfaceId": "example-surface",
-      "components": [{ "id": "root", "component": "Text", "text": "Example" }]
-    }
-  }
+  {"version":"v1.0","createSurface":{"surfaceId":"example-surface","catalogId":"https://dingtalk.com/card/a2ui/catalogs/public/catalog.json"}},
+  {"version":"v1.0","updateDataModel":{"surfaceId":"example-surface","path":"/","value":{}}},
+  {"version":"v1.0","updateComponents":{"surfaceId":"example-surface","components":[{"id":"root","component":"Text","text":"Example"}]}}
 ]
 ```
 
@@ -125,11 +110,11 @@ This is a structural example, not a business card to send. Protocol-valid inline
 initialization in `createSurface.dataModel` and `createSurface.components` is also
 accepted; three separate messages are not the only valid representation.
 
-| Scenario                   | Messages and checks                                                                                                |
-| -------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| Complete new card          | Create and initialize as above; use `--preflight new-card`                                                         |
-| Host-created empty Surface | Initialize its existing ID without `createSurface`; use Schema and resource checks                                 |
-| Existing card update       | Keep IDs and send only intentional changes; use Schema and resource checks, then check against known current state |
+| Scenario | Messages and checks |
+|---|---|
+| Complete new card | Create and initialize as above; use `--preflight new-card` |
+| Host-created empty Surface | Initialize its existing ID without `createSurface`; use Schema and resource checks |
+| Existing card update | Keep IDs and send only intentional changes; use Schema and resource checks, then check against known current state |
 
 Removing `createSurface` from a complete file does not make it a safe delta.
 Do not replay form defaults or unrelated initial data: that can overwrite user

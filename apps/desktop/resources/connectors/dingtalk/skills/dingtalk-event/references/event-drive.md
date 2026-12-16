@@ -1,15 +1,14 @@
 # 文档节点个人事件
 
 <!-- dws-intent: event.listen.drive -->钉钉文档（drive）节点变化使用 `dws event consume` 个人事件长连接。事件码共 11 个，
-
 前缀 `user_drive_node_`：
 
-| 变化                              | EventKey                                                                                                 |
-| --------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| 变化 | EventKey |
+|---|---|
 | 创建 / 编辑 / 移入回收站 / 重命名 | `user_drive_node_create` / `user_drive_node_edit` / `user_drive_node_recycle` / `user_drive_node_rename` |
-| 评论创建 / 修改 / 删除            | `user_drive_node_comment_create` / `user_drive_node_comment_modify` / `user_drive_node_comment_delete`   |
-| 成员新增 / 变更 / 移除            | `user_drive_node_member_add` / `user_drive_node_member_modify` / `user_drive_node_member_remove`         |
-| 共享范围变化                      | `user_drive_node_share_scope_change`                                                                     |
+| 评论创建 / 修改 / 删除 | `user_drive_node_comment_create` / `user_drive_node_comment_modify` / `user_drive_node_comment_delete` |
+| 成员新增 / 变更 / 移除 | `user_drive_node_member_add` / `user_drive_node_member_modify` / `user_drive_node_member_remove` |
+| 共享范围变化 | `user_drive_node_share_scope_change` |
 
 读文档正文用 `dws doc`，管理文件/节点实体用 `dws drive`；本技能只负责节点变化的实时通知。
 订阅需目标资源 manager 及以上权限。
@@ -37,14 +36,14 @@ bus。业务消费必须加 `--flatten`；默认 transport 输出保留投递协
 
 ## 六场域参数表
 
-| resource-type | resource-id                                   | 约束                                   |
-| ------------- | --------------------------------------------- | -------------------------------------- |
-| `my_file`     | 不传（传了报错）                              | 当前用户个人钉盘                       |
-| `my_wiki`     | 不传（传了报错）                              | 当前用户个人知识库                     |
-| `team_file`   | 必填：空间根 `dentryUuid`（32 位字母数字）    | 单个团队文件空间                       |
-| `team_wiki`   | 必填：空间根 `dentryUuid`（32 位字母数字）    | 单个团队知识库                         |
-| `node`        | 必填：节点 `dentryUuid`（32 位字母数字）      | 单文档/文件夹子树                      |
-| `group`       | 必填：单个 `openConversationId`（`cid` 前缀） | 群空间；订阅人须在群内，多群分别建订阅 |
+| resource-type | resource-id | 约束 |
+|---|---|---|
+| `my_file` | 不传（传了报错） | 当前用户个人钉盘 |
+| `my_wiki` | 不传（传了报错） | 当前用户个人知识库 |
+| `team_file` | 必填：空间根 `dentryUuid`（32 位字母数字） | 单个团队文件空间 |
+| `team_wiki` | 必填：空间根 `dentryUuid`（32 位字母数字） | 单个团队知识库 |
+| `node` | 必填：节点 `dentryUuid`（32 位字母数字） | 单文档/文件夹子树 |
+| `group` | 必填：单个 `openConversationId`（`cid` 前缀） | 群空间；订阅人须在群内，多群分别建订阅 |
 
 - `--resource-type` 必填；`resourceId` 按上表决定是否携带，`corpId` 一律由服务端按请求
   组织换算，CLI 不传。
@@ -58,23 +57,23 @@ bus。业务消费必须加 `--flatten`；默认 transport 输出保留投递协
 
 11 个事件共用同一输出结构，动作层按事件类型出现：
 
-| 字段                                                                                      | 含义                                                                                                                                                                                                            |
-| ----------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `type`                                                                                    | 固定为事件码                                                                                                                                                                                                    |
-| `event_id` / `timestamp`                                                                  | 平台投递事件 ID 与时间；仅排查用                                                                                                                                                                                |
-| `subscribe_id`                                                                            | 本次接收的个人事件订阅 ID                                                                                                                                                                                       |
-| `biz_id`                                                                                  | 单事件业务幂等键，重投保持不变；按此去重                                                                                                                                                                        |
-| `event_time`                                                                              | 业务发生时间（毫秒），重投不变；排序按此字段                                                                                                                                                                    |
-| `schema_version`                                                                          | body 协议版本，首版 `1`                                                                                                                                                                                         |
-| `resource_type`                                                                           | 资源真实场域（事件实际发生的域，可能与订阅场域不同）                                                                                                                                                            |
-| `node_id`                                                                                 | 节点 `dentryUuid`，与文档链接 token、`dws doc`/`dws drive` 的 nodeId 同值，可直接交接                                                                                                                           |
-| `name` / `node_type` / `content_type`                                                     | 节点当前名称；`folder`/`file`；内容类型                                                                                                                                                                         |
-| `open_conversation_id`                                                                    | 仅群场域事件携带                                                                                                                                                                                                |
-| `change.new_name` / `change.old_name`                                                     | 仅 rename；`new_name` 必有，`old_name` 有可靠来源才输出                                                                                                                                                         |
-| `comment.comment_id` / `comment.content` / `comment.content_truncated`                    | 仅评论三事件；`comment_id` 为服务端合并后的评论锚点（commentKey 优先，newCommentId / 数字 commentId 回退），与评论接口返回的 commentKey 同值，可直接用于 `dws drive comment batch-query` 等按 commentKey 的接口 |
-| `permission.members[].user_id` / `open_conversation_id` / `dept_id` / `role` / `old_role` | 仅成员三事件；按成员类型出现身份键，内部 uid 不透出                                                                                                                                                             |
-| `permission.mode` / `outer`                                                               | 权限变动模式与是否外部协作                                                                                                                                                                                      |
-| `permission.old_share_scope` / `share_scope`                                              | 仅共享范围变化；含 `visibility`、`partner_included`、`node_role`、`can_search`、`can_recommend`、`require_password`、`expire_at`、`expire_days`；密码本体永不输出                                               |
+| 字段 | 含义 |
+|---|---|
+| `type` | 固定为事件码 |
+| `event_id` / `timestamp` | 平台投递事件 ID 与时间；仅排查用 |
+| `subscribe_id` | 本次接收的个人事件订阅 ID |
+| `biz_id` | 单事件业务幂等键，重投保持不变；按此去重 |
+| `event_time` | 业务发生时间（毫秒），重投不变；排序按此字段 |
+| `schema_version` | body 协议版本，首版 `1` |
+| `resource_type` | 资源真实场域（事件实际发生的域，可能与订阅场域不同） |
+| `node_id` | 节点 `dentryUuid`，与文档链接 token、`dws doc`/`dws drive` 的 nodeId 同值，可直接交接 |
+| `name` / `node_type` / `content_type` | 节点当前名称；`folder`/`file`；内容类型 |
+| `open_conversation_id` | 仅群场域事件携带 |
+| `change.new_name` / `change.old_name` | 仅 rename；`new_name` 必有，`old_name` 有可靠来源才输出 |
+| `comment.comment_id` / `comment.content` / `comment.content_truncated` | 仅评论三事件；`comment_id` 为服务端合并后的评论锚点（commentKey 优先，newCommentId / 数字 commentId 回退），与评论接口返回的 commentKey 同值，可直接用于 `dws drive comment batch-query` 等按 commentKey 的接口 |
+| `permission.members[].user_id` / `open_conversation_id` / `dept_id` / `role` / `old_role` | 仅成员三事件；按成员类型出现身份键，内部 uid 不透出 |
+| `permission.mode` / `outer` | 权限变动模式与是否外部协作 |
+| `permission.old_share_scope` / `share_scope` | 仅共享范围变化；含 `visibility`、`partner_included`、`node_role`、`can_search`、`can_recommend`、`require_password`、`expire_at`、`expire_days`；密码本体永不输出 |
 
 去重用 `biz_id`、排序用 `event_time`。同一节点的不同事件 `biz_id` 互不相同，不假定
 `event_id` 等于 `biz_id`。含 `projection_error` 的记录为协议异常记录，不作为业务事件

@@ -28,12 +28,12 @@ dws dev app version get --unified-app-id <id> --version-id <versionId> --format 
 
 ## 完成态与止损
 
-| `versionStatus` | 结论                                   |
-| --------------- | -------------------------------------- |
-| `INIT`          | 已创建但未发布，仍未生效               |
-| `AUDIT`         | 已提交审核；报告待审批，不重复 publish |
-| `RELEASE`       | 已发布生效                             |
-| `GRAY`          | 灰度中，不等于全量发布                 |
+| `versionStatus` | 结论 |
+|---|---|
+| `INIT` | 已创建但未发布，仍未生效 |
+| `AUDIT` | 已提交审核；报告待审批，不重复 publish |
+| `RELEASE` | 已发布生效 |
+| `GRAY` | 灰度中，不等于全量发布 |
 
 `processStatus=UNDER_REVIEW` 同样是等待外部审批；`FAIL/WITHDRAW/CANCEL/PUBLISH_FAILED` 原样报告真实状态与错误。未列出的状态不猜。
 

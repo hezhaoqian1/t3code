@@ -78,7 +78,6 @@
 ### minutes-query（查询与获取）
 
 > **scope 选择铁律（P2 真实 badcase）**：`list` 后的 scope 决定查询范围，最高频误判是把"我能访问的所有听记"错选成 `mine`：
->
 > - `mine` = **仅我自己创建/发起**的听记（范围最窄）
 > - `shared` = **仅他人共享给我**的听记
 > - `all` = **我可访问的全部**（= mine ∪ shared，范围最广）
@@ -87,7 +86,6 @@
 > - 正确：`我能访问的所有听记` → `dws minutes list all --format json`
 
 > **选对象铁律（0605 P2 EDD badcase 提炼，命令对了但选错听记 = 整任务失败）**：list/搜索拿到结果后，必须按语义精准锁定目标听记，详见 `dingtalk-minutes`「选对象铁律 S1~S6」。速记：
->
 > - **S1 跨组织汇总**：以 list 返回的 `taskUuid + title + organizationName` 三元组为准逐条照抄，组织与听记不可张冠李戴。
 > - **S2 "最近一次某类会议"**：先 `--query "<主题词>"`（如周会）过滤出该类，再在候选里取时间最新；主题匹配优先级高于时间。
 > - **S3 比时长最长**：必须读 `durationMicros` 字段做数值比较，禁止凭印象/标题猜，口头结论与操作的 taskUuid 须自洽。
@@ -112,13 +110,13 @@ dws minutes list mine --limit 5 --format json
 dws minutes list shared --query "ROI" --format json
 ```
 
-| 参数                   | 说明                                              |
-| ---------------------- | ------------------------------------------------- |
-| `--query "<关键词>"`   | 服务端关键词搜索                                  |
-| `--start "<ISO-8601>"` | 开始时间                                          |
-| `--end "<ISO-8601>"`   | 结束时间                                          |
-| `--limit <N>`          | 每页条数，默认 10（`--max` 为兼容别名）           |
-| `--cursor "<token>"`   | 分页 token，首页留空（`--next-token` 为兼容别名） |
+| 参数 | 说明 |
+|------|------|
+| `--query "<关键词>"` | 服务端关键词搜索 |
+| `--start "<ISO-8601>"` | 开始时间 |
+| `--end "<ISO-8601>"` | 结束时间 |
+| `--limit <N>` | 每页条数，默认 10（`--max` 为兼容别名） |
+| `--cursor "<token>"` | 分页 token，首页留空（`--next-token` 为兼容别名） |
 
 **获取详情**：
 
@@ -153,7 +151,6 @@ dws minutes list shared --query "ROI" --format json
   - 支持分页，`--cursor` 传入上一次返回的 nextToken
 
 **典型链路**：用户说"帮我看看'周会'标签下的听记" →
-
 1. `dws minutes tag list --format json` → 按名称匹配找到 tagId
 2. `dws minutes tag query --tag-id <tagId> --format json`
 
@@ -177,17 +174,17 @@ dws minutes upload cancel --session-id <sid> --format json
 
 ### 最佳实践案例速查（详见 `dingtalk-minutes`）
 
-| 案例   | 场景                     | 正确链路                                                                                            |
-| ------ | ------------------------ | --------------------------------------------------------------------------------------------------- |
-| 案例 1 | 听记 URL + 创建思维导图  | 提取 taskUuid → `mind-graph create` → `mind-graph status` 轮询；**禁止**走 app-development 或前端库 |
-| 案例 2 | 替换文字后未引导热词     | 检查特殊字符 → `replace-text` → 追问加热词 `hot-word add`                                           |
-| 案例 3 | 查听记拉了不必要的转写   | 用户只要列表 → `list` 即可，**不要**自动拉 `get transcription`                                      |
-| 案例 4 | 拉完转写只输出时间线原文 | 拉完后追问按发言人聚类 → 引导匹配 → 调用 `speaker replace` 写回                                     |
-| 案例 5 | 查某人说了什么不引导替换 | 推断发言人 → **用户确认** → 结构化总结 → 引导 `speaker replace`                                     |
-| 案例 6 | 通讯录+部门+转写三路印证 | Step 3 画像 + Step 4 `aisearch person` 并发 → 置信度 ≥70% → 确认 → 替换                             |
-| 案例 7 | grep 花名误判未参会      | **禁止**在转写文本里 grep 人名判参会；**必须**调 `aisearch person`                                  |
-| 案例 8 | 听记类 query 不走 dws    | **禁止**用 session_search/browser_use/activity:search 替代 dws；模糊请求先 `list mine`              |
-| 案例 9 | 按标签筛选听记           | `tag list` → 按名称匹配 tagId → `tag query --tag-id <tagId>`；**禁止**编造 tagId                    |
+| 案例 | 场景 | 正确链路 |
+|------|------|----------|
+| 案例 1 | 听记 URL + 创建思维导图 | 提取 taskUuid → `mind-graph create` → `mind-graph status` 轮询；**禁止**走 app-development 或前端库 |
+| 案例 2 | 替换文字后未引导热词 | 检查特殊字符 → `replace-text` → 追问加热词 `hot-word add` |
+| 案例 3 | 查听记拉了不必要的转写 | 用户只要列表 → `list` 即可，**不要**自动拉 `get transcription` |
+| 案例 4 | 拉完转写只输出时间线原文 | 拉完后追问按发言人聚类 → 引导匹配 → 调用 `speaker replace` 写回 |
+| 案例 5 | 查某人说了什么不引导替换 | 推断发言人 → **用户确认** → 结构化总结 → 引导 `speaker replace` |
+| 案例 6 | 通讯录+部门+转写三路印证 | Step 3 画像 + Step 4 `aisearch person` 并发 → 置信度 ≥70% → 确认 → 替换 |
+| 案例 7 | grep 花名误判未参会 | **禁止**在转写文本里 grep 人名判参会；**必须**调 `aisearch person` |
+| 案例 8 | 听记类 query 不走 dws | **禁止**用 session_search/browser_use/activity:search 替代 dws；模糊请求先 `list mine` |
+| 案例 9 | 按标签筛选听记 | `tag list` → 按名称匹配 tagId → `tag query --tag-id <tagId>`；**禁止**编造 tagId |
 
 ### 听记取数深度约束（0609 点踩 case 提炼）
 

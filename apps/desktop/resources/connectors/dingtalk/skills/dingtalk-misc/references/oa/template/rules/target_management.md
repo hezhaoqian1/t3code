@@ -6,13 +6,13 @@
 
 ## 字段说明
 
-| 字段      | 类型    | 必填 | 说明                                    |
-| --------- | ------- | ---- | --------------------------------------- |
-| `type`    | string  | 是   | 固定值 `"target_management"`            |
-| `level`   | number  | 是   | 主管层级（`1` = 直接部门主管）          |
-| `autoUp`  | boolean | 否   | 找不到时是否向上级部门查找，默认 `true` |
-| `isEmpty` | boolean | 是   | 固定 `false`                            |
-| `actType` | string  | 否   | `""`                                    |
+| 字段 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `type` | string | 是 | 固定值 `"target_management"` |
+| `level` | number | 是 | 主管层级（`1` = 直接部门主管） |
+| `autoUp` | boolean | 否 | 找不到时是否向上级部门查找，默认 `true` |
+| `isEmpty` | boolean | 是 | 固定 `false` |
+| `actType` | string | 否 | `""` |
 
 ## 使用场景
 

@@ -29,11 +29,11 @@
 
 ### 1. 发起人节点（start）
 
-| 属性         | 值                       |
-| ------------ | ------------------------ |
-| `type`       | `start`                  |
-| `nodeId`     | `sid-startevent`（固定） |
-| `properties` | `{}`（空对象）           |
+| 属性 | 值 |
+|------|-----|
+| `type` | `start` |
+| `nodeId` | `sid-startevent`（固定） |
+| `properties` | `{}`（空对象） |
 
 唯一、不可删除。是流程的起点。
 
@@ -41,13 +41,13 @@
 
 核心决策节点，有审批/拒绝权限。
 
-| 属性                 | 类型    | 必填 | 说明                                   |
-| -------------------- | ------- | ---- | -------------------------------------- |
-| `actionerRules`      | Array   | 是   | 审批人选择规则，至少一条               |
-| `activateType`       | String  | 是   | 多人审批模式（见下方）                 |
-| `approvalType`       | String  | 是   | 固定 `"MANUAL"`                        |
-| `agreeAll`           | Boolean | 是   | `true` 全部通过 / `false` 任一通过     |
-| `noneActionerAction` | String  | 否   | 如 `"admin"`（找不到审批人时转管理员） |
+| 属性 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `actionerRules` | Array | 是 | 审批人选择规则，至少一条 |
+| `activateType` | String | 是 | 多人审批模式（见下方） |
+| `approvalType` | String | 是 | 固定 `"MANUAL"` |
+| `agreeAll` | Boolean | 是 | `true` 全部通过 / `false` 任一通过 |
+| `noneActionerAction` | String | 否 | 如 `"admin"`（找不到审批人时转管理员） |
 
 支持全部 10 种 actionerRules 类型。
 
@@ -55,10 +55,10 @@
 
 执行工作，无审批决策权。
 
-| 属性            | 类型   | 必填 |
-| --------------- | ------ | ---- |
-| `actionerRules` | Array  | 是   |
-| `activateType`  | String | 是   |
+| 属性 | 类型 | 必填 |
+|------|------|------|
+| `actionerRules` | Array | 是 |
+| `activateType` | String | 是 |
 
 支持 9 种 actionerRules（不支持 `target_matrix_approval`）。
 
@@ -66,9 +66,9 @@
 
 仅接收通知，无决策权。
 
-| 属性            | 类型  | 必填 |
-| --------------- | ----- | ---- |
-| `actionerRules` | Array | 是   |
+| 属性 | 类型 | 必填 |
+|------|------|------|
+| `actionerRules` | Array | 是 |
 
 支持多条 actionerRules 组合在一个节点中，实现同时抄送多类人员。
 
@@ -77,13 +77,11 @@
 条件路由节点，包含多个条件分支。
 
 **route 节点：**
-
 - `type: "route"`
 - `conditionNodes[]`：分支数组，按优先级排序，**默认分支必须在最后**
 - `properties: {}`
 
 **condition 节点（conditionNodes 的每个元素）：**
-
 - `type: "condition"`
 - `isdefault: true`：标记默认分支
 - `properties.conditions`：二维条件数组
@@ -95,31 +93,31 @@
 
 多个分支同时执行，全部完成后才继续。
 
-| 属性                   | 说明               |
-| ---------------------- | ------------------ |
-| `branches[]`           | 分支数组           |
-| `branches[].name`      | 分支名称           |
+| 属性 | 说明 |
+|------|------|
+| `branches[]` | 分支数组 |
+| `branches[].name` | 分支名称 |
 | `branches[].childNode` | 该分支的第一个节点 |
 
 ### 7. 付款人节点（payer）
 
 财务付款节点。
 
-| 属性                         | 说明            |
-| ---------------------------- | --------------- |
-| `actionerRules`              | 审批人规则      |
-| `paymentConfig.amountField`  | 金额控件 ID     |
+| 属性 | 说明 |
+|------|------|
+| `actionerRules` | 审批人规则 |
+| `paymentConfig.amountField` | 金额控件 ID |
 | `paymentConfig.accountField` | 收款账户控件 ID |
 
 ---
 
 ## 多人审批模式
 
-| 模式     | `activateType` | `agreeAll` | 说明                     |
-| -------- | -------------- | ---------- | ------------------------ |
-| 会签     | `"ALL"`        | `true`     | 所有审批人都必须审批通过 |
-| 或签     | `"ALL"`        | `false`    | 任一审批人审批即可       |
-| 依次审批 | `"ONE_BY_ONE"` | `false`    | 按顺序逐级审批           |
+| 模式 | `activateType` | `agreeAll` | 说明 |
+|------|---------------|-----------|------|
+| 会签 | `"ALL"` | `true` | 所有审批人都必须审批通过 |
+| 或签 | `"ALL"` | `false` | 任一审批人审批即可 |
+| 依次审批 | `"ONE_BY_ONE"` | `false` | 按顺序逐级审批 |
 
 > 说明：`activateType: "ONE_BY_ONE"` 时，`agreeAll` 不参与运行时判定，两种取值等价；建议写 `false`，与设计器保存的口径一致。
 
@@ -134,7 +132,9 @@
 ```json
 {
   "type": "target_approval",
-  "approvals": [{ "userName": "张三", "workNo": "manager123" }],
+  "approvals": [
+    { "userName": "张三", "workNo": "manager123" }
+  ],
   "isEmpty": false
 }
 ```
@@ -297,29 +297,29 @@
 
 ### 条件类型
 
-| `type`                                          | 依据                 | 关键字段                                                                                               |
-| ----------------------------------------------- | -------------------- | ------------------------------------------------------------------------------------------------------ |
-| `dingtalk_actioner_dept_condition`              | 发起人部门/人员/角色 | `paramKey: "dingtalk_origin_dept"`, `conds[]`                                                          |
-| `dingtalk_actioner_dept_component_condition`    | 表单部门控件         | `paramKey: 控件ID`, `conds[]`                                                                          |
-| `dingtalk_actioner_range_condition`             | 数值/金额/时长范围   | `lowerBound`(>=) / `lowerBoundNotEqual`(>) / `upperBoundEqual`(<=) / `upperBound`(<) / `boundEqual`(=) |
-| `dingtalk_actioner_value_condition`             | 单选匹配             | `paramKey: 控件ID`, `paramValues[]`（选项 key）                                                        |
-| `dingtalk_multi_value_condition`                | 多选匹配             | `paramKey: 控件ID`, `paramValues[]`, `matchType`(1=精确/2=全选/3=任一)                                 |
-| `dingtalk_actioner_cascade_component_condition` | 级联控件             | `paramValues[]`, `displayValues[]`                                                                     |
-| `dingtalk_actioner_boolean_condition`           | 布尔值               | `boundEqual: true/false`                                                                               |
-| `dingtalk_rule_template`                        | 节假日判断           | `template`, `outVars`                                                                                  |
-| `dingtalk_formula`                              | 公式                 | `formula`, `formulaDisplay`                                                                            |
-| `dingtalk_biz_var_condition`                    | 业务变量             | `dsKey`, `conds[]`                                                                                     |
-| `dingtalk_table_condition`                      | 明细内字段           | `parentFieldId`, `componentName`, `paramValue`                                                         |
+| `type` | 依据 | 关键字段 |
+|--------|------|---------|
+| `dingtalk_actioner_dept_condition` | 发起人部门/人员/角色 | `paramKey: "dingtalk_origin_dept"`, `conds[]` |
+| `dingtalk_actioner_dept_component_condition` | 表单部门控件 | `paramKey: 控件ID`, `conds[]` |
+| `dingtalk_actioner_range_condition` | 数值/金额/时长范围 | `lowerBound`(>=) / `lowerBoundNotEqual`(>) / `upperBoundEqual`(<=) / `upperBound`(<) / `boundEqual`(=) |
+| `dingtalk_actioner_value_condition` | 单选匹配 | `paramKey: 控件ID`, `paramValues[]`（选项 key） |
+| `dingtalk_multi_value_condition` | 多选匹配 | `paramKey: 控件ID`, `paramValues[]`, `matchType`(1=精确/2=全选/3=任一) |
+| `dingtalk_actioner_cascade_component_condition` | 级联控件 | `paramValues[]`, `displayValues[]` |
+| `dingtalk_actioner_boolean_condition` | 布尔值 | `boundEqual: true/false` |
+| `dingtalk_rule_template` | 节假日判断 | `template`, `outVars` |
+| `dingtalk_formula` | 公式 | `formula`, `formulaDisplay` |
+| `dingtalk_biz_var_condition` | 业务变量 | `dsKey`, `conds[]` |
+| `dingtalk_table_condition` | 明细内字段 | `parentFieldId`, `componentName`, `paramValue` |
 
 ### 范围条件操作符
 
-| 字段                 | 含义          |
-| -------------------- | ------------- |
-| `lowerBound`         | >= (大于等于) |
-| `lowerBoundNotEqual` | > (大于)      |
-| `upperBoundEqual`    | <= (小于等于) |
-| `upperBound`         | < (小于)      |
-| `boundEqual`         | = (等于)      |
+| 字段 | 含义 |
+|------|------|
+| `lowerBound` | >= (大于等于) |
+| `lowerBoundNotEqual` | > (大于) |
+| `upperBoundEqual` | <= (小于等于) |
+| `upperBound` | < (小于) |
+| `boundEqual` | = (等于) |
 
 ### 默认分支
 
@@ -346,10 +346,10 @@
 }
 ```
 
-| 字段         | 说明                                                                                                                |
-| ------------ | ------------------------------------------------------------------------------------------------------------------- |
-| `userIds`    | 审批人 userId 列表（通过 `dws aisearch person --query "<姓名>" --dimension name --format json` 获取；多结果须消歧） |
-| `actionType` | `NONE`（单人）/ `AND`（会签）/ `OR`（或签）                                                                         |
+| 字段 | 说明 |
+|------|------|
+| `userIds` | 审批人 userId 列表（通过 `dws aisearch person --query "<姓名>" --dimension name --format json` 获取；多结果须消歧） |
+| `actionType` | `NONE`（单人）/ `AND`（会签）/ `OR`（或签） |
 
 ### targetSelectActioners（自选审批人）
 
@@ -366,10 +366,10 @@
 }
 ```
 
-| 字段               | 说明                                                      |
-| ------------------ | --------------------------------------------------------- |
-| `actionerKey`      | 自选节点的规则 key，从审批流程节点信息接口获取 `actorKey` |
-| `actionerStaffIds` | 操作人 userId 列表                                        |
+| 字段 | 说明 |
+|------|------|
+| `actionerKey` | 自选节点的规则 key，从审批流程节点信息接口获取 `actorKey` |
+| `actionerStaffIds` | 操作人 userId 列表 |
 
 ---
 

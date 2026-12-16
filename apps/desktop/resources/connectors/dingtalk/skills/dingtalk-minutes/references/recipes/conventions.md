@@ -6,12 +6,12 @@
 
 ## 目标与 ID
 
-| 字段        | 真实来源                                              | 后续用途                                       |
-| ----------- | ----------------------------------------------------- | ---------------------------------------------- |
-| `taskUuid`  | Minutes 搜索/列表/创建的真实结果，或可信听记 URL 解析 | 所有详情、内容、更新、权限、下载与异步产物命令 |
-| 成员 UID    | 同 profile 下 AI Search/Contact 的唯一人员结果        | `+share/+unshare` 与需要身份绑定的发言人替换   |
-| `sessionId` | upload create 的真实结果                              | upload complete/cancel 与状态恢复              |
-| `taskId`    | 异步 create 的真实结果                                | 继续轮询或恢复，不能重新 create 代替           |
+| 字段 | 真实来源 | 后续用途 |
+|---|---|---|
+| `taskUuid` | Minutes 搜索/列表/创建的真实结果，或可信听记 URL 解析 | 所有详情、内容、更新、权限、下载与异步产物命令 |
+| 成员 UID | 同 profile 下 AI Search/Contact 的唯一人员结果 | `+share/+unshare` 与需要身份绑定的发言人替换 |
+| `sessionId` | upload create 的真实结果 | upload complete/cancel 与状态恢复 |
+| `taskId` | 异步 create 的真实结果 | 继续轮询或恢复，不能重新 create 代替 |
 
 标题、姓名、手机号、列表顺序和“最新一条”都不能替代稳定 ID。目标零命中、多候选、跨组织或分页未完成时停止并消歧。
 

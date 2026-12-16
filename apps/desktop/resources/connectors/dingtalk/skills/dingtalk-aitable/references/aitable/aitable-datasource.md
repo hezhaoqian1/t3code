@@ -4,15 +4,15 @@
 
 ## 命令一览
 
-| 命令                       | 用途                                                  | 读/写 |
-| -------------------------- | ----------------------------------------------------- | ----- |
-| `+datasource-list-sources` | 列出可用数据源条目，获取 processCode/name/iconUrl/url | 读    |
-| `+datasource-get-fields`   | 查看来源字段结构；当前仅支持全量同步                  | 读    |
-| `+datasource-create`       | 创建数据源表并触发首次全量同步                        | 写    |
-| `+datasource-update`       | 更新已有数据源表的同步配置                            | 写    |
-| `+datasource-sync`         | 手动触发一次同步（最多 5 张表）                       | 写    |
-| `+datasource-sync-status`  | 查询同步任务状态（含未找到、未知状态）                | 读    |
-| `+datasource-get-config`   | 获取数据源表当前同步配置                              | 读    |
+| 命令 | 用途 | 读/写 |
+|------|------|-------|
+| `+datasource-list-sources` | 列出可用数据源条目，获取 processCode/name/iconUrl/url | 读 |
+| `+datasource-get-fields` | 查看来源字段结构；当前仅支持全量同步 | 读 |
+| `+datasource-create` | 创建数据源表并触发首次全量同步 | 写 |
+| `+datasource-update` | 更新已有数据源表的同步配置 | 写 |
+| `+datasource-sync` | 手动触发一次同步（最多 5 张表） | 写 |
+| `+datasource-sync-status` | 查询同步任务状态（含未找到、未知状态） | 读 |
+| `+datasource-get-config` | 获取数据源表当前同步配置 | 读 |
 
 ## 典型工作流
 
@@ -56,23 +56,23 @@ Step 5    (后续) 更新配置       +datasource-update --base-id <B> --table-i
 
 ### 须从 list-sources 原样透传（必填）
 
-| 字段        | 类型   | 说明            |
-| ----------- | ------ | --------------- |
+| 字段 | 类型 | 说明 |
+|------|------|------|
 | processCode | String | OA 审批流程编码 |
-| name        | String | 展示名称        |
-| iconUrl     | String | 图标 URL        |
-| url         | String | 跳转链接        |
+| name | String | 展示名称 |
+| iconUrl | String | 图标 URL |
+| url | String | 跳转链接 |
 
 ### 调用方自行设置
 
-| 字段                  | 类型    | 必填 | 说明                                                                 |
-| --------------------- | ------- | ---- | -------------------------------------------------------------------- |
-| dataType              | String  | 是   | 数据范围类型：`time_range` / `start_time` / `recent_time`            |
-| recentDays            | String  | 条件 | dataType=recent_time 时有效，取值 `7d`/`30d`/`1y`，默认 `30d`        |
-| startDate             | String  | 条件 | dataType=time_range 或 start_time 时有效，`yyyy-MM-dd`，默认 30 天前 |
-| endDate               | String  | 条件 | dataType=time_range 时有效，`yyyy-MM-dd`，默认当天                   |
-| keepRemovedFields     | Boolean | 否   | 是否保留已删除字段，默认 false                                       |
-| splitParentTableField | Boolean | 否   | 是否拆分父表字段                                                     |
+| 字段 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| dataType | String | 是 | 数据范围类型：`time_range` / `start_time` / `recent_time` |
+| recentDays | String | 条件 | dataType=recent_time 时有效，取值 `7d`/`30d`/`1y`，默认 `30d` |
+| startDate | String | 条件 | dataType=time_range 或 start_time 时有效，`yyyy-MM-dd`，默认 30 天前 |
+| endDate | String | 条件 | dataType=time_range 时有效，`yyyy-MM-dd`，默认当天 |
+| keepRemovedFields | Boolean | 否 | 是否保留已删除字段，默认 false |
+| splitParentTableField | Boolean | 否 | 是否拆分父表字段 |
 
 > list-sources 返回的 keepRemovedFields / splitParentTableField / enableDataSyncOaDetailList 不要透传，由调用方按需设置。
 
@@ -93,15 +93,15 @@ Step 5    (后续) 更新配置       +datasource-update --base-id <B> --table-i
 
 仅在 `--auto=true` 时生效。不传时使用下游默认自动同步策略。
 
-| 字段              | 必填           | 说明                                            |
-| ----------------- | -------------- | ----------------------------------------------- |
-| syncType          | 是             | `hourly`（按小时间隔）/ `scheduled`（定时触发） |
-| hourlyInterval    | hourly 时      | 正整数，小时间隔                                |
-| scheduleType      | scheduled 时   | `daily` / `weekly` / `monthly`                  |
-| timeValue         | scheduled 时   | `HH:mm` 触发时间                                |
-| selectedMonthDays | monthly 时必填 | 每月几号触发，1-31                              |
-| selectedWeekdays  | weekly 时必填  | 每周哪几天触发，1=周一…7=周日                   |
-| skipNonWorkingDay | 否             | 是否跳过非工作日，默认 false                    |
+| 字段 | 必填 | 说明 |
+|------|------|------|
+| syncType | 是 | `hourly`（按小时间隔）/ `scheduled`（定时触发） |
+| hourlyInterval | hourly 时 | 正整数，小时间隔 |
+| scheduleType | scheduled 时 | `daily` / `weekly` / `monthly` |
+| timeValue | scheduled 时 | `HH:mm` 触发时间 |
+| selectedMonthDays | monthly 时必填 | 每月几号触发，1-31 |
+| selectedWeekdays | weekly 时必填 | 每周哪几天触发，1=周一…7=周日 |
+| skipNonWorkingDay | 否 | 是否跳过非工作日，默认 false |
 
 示例：`{"syncType":"scheduled","scheduleType":"daily","timeValue":"09:00"}`
 
@@ -113,10 +113,10 @@ Step 5    (后续) 更新配置       +datasource-update --base-id <B> --table-i
 dws aitable +datasource-list-sources --base-id BASE_ID --datasource-type OA --format json
 ```
 
-| flag                | 必填 | 说明                        |
-| ------------------- | ---- | --------------------------- |
-| `--base-id`         | 是   | 目标 Base ID                |
-| `--datasource-type` | 是   | 数据源类型，当前仅支持 `OA` |
+| flag | 必填 | 说明 |
+|------|------|------|
+| `--base-id` | 是 | 目标 Base ID |
+| `--datasource-type` | 是 | 数据源类型，当前仅支持 `OA` |
 
 返回每条条目包含 `result`（下游原始 JSON 字符串）和 `sourceType`（OA 审批对应 2）。OA 审批场景下 result 为 approvals 数组：
 
@@ -146,11 +146,11 @@ dws aitable +datasource-get-fields --base-id BASE_ID --datasource-type OA \
   --format json
 ```
 
-| flag                | 必填 | 说明                                                 |
-| ------------------- | ---- | ---------------------------------------------------- |
-| `--base-id`         | 是   | 目标 Base ID                                         |
-| `--datasource-type` | 是   | 数据源类型，当前仅支持 `OA`                          |
-| `--source-config`   | 是   | 源配置 JSON 字符串，结构同 create 的 --source-config |
+| flag | 必填 | 说明 |
+|------|------|------|
+| `--base-id` | 是 | 目标 Base ID |
+| `--datasource-type` | 是 | 数据源类型，当前仅支持 `OA` |
+| `--source-config` | 是 | 源配置 JSON 字符串，结构同 create 的 --source-config |
 
 返回字段列表（字段 ID、名称、类型等），用于了解来源结构；当前仅支持全量同步。
 
@@ -168,14 +168,14 @@ dws aitable +datasource-create --base-id BASE_ID --datasource-type OA \
   --format json
 ```
 
-| flag                  | 必填 | 说明                                                                   |
-| --------------------- | ---- | ---------------------------------------------------------------------- |
-| `--base-id`           | 是   | 目标 Base ID                                                           |
-| `--datasource-type`   | 是   | 数据源类型，当前仅支持 `OA`                                            |
-| `--source-config`     | 是   | 源配置 JSON 字符串（见上方字段协议）                                   |
-| `--auto`              | 否   | 是否开启自动同步，默认 false；无论是否传入，CLI 都会把该字段下发给下游 |
-| `--auto-sync-setting` | 否   | 自动同步频率配置 JSON 字符串，仅 --auto=true 时生效                    |
-| `--field-ids`         | 否   | 不受支持；当前仅支持全量同步，传入时在本地拒绝                         |
+| flag | 必填 | 说明 |
+|------|------|------|
+| `--base-id` | 是 | 目标 Base ID |
+| `--datasource-type` | 是 | 数据源类型，当前仅支持 `OA` |
+| `--source-config` | 是 | 源配置 JSON 字符串（见上方字段协议） |
+| `--auto` | 否 | 是否开启自动同步，默认 false；无论是否传入，CLI 都会把该字段下发给下游 |
+| `--auto-sync-setting` | 否 | 自动同步频率配置 JSON 字符串，仅 --auto=true 时生效 |
+| `--field-ids` | 否 | 不受支持；当前仅支持全量同步，传入时在本地拒绝 |
 
 返回新建数据源表 tableId 和同步任务 taskId。创建后自动触发一次全量同步，需用 `+datasource-sync-status` 查最终结果。
 
@@ -192,14 +192,14 @@ dws aitable +datasource-update --base-id BASE_ID --table-id TABLE_ID \
   --format json
 ```
 
-| flag                  | 必填 | 说明                                                                                     |
-| --------------------- | ---- | ---------------------------------------------------------------------------------------- |
-| `--base-id`           | 是   | 目标 Base ID                                                                             |
-| `--table-id`          | 是   | 已有数据源表 ID（sync=true）                                                             |
-| `--source-config`     | 否   | 省略时先读取当前 sourceConfig 并原样提交；显式传入时须提供完整 JSON 对象字符串，整体覆盖 |
-| `--auto`              | 否   | 是否开启自动同步，不传时保持原设置                                                       |
-| `--auto-sync-setting` | 否   | 自动同步频率配置 JSON 字符串，仅 --auto=true 时生效；不传时保持原频率配置                |
-| `--field-ids`         | 否   | 不受支持；当前仅支持全量同步，传入时在本地拒绝                                           |
+| flag | 必填 | 说明 |
+|------|------|------|
+| `--base-id` | 是 | 目标 Base ID |
+| `--table-id` | 是 | 已有数据源表 ID（sync=true） |
+| `--source-config` | 否 | 省略时先读取当前 sourceConfig 并原样提交；显式传入时须提供完整 JSON 对象字符串，整体覆盖 |
+| `--auto` | 否 | 是否开启自动同步，不传时保持原设置 |
+| `--auto-sync-setting` | 否 | 自动同步频率配置 JSON 字符串，仅 --auto=true 时生效；不传时保持原频率配置 |
+| `--field-ids` | 否 | 不受支持；当前仅支持全量同步，传入时在本地拒绝 |
 
 更新至少需要显式提供 `--source-config`、`--auto` 或 `--auto-sync-setting` 中的一项；仅触发同步使用 `+datasource-sync`。
 
@@ -213,10 +213,10 @@ dws aitable +datasource-update --base-id BASE_ID --table-id TABLE_ID \
 dws aitable +datasource-sync --base-id BASE_ID --table-ids TBL1,TBL2 --format json
 ```
 
-| flag          | 必填 | 说明                                          |
-| ------------- | ---- | --------------------------------------------- |
-| `--base-id`   | 是   | 目标 Base ID                                  |
-| `--table-ids` | 是   | 待同步的数据源表 ID 列表（sync=true），1-5 个 |
+| flag | 必填 | 说明 |
+|------|------|------|
+| `--base-id` | 是 | 目标 Base ID |
+| `--table-ids` | 是 | 待同步的数据源表 ID 列表（sync=true），1-5 个 |
 
 返回结果包含文档链接，可打开查看同步进度。每张表独立提交，部分失败不影响其他表。
 
@@ -226,11 +226,11 @@ dws aitable +datasource-sync --base-id BASE_ID --table-ids TBL1,TBL2 --format js
 dws aitable +datasource-sync-status --base-id BASE_ID --table-id TABLE_ID --task-ids TASK1,TASK2 --format json
 ```
 
-| flag         | 必填 | 说明                                                   |
-| ------------ | ---- | ------------------------------------------------------ |
-| `--base-id`  | 是   | 目标 Base ID                                           |
-| `--table-id` | 是   | 数据源表 ID（sync=true）                               |
-| `--task-ids` | 是   | 同步任务 ID 列表（由 create/update/sync 返回），1-5 个 |
+| flag | 必填 | 说明 |
+|------|------|------|
+| `--base-id` | 是 | 目标 Base ID |
+| `--table-id` | 是 | 数据源表 ID（sync=true） |
+| `--task-ids` | 是 | 同步任务 ID 列表（由 create/update/sync 返回），1-5 个 |
 
 任务状态：`RUNNING`（进行中，需继续轮询）、`FINISHED`（完成）、`FAILED`（失败）、`NOT_FOUND`（任务不存在或已过期）、`UNKNOWN`（查询链路失败，状态不可断言）、`IDLE`（未提供 taskId）。仅 `RUNNING` 继续轮询；批量返回整体为 success 时仍必须遍历 `tasks[]`，检查每项 `status/errorCode/errorMessage`。DWS 为避免无意义的 `IDLE` 查询，仍要求传入 1-5 个 taskId。
 
@@ -240,32 +240,32 @@ dws aitable +datasource-sync-status --base-id BASE_ID --table-id TABLE_ID --task
 dws aitable +datasource-get-config --base-id BASE_ID --table-id TABLE_ID --format json
 ```
 
-| flag         | 必填 | 说明                     |
-| ------------ | ---- | ------------------------ |
-| `--base-id`  | 是   | 目标 Base ID             |
-| `--table-id` | 是   | 数据源表 ID（sync=true） |
+| flag | 必填 | 说明 |
+|------|------|------|
+| `--base-id` | 是 | 目标 Base ID |
+| `--table-id` | 是 | 数据源表 ID（sync=true） |
 
 返回当前同步配置详情（sourceConfig、是否自动同步、同步状态等）。仅适用于数据源表，普通表会报错。
 
 ## 错误码与排查
 
-| 场景                      | 表现                          | 排查                                                                                |
-| ------------------------- | ----------------------------- | ----------------------------------------------------------------------------------- |
-| 同步运行中重复触发        | errorCode=4014，status=FAILED | 幂等冲突，稍后重试即可                                                              |
-| 非数据源表触发 sync       | 参数错误返回                  | 确认 table 的 sync=true，用 `+base-get` / `+table-list` 检查                        |
-| sourceConfig 缺必填字段   | 创建/更新失败                 | 检查 processCode/name/iconUrl/url 是否从 list-sources 原样透传                      |
-| dataType 与时间字段不匹配 | 创建失败                      | recent_time 需 recentDays；time_range 需 startDate+endDate；start_time 需 startDate |
+| 场景 | 表现 | 排查 |
+|------|------|------|
+| 同步运行中重复触发 | errorCode=4014，status=FAILED | 幂等冲突，稍后重试即可 |
+| 非数据源表触发 sync | 参数错误返回 | 确认 table 的 sync=true，用 `+base-get` / `+table-list` 检查 |
+| sourceConfig 缺必填字段 | 创建/更新失败 | 检查 processCode/name/iconUrl/url 是否从 list-sources 原样透传 |
+| dataType 与时间字段不匹配 | 创建失败 | recent_time 需 recentDays；time_range 需 startDate+endDate；start_time 需 startDate |
 
 ## 能力边界
 
-| 能力           | 状态                               |
-| -------------- | ---------------------------------- |
-| OA 审批数据源  | 已支持                             |
-| 其他数据源类型 | 待后续开放                         |
-| 全量同步       | 已支持                             |
-| 增量同步       | 待后续开放                         |
-| 自动同步       | 已支持（--auto + autoSyncSetting） |
-| 删除数据源表   | 走普通表删除，不走 datasource 命令 |
+| 能力 | 状态 |
+|------|------|
+| OA 审批数据源 | 已支持 |
+| 其他数据源类型 | 待后续开放 |
+| 全量同步 | 已支持 |
+| 增量同步 | 待后续开放 |
+| 自动同步 | 已支持（--auto + autoSyncSetting） |
+| 删除数据源表 | 走普通表删除，不走 datasource 命令 |
 
 ## 注意事项
 

@@ -24,18 +24,18 @@ dws event consume user_yida_approval_task_redirected user_yida_approval_instance
 
 每个事件使用 `ruleType=all` 与字符串 `filterRule="{}"`。宜搭按业务角色及资源权限确定接收人。命令无需填写 UID、组织 ID 或表单过滤条件。
 
-| 场景             | EventKey                               | 接收人                       |
-| ---------------- | -------------------------------------- | ---------------------------- |
-| 审批任务创建     | `user_yida_approval_task_created`      | 当前获分配的处理人           |
-| 审批任务完成     | `user_yida_approval_task_finished`     | 原任务处理人                 |
-| 审批任务转交     | `user_yida_approval_task_redirected`   | 被转交的原任务处理人         |
-| 审批单发起       | `user_yida_approval_instance_started`  | 发起人                       |
-| 审批单抄送       | `user_yida_approval_instance_cc`       | 实际抄送人                   |
-| 审批单完成       | `user_yida_approval_instance_finished` | 发起人                       |
-| 普通表单记录创建 | `user_yida_form_record_created`        | 有记录查看权限的操作者       |
-| 普通表单记录编辑 | `user_yida_form_record_edited`         | 有记录查看权限的操作者       |
-| 普通表单记录删除 | `user_yida_form_record_deleted`        | 有已删除记录查看权限的操作者 |
-| 普通表单记录评论 | `user_yida_form_record_commented`      | 有记录查看权限的评论人       |
+| 场景 | EventKey | 接收人 |
+| --- | --- | --- |
+| 审批任务创建 | `user_yida_approval_task_created` | 当前获分配的处理人 |
+| 审批任务完成 | `user_yida_approval_task_finished` | 原任务处理人 |
+| 审批任务转交 | `user_yida_approval_task_redirected` | 被转交的原任务处理人 |
+| 审批单发起 | `user_yida_approval_instance_started` | 发起人 |
+| 审批单抄送 | `user_yida_approval_instance_cc` | 实际抄送人 |
+| 审批单完成 | `user_yida_approval_instance_finished` | 发起人 |
+| 普通表单记录创建 | `user_yida_form_record_created` | 有记录查看权限的操作者 |
+| 普通表单记录编辑 | `user_yida_form_record_edited` | 有记录查看权限的操作者 |
+| 普通表单记录删除 | `user_yida_form_record_deleted` | 有已删除记录查看权限的操作者 |
+| 普通表单记录评论 | `user_yida_form_record_commented` | 有记录查看权限的评论人 |
 
 ### 读取事件与核验
 

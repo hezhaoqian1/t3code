@@ -60,8 +60,8 @@ Identity map 格式：
 ```json
 {
   "version": 1,
-  "target": { "nodeId": "WHITEBOARD_NODE_ID", "pageId": "PAGE_ID", "revision": 12 },
-  "nodes": { "title": "real-node-101", "body": "real-node-102" }
+  "target": {"nodeId": "WHITEBOARD_NODE_ID", "pageId": "PAGE_ID", "revision": 12},
+  "nodes": {"title": "real-node-101", "body": "real-node-102"}
 }
 ```
 

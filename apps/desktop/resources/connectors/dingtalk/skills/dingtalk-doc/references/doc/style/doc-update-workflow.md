@@ -44,11 +44,11 @@ JSONML 模式下这些元素的节点结构见 [doc-jsonml-schema.md](../format/
 
 **改写已有文档优先 JSONML，markdown / element 只在 JSONML 不适用时兜底**：
 
-| 优先级 | 形态                                       | 适用                                                                                                                 |
-| ------ | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------- |
-| ① 首选 | `--content-format jsonml`                  | 保真度最高；callout / 分栏 / 表格 / @人 / 附件 / 颜色 / 嵌套结构都能 1:1 round-trip；写入端有 validator 兜底（§4.4） |
-| ② 次选 | `--content-format element`（JSON，老接口） | JSONML 不支持某个块字段时；或快速插入 callout / 分栏不想构造 JSONML 时；不保真改写正文                               |
-| ③ 兜底 | markdown（不带 `--content-format` 即默认） | 纯文本追加、整篇重排骨架；callout / 分栏 / 颜色 / 部分属性会被 markdown 还原过程丢失                                 |
+| 优先级 | 形态 | 适用 |
+|--------|------|------|
+| ① 首选 | `--content-format jsonml` | 保真度最高；callout / 分栏 / 表格 / @人 / 附件 / 颜色 / 嵌套结构都能 1:1 round-trip；写入端有 validator 兜底（§4.4） |
+| ② 次选 | `--content-format element`（JSON，老接口） | JSONML 不支持某个块字段时；或快速插入 callout / 分栏不想构造 JSONML 时；不保真改写正文 |
+| ③ 兜底 | markdown（不带 `--content-format` 即默认）| 纯文本追加、整篇重排骨架；callout / 分栏 / 颜色 / 部分属性会被 markdown 还原过程丢失 |
 
 实操判断：
 
@@ -72,13 +72,13 @@ JSONML 模式下这些元素的节点结构见 [doc-jsonml-schema.md](../format/
 
 改写前必须先读现有内容，但要节省上下文。按粒度选读取方式（按 §1.3 优先级排序，**优先 JSONML**）：
 
-| 用户需求                                | 读取方式                                                                                                                                       | 定位方法                                                                                                                                             |
-| --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 单块精修（首选）                        | `doc block list --node <id> --content-format jsonml` → 拿 uuid → `doc block list --node <id> --content-format jsonml --block-id <uuid>` 读子树 | 节点结构见 [doc-jsonml-schema.md](../format/doc-jsonml-schema.md)                                                                                    |
-| 多处保真改写 / 改 root sectPr           | `+fetch --node <id> --detail full`                                                                                                             | 解析 JSONML；担心并发覆盖时记下 revision                                                                                                             |
-| 整篇按新骨架重写（纯文本场景）          | `+fetch --node <id>`                                                                                                                           | 直接处理 markdown 全文                                                                                                                               |
-| 末尾追加纯文本章节                      | 不必读全文，直接 §4.2 append                                                                                                                   | 必要时 `+fetch --scope section` 看末尾衔接                                                                                                           |
-| 老接口快速找 BLOCK_ID（无需 jsonml 时） | `doc block list --node <id>`                                                                                                                   | 默认输出 JSON；用 `grep -B2 -A2 "<关键词>"` 在 children 里定位（结构 `{"blocks":[{...,"children":[...]}]}`，jq 需 `..\|.text? // empty` 递归查文本） |
+| 用户需求 | 读取方式 | 定位方法 |
+|----------|----------|----------|
+| 单块精修（首选）| `doc block list --node <id> --content-format jsonml` → 拿 uuid → `doc block list --node <id> --content-format jsonml --block-id <uuid>` 读子树 | 节点结构见 [doc-jsonml-schema.md](../format/doc-jsonml-schema.md) |
+| 多处保真改写 / 改 root sectPr | `+fetch --node <id> --detail full` | 解析 JSONML；担心并发覆盖时记下 revision |
+| 整篇按新骨架重写（纯文本场景）| `+fetch --node <id>` | 直接处理 markdown 全文 |
+| 末尾追加纯文本章节 | 不必读全文，直接 §4.2 append | 必要时 `+fetch --scope section` 看末尾衔接 |
+| 老接口快速找 BLOCK_ID（无需 jsonml 时）| `doc block list --node <id>` | 默认输出 JSON；用 `grep -B2 -A2 "<关键词>"` 在 children 里定位（结构 `{"blocks":[{...,"children":[...]}]}`，jq 需 `..\|.text? // empty` 递归查文本） |
 
 读取后，把改写计划告诉用户（要改哪几节、走 JSONML 还是 markdown、改成什么形态），等用户确认后再写。
 
@@ -88,19 +88,19 @@ JSONML 模式下这些元素的节点结构见 [doc-jsonml-schema.md](../format/
 
 按用户请求形态查表，跳到对应详细节执行（**按 §1.3 优先级排序：JSONML 路径在前，markdown / element 兜底在后**）：
 
-| 用户请求                               | 推荐路径                                                         | 详细节      |
-| -------------------------------------- | ---------------------------------------------------------------- | ----------- |
-| 改某一章 / 某一节（首选）              | block list 拿 uuid → block update --content-format jsonml        | §4.4 路径 B |
-| 改属性 / 改 mark / 改颜色不动文本      | block update --content-format jsonml                             | §4.4 路径 B |
-| 插入 callout / 分栏 / 嵌套结构（首选） | block insert --content-format jsonml --element '[...]'           | §4.4 路径 B |
-| 多处保真改写 / 改 root sectPr          | 整篇 JSONML overwrite（默认不带 --revision；并发敏感时再加）     | §4.4 路径 A |
-| 中间插一段纯文本                       | block insert（element JSON 或 jsonml）                           | §4.3 / §4.4 |
-| 末尾追加一节纯文本                     | doc update --mode append（markdown）                             | §4.2        |
-| 整篇按新骨架重写                       | overwrite 全文（优先 JSONML；纯文本可用 markdown）               | §4.5        |
-| 段落转表格 / 表格转段落                | block update --content-format jsonml；或 markdown overwrite 单段 | §4.4 / §4.1 |
-| 插入附件 / 图片                        | doc media insert                                                 | §4.3        |
-| 一次追加 >200KB 内容                   | 分块 append + 用户风险确认 + 逐片记录                            | §4.6        |
-| 兜底：纯文本快速替换某段               | doc update --content overwrite（markdown）                       | §4.1        |
+| 用户请求 | 推荐路径 | 详细节 |
+|----------|----------|--------|
+| 改某一章 / 某一节（首选） | block list 拿 uuid → block update --content-format jsonml | §4.4 路径 B |
+| 改属性 / 改 mark / 改颜色不动文本 | block update --content-format jsonml | §4.4 路径 B |
+| 插入 callout / 分栏 / 嵌套结构（首选） | block insert --content-format jsonml --element '[...]' | §4.4 路径 B |
+| 多处保真改写 / 改 root sectPr | 整篇 JSONML overwrite（默认不带 --revision；并发敏感时再加） | §4.4 路径 A |
+| 中间插一段纯文本 | block insert（element JSON 或 jsonml） | §4.3 / §4.4 |
+| 末尾追加一节纯文本 | doc update --mode append（markdown） | §4.2 |
+| 整篇按新骨架重写 | overwrite 全文（优先 JSONML；纯文本可用 markdown） | §4.5 |
+| 段落转表格 / 表格转段落 | block update --content-format jsonml；或 markdown overwrite 单段 | §4.4 / §4.1 |
+| 插入附件 / 图片 | doc media insert | §4.3 |
+| 一次追加 >200KB 内容 | 分块 append + 用户风险确认 + 逐片记录 | §4.6 |
+| 兜底：纯文本快速替换某段 | doc update --content overwrite（markdown） | §4.1 |
 
 ---
 
@@ -205,11 +205,11 @@ dws doc +update --node <nodeId> --command overwrite --content @./drafts/doc_modi
 
 写入命令（`doc create/update` + `doc block insert/update`）走 **validate** 一步，不做结构修复：
 
-| 行为                               | 缺省 | `--fix-jsonml`    |
-| ---------------------------------- | ---- | ----------------- |
-| JSON 语法修复（括号/逗号补全）     | ✗    | ✓（打印 `[FIX]`） |
-| validator 阻断（HasErrors → 拒发） | ✓    | ✓                 |
-| root 校验（仅 doc create/update）  | ✓    | ✓                 |
+| 行为 | 缺省 | `--fix-jsonml` |
+|------|------|----------------|
+| JSON 语法修复（括号/逗号补全） | ✗ | ✓（打印 `[FIX]`） |
+| validator 阻断（HasErrors → 拒发） | ✓ | ✓ |
+| root 校验（仅 doc create/update） | ✓ | ✓ |
 
 报错格式（agent 友好）：
 
@@ -240,7 +240,6 @@ Suggestion: ["span",{"data-type":"text"},["span",{"data-type":"leaf"},"<your tex
 执行前必须先向用户**显式提示**：
 
 > 注意：本次操作将覆盖整篇文档内容（约 {size}）。可能存在以下风险：
->
 > - 大文档 overwrite 可能被后端静默降级为 append，导致**旧内容残留 + 新内容追加在末尾**
 > - markdown overwrite 会丢失原文档的 callout / 分栏 / 颜色等富结构；如需保真改走 §4.4 路径 A
 > - 写入完成后我会回读校验，发现异常会主动报告
@@ -294,12 +293,12 @@ update 场景下的额外约束：
 
 ### 异常处理
 
-| 现象                                      | 可能原因                      | 处理                                                    |
-| ----------------------------------------- | ----------------------------- | ------------------------------------------------------- |
+| 现象 | 可能原因 | 处理 |
+|------|----------|------|
 | overwrite 后旧内容残留 + 新内容追加在末尾 | overwrite 被静默降级为 append | 告知用户 overwrite 降级，按下方「先清空再重建」路径修复 |
-| append 后部分片段缺失                     | 分块写入丢失                  | 定位缺失片段，针对该段单独再 append 一次                |
-| @人 / 附件被替换为纯文本                  | 改写时未走保真约束            | 用 JSONML 无损编辑修复（§4.4）                          |
-| 整篇内容乱序                              | 写入顺序异常                  | 报告给用户；若可重做，按下方「先清空再重建」路径修复    |
+| append 后部分片段缺失 | 分块写入丢失 | 定位缺失片段，针对该段单独再 append 一次 |
+| @人 / 附件被替换为纯文本 | 改写时未走保真约束 | 用 JSONML 无损编辑修复（§4.4）|
+| 整篇内容乱序 | 写入顺序异常 | 报告给用户；若可重做，按下方「先清空再重建」路径修复 |
 
 **禁止**在未回读的情况下向用户报告"已完成"。
 

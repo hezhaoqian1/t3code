@@ -3,7 +3,6 @@
 ## 使用场景
 
 用户说"清空/清除区域/擦除内容/清除格式":
-
 - 清除区域 → `range clear`
 - 仅清除值 → `range clear --type content`（默认）
 - 仅清除格式 → `range clear --type format`
@@ -11,34 +10,29 @@
 - 请勿用 `range update` 写入空字符串来模拟清空，`range clear` 更简洁且支持按类型清除
 
 用户说"排序/给数据排序/按某列排序/升序/降序":
-
 - 区域排序 → `range sort`
 - **排序前必须先 `range read` 前 3-5 行**：读取排序范围的前几行（如范围是 A1:D100 则读 A1:D5），对比首行与后续行的模式来判断是否有表头：
   - 首行全文本 + 后续行含数字/日期 → 有表头，加 `--has-header`
   - 首行与后续行模式一致（都是数字或都是文本） → 无表头，不加
   - 首行值语义像列标题（如"姓名""金额""日期"）且与后续行明显不同 → 有表头
-    禁止不读就排——表头误排入数据是不可撤销的破坏性操作
+  禁止不读就排——表头误排入数据是不可撤销的破坏性操作
 - 请勿用 `range read` 读取数据后客户端排序再 `range update` 写回，`range sort` 是服务端原子操作
 
 用户说"自动填充/填充序列/向下填充/拖拽填充/序列递增":
-
 - 自动填充 → `range fill`
 - 请勿用 `range read` 读取源数据后手动计算规律再 `range update` 写入，`range fill` 支持服务端智能填充
 
 用户说"批量清除/批量操作/一次执行多个写操作/原子批量/先清除再写入":
-
 - 批量清除多个区域 → `range batch-clear`
 - 组合多个不同写操作 → `batch-update`
 - 详见 [sheet-batch-operations](./sheet-batch-operations.md)
 
 用户说"复制区域/把这块数据复制到/复制到另一个工作表":
-
 - 复制区域 → `range copy-to`
 - 跨工作表 → `range copy-to --target-sheet-id Sheet2` 或 `--target-range "Sheet2!A1"`
 - 请勿用 `range read` + `range update` 读取再写入来模拟复制，`range copy-to` 是原子操作，保留公式引用调整
 
 用户说"移动区域/把数据移到/剪切粘贴/移到另一个工作表":
-
 - 移动区域 → `range move-to`
 - 跨工作表 → `range move-to --target-sheet-id Sheet2` 或 `--target-range "Sheet2!A1"`
 - 请勿用 `range read` + `range update` + `range clear` 读取-写入-清空来模拟移动，`range move-to` 是原子操作
@@ -46,7 +40,6 @@
 ## 命令详细参考
 
 ### 清除区域
-
 ```
 Usage:
   dws sheet range clear [flags]
@@ -62,7 +55,6 @@ Flags:
 ```
 
 ### 区域排序
-
 ```
 Usage:
   dws sheet range sort [flags]
@@ -82,7 +74,6 @@ Flags:
 `--sort-keys` 格式：`[{"column":"A","ascending":true}]`，`column` 使用字母列名（如 "A"、"B"、"AA"）。多级排序按数组顺序优先级递减。
 
 ### 区域自动填充
-
 ```
 Usage:
   dws sheet range fill [flags]
@@ -102,7 +93,6 @@ Flags:
 目标范围须与源范围在行或列维度对齐（不支持对角填充）。
 
 ### 复制区域
-
 ```
 Usage:
   dws sheet range copy-to [flags]
@@ -123,14 +113,12 @@ Flags:
 ```
 
 支持跨工作表复制，两种方式指定目标工作表：
-
 - `--target-sheet-id "Sheet2"` 显式指定
 - `--target-range "Sheet2!A1"` 在目标范围中携带工作表前缀
 
 源和目标范围不能重叠（同表时）。
 
 ### 移动区域
-
 ```
 Usage:
   dws sheet range move-to [flags]
@@ -148,7 +136,6 @@ Flags:
 ```
 
 支持跨工作表移动，两种方式指定目标工作表：
-
 - `--target-sheet-id "Sheet2"` 显式指定
 - `--target-range "Sheet2!A1"` 在目标范围中携带工作表前缀
 
@@ -156,8 +143,8 @@ Flags:
 
 ## 上下文传递
 
-| 操作   | 从返回中提取       | 用于                                                                                |
-| ------ | ------------------ | ----------------------------------------------------------------------------------- |
+| 操作 | 从返回中提取 | 用于 |
+|------|-------------|------|
 | `list` | 工作表的 `sheetId` | range clear / range sort / range fill / range copy-to / range move-to 的 --sheet-id |
 
 > **批量操作**（`range batch-clear` / `batch-update`）已拆分至 [sheet-batch-operations](./sheet-batch-operations.md)，含写入边界 + 回读校验规范、典型组合场景示例等。

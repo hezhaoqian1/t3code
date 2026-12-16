@@ -8,22 +8,22 @@
 
 ## JSON Schema
 
-| 字段            | 类型    | 必填 | 说明                                              |
-| --------------- | ------- | ---- | ------------------------------------------------- |
-| `name`          | string  | 是   | 节点显示名称                                      |
-| `type`          | string  | 是   | 固定值 `"handler"`                                |
-| `nodeId`        | string  | 是   | 节点唯一标识，格式 `{4位hex}_{4位hex}`            |
-| `prevId`        | string  | 是   | 上一个节点的 `nodeId`                             |
-| `isDefaultName` | boolean | 否   | 是否为系统默认名称                                |
-| `properties`    | object  | 是   | 节点配置属性                                      |
-| `childNode`     | object  | 否   | 下一个节点；无后续节点时省略该字段（禁止 `null`） |
+| 字段 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `name` | string | 是 | 节点显示名称 |
+| `type` | string | 是 | 固定值 `"handler"` |
+| `nodeId` | string | 是 | 节点唯一标识，格式 `{4位hex}_{4位hex}` |
+| `prevId` | string | 是 | 上一个节点的 `nodeId` |
+| `isDefaultName` | boolean | 否 | 是否为系统默认名称 |
+| `properties` | object | 是 | 节点配置属性 |
+| `childNode` | object | 否 | 下一个节点；无后续节点时省略该字段（禁止 `null`） |
 
 ## properties 字段
 
-| 字段            | 类型   | 必填 | 说明                                                                           |
-| --------------- | ------ | ---- | ------------------------------------------------------------------------------ |
-| `actionerRules` | array  | 是   | 办理人选人规则列表，详见 [选人规则](../process-nodes.md#选人规则actionerrules) |
-| `activateType`  | string | 是   | 多人激活方式：`"ALL"` 或 `"ONE_BY_ONE"`                                        |
+| 字段 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `actionerRules` | array | 是 | 办理人选人规则列表，详见 [选人规则](../process-nodes.md#选人规则actionerrules) |
+| `activateType` | string | 是 | 多人激活方式：`"ALL"` 或 `"ONE_BY_ONE"` |
 
 ## 支持的选人规则
 

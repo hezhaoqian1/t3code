@@ -7,7 +7,6 @@
 用于搜索机器人、机器人发送/撤回消息、Webhook 告警、机器人加入/移出群，以及给机器人发单聊消息。
 
 <!-- dws-intent: chat.send.advanced -->Bot/Webhook 默认统一使用 `dws chat +messages-send`，通过
-
 `--as bot|webhook` 选择身份；原子发送命令只保留 Shortcut 未发布字段的底层 fallback。
 
 ## 必读约束
@@ -33,10 +32,10 @@
 
 ### 机器人搜索
 
-| 命令          | 范围                                    | 返回 openDingTalkId | 典型触发词                             |
-| ------------- | --------------------------------------- | ------------------- | -------------------------------------- |
-| `+bot-search` | 仅当前用户自己创建的机器人              | 否                  | “我的机器人”“我创建的机器人”           |
-| `+bot-find`   | 当前用户可用的全部机器人（含他人/官方） | 是                  | “找机器人”“搜索机器人”“给机器人发单聊” |
+| 命令 | 范围 | 返回 openDingTalkId | 典型触发词 |
+|------|------|---------------------|------------|
+| `+bot-search` | 仅当前用户自己创建的机器人 | 否 | “我的机器人”“我创建的机器人” |
+| `+bot-find` | 当前用户可用的全部机器人（含他人/官方） | 是 | “找机器人”“搜索机器人”“给机器人发单聊” |
 
 ```bash
 dws chat +bot-search --page 1 --size 10 --name "日报"
@@ -84,21 +83,21 @@ dws chat message send-by-bot --robot-code <robot-code> --group <openConversation
 
 关键 flags：
 
-| Flag                                       | 说明                                                                                                                      |
-| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
-| `--robot-code`                             | 机器人 Code，必填                                                                                                         |
-| `--conversation-id`                        | 群聊 openConversationId；`--group` 为公开兼容入口                                                                         |
-| `--users`                                  | 单聊 userId 列表，逗号分隔，最多 20 个                                                                                    |
-| `--open-dingtalk-ids`                      | 单聊 openDingTalkId 列表                                                                                                  |
-| `--msg-type`                               | `markdown`、`image` 或 `file`；省略时为 Markdown；公网图片使用 `image --image-url`，本地图片和文件使用 `file --file-path` |
-| `--text`                                   | Markdown 消息内容，Markdown 模式必填；换行用空行，转义表示为 `\n\n`                                                       |
-| `--title`                                  | 普通 Markdown 消息标题；引用回复省略时由 CLI 从正文生成                                                                   |
-| `--image-url`                              | 公网图片 URL，`--msg-type image` 时必填                                                                                   |
-| `--file-path`                              | 本地图片或文件路径，`--msg-type file` 时由 CLI 上传并按文件附件发送                                                       |
-| `--at-user-ids` / `--at-open-dingtalk-ids` | 群聊 @ 指定成员，正文需含对应 `@id` 文本                                                                                  |
-| `--at-all`                                 | 群聊 @所有人                                                                                                              |
-| `--reply`                                  | 被引用消息的 `openMessageId`；仅群聊 Markdown，必须与 `--ref-sender` 同时使用                                             |
-| `--ref-sender`                             | 被引用消息发送者的 `openDingTalkId`；仅群聊 Markdown，必须与 `--reply` 同时使用                                           |
+| Flag | 说明 |
+|------|------|
+| `--robot-code` | 机器人 Code，必填 |
+| `--conversation-id` | 群聊 openConversationId；`--group` 为公开兼容入口 |
+| `--users` | 单聊 userId 列表，逗号分隔，最多 20 个 |
+| `--open-dingtalk-ids` | 单聊 openDingTalkId 列表 |
+| `--msg-type` | `markdown`、`image` 或 `file`；省略时为 Markdown；公网图片使用 `image --image-url`，本地图片和文件使用 `file --file-path` |
+| `--text` | Markdown 消息内容，Markdown 模式必填；换行用空行，转义表示为 `\n\n` |
+| `--title` | 普通 Markdown 消息标题；引用回复省略时由 CLI 从正文生成 |
+| `--image-url` | 公网图片 URL，`--msg-type image` 时必填 |
+| `--file-path` | 本地图片或文件路径，`--msg-type file` 时由 CLI 上传并按文件附件发送 |
+| `--at-user-ids` / `--at-open-dingtalk-ids` | 群聊 @ 指定成员，正文需含对应 `@id` 文本 |
+| `--at-all` | 群聊 @所有人 |
+| `--reply` | 被引用消息的 `openMessageId`；仅群聊 Markdown，必须与 `--ref-sender` 同时使用 |
+| `--ref-sender` | 被引用消息发送者的 `openDingTalkId`；仅群聊 Markdown，必须与 `--reply` 同时使用 |
 
 引用回复不会设置 `msgType=reply`；CLI 在普通群消息参数顶层透传 `referenceOpenMessageId` 和 `srcMsgSendOpenDingTalkId`。只传其中一个参数、用于单聊或用于图片/文件消息都会在本地失败。
 
@@ -134,11 +133,11 @@ dws chat message send-by-webhook --token <webhook-token> --title "test" --conten
 
 ### 机器人进群
 
-| 命令               | 用途                 | 必填参数                                                   |
-| ------------------ | -------------------- | ---------------------------------------------------------- |
-| `+chat-add-bot`    | 将自定义机器人加入群 | `--id` `--robot-code`                                      |
-| `+chat-remove-bot` | 从群移除机器人       | `--id` `--bot-id`                                          |
-| `+chat-bots`       | 查看群内机器人列表   | `--group <群名或openConversationId>`；自然群名内部唯一解析 |
+| 命令 | 用途 | 必填参数 |
+|------|------|----------|
+| `+chat-add-bot` | 将自定义机器人加入群 | `--id` `--robot-code` |
+| `+chat-remove-bot` | 从群移除机器人 | `--id` `--bot-id` |
+| `+chat-bots` | 查看群内机器人列表 | `--group <群名或openConversationId>`；自然群名内部唯一解析 |
 
 ```bash
 dws chat +chat-add-bot --id <openConversationId> --robot-code <robot-code>

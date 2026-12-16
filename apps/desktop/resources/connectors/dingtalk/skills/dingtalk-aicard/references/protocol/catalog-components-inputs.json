@@ -29,7 +29,10 @@
         },
         "variant": {
           "type": "string",
-          "enum": ["shortText", "longText"],
+          "enum": [
+            "shortText",
+            "longText"
+          ],
           "description": "Input variant; default `shortText`. `longText` opens a multiline input panel. DingTalk has no equivalent runtime input type for the base protocol's `number` and `obscured` variants, so this enum exposes only these two values."
         },
         "weight": {
@@ -49,7 +52,10 @@
           "description": "Visibility control (boolean expression or literal)."
         }
       },
-      "required": ["component", "label"]
+      "required": [
+        "component",
+        "label"
+      ]
     },
     "ChoicePicker": {
       "type": "object",
@@ -72,7 +78,10 @@
         },
         "variant": {
           "type": "string",
-          "enum": ["multipleSelection", "mutuallyExclusive"],
+          "enum": [
+            "multipleSelection",
+            "mutuallyExclusive"
+          ],
           "description": "A hint for how the choice picker should be displayed and behave. Omitted means `mutuallyExclusive` (single selection); explicitly use `multipleSelection` for multiple selection."
         },
         "options": {
@@ -89,7 +98,10 @@
                 "description": "The stable value associated with this option."
               }
             },
-            "required": ["label", "value"]
+            "required": [
+              "label",
+              "value"
+            ]
           },
           "description": "The list of available options to choose from."
         },
@@ -99,7 +111,11 @@
         },
         "displayStyle": {
           "type": "string",
-          "enum": ["checkbox", "chips", "dropdown"],
+          "enum": [
+            "checkbox",
+            "chips",
+            "dropdown"
+          ],
           "description": "Display style: `checkbox` lays out a vertical list of clickable rows; `chips` lays out a row of tags; `dropdown` renders one compact row that opens the native client picker. **If omitted, `dropdown` is used**. Values outside the enum also fall back to `dropdown` rather than a placeholder."
         },
         "action": {
@@ -123,7 +139,11 @@
           "description": "Visibility control (boolean expression or literal)."
         }
       },
-      "required": ["component", "options", "value"]
+      "required": [
+        "component",
+        "options",
+        "value"
+      ]
     },
     "CheckBox": {
       "type": "object",
@@ -165,7 +185,11 @@
           "description": "Visibility control (boolean expression or literal)."
         }
       },
-      "required": ["component", "label", "value"]
+      "required": [
+        "component",
+        "label",
+        "value"
+      ]
     },
     "Switch": {
       "type": "object",
@@ -185,7 +209,11 @@
         },
         "size": {
           "type": "string",
-          "enum": ["small", "normal", "large"],
+          "enum": [
+            "small",
+            "normal",
+            "large"
+          ],
           "description": "Size preset; default `normal`."
         },
         "action": {
@@ -205,7 +233,9 @@
           "description": "Visibility control (boolean expression or literal)."
         }
       },
-      "required": ["component"]
+      "required": [
+        "component"
+      ]
     },
     "DateTimeInput": {
       "type": "object",
@@ -263,7 +293,10 @@
           "description": "Visibility control (boolean expression or literal)."
         }
       },
-      "required": ["component", "value"]
+      "required": [
+        "component",
+        "value"
+      ]
     },
     "NumberInput": {
       "type": "object",
@@ -318,7 +351,10 @@
           "description": "Visibility control (boolean expression or literal)."
         }
       },
-      "required": ["component", "value"]
+      "required": [
+        "component",
+        "value"
+      ]
     },
     "Rating": {
       "type": "object",
@@ -349,7 +385,10 @@
           "description": "Visibility control (boolean expression or literal)."
         }
       },
-      "required": ["component", "value"]
+      "required": [
+        "component",
+        "value"
+      ]
     },
     "Slider": {
       "type": "object",
@@ -399,7 +438,11 @@
           "description": "Visibility control (boolean expression or literal)."
         }
       },
-      "required": ["component", "max", "value"]
+      "required": [
+        "component",
+        "max",
+        "value"
+      ]
     },
     "InputList": {
       "type": "object",
@@ -427,7 +470,10 @@
         },
         "variant": {
           "type": "string",
-          "enum": ["shortText", "longText"],
+          "enum": [
+            "shortText",
+            "longText"
+          ],
           "description": "Input variant for each row; default `shortText`. `longText` renders a multiline text area, while other values use `shortText`. ⚠️ The `inline` and `dialog` values documented previously **were never implemented** and silently render as `shortText`."
         },
         "disabled": {
@@ -451,7 +497,10 @@
           "description": "Visibility control (boolean expression or literal)."
         }
       },
-      "required": ["component", "value"]
+      "required": [
+        "component",
+        "value"
+      ]
     },
     "CheckboxListMulti": {
       "type": "object",
@@ -479,7 +528,10 @@
                   "description": "The absolute JSON Pointer of the Data Model array."
                 }
               },
-              "required": ["componentId", "path"]
+              "required": [
+                "componentId",
+                "path"
+              ]
             }
           ]
         },
@@ -492,7 +544,11 @@
         },
         "size": {
           "type": "string",
-          "enum": ["small", "middle", "large"],
+          "enum": [
+            "small",
+            "middle",
+            "large"
+          ],
           "description": "Option-row size; default `middle`."
         },
         "disabled": {
@@ -524,7 +580,10 @@
           "description": "Visibility control (boolean expression or literal)."
         }
       },
-      "required": ["children", "component"]
+      "required": [
+        "children",
+        "component"
+      ]
     },
     "CheckableImageList": {
       "type": "object",
@@ -553,7 +612,9 @@
                     "description": "Image title."
                   }
                 },
-                "required": ["url"]
+                "required": [
+                  "url"
+                ]
               }
             ]
           },
@@ -582,7 +643,11 @@
           "description": "Visibility control (boolean expression or literal)."
         }
       },
-      "required": ["component", "images", "value"]
+      "required": [
+        "component",
+        "images",
+        "value"
+      ]
     },
     "UserPicker": {
       "type": "object",
@@ -629,7 +694,10 @@
           "description": "Visibility control (boolean expression or literal)."
         }
       },
-      "required": ["component", "value"]
+      "required": [
+        "component",
+        "value"
+      ]
     },
     "ConversationPicker": {
       "type": "object",
@@ -680,7 +748,10 @@
           "description": "Visibility control (boolean expression or literal)."
         }
       },
-      "required": ["component", "value"]
+      "required": [
+        "component",
+        "value"
+      ]
     },
     "ImageUpload": {
       "type": "object",
@@ -727,7 +798,10 @@
           "description": "Visibility control (boolean expression or literal)."
         }
       },
-      "required": ["component", "value"]
+      "required": [
+        "component",
+        "value"
+      ]
     }
   },
   "functions": {},

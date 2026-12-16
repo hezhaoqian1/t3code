@@ -70,7 +70,10 @@
         {
           "id": "completed-row__0",
           "component": "Row",
-          "children": ["completed-marker__0", "completed-content__0"],
+          "children": [
+            "completed-marker__0",
+            "completed-content__0"
+          ],
           "gap": 12,
           "align": "start",
           "padding": 0
@@ -95,7 +98,10 @@
         {
           "id": "completed-indented-details__0",
           "component": "Row",
-          "children": ["completed-indent-space__0", "completed-details__0"],
+          "children": [
+            "completed-indent-space__0",
+            "completed-details__0"
+          ],
           "gap": 0,
           "align": "start",
           "padding": 0,
@@ -111,7 +117,10 @@
         {
           "id": "completed-item__0",
           "component": "Column",
-          "children": ["completed-row__0", "completed-indented-details__0"],
+          "children": [
+            "completed-row__0",
+            "completed-indented-details__0"
+          ],
           "gap": 6,
           "align": "stretch",
           "padding": 0
@@ -142,7 +151,10 @@
         {
           "id": "completed-row__1",
           "component": "Row",
-          "children": ["completed-marker__1", "completed-content__1"],
+          "children": [
+            "completed-marker__1",
+            "completed-content__1"
+          ],
           "gap": 12,
           "align": "start",
           "padding": 0
@@ -167,7 +179,10 @@
         {
           "id": "completed-indented-details__1",
           "component": "Row",
-          "children": ["completed-indent-space__1", "completed-details__1"],
+          "children": [
+            "completed-indent-space__1",
+            "completed-details__1"
+          ],
           "gap": 0,
           "align": "start",
           "padding": 0,
@@ -183,7 +198,10 @@
         {
           "id": "completed-item__1",
           "component": "Column",
-          "children": ["completed-row__1", "completed-indented-details__1"],
+          "children": [
+            "completed-row__1",
+            "completed-indented-details__1"
+          ],
           "gap": 6,
           "align": "stretch",
           "padding": 0
@@ -214,7 +232,10 @@
         {
           "id": "completed-row__2",
           "component": "Row",
-          "children": ["completed-marker__2", "completed-content__2"],
+          "children": [
+            "completed-marker__2",
+            "completed-content__2"
+          ],
           "gap": 12,
           "align": "start",
           "padding": 0
@@ -253,7 +274,10 @@
         {
           "id": "completed-detail-row__2__0",
           "component": "Row",
-          "children": ["completed-detail-marker__2__0", "completed-detail-content__2__0"],
+          "children": [
+            "completed-detail-marker__2__0",
+            "completed-detail-content__2__0"
+          ],
           "gap": 12,
           "align": "start",
           "padding": 0
@@ -284,7 +308,10 @@
         {
           "id": "completed-detail-row__2__1",
           "component": "Row",
-          "children": ["completed-detail-marker__2__1", "completed-detail-content__2__1"],
+          "children": [
+            "completed-detail-marker__2__1",
+            "completed-detail-content__2__1"
+          ],
           "gap": 12,
           "align": "start",
           "padding": 0
@@ -315,7 +342,10 @@
         {
           "id": "completed-detail-row__2__2",
           "component": "Row",
-          "children": ["completed-detail-marker__2__2", "completed-detail-content__2__2"],
+          "children": [
+            "completed-detail-marker__2__2",
+            "completed-detail-content__2__2"
+          ],
           "gap": 12,
           "align": "start",
           "padding": 0
@@ -336,7 +366,10 @@
         {
           "id": "completed-indented-details__2",
           "component": "Row",
-          "children": ["completed-indent-space__2", "completed-details__2"],
+          "children": [
+            "completed-indent-space__2",
+            "completed-details__2"
+          ],
           "gap": 0,
           "align": "start",
           "padding": 0,
@@ -352,7 +385,10 @@
         {
           "id": "completed-item__2",
           "component": "Column",
-          "children": ["completed-row__2", "completed-indented-details__2"],
+          "children": [
+            "completed-row__2",
+            "completed-indented-details__2"
+          ],
           "gap": 6,
           "align": "stretch",
           "padding": 0
@@ -360,7 +396,11 @@
         {
           "id": "completed-list",
           "component": "Column",
-          "children": ["completed-item__0", "completed-item__1", "completed-item__2"],
+          "children": [
+            "completed-item__0",
+            "completed-item__1",
+            "completed-item__2"
+          ],
           "gap": 8,
           "align": "stretch",
           "padding": 0
@@ -368,7 +408,10 @@
         {
           "id": "completed-section",
           "component": "Column",
-          "children": ["completed-title", "completed-list"],
+          "children": [
+            "completed-title",
+            "completed-list"
+          ],
           "gap": 10,
           "align": "stretch",
           "padding": 0
@@ -409,7 +452,10 @@
         {
           "id": "planned-row__0",
           "component": "Row",
-          "children": ["planned-marker__0", "planned-content__0"],
+          "children": [
+            "planned-marker__0",
+            "planned-content__0"
+          ],
           "gap": 12,
           "align": "start",
           "padding": 0
@@ -434,7 +480,10 @@
         {
           "id": "planned-indented-details__0",
           "component": "Row",
-          "children": ["planned-indent-space__0", "planned-details__0"],
+          "children": [
+            "planned-indent-space__0",
+            "planned-details__0"
+          ],
           "gap": 0,
           "align": "start",
           "padding": 0,
@@ -450,7 +499,10 @@
         {
           "id": "planned-item__0",
           "component": "Column",
-          "children": ["planned-row__0", "planned-indented-details__0"],
+          "children": [
+            "planned-row__0",
+            "planned-indented-details__0"
+          ],
           "gap": 6,
           "align": "stretch",
           "padding": 0
@@ -481,7 +533,10 @@
         {
           "id": "planned-row__1",
           "component": "Row",
-          "children": ["planned-marker__1", "planned-content__1"],
+          "children": [
+            "planned-marker__1",
+            "planned-content__1"
+          ],
           "gap": 12,
           "align": "start",
           "padding": 0
@@ -506,7 +561,10 @@
         {
           "id": "planned-indented-details__1",
           "component": "Row",
-          "children": ["planned-indent-space__1", "planned-details__1"],
+          "children": [
+            "planned-indent-space__1",
+            "planned-details__1"
+          ],
           "gap": 0,
           "align": "start",
           "padding": 0,
@@ -522,7 +580,10 @@
         {
           "id": "planned-item__1",
           "component": "Column",
-          "children": ["planned-row__1", "planned-indented-details__1"],
+          "children": [
+            "planned-row__1",
+            "planned-indented-details__1"
+          ],
           "gap": 6,
           "align": "stretch",
           "padding": 0
@@ -553,7 +614,10 @@
         {
           "id": "planned-row__2",
           "component": "Row",
-          "children": ["planned-marker__2", "planned-content__2"],
+          "children": [
+            "planned-marker__2",
+            "planned-content__2"
+          ],
           "gap": 12,
           "align": "start",
           "padding": 0
@@ -592,7 +656,10 @@
         {
           "id": "planned-detail-row__2__0",
           "component": "Row",
-          "children": ["planned-detail-marker__2__0", "planned-detail-content__2__0"],
+          "children": [
+            "planned-detail-marker__2__0",
+            "planned-detail-content__2__0"
+          ],
           "gap": 12,
           "align": "start",
           "padding": 0
@@ -623,7 +690,10 @@
         {
           "id": "planned-detail-row__2__1",
           "component": "Row",
-          "children": ["planned-detail-marker__2__1", "planned-detail-content__2__1"],
+          "children": [
+            "planned-detail-marker__2__1",
+            "planned-detail-content__2__1"
+          ],
           "gap": 12,
           "align": "start",
           "padding": 0
@@ -654,7 +724,10 @@
         {
           "id": "planned-detail-row__2__2",
           "component": "Row",
-          "children": ["planned-detail-marker__2__2", "planned-detail-content__2__2"],
+          "children": [
+            "planned-detail-marker__2__2",
+            "planned-detail-content__2__2"
+          ],
           "gap": 12,
           "align": "start",
           "padding": 0
@@ -675,7 +748,10 @@
         {
           "id": "planned-indented-details__2",
           "component": "Row",
-          "children": ["planned-indent-space__2", "planned-details__2"],
+          "children": [
+            "planned-indent-space__2",
+            "planned-details__2"
+          ],
           "gap": 0,
           "align": "start",
           "padding": 0,
@@ -691,7 +767,10 @@
         {
           "id": "planned-item__2",
           "component": "Column",
-          "children": ["planned-row__2", "planned-indented-details__2"],
+          "children": [
+            "planned-row__2",
+            "planned-indented-details__2"
+          ],
           "gap": 6,
           "align": "stretch",
           "padding": 0
@@ -699,7 +778,11 @@
         {
           "id": "planned-list",
           "component": "Column",
-          "children": ["planned-item__0", "planned-item__1", "planned-item__2"],
+          "children": [
+            "planned-item__0",
+            "planned-item__1",
+            "planned-item__2"
+          ],
           "gap": 8,
           "align": "stretch",
           "padding": 0
@@ -707,7 +790,10 @@
         {
           "id": "planned-section",
           "component": "Column",
-          "children": ["planned-title", "planned-list"],
+          "children": [
+            "planned-title",
+            "planned-list"
+          ],
           "gap": 10,
           "align": "stretch",
           "padding": 0
@@ -748,7 +834,10 @@
         {
           "id": "risks-row__0",
           "component": "Row",
-          "children": ["risks-marker__0", "risks-content__0"],
+          "children": [
+            "risks-marker__0",
+            "risks-content__0"
+          ],
           "gap": 12,
           "align": "start",
           "padding": 0
@@ -773,7 +862,10 @@
         {
           "id": "risks-indented-details__0",
           "component": "Row",
-          "children": ["risks-indent-space__0", "risks-details__0"],
+          "children": [
+            "risks-indent-space__0",
+            "risks-details__0"
+          ],
           "gap": 0,
           "align": "start",
           "padding": 0,
@@ -789,7 +881,10 @@
         {
           "id": "risks-item__0",
           "component": "Column",
-          "children": ["risks-row__0", "risks-indented-details__0"],
+          "children": [
+            "risks-row__0",
+            "risks-indented-details__0"
+          ],
           "gap": 6,
           "align": "stretch",
           "padding": 0
@@ -820,7 +915,10 @@
         {
           "id": "risks-row__1",
           "component": "Row",
-          "children": ["risks-marker__1", "risks-content__1"],
+          "children": [
+            "risks-marker__1",
+            "risks-content__1"
+          ],
           "gap": 12,
           "align": "start",
           "padding": 0
@@ -845,7 +943,10 @@
         {
           "id": "risks-indented-details__1",
           "component": "Row",
-          "children": ["risks-indent-space__1", "risks-details__1"],
+          "children": [
+            "risks-indent-space__1",
+            "risks-details__1"
+          ],
           "gap": 0,
           "align": "start",
           "padding": 0,
@@ -861,7 +962,10 @@
         {
           "id": "risks-item__1",
           "component": "Column",
-          "children": ["risks-row__1", "risks-indented-details__1"],
+          "children": [
+            "risks-row__1",
+            "risks-indented-details__1"
+          ],
           "gap": 6,
           "align": "stretch",
           "padding": 0
@@ -869,7 +973,10 @@
         {
           "id": "risks-list",
           "component": "Column",
-          "children": ["risks-item__0", "risks-item__1"],
+          "children": [
+            "risks-item__0",
+            "risks-item__1"
+          ],
           "gap": 8,
           "align": "stretch",
           "padding": 0
@@ -877,7 +984,10 @@
         {
           "id": "risks-section",
           "component": "Column",
-          "children": ["risks-title", "risks-list"],
+          "children": [
+            "risks-title",
+            "risks-list"
+          ],
           "gap": 10,
           "align": "stretch",
           "padding": 0
@@ -900,7 +1010,9 @@
         {
           "id": "root",
           "component": "Column",
-          "children": ["body"],
+          "children": [
+            "body"
+          ],
           "gap": 0,
           "align": "stretch",
           "padding": 0

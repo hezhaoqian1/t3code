@@ -10,11 +10,11 @@ dws aitable record upsert \
   --records '[{"recordId":"<可选>","cells":{...}}, ...]'
 ```
 
-| flag             | 说明                                                              |
-| ---------------- | ----------------------------------------------------------------- |
-| `--base-id`      | 必填（可用 `--base` 别名）                                        |
-| `--table-id`     | 必填                                                              |
-| `--records`      | 待 upsert 的记录 JSON 数组，**单次最多 100 条**（必填）           |
+| flag | 说明 |
+|------|------|
+| `--base-id` | 必填（可用 `--base` 别名） |
+| `--table-id` | 必填 |
+| `--records` | 待 upsert 的记录 JSON 数组，**单次最多 100 条**（必填）|
 | `--records-file` | 从文件读入（命令行 JSON 太长时用），与 `--records` 互斥优先级更高 |
 
 ## --records 结构
@@ -23,12 +23,11 @@ dws aitable record upsert \
 
 ```jsonc
 {
-  "recordId": "rec1", // 可选；带 → update，缺省 → create
-  "cells": {
-    // 必填；key 支持 fieldId 或当前表内唯一字段名，value 按字段类型
+  "recordId": "rec1",                  // 可选；带 → update，缺省 → create
+  "cells": {                            // 必填；key 支持 fieldId 或当前表内唯一字段名，value 按字段类型
     "fldTitleId": "新标题",
-    "fldNumberId": 42,
-  },
+    "fldNumberId": 42
+  }
 }
 ```
 
@@ -39,9 +38,9 @@ dws aitable record upsert \
 ```jsonc
 {
   "data": {
-    "createdRecordIds": ["recX", "recY"], // 不带 recordId 的项产出
-    "updatedRecordIds": ["recA", "recB"], // 实际更新的项产出
-  },
+    "createdRecordIds": ["recX", "recY"],   // 不带 recordId 的项产出
+    "updatedRecordIds": ["recA", "recB"]    // 实际更新的项产出
+  }
 }
 ```
 
@@ -76,11 +75,11 @@ dws aitable record upsert --base-id BASE --table-id TBL --records-file ./batch.j
 
 ## 与 record create / record update 的关系
 
-| 场景                                   | 命令                      |
-| -------------------------------------- | ------------------------- |
-| 确定全是新增                           | `record create`           |
-| 确定全是更新（每条独立 cells）         | `record update`           |
-| 确定全是更新（共享同一 cells）         | `record batch-update`     |
+| 场景 | 命令 |
+|------|------|
+| 确定全是新增 | `record create` |
+| 确定全是更新（每条独立 cells） | `record update` |
+| 确定全是更新（共享同一 cells） | `record batch-update` |
 | **不确定有没有，按 recordId 自动分流** | `record upsert`（本命令） |
 
 `record upsert` 的 `--records` 入参格式与 `record update` 完全相同，唯一差别是 `recordId` 字段在 upsert 里是可选的。如果批次确定全是更新或全是新建，用专用命令更清晰；批次混合时（典型场景：定时同步外部数据，源里既有已存在的也有新出现的），用 upsert。

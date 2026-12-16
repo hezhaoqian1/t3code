@@ -87,7 +87,10 @@
         {
           "id": "heading-1",
           "component": "Row",
-          "children": ["step-1", "title-1"],
+          "children": [
+            "step-1",
+            "title-1"
+          ],
           "gap": 8,
           "align": "start",
           "padding": 0
@@ -95,7 +98,11 @@
         {
           "id": "section-1",
           "component": "Column",
-          "children": ["heading-1", "topic", "custom-topic"],
+          "children": [
+            "heading-1",
+            "topic",
+            "custom-topic"
+          ],
           "gap": 12,
           "align": "stretch",
           "padding": 0
@@ -125,7 +132,10 @@
         {
           "id": "attendee-hints",
           "component": "Column",
-          "children": ["attendee-summary", "attendee-missing"],
+          "children": [
+            "attendee-summary",
+            "attendee-missing"
+          ],
           "gap": 2,
           "align": "stretch",
           "padding": 0
@@ -159,7 +169,10 @@
         {
           "id": "heading-2",
           "component": "Row",
-          "children": ["step-2", "title-2"],
+          "children": [
+            "step-2",
+            "title-2"
+          ],
           "gap": 8,
           "align": "start",
           "padding": 0
@@ -167,7 +180,11 @@
         {
           "id": "section-2",
           "component": "Column",
-          "children": ["heading-2", "attendee-hints", "attendees"],
+          "children": [
+            "heading-2",
+            "attendee-hints",
+            "attendees"
+          ],
           "gap": 12,
           "align": "stretch",
           "padding": 0
@@ -257,7 +274,10 @@
         {
           "id": "heading-3",
           "component": "Row",
-          "children": ["step-3", "title-3"],
+          "children": [
+            "step-3",
+            "title-3"
+          ],
           "gap": 8,
           "align": "start",
           "padding": 0
@@ -265,7 +285,12 @@
         {
           "id": "section-3",
           "component": "Column",
-          "children": ["heading-3", "meeting-modes", "location-label", "location"],
+          "children": [
+            "heading-3",
+            "meeting-modes",
+            "location-label",
+            "location"
+          ],
           "gap": 12,
           "align": "stretch",
           "padding": 0
@@ -307,7 +332,10 @@
         {
           "id": "heading-4",
           "component": "Row",
-          "children": ["step-4", "title-4"],
+          "children": [
+            "step-4",
+            "title-4"
+          ],
           "gap": 8,
           "align": "start",
           "padding": 0
@@ -315,7 +343,11 @@
         {
           "id": "section-4",
           "component": "Column",
-          "children": ["heading-4", "agenda-hint", "agenda"],
+          "children": [
+            "heading-4",
+            "agenda-hint",
+            "agenda"
+          ],
           "gap": 12,
           "align": "stretch",
           "padding": 0
@@ -407,7 +439,9 @@
         {
           "id": "footer",
           "component": "Row",
-          "children": ["generate"],
+          "children": [
+            "generate"
+          ],
           "gap": 0,
           "align": "center",
           "justify": "start",
@@ -416,7 +450,13 @@
         {
           "id": "form",
           "component": "Column",
-          "children": ["section-1", "section-2", "section-3", "section-4", "footer"],
+          "children": [
+            "section-1",
+            "section-2",
+            "section-3",
+            "section-4",
+            "footer"
+          ],
           "gap": 16,
           "align": "stretch",
           "padding": 0
@@ -424,7 +464,10 @@
         {
           "id": "root",
           "component": "Column",
-          "children": ["intro", "form"],
+          "children": [
+            "intro",
+            "form"
+          ],
           "gap": 18,
           "align": "stretch"
         }
@@ -458,10 +501,14 @@
           "missingAttendeeHint": "请根据会议需要添加参会人"
         },
         "form": {
-          "topic": ["pilot"],
+          "topic": [
+            "pilot"
+          ],
           "customTopic": "",
           "attendees": [],
-          "meetingModes": ["online"],
+          "meetingModes": [
+            "online"
+          ],
           "location": "",
           "agenda": "1. 确认首批试点的部门、人数和使用场景\n2. 对齐通讯录同步、权限管理的接入要求\n3. 讨论试点排期，明确双方负责人和下一步安排"
         }

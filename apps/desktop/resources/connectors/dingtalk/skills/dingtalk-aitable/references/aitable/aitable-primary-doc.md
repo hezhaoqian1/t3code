@@ -15,7 +15,6 @@ dws aitable +record-primary-doc-get --base-id BASE_ID --table-id TABLE_ID --reco
 ```
 
 **参数：**
-
 - `--base-id`（必填）：Base ID
 - `--table-id`（必填）：Table ID
 - `--record-id`（必填）：Record ID
@@ -29,7 +28,6 @@ dws aitable +record-primary-doc-create --base-id BASE_ID --table-id TABLE_ID --f
 ```
 
 **参数：**
-
 - `--base-id`（必填）：Base ID
 - `--table-id`（必填）：Table ID
 - `--field-id`（必填）：主键字段 ID，必须是 primaryDoc 类型（通过 `dws aitable field get` 查看字段类型）

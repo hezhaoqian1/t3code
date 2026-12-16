@@ -29,16 +29,16 @@
 
 ## 按任务读取
 
-| 当前任务                                  | 必读章节                                                                              |
-| ----------------------------------------- | ------------------------------------------------------------------------------------- |
-| 理解版本、兼容和命令语义                  | [01-overview](open-nodes-v1/01-overview.md)                                           |
-| 读取或解释 query 结果                     | [02-query](open-nodes-v1/02-query.md)                                                 |
-| 构造 append、overwrite 或清空请求         | [03-update](open-nodes-v1/03-update.md)                                               |
-| 写富文本、列表、链接、主题色、渐变或阴影  | [04-text-style](open-nodes-v1/04-text-style.md)                                       |
-| 写 shape、便签、frame、group 或 connector | [05-shape-frame-group-connector](open-nodes-v1/05-shape-frame-group-connector.md)     |
-| 写已上传 Vector、内置 Icon 或自由 Path    | [06-vector-icon-path](open-nodes-v1/06-vector-icon-path.md)                           |
-| 处理错误、query 转写或判断 writeSupport   | [07-examples-errors-write-support](open-nodes-v1/07-examples-errors-write-support.md) |
-| 选择合法 geometry 或 icon catalogId       | [08-catalogs](open-nodes-v1/08-catalogs.md)                                           |
+| 当前任务 | 必读章节 |
+|---|---|
+| 理解版本、兼容和命令语义 | [01-overview](open-nodes-v1/01-overview.md) |
+| 读取或解释 query 结果 | [02-query](open-nodes-v1/02-query.md) |
+| 构造 append、overwrite 或清空请求 | [03-update](open-nodes-v1/03-update.md) |
+| 写富文本、列表、链接、主题色、渐变或阴影 | [04-text-style](open-nodes-v1/04-text-style.md) |
+| 写 shape、便签、frame、group 或 connector | [05-shape-frame-group-connector](open-nodes-v1/05-shape-frame-group-connector.md) |
+| 写已上传 Vector、内置 Icon 或自由 Path | [06-vector-icon-path](open-nodes-v1/06-vector-icon-path.md) |
+| 处理错误、query 转写或判断 writeSupport | [07-examples-errors-write-support](open-nodes-v1/07-examples-errors-write-support.md) |
+| 选择合法 geometry 或 icon catalogId | [08-catalogs](open-nodes-v1/08-catalogs.md) |
 
 ## 强制读取规则
 

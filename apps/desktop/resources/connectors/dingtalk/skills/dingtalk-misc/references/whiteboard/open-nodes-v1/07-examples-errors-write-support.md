@@ -157,23 +157,23 @@
 
 query 是完整可读投影，update 是受约束的创建协议，两者不是对称 JSON：
 
-| Query 字段/能力                                           | Update 处理方式                                                                                 |
-| --------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| 真实 `id`                                                 | 只能作为请求级临时 ID；不能引用既有 document 节点。                                             |
-| `children`                                                | 删除，通过子节点 `parentId` 重建。                                                              |
-| `absoluteBounds`                                          | 删除；普通节点使用 `x/y/width/height`，connector 使用端点和路由字段。                           |
-| `locked`、`source`、`writeSupport`、`unsupportedFeatures` | 删除，均为 query-only。                                                                         |
-| 文本 `plainText`                                          | 删除，由服务端根据 paragraph 和 run 重新计算。                                                  |
-| 多 paragraph、列表、多 run、文字链接                      | 可以保留；每个 block 必须是受支持类型，且 run 内不能包含原始换行符。                            |
-| 未知 list style、非法链接或未支持的 block/marks           | 需要移除或降级为受支持的 block/run。                                                            |
-| theme paint                                               | 保留 `token/lumMod/lumOff`，删除 query-only `resolvedColor`；token 必须能在当前白板主题中解析。 |
-| image paint                                               | 需要降级成受支持的 paint，或不更新该节点。                                                      |
-| 受支持的 linear/radial gradient、单个 shadow              | 可以保留；gradient offset 使用 `0～100`，radial `custom` 不能回写。                             |
-| blur、unknown 或叠加 effects                              | 需要删除、降级成单个 shadow，或不更新该节点。                                                   |
-| connector `scope: "document"`                             | 不能回写；改为引用同一请求节点的 `scope: "request"`。                                           |
-| connector `resolvedPoint`、`position`、`resolvedPath`     | 删除，均由服务端重新计算。                                                                      |
-| shape `adjustments`                                       | V1 不支持写入。                                                                                 |
-| stickyNote `creator`、`tags`                              | V1 不支持写入。                                                                                 |
+| Query 字段/能力 | Update 处理方式 |
+| --- | --- |
+| 真实 `id` | 只能作为请求级临时 ID；不能引用既有 document 节点。 |
+| `children` | 删除，通过子节点 `parentId` 重建。 |
+| `absoluteBounds` | 删除；普通节点使用 `x/y/width/height`，connector 使用端点和路由字段。 |
+| `locked`、`source`、`writeSupport`、`unsupportedFeatures` | 删除，均为 query-only。 |
+| 文本 `plainText` | 删除，由服务端根据 paragraph 和 run 重新计算。 |
+| 多 paragraph、列表、多 run、文字链接 | 可以保留；每个 block 必须是受支持类型，且 run 内不能包含原始换行符。 |
+| 未知 list style、非法链接或未支持的 block/marks | 需要移除或降级为受支持的 block/run。 |
+| theme paint | 保留 `token/lumMod/lumOff`，删除 query-only `resolvedColor`；token 必须能在当前白板主题中解析。 |
+| image paint | 需要降级成受支持的 paint，或不更新该节点。 |
+| 受支持的 linear/radial gradient、单个 shadow | 可以保留；gradient offset 使用 `0～100`，radial `custom` 不能回写。 |
+| blur、unknown 或叠加 effects | 需要删除、降级成单个 shadow，或不更新该节点。 |
+| connector `scope: "document"` | 不能回写；改为引用同一请求节点的 `scope: "request"`。 |
+| connector `resolvedPoint`、`position`、`resolvedPath` | 删除，均由服务端重新计算。 |
+| shape `adjustments` | V1 不支持写入。 |
+| stickyNote `creator`、`tags` | V1 不支持写入。 |
 
 即使 query 节点显示 `writeSupport = "readWrite"`，update 仍会对版本、目录、
 字段和请求关系做完整校验。调用方不应跳过 update 错误处理。
@@ -182,13 +182,13 @@ query 是完整可读投影，update 是受约束的创建协议，两者不是�
 
 ### 10.1 顶层错误码
 
-| 错误码                                                | 含义                                   |
-| ----------------------------------------------------- | -------------------------------------- |
-| `invalidRequest.whiteboard.schemaInvalid`             | JSON、字段或节点 schema 不合法。       |
-| `invalidRequest.whiteboard.catalogVersionUnsupported` | catalogVersion 不受支持。              |
-| `invalidRequest.whiteboard.validationFailed`          | 节点间引用、父子关系或路径关系不合法。 |
-| `invalidRequest.whiteboard.emptySource`               | append 的 nodes 为空。                 |
-| `invalidRequest.whiteboard.overwriteUnsafe`           | overwrite 安全预检失败。               |
+| 错误码 | 含义 |
+| --- | --- |
+| `invalidRequest.whiteboard.schemaInvalid` | JSON、字段或节点 schema 不合法。 |
+| `invalidRequest.whiteboard.catalogVersionUnsupported` | catalogVersion 不受支持。 |
+| `invalidRequest.whiteboard.validationFailed` | 节点间引用、父子关系或路径关系不合法。 |
+| `invalidRequest.whiteboard.emptySource` | append 的 nodes 为空。 |
+| `invalidRequest.whiteboard.overwriteUnsafe` | overwrite 安全预检失败。 |
 
 ### 10.2 DWS 错误输出
 

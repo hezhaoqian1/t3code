@@ -6,13 +6,13 @@
 
 ## 字段说明
 
-| 字段         | 类型    | 必填 | 说明                              |
-| ------------ | ------- | ---- | --------------------------------- |
-| `type`       | string  | 是   | 固定值 `"target_managers_labels"` |
-| `labelNames` | array   | 是   | 角色标签名称列表                  |
-| `labels`     | array   | 是   | 角色标签 ID 列表                  |
-| `levels`     | array   | 否   | 层级列表（空数组表示所有层级）    |
-| `isEmpty`    | boolean | 是   | 固定 `false`                      |
+| 字段 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `type` | string | 是 | 固定值 `"target_managers_labels"` |
+| `labelNames` | array | 是 | 角色标签名称列表 |
+| `labels` | array | 是 | 角色标签 ID 列表 |
+| `levels` | array | 否 | 层级列表（空数组表示所有层级） |
+| `isEmpty` | boolean | 是 | 固定 `false` |
 
 ## 使用场景
 
@@ -23,11 +23,15 @@
 
 ```json
 {
-  "labelNames": ["子管理员"],
+  "labelNames": [
+    "子管理员"
+  ],
   "isEmpty": false,
   "type": "target_managers_labels",
   "levels": [],
-  "labels": ["TODO_LABEL_ID_1"]
+  "labels": [
+    "TODO_LABEL_ID_1"
+  ]
 }
 ```
 

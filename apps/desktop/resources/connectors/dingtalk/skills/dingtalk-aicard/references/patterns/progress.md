@@ -19,11 +19,11 @@ For an Agent reasoning or tool-execution flow, use this recommended pattern. Ord
 - For the compact example style, use `common_level2_base_color` on panel titles and tool rows, and `common_action_text_style__font_size` on tool-row Text. These are styling defaults, not protocol requirements; preserve requested styling. Panel-title size is renderer-owned; do not invent a size field.
 - Children may contain any contract-supported composition, including Markdown, File, charts, or forms. Content placement and reveal timing are task choices, not restrictions imposed by the execution state.
 
-| State               | Title and effects                                                              | Content                                                        |
-| ------------------- | ------------------------------------------------------------------------------ | -------------------------------------------------------------- |
-| Running             | Name the current operation; keep generation effects active                     | Show actual steps and any available partial result             |
-| Completed           | Show completion; remove the generating marker, shimmer, and loading indicators | Show the final content or artifact                             |
-| Failed or cancelled | Name the actual terminal state; stop generation effects                        | Preserve valid results; offer retry only through a real action |
+| State | Title and effects | Content |
+|---|---|---|
+| Running | Name the current operation; keep generation effects active | Show actual steps and any available partial result |
+| Completed | Show completion; remove the generating marker, shimmer, and loading indicators | Show the final content or artifact |
+| Failed or cancelled | Name the actual terminal state; stop generation effects | Preserve valid results; offer retry only through a real action |
 
 Distinguish generated results from user confirmation. Completion describes the A2UI content state, not a delivery API status.
 
@@ -40,10 +40,10 @@ Initialize new bound fields with correctly typed values before using them. A tex
 
 The message positions below are one-based. Read one matching JSON, not both by default.
 
-| Example                                                                 | Batch 1                           | Batch 2                  | Batch 3                                   | Batch 4                                |
-| ----------------------------------------------------------------------- | --------------------------------- | ------------------------ | ----------------------------------------- | -------------------------------------- |
-| [agent-run-progress.json](../protocol/examples/agent-run-progress.json) | Messages 1–3: initialize thinking | Message 4: start reading | Message 5: finish reading, start analysis | None; intentionally stays running      |
-| [agent-run.json](../protocol/examples/agent-run.json)                   | Messages 1–3: initialize thinking | Message 4: start reading | Message 5: finish reading, start analysis | Message 6: complete and reveal results |
+| Example | Batch 1 | Batch 2 | Batch 3 | Batch 4 |
+|---|---|---|---|---|
+| [agent-run-progress.json](../protocol/examples/agent-run-progress.json) | Messages 1–3: initialize thinking | Message 4: start reading | Message 5: finish reading, start analysis | None; intentionally stays running |
+| [agent-run.json](../protocol/examples/agent-run.json) | Messages 1–3: initialize thinking | Message 4: start reading | Message 5: finish reading, start analysis | Message 6: complete and reveal results |
 
 The batches describe successive A2UI states on the same Surface; applying the entire array at once may hide intermediate states. Timing belongs to the consuming application, not the JSON. Keep the running-only example unfinished when demonstrating that state. For a requested complete lifecycle, include the actual completed, failed, or cancelled content state; do not infer success from the end of a message array.
 

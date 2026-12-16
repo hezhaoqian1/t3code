@@ -2,13 +2,13 @@
 
 ## 读取路径
 
-| 需求                                   | 首选                 | 结果形态                  |
-| -------------------------------------- | -------------------- | ------------------------- |
-| Agent 快速查看值、低 token             | dws sheet csv-get    | CSV 文本加范围/截断元数据 |
-| 必须完整且截断即失败                   | dws sheet +read      | 严格完整读取              |
-| columns/data/dtypes/formats            | dws sheet table-get  | typed table/dataframe     |
-| 需要公式、富文本、链接、验证等逐格结构 | dws sheet range read | per-cell JSON             |
-| 合并、冻结、分组和尺寸                 | dws sheet info       | 工作表结构                |
+| 需求 | 首选 | 结果形态 |
+|---|---|---|
+| Agent 快速查看值、低 token | dws sheet csv-get | CSV 文本加范围/截断元数据 |
+| 必须完整且截断即失败 | dws sheet +read | 严格完整读取 |
+| columns/data/dtypes/formats | dws sheet table-get | typed table/dataframe |
+| 需要公式、富文本、链接、验证等逐格结构 | dws sheet range read | per-cell JSON |
+| 合并、冻结、分组和尺寸 | dws sheet info | 工作表结构 |
 
 当前没有 sheetId 时只执行一次 +list-sheets，并把真实 sheetId 传播到后续阶段。不要为不需要 sheetId 的命令额外探活。
 

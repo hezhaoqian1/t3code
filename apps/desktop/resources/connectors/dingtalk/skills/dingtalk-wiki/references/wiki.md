@@ -4,13 +4,13 @@
 
 ## 空间定位
 
-| 已知条件                        | 入口                                                                     |
-| ------------------------------- | ------------------------------------------------------------------------ |
-| 精确 workspaceId 或知识库 URL   | `+space-get --workspace <值>`                                            |
-| 组织知识库名称且必须得到唯一 ID | `+space-list --type orgWikiSpace --limit 50 --page-all` 后唯一精确匹配   |
-| 个人知识空间入口或名称核对      | `dws wiki space list --type myWikiSpace --format json`，核对实际单例回执 |
-| 关键词且需要浏览候选            | `+space-search --query <关键词>`                                         |
-| 明确要列出组织知识库            | `+space-list --type orgWikiSpace`；全量加 `--page-all`                   |
+| 已知条件 | 入口 |
+|---|---|
+| 精确 workspaceId 或知识库 URL | `+space-get --workspace <值>` |
+| 组织知识库名称且必须得到唯一 ID | `+space-list --type orgWikiSpace --limit 50 --page-all` 后唯一精确匹配 |
+| 个人知识空间入口或名称核对 | `dws wiki space list --type myWikiSpace --format json`，核对实际单例回执 |
+| 关键词且需要浏览候选 | `+space-search --query <关键词>` |
+| 明确要列出组织知识库 | `+space-list --type orgWikiSpace`；全量加 `--page-all` |
 
 名称解析前先明确组织/个人范围，未知时先消歧。组织列表须 `autoPageComplete=true` 且全量恰好一个名称精确相等的空间；个人原生入口须成功回执中恰好一条且名称精确相等，不要求 `autoPageComplete` 等自动分页字段。只有满足对应条件才把真实 workspaceId 交给后续写操作；空/畸形响应、0 条、多条、名称不符或组织分页未完成都停止，不选择第一项。
 
@@ -84,7 +84,6 @@ dws wiki permission set-share-scope --workspace <workspaceId> --visibility PRIVA
 ```
 
 必填 `--workspace` + `--visibility`（PRIVATE/ORGANIZATION/PUBLIC）。档位决定可用参数：
-
 - PRIVATE — 无需其他参数。❗ 关闭后果：空间下所有未打断继承的节点一并恢复为仅成员可见，且不保留各节点关闭前的原有档位（节点档位不会自动恢复）；空间本身如需恢复公开，须重新执行本命令设置。
 - ORGANIZATION — 可附带 `--role`（READER/DOWNLOADER/EDITOR）、`--partner`、`--can-search`、`--can-recommend`。
 - PUBLIC — `--role` 仅接受 READER/DOWNLOADER（传 EDITOR 本地拒绝）；空间级不支持密码保护与有效期设置。

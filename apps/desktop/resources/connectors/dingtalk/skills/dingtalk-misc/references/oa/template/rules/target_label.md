@@ -8,13 +8,13 @@
 
 ## 字段说明
 
-| 字段         | 类型    | 必填 | 说明                           |
-| ------------ | ------- | ---- | ------------------------------ |
-| `type`       | string  | 是   | 固定值 `"target_label"`        |
-| `labelNames` | string  | 是   | 角色名称                       |
-| `labels`     | string  | 是   | 角色标签 ID                    |
-| `isEmpty`    | boolean | 是   | 固定 `false`                   |
-| `actType`    | string  | 否   | `"and"`（会签）或 `""`（其他） |
+| 字段 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `type` | string | 是 | 固定值 `"target_label"` |
+| `labelNames` | string | 是 | 角色名称 |
+| `labels` | string | 是 | 角色标签 ID |
+| `isEmpty` | boolean | 是 | 固定 `false` |
+| `actType` | string | 否 | `"and"`（会签）或 `""`（其他） |
 
 ## 使用场景
 
@@ -44,7 +44,9 @@
     },
     {
       "groupName": "岗位",
-      "labels": [{ "labelId": "TODO_LABEL_ID_10", "name": "总监" }]
+      "labels": [
+        { "labelId": "TODO_LABEL_ID_10", "name": "总监" }
+      ]
     }
   ]
 }
@@ -52,11 +54,11 @@
 
 字段含义：
 
-| 返回字段                    | 含义                         | 映射到规则                    |
-| --------------------------- | ---------------------------- | ----------------------------- |
-| `result[].groupName`        | 角色分组名（如“职务”“岗位”） | 仅用于缩小匹配范围 / 消除歧义 |
-| `result[].labels[].labelId` | 角色 ID（number）            | → `labels`（转为 string）     |
-| `result[].labels[].name`    | 角色显示名称                 | → `labelNames`                |
+| 返回字段 | 含义 | 映射到规则 |
+|---------|------|-----------|
+| `result[].groupName` | 角色分组名（如“职务”“岗位”） | 仅用于缩小匹配范围 / 消除歧义 |
+| `result[].labels[].labelId` | 角色 ID（number） | → `labels`（转为 string） |
+| `result[].labels[].name` | 角色显示名称 | → `labelNames` |
 
 ### 步骤
 

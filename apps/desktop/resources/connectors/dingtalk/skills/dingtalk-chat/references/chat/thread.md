@@ -6,18 +6,18 @@
 
 ## 入口选择
 
-| 用户终点                   | 推荐入口                                                                                                                                                                                  |
-| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 已有稳定成员 ID 创建话题圈 | `dws chat thread create-group --name <名称> --users <userId,...>`                                                                                                                         |
-| 发布新话题                 | `dws chat thread send --conversation-id <openConversationId>`                                                                                                                             |
-| 浏览话题主消息             | `dws chat thread list --conversation-id <openConversationId>`                                                                                                                             |
-| 向具体话题直接追加回复     | `dws chat thread reply --conversation-id <openConvThreadId>`                                                                                                                              |
-| 读取一个话题的回复         | `dws chat +thread-replies --group <openConversationId> --thread-id <openConvThreadId>`                                                                                                    |
-| 转发整条话题               | `dws chat +messages-forward-topic --src-msg-id <openMessageId> --src-conversation-id <openConversationId> --src-thread-id <openConvThreadId> --dest-conversation-id <openConversationId>` |
-| 撤回话题中的一条消息       | `dws chat thread recall-message --conversation-id <openConversationId> --message-id <openMessageId>`                                                                                      |
-| 添加或移除 emoji           | `dws chat thread add-emoji` / `remove-emoji`                                                                                                                                              |
-| 查询 Thread 消息的表情回复 | `dws chat thread list-emotion-replies --msg-ids <openMessageId,...>`                                                                                                                      |
-| 添加、移除或更新文字表情   | `dws chat thread add-text-emotion` / `remove-text-emotion` / `update-text-emotion`                                                                                                        |
+| 用户终点 | 推荐入口 |
+|---|---|
+| 已有稳定成员 ID 创建话题圈 | `dws chat thread create-group --name <名称> --users <userId,...>` |
+| 发布新话题 | `dws chat thread send --conversation-id <openConversationId>` |
+| 浏览话题主消息 | `dws chat thread list --conversation-id <openConversationId>` |
+| 向具体话题直接追加回复 | `dws chat thread reply --conversation-id <openConvThreadId>` |
+| 读取一个话题的回复 | `dws chat +thread-replies --group <openConversationId> --thread-id <openConvThreadId>` |
+| 转发整条话题 | `dws chat +messages-forward-topic --src-msg-id <openMessageId> --src-conversation-id <openConversationId> --src-thread-id <openConvThreadId> --dest-conversation-id <openConversationId>` |
+| 撤回话题中的一条消息 | `dws chat thread recall-message --conversation-id <openConversationId> --message-id <openMessageId>` |
+| 添加或移除 emoji | `dws chat thread add-emoji` / `remove-emoji` |
+| 查询 Thread 消息的表情回复 | `dws chat thread list-emotion-replies --msg-ids <openMessageId,...>` |
+| 添加、移除或更新文字表情 | `dws chat thread add-text-emotion` / `remove-text-emotion` / `update-text-emotion` |
 
 ## 发布、回复与读取
 

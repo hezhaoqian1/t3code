@@ -25,16 +25,16 @@ dws doc +checkpoint-update --node <DOC_ID> --mode overwrite --content @full.md -
 
 ## 动作与输入
 
-| `--command`               | 用途                                                | 必要参数                                                          |
-| ------------------------- | --------------------------------------------------- | ----------------------------------------------------------------- |
-| `append`                  | 末尾追加                                            | `--content`                                                       |
-| `overwrite`               | 整篇覆盖                                            | `--content`；JSONML 可加 `--expected-revision` 做服务端原子条件写 |
-| `block_insert_before`     | 在指定 block 前插入段落或标题                       | `--before-block-id --content`；标题加 `--heading-level 1..6`      |
-| `block_insert_after`      | 在指定 block 后插入段落或标题                       | `--after-block-id --content`；标题加 `--heading-level 1..6`       |
-| `block_replace`           | 替换指定 block                                      | `--block-id --content`                                            |
-| `block_delete`            | 删除指定 block（`--block-id` 可逗号分隔一次删多个） | `--block-id`                                                      |
-| `str_replace`             | 唯一普通文本替换                                    | `--old --new`                                                     |
-| `block_copy_insert_after` | 复制 block 后插入                                   | `--block-id --after-block-id`                                     |
+| `--command` | 用途 | 必要参数 |
+|---|---|---|
+| `append` | 末尾追加 | `--content` |
+| `overwrite` | 整篇覆盖 | `--content`；JSONML 可加 `--expected-revision` 做服务端原子条件写 |
+| `block_insert_before` | 在指定 block 前插入段落或标题 | `--before-block-id --content`；标题加 `--heading-level 1..6` |
+| `block_insert_after` | 在指定 block 后插入段落或标题 | `--after-block-id --content`；标题加 `--heading-level 1..6` |
+| `block_replace` | 替换指定 block | `--block-id --content` |
+| `block_delete` | 删除指定 block（`--block-id` 可逗号分隔一次删多个） | `--block-id` |
+| `str_replace` | 唯一普通文本替换 | `--old --new` |
+| `block_copy_insert_after` | 复制 block 后插入 | `--block-id --after-block-id` |
 
 统一输入协议：已有或临时文件先暂存到当前工作目录后传 `@相对文件`；单次生成文本可用 `--content -` 从 stdin 读取。禁止绝对路径、`..`，也不要猜测 `--content-file`、`--content-format` 或 `replace_all`。
 
@@ -56,15 +56,15 @@ dws doc block insert --node <DOC_ID> --heading "发布说明 v1.0" --level 1 --r
 
 ## 最小改写决策
 
-| 已知条件                       | 推荐路径                                                           | 成本与成功率理由                                                      |
-| ------------------------------ | ------------------------------------------------------------------ | --------------------------------------------------------------------- |
-| 用户明确要求在末尾追加         | 直接 `append`                                                      | 不为找末尾先拉全文；需要语气衔接时只读末节                            |
-| 已知唯一旧文本与新文本         | 直接 `str_replace --old --new`                                     | 省掉 block 解析；旧文本不唯一时 Runtime 必须失败，不放宽匹配          |
-| 指定章节但没有 block ID        | `+fetch outline` → `+fetch section --detail with-ids` → block 动作 | 两个小读取换取稳定锚点，避免全文 token 和误改相邻章节                 |
-| 已知真实 block ID              | 直接 `block_replace/delete/insert_before/insert_after`             | 最小副作用；不改无关 block                                            |
-| 多个待删除 block ID 已全部取得 | 在同一个 fail-fast 工具轮中按顺序执行全部 `block_delete`           | 中间不重读 Reference、不重复 fetch；任一失败立即停止并保留未执行清单  |
-| 多处富结构保真修改             | `+fetch --detail full` 后定点 JSONML 更新                          | 保留图片、附件、引用、表格和样式；不要从 Markdown 有损重建            |
-| 整篇重要覆盖                   | `+checkpoint-update --mode overwrite`                              | 自动保存恢复点、执行并回读；普通 overwrite 只用于明确不需恢复点的场景 |
+| 已知条件 | 推荐路径 | 成本与成功率理由 |
+|---|---|---|
+| 用户明确要求在末尾追加 | 直接 `append` | 不为找末尾先拉全文；需要语气衔接时只读末节 |
+| 已知唯一旧文本与新文本 | 直接 `str_replace --old --new` | 省掉 block 解析；旧文本不唯一时 Runtime 必须失败，不放宽匹配 |
+| 指定章节但没有 block ID | `+fetch outline` → `+fetch section --detail with-ids` → block 动作 | 两个小读取换取稳定锚点，避免全文 token 和误改相邻章节 |
+| 已知真实 block ID | 直接 `block_replace/delete/insert_before/insert_after` | 最小副作用；不改无关 block |
+| 多个待删除 block ID 已全部取得 | 在同一个 fail-fast 工具轮中按顺序执行全部 `block_delete` | 中间不重读 Reference、不重复 fetch；任一失败立即停止并保留未执行清单 |
+| 多处富结构保真修改 | `+fetch --detail full` 后定点 JSONML 更新 | 保留图片、附件、引用、表格和样式；不要从 Markdown 有损重建 |
+| 整篇重要覆盖 | `+checkpoint-update --mode overwrite` | 自动保存恢复点、执行并回读；普通 overwrite 只用于明确不需恢复点的场景 |
 
 同一篇文档的正文由一个主上下文串行维护：Plan（确定最小变更）→ Execute（一次写）→ Observe（先消费回执）→ Iterate（只修未达标部分）。不要按章节并行写同一文档，也不要每次迭代都重新读取全文或 Schema。
 

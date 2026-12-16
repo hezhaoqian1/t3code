@@ -85,7 +85,6 @@ dws dev liteapp create --name 周报助手 --homepage-url https://example.com \
 
 确认预览中的对象、参数和影响后，对同一命令仅将 `--dry-run` 换为 `--yes` 执行。`--name`/`--homepage-url`
 必填；`--pc-url` 缺省取移动端首页。
-
 - `--icon-media-id` 收 media_id（由媒体上传 OpenAPI 生成，非 http 地址）；
   不传自动按应用名生成默认图标。
 - `--request-id` 幂等键（建议 UUID）：同键同参重试返回首次结果（含原 appId、
@@ -134,7 +133,6 @@ dws dev liteapp update <unifiedAppId> --name 新名称 --homepage-url https://m.
 
 确认预览无误后，对同一命令仅将 `--dry-run` 换为 `--yes` 执行。仅创建者本人可更新；所有字段不传=保持
 原值，传空串一律拒绝（防误清空）。
-
 - 回调地址必须 https（http:// 会被拒绝）；`--redirect-uris` 逗号分隔，
   传入即全量覆盖登记，上限 10 条。
 
@@ -164,17 +162,17 @@ dws dev liteapp delete <unifiedAppId> --yes --format json
 
 ## 错误码
 
-| errorCode                         | 含义                                      | 处理                              |
-| --------------------------------- | ----------------------------------------- | --------------------------------- |
-| E_PARAM_INVALID                   | 参数缺失/非法（含空串更新、回调超 10 条） | 按 message 修正                   |
-| E_NOT_LOGIN                       | 登录态缺失                                | `dws auth login`                  |
-| E_ORG_INVALID / E_ORG_BLACKLISTED | 组织无效/黑名单                           | 核对 corpId 或联系管理员          |
-| E_CONTENT_REJECTED                | 内容安全拒绝                              | 修改名称/描述                     |
-| E_USER_QUOTA_EXCEEDED             | 配额满（50/组织/用户）                    | 删除不再使用的轻应用              |
-| E_NOT_FOUND                       | 应用不存在或无权限（防探测）              | 核对 unifiedAppId 与当前账号      |
-| E_IDEMPOTENT_CONFLICT             | 同 requestId 参数变化                     | 更换 requestId                    |
-| E_IDEMPOTENT_PROCESSING           | 首次请求仍在处理中                        | 同 requestId 稍后重试             |
-| E_DEPENDENCY_FAILED               | 下游依赖失败（含幂等服务暂不可用）        | 稍后重试；带 requestId 时保持同键 |
+| errorCode | 含义 | 处理 |
+|---|---|---|
+| E_PARAM_INVALID | 参数缺失/非法（含空串更新、回调超 10 条） | 按 message 修正 |
+| E_NOT_LOGIN | 登录态缺失 | `dws auth login` |
+| E_ORG_INVALID / E_ORG_BLACKLISTED | 组织无效/黑名单 | 核对 corpId 或联系管理员 |
+| E_CONTENT_REJECTED | 内容安全拒绝 | 修改名称/描述 |
+| E_USER_QUOTA_EXCEEDED | 配额满（50/组织/用户） | 删除不再使用的轻应用 |
+| E_NOT_FOUND | 应用不存在或无权限（防探测） | 核对 unifiedAppId 与当前账号 |
+| E_IDEMPOTENT_CONFLICT | 同 requestId 参数变化 | 更换 requestId |
+| E_IDEMPOTENT_PROCESSING | 首次请求仍在处理中 | 同 requestId 稍后重试 |
+| E_DEPENDENCY_FAILED | 下游依赖失败（含幂等服务暂不可用） | 稍后重试；带 requestId 时保持同键 |
 
 ## 服务端与路由
 

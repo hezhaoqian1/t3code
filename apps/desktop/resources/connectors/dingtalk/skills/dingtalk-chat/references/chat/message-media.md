@@ -18,7 +18,6 @@
    ```
 
    示例路径替换为第一步确认的图片路径。
-
 3. **发送。** 将正文传给 `dws chat +messages-send --markdown`，CLI 自动上传图片并生成内联图文。接收对象、发送身份及确认要求沿用根 Skill 的发送流程。
 4. **验收。** 返回 `openTaskId` 时，用 `+messages-query-send-status` 查询投递结果；根据实际状态报告已发送、处理中或失败。成功后简洁说明发送对象和内容，群名、人名用于展示，内部 ID 用于后续调用。
 
@@ -39,7 +38,6 @@
 - 只有 Shortcut 尚未发布的位置、联系人名片或真实底层媒体字段，才使用原子 fallback。
 
 <!-- dws-intent: chat.send.advanced -->`dws chat +messages-send` 的 user 文件能力不能外推给 Bot/Webhook；
-
 机器人富媒体边界读取 [chat-bot.md](chat-bot.md)，不得静默改成当前用户身份。
 
 ## 位置与联系人名片

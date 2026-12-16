@@ -4,26 +4,21 @@
 
 ## 命令
 
-| 意图                 | 命令             | 关键参数                                                                    |
-| -------------------- | ---------------- | --------------------------------------------------------------------------- |
-| 分页查询评论与回复   | `comment list`   | `--base-id --table-id --record-id [--limit 1..100] [--cursor <next_token>]` |
-| 创建评论话题         | `comment create` | 定位参数 + `--content <文本>` 或 `--rich-content <JSON>`                    |
-| 回复已有评论         | `comment reply`  | 定位参数 + `--topic-id --comment-key` + 正文                                |
-| 完整替换本人评论正文 | `comment update` | 定位参数 + `--topic-id --comment-key` + 正文                                |
-| 删除本人评论         | `comment delete` | 定位参数 + `--topic-id --comment-key`；确认后再追加 `--yes`                 |
+| 意图 | 命令 | 关键参数 |
+|---|---|---|
+| 分页查询评论与回复 | `comment list` | `--base-id --table-id --record-id [--limit 1..100] [--cursor <next_token>]` |
+| 创建评论话题 | `comment create` | 定位参数 + `--content <文本>` 或 `--rich-content <JSON>` |
+| 回复已有评论 | `comment reply` | 定位参数 + `--topic-id --comment-key` + 正文 |
+| 完整替换本人评论正文 | `comment update` | 定位参数 + `--topic-id --comment-key` + 正文 |
+| 删除本人评论 | `comment delete` | 定位参数 + `--topic-id --comment-key`；确认后再追加 `--yes` |
 
 `--content` 是纯文本便捷入口，CLI 会转换成单个 text 节点。`--rich-content` 是 1～100 个有序节点组成的 JSON 数组：
 
 ```json
 [
-  { "type": "text", "text": "请确认截图 " },
-  { "type": "mention", "userId": "<USER_ID>", "corpId": "<CORP_ID>" },
-  {
-    "type": "image",
-    "url": "/core/api/resources/<RESOURCE_ID>/detail",
-    "width": 800,
-    "height": 600
-  }
+  {"type":"text","text":"请确认截图 "},
+  {"type":"mention","userId":"<USER_ID>","corpId":"<CORP_ID>"},
+  {"type":"image","url":"/core/api/resources/<RESOURCE_ID>/detail","width":800,"height":600}
 ]
 ```
 

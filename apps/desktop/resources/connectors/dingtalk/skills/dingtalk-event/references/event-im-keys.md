@@ -5,24 +5,24 @@
 
 ## 16 个 EventKey
 
-| EventKey                            | 范围                          | 目标参数                         |
-| ----------------------------------- | ----------------------------- | -------------------------------- |
-| `user_im_message_receive_at`        | 被 @ 消息                     | 无                               |
-| `user_im_message_receive_o2o`       | 指定单聊消息                  | `--user` 或 `--open-dingtalk-id` |
-| `user_im_message_receive_group`     | 指定群消息                    | `--group`                        |
-| `user_im_message_receive_user`      | 指定发送人在单聊/群聊中的消息 | `--user` 或 `--open-dingtalk-id` |
-| `user_im_message_receive_o2o_all`   | 全部单聊消息                  | 无                               |
-| `user_im_message_receive_group_all` | 全部群消息                    | 无                               |
-| `user_im_message_read_o2o`          | 指定单聊已读                  | user 二选一                      |
-| `user_im_message_read_group`        | 指定群已读                    | `--group`                        |
-| `user_im_message_recall_o2o`        | 指定单聊撤回                  | user 二选一                      |
-| `user_im_message_recall_group`      | 指定群撤回                    | `--group`                        |
-| `user_im_message_reaction_o2o`      | 指定单聊 reaction             | user 二选一                      |
-| `user_im_message_reaction_group`    | 指定群 reaction               | `--group`                        |
-| `user_im_group_updated`             | 群标题变化                    | `--group`                        |
-| `user_im_group_member_added`        | 成员加入                      | `--group`                        |
-| `user_im_group_member_exited`       | 成员退出                      | `--group`                        |
-| `user_im_group_disbanded`           | 群解散                        | `--group`                        |
+| EventKey | 范围 | 目标参数 |
+|---|---|---|
+| `user_im_message_receive_at` | 被 @ 消息 | 无 |
+| `user_im_message_receive_o2o` | 指定单聊消息 | `--user` 或 `--open-dingtalk-id` |
+| `user_im_message_receive_group` | 指定群消息 | `--group` |
+| `user_im_message_receive_user` | 指定发送人在单聊/群聊中的消息 | `--user` 或 `--open-dingtalk-id` |
+| `user_im_message_receive_o2o_all` | 全部单聊消息 | 无 |
+| `user_im_message_receive_group_all` | 全部群消息 | 无 |
+| `user_im_message_read_o2o` | 指定单聊已读 | user 二选一 |
+| `user_im_message_read_group` | 指定群已读 | `--group` |
+| `user_im_message_recall_o2o` | 指定单聊撤回 | user 二选一 |
+| `user_im_message_recall_group` | 指定群撤回 | `--group` |
+| `user_im_message_reaction_o2o` | 指定单聊 reaction | user 二选一 |
+| `user_im_message_reaction_group` | 指定群 reaction | `--group` |
+| `user_im_group_updated` | 群标题变化 | `--group` |
+| `user_im_group_member_added` | 成员加入 | `--group` |
+| `user_im_group_member_exited` | 成员退出 | `--group` |
+| `user_im_group_disbanded` | 群解散 | `--group` |
 
 `--user` 只接收 userId；明确 openDingTalkId 时用对应 flag。群目标必须是
 openConversationId。不要把两种身份混传或选择搜索第一项。

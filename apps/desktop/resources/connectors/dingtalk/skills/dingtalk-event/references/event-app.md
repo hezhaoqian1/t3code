@@ -23,24 +23,17 @@ dws event consume <event_key> --flatten --duration 2m -f ndjson
 
 有业务版本时应用事件输出 6 个顶层字段：`type`、`event_id`、`timestamp`、`subscribe_id`、`payload`、`payload_schema_version`。版本缺失/为空时 `omitempty` 可能省略最后一个字段，仍为 5 个；不要据此推断默认版本。业务 payload 保留其原始字段名，不统一转换为 snake_case。
 
-| 位置与名称                                             | 含义                                                             |
-| ------------------------------------------------------ | ---------------------------------------------------------------- |
-| flatten 顶层 `payload_schema_version`                  | 业务 Schema 版本，如字符串 `"4"`                                 |
-| 原始信封 / 历史 Schema 查询参数 `payloadSchemaVersion` | 同一个业务版本，使用 camelCase                                   |
-| 原始信封 `schemaVersion`                               | 平台协议版本，如 `"v1"`；flatten 不展示                          |
-| 配置 `configRevision`                                  | 草稿并发控制修订号，用于 `--expected-revision`，不能当成业务版本 |
+| 位置与名称 | 含义 |
+|---|---|
+| flatten 顶层 `payload_schema_version` | 业务 Schema 版本，如字符串 `"4"` |
+| 原始信封 / 历史 Schema 查询参数 `payloadSchemaVersion` | 同一个业务版本，使用 camelCase |
+| 原始信封 `schemaVersion` | 平台协议版本，如 `"v1"`；flatten 不展示 |
+| 配置 `configRevision` | 草稿并发控制修订号，用于 `--expected-revision`，不能当成业务版本 |
 
 一行 flatten NDJSON 示例（ID、时间和 payload 为示意占位）：
 
 ```json
-{
-  "type": "app_user_hr_employee_joined",
-  "event_id": "<event_id>",
-  "timestamp": 0,
-  "subscribe_id": "<subscribe_id>",
-  "payload": { "employeeId": "E1001" },
-  "payload_schema_version": "4"
-}
+{"type":"app_user_hr_employee_joined","event_id":"<event_id>","timestamp":0,"subscribe_id":"<subscribe_id>","payload":{"employeeId":"E1001"},"payload_schema_version":"4"}
 ```
 
 直接读取 `.payload_schema_version` 与 `.payload.employeeId`，flatten 不再解析 `.data`。原始非 flatten 的字符串 data 信封才需按其格式解码。
@@ -83,14 +76,14 @@ Agent 必须结合投递路径判断 `EVENT_NOT_AVAILABLE` / `event.notAvailable
 
 ## 开放态与验收
 
-| 能力                                         | 当前分支契约与验收依据                                                                                                                     |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| 应用目录、已发布 Schema、订阅与 flatten      | CLI 已接入；环境验收分别看远端真实目录项、`.payload` Schema、ready，以及实际 NDJSON 中业务字段/版本                                        |
-| 定义 list/get/create/update/validate/offline | `dws dev event` 已声明；草稿与发布快照分开，管理权由服务端判定                                                                             |
-| debug / publish                              | CLI 已声明受控调试与上线契约；仅四个真实阶段全部 true 且 `debugPassed=true` 才能继续。无阶段事实为 `debug_not_ready`，不能宣称已开放可跑通 |
-| DRAFT 及 ONLINE 上的未发布草稿版本           | 产品允许受控 debug 与体验人投递；不自动全量开放。debug 跑通与体验软开实现仍待办                                                            |
-| OFFLINE、内置 pending/internal 项            | 不作为正式可消费承诺                                                                                                                       |
-| 指定历史业务版本 Schema 查询                 | 已支持 `--payload-schema-version`，以服务端返回的对应业务版本验收                                                                          |
+| 能力 | 当前分支契约与验收依据 |
+|---|---|
+| 应用目录、已发布 Schema、订阅与 flatten | CLI 已接入；环境验收分别看远端真实目录项、`.payload` Schema、ready，以及实际 NDJSON 中业务字段/版本 |
+| 定义 list/get/create/update/validate/offline | `dws dev event` 已声明；草稿与发布快照分开，管理权由服务端判定 |
+| debug / publish | CLI 已声明受控调试与上线契约；仅四个真实阶段全部 true 且 `debugPassed=true` 才能继续。无阶段事实为 `debug_not_ready`，不能宣称已开放可跑通 |
+| DRAFT 及 ONLINE 上的未发布草稿版本 | 产品允许受控 debug 与体验人投递；不自动全量开放。debug 跑通与体验软开实现仍待办 |
+| OFFLINE、内置 pending/internal 项 | 不作为正式可消费承诺 |
+| 指定历史业务版本 Schema 查询 | 已支持 `--payload-schema-version`，以服务端返回的对应业务版本验收 |
 
 本次文档 review 不执行事件写入、调试、上线或真实业务推送；具体环境的 debug 依赖、publish 生效、scope 授权与端到端投递仍需用真实对象验收，不能从代码声明推导已部署。
 

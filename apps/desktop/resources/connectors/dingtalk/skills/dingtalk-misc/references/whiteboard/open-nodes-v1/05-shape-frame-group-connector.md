@@ -83,7 +83,11 @@ connector 的几何由端点和路由推导，因此 update 不能提供 `x`、`
 query 的连接线结构如下：
 
 ```ts
-type OpenConnectorRouting = "straight" | "polyline" | "curve" | "orthogonal";
+type OpenConnectorRouting =
+  | "straight"
+  | "polyline"
+  | "curve"
+  | "orthogonal";
 
 interface OpenConnectorMarker {
   catalogId: string;
@@ -154,11 +158,11 @@ update 只接受上面列出的 `"none"`、`"arrow.open"`、`"arrow.filled"`。
 
 路由规则：
 
-| `routing`    | `waypoints`                                |
-| ------------ | ------------------------------------------ |
-| `straight`   | 禁止提供，包括空数组。                     |
-| `polyline`   | 必须至少提供一个。                         |
-| `curve`      | 可选。                                     |
+| `routing` | `waypoints` |
+| --- | --- |
+| `straight` | 禁止提供，包括空数组。 |
+| `polyline` | 必须至少提供一个。 |
+| `curve` | 可选。 |
 | `orthogonal` | 可选；显式点路径的相邻线段必须水平或垂直。 |
 
 其他约束：

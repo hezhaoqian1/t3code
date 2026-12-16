@@ -6,17 +6,17 @@
 
 ## 字段说明
 
-| 字段              | 类型    | 必填 | 说明                                       |
-| ----------------- | ------- | ---- | ------------------------------------------ |
-| `type`            | string  | 是   | 固定值 `"target_select"`                   |
-| `select`          | array   | 是   | 选择范围，`["allStaff"]` 为全公司可选      |
-| `range`           | object  | 否   | 范围限制                                   |
-| `range.approvals` | array   | 否   | 限定可选人员列表                           |
-| `range.labels`    | array   | 否   | 限定可选角色标签                           |
-| `key`             | string  | 是   | 唯一标识，格式 `manual_{nodeId}_{随机hex}` |
-| `multi`           | number  | 是   | 可选人数（`1` = 单选）                     |
-| `isEmpty`         | boolean | 是   | 固定 `false`                               |
-| `actType`         | string  | 否   | `""`                                       |
+| 字段 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `type` | string | 是 | 固定值 `"target_select"` |
+| `select` | array | 是 | 选择范围，`["allStaff"]` 为全公司可选 |
+| `range` | object | 否 | 范围限制 |
+| `range.approvals` | array | 否 | 限定可选人员列表 |
+| `range.labels` | array | 否 | 限定可选角色标签 |
+| `key` | string | 是 | 唯一标识，格式 `manual_{nodeId}_{随机hex}` |
+| `multi` | number | 是 | 可选人数（`1` = 单选） |
+| `isEmpty` | boolean | 是 | 固定 `false` |
+| `actType` | string | 否 | `""` |
 
 ## 使用场景
 

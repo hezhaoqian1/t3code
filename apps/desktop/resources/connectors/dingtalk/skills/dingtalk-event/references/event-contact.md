@@ -16,24 +16,24 @@ dws auth login
 
 ## Event catalog
 
-| 事件码                                 | 订阅规则 | 接收语义                                              | 必填参数 |
-| -------------------------------------- | -------- | ----------------------------------------------------- | -------- |
-| `user_contact_friend_request_received` | `all`    | 当前用户收到好友申请                                  | 无       |
-| `user_contact_friend_added`            | `all`    | 当前用户与目标用户建立好友关系                        | 无       |
-| `user_contact_emp_modify`              | `all`    | 当前用户可见的组织成员职位（title）或部门（dept）变更 | 无       |
+| 事件码 | 订阅规则 | 接收语义 | 必填参数 |
+|---|---|---|---|
+| `user_contact_friend_request_received` | `all` | 当前用户收到好友申请 | 无 |
+| `user_contact_friend_added` | `all` | 当前用户与目标用户建立好友关系 | 无 |
+| `user_contact_emp_modify` | `all` | 当前用户可见的组织成员职位（title）或部门（dept）变更 | 无 |
 
 只承认上表 3 个通讯录事件码。CLI 为每个事件发送 `ruleType=all`、`filterRule={}` 的独立订阅请求；不要添加 `--user`、`--open-dingtalk-id`、`--group`、`--query`、`--role-types` 或 `--filter-json`。
 
 ## Intent mapping
 
-| 用户说                 | 下一步                                                                       |
-| ---------------------- | ---------------------------------------------------------------------------- |
+| 用户说 | 下一步 |
+|---|---|
 | “收到好友申请时通知我” | `dws event consume user_contact_friend_request_received --flatten -f ndjson` |
 | “有人加我好友时通知我” | `dws event consume user_contact_friend_request_received --flatten -f ndjson` |
-| “好友添加成功时通知我” | `dws event consume user_contact_friend_added --flatten -f ndjson`            |
-| “同时监听全部好友事件” | 一个 consume 放入两个好友 event key，不加目标或过滤参数                      |
-| “查看好友事件目录”     | `dws event list --category contact`                                          |
-| “查看好友事件输出字段” | 对对应事件运行 `dws event schema <event_key> --flatten`                      |
+| “好友添加成功时通知我” | `dws event consume user_contact_friend_added --flatten -f ndjson` |
+| “同时监听全部好友事件” | 一个 consume 放入两个好友 event key，不加目标或过滤参数 |
+| “查看好友事件目录” | `dws event list --category contact` |
+| “查看好友事件输出字段” | 对对应事件运行 `dws event schema <event_key> --flatten` |
 
 ## Commands
 

@@ -19,7 +19,6 @@
 ## 建群与基础资料
 
 <!-- dws-intent: chat.create.group -->基础建群使用 `dws chat +chat-create`。已知成员 ID 传 `--users`，
-
 姓名/花名传 `--member-query`；群主默认当前用户，也可传 `--owner-open-dingtalk-id` 或
 `--owner-query`。任一自然身份未唯一解析时，创建前整体停止。
 
@@ -44,13 +43,13 @@ Schema。普通内部/外部群、话题群和显式群主已经由 `+chat-creat
 
 ## 成员与机器人写入
 
-| 动作           | 入口与关键参数                                      |
-| -------------- | --------------------------------------------------- |
-| 添加成员       | `group members add --id <cid> --users <userIds>`    |
-| 移除成员       | `group members remove --id <cid> --users <userIds>` |
-| 添加已知机器人 | `+chat-add-bot`                                     |
-| 查看群内机器人 | `+chat-bots --group <群名或cid>`                    |
-| 移除群内机器人 | `+chat-remove-bot`                                  |
+| 动作 | 入口与关键参数 |
+|---|---|
+| 添加成员 | `group members add --id <cid> --users <userIds>` |
+| 移除成员 | `group members remove --id <cid> --users <userIds>` |
+| 添加已知机器人 | `+chat-add-bot` |
+| 查看群内机器人 | `+chat-bots --group <群名或cid>` |
+| 移除群内机器人 | `+chat-remove-bot` |
 
 普通成员增删的 `--users` 只接受组织 `userId`，必须来自真实人员解析结果；不得把
 `+chat-members-list` / `+chat-members-get` 返回的 `openDingTalkId` 直接传入。添加已知机器人
@@ -70,13 +69,13 @@ dws chat group share-invite --source <sourceCid> --target <targetCid> --format j
 dws chat group share-invite --source <sourceCid> --receiver <openDingTalkId> --format json
 ```
 
-| 动作            | 入口与关键参数                                            |
-| --------------- | --------------------------------------------------------- |
-| 转让群主        | `+chat-transfer-owner --group <cid> --new-owner <稳定ID>` |
-| 设置/取消管理员 | `+chat-set-admin --group <cid> --users <ids> [--off]`     |
-| 全员禁言/解除   | `+chat-mute --group <cid> [--off]`                        |
-| 成员禁言/解除   | `+chat-mute-member`                                       |
-| 查询禁言配置    | `group get-mute-config --group <cid>`                     |
+| 动作 | 入口与关键参数 |
+|---|---|
+| 转让群主 | `+chat-transfer-owner --group <cid> --new-owner <稳定ID>` |
+| 设置/取消管理员 | `+chat-set-admin --group <cid> --users <ids> [--off]` |
+| 全员禁言/解除 | `+chat-mute --group <cid> [--off]` |
+| 成员禁言/解除 | `+chat-mute-member` |
+| 查询禁言配置 | `group get-mute-config --group <cid>` |
 
 原子 `group-mute-member --mute-time` 单位为毫秒。不要用展示名称代替稳定用户 ID，也不要
 在未确认影响时执行转让、踢人或禁言。`group set-admin`、`group-mute`、
@@ -106,11 +105,11 @@ dws chat group user-settings set \
 
 ## 群公告
 
-| 动作     | 原子入口                                                                    |
-| -------- | --------------------------------------------------------------------------- |
-| 发布公告 | `group notice create --group <cid> --content <完整Markdown>`                |
+| 动作 | 原子入口 |
+|---|---|
+| 发布公告 | `group notice create --group <cid> --content <完整Markdown>` |
 | 修改公告 | `group notice edit --group <cid> --notice-id <id> --content <完整Markdown>` |
-| 查询公告 | `group notice get/list`                                                     |
+| 查询公告 | `group notice get/list` |
 
 定时公告 `--run-at` 使用带时区时间；`notice list --scheduled` 查询待发布公告。分页时沿真实
 `nextPageCursor` 继续。修改前必须取得完整替换正文，不把增量片段当整篇公告。

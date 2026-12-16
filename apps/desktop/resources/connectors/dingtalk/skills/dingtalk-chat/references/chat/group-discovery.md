@@ -7,16 +7,16 @@
 
 ## 入口选择
 
-| 用户终点                               | 唯一推荐入口                                                                       |
-| -------------------------------------- | ---------------------------------------------------------------------------------- | ------ |
-| 我加入的全部群                         | `dws chat +my-groups --page-all`                                                   |
-| 我创建或管理的群                       | `dws chat +chat-list-mine`                                                         |
-| 只看群主群或管理员群                   | `+chat-list-mine --role OWNER                                                      | ADMIN` |
-| 按关键词搜索群（可按群类型过滤）       | `dws chat +chat-search --query <关键词> [--group-type INTERNAL\|EXTERNAL\|NORMAL]` |
-| 查看指定群全部成员                     | `dws chat +chat-members-list --group <群名或ID>`                                   |
-| 已知成员 openDingTalkId 批量查群内详情 | `dws chat +chat-members-get --id <cid> --users <ids>`                              |
-| 获取群邀请链接                         | `dws chat +chat-invite-url --group <群名或ID>`                                     |
-| 查看群机器人                           | `dws chat +chat-bots --group <群名或ID>`                                           |
+| 用户终点 | 唯一推荐入口 |
+|---|---|
+| 我加入的全部群 | `dws chat +my-groups --page-all` |
+| 我创建或管理的群 | `dws chat +chat-list-mine` |
+| 只看群主群或管理员群 | `+chat-list-mine --role OWNER|ADMIN` |
+| 按关键词搜索群（可按群类型过滤） | `dws chat +chat-search --query <关键词> [--group-type INTERNAL\|EXTERNAL\|NORMAL]` |
+| 查看指定群全部成员 | `dws chat +chat-members-list --group <群名或ID>` |
+| 已知成员 openDingTalkId 批量查群内详情 | `dws chat +chat-members-get --id <cid> --users <ids>` |
+| 获取群邀请链接 | `dws chat +chat-invite-url --group <群名或ID>` |
+| 查看群机器人 | `dws chat +chat-bots --group <群名或ID>` |
 
 “全部群”与“全部会话”不同：`+my-groups` 只列当前用户加入的群；
 `+conversation-list --page-all` 可能同时包含单聊和群聊，不能替代群成员关系。
@@ -114,13 +114,13 @@ dws chat +chat-members-get --id <openConversationId> \
 
 ## 原子 fallback
 
-| 原子命令                                 | 仅用于                                                       |
-| ---------------------------------------- | ------------------------------------------------------------ |
-| `chat search` / `search-common`          | Shortcut 未发布的搜索字段或共同群；两者均支持 `--group-type` |
-| `chat group get-by-group-id`             | Shortcut 未公开字段或原始响应                                |
-| `chat group members`                     | 需要原始成员分页响应                                         |
-| `chat group members list-by-ids`         | 需要原始批量成员详情                                         |
-| `chat group list-all` / `list-my-groups` | 需要 Shortcut 未投影的真实底层字段                           |
+| 原子命令 | 仅用于 |
+|---|---|
+| `chat search` / `search-common` | Shortcut 未发布的搜索字段或共同群；两者均支持 `--group-type` |
+| `chat group get-by-group-id` | Shortcut 未公开字段或原始响应 |
+| `chat group members` | 需要原始成员分页响应 |
+| `chat group members list-by-ids` | 需要原始批量成员详情 |
+| `chat group list-all` / `list-my-groups` | 需要 Shortcut 未投影的真实底层字段 |
 
 使用原子 fallback 前读取精确 leaf Schema；不得把 fallback 写成与 Shortcut 并列的默认路线。
 

@@ -8,23 +8,23 @@
 
 本页同时是 Minutes 的二级导航页。根 Skill 只链接任务级入口；需要继续下钻时，从这里进入一个最精确的 Reference，不要一次预读多个文件。
 
-| 任务                                                          | Reference                                                      |
-| ------------------------------------------------------------- | -------------------------------------------------------------- |
-| ASR、上传恢复、异步生成、录音收尾、批量权限                   | [07-minutes.md](07-minutes.md)                                 |
-| 纪要模板、发言人/文本替换、媒体下载、离线导出、标签等低频意图 | [intent-guide.md](intent-guide.md)                             |
-| 总结指定发言人的内容并处理匿名发言人候选                      | [10-minutes-speaker-match.md](10-minutes-speaker-match.md)     |
-| 用户确认对应关系后的发言人标注与替换                          | [11-minutes-speaker-correct.md](11-minutes-speaker-correct.md) |
-| 兼容旧调用方式的轻量 Recipe 索引                              | [lite-recipes.md](lite-recipes.md)                             |
-| 旧 Recipe 仍需遵守的分页、ID 与批量约束                       | [recipes/conventions.md](recipes/conventions.md)               |
+| 任务 | Reference |
+|---|---|
+| ASR、上传恢复、异步生成、录音收尾、批量权限 | [07-minutes.md](07-minutes.md) |
+| 纪要模板、发言人/文本替换、媒体下载、离线导出、标签等低频意图 | [intent-guide.md](intent-guide.md) |
+| 总结指定发言人的内容并处理匿名发言人候选 | [10-minutes-speaker-match.md](10-minutes-speaker-match.md) |
+| 用户确认对应关系后的发言人标注与替换 | [11-minutes-speaker-correct.md](11-minutes-speaker-correct.md) |
+| 兼容旧调用方式的轻量 Recipe 索引 | [lite-recipes.md](lite-recipes.md) |
+| 旧 Recipe 仍需遵守的分页、ID 与批量约束 | [recipes/conventions.md](recipes/conventions.md) |
 
 ### 辅助脚本
 
 以下脚本随 Skill 交付。业务读取优先 Runtime Shortcut；摘要脚本只用于用户明确要求本地 Markdown 汇总或兼容旧调用方。时间转换脚本用于读取后的本地展示计算，可按根 Skill 规则直接使用。
 
-| 文件                                                              | 定位                             | 当前边界                                                                   |
-| ----------------------------------------------------------------- | -------------------------------- | -------------------------------------------------------------------------- |
+| 文件 | 定位 | 当前边界 |
+|---|---|---|
 | [minutes_recent_summary.py](../scripts/minutes_recent_summary.py) | 汇总最近若干条“我创建的”听记摘要 | 可直接运行；固定使用 `mine`，不能代替 `+search --scope all` 或具名目标定位 |
-| [format_timestamp.py](../scripts/format_timestamp.py)             | 本地批量转换时间戳、时区和星期   | 不调用 DWS；显式提供 `s/ms` 和 IANA 时区，不处理时长或相对周范围           |
+| [format_timestamp.py](../scripts/format_timestamp.py) | 本地批量转换时间戳、时区和星期 | 不调用 DWS；显式提供 `s/ms` 和 IANA 时区，不处理时长或相对周范围 |
 
 摘要脚本的 `--dry-run` 只打印计划且不得调用 DWS；DWS 失败、非法 JSON 与合法空结果必须分开。摘要脚本没有覆盖完整分页、目标消歧与跨 scope 聚合，因此不能用它的输出声称“全部听记”。时间转换脚本始终纯本地，不提供或需要 `--dry-run`。行动项读取由 `+action-items`（单条）或 `+detail --ids ... --artifacts todos`（多条）承接，不再发布重复脚本。
 
@@ -43,22 +43,22 @@ dws minutes <group> <leaf> --help
 
 `--id` 接受纯 `taskUuid`，不接受完整 URL。用户给听记链接时由 Agent 自动解析，不要求用户手动抠 ID。
 
-| URL 形式                                                          | 提取规则                                                      |
-| ----------------------------------------------------------------- | ------------------------------------------------------------- |
-| `https://shanji.dingtalk.com/app/transcribes/<taskUuid>`          | 取 `/transcribes/` 后至 `?` 或路径结束的值                    |
-| `https://shanji.dingtalk.com/meeting/minutes?taskUuid=<taskUuid>` | 读取 `taskUuid` query 参数                                    |
-| 其他包含 `minutesId` 的可信听记链接                               | 读取 `minutesId` query 参数，并按 leaf 要求作为 taskUuid 使用 |
-| 纯 taskUuid                                                       | 直接使用                                                      |
+| URL 形式 | 提取规则 |
+|---|---|
+| `https://shanji.dingtalk.com/app/transcribes/<taskUuid>` | 取 `/transcribes/` 后至 `?` 或路径结束的值 |
+| `https://shanji.dingtalk.com/meeting/minutes?taskUuid=<taskUuid>` | 读取 `taskUuid` query 参数 |
+| 其他包含 `minutesId` 的可信听记链接 | 读取 `minutesId` query 参数，并按 leaf 要求作为 taskUuid 使用 |
+| 纯 taskUuid | 直接使用 |
 
 解析失败时停止并说明不识别该链接格式；不把整条 URL 传给 `--id`，不把 URL 当标题关键词搜索。多个 URL 逐一解析，后续始终保持 ID 与标题/组织/时间对应关系。
 
 ## 2. 列表与定位
 
-| 原子命令              | 范围              | 分页事实                                        |
-| --------------------- | ----------------- | ----------------------------------------------- |
-| `minutes list mine`   | 我创建的          | 单页接口；继续读取必须透传真实 cursor/nextToken |
-| `minutes list shared` | 共享给我的        | 单页接口；继续读取必须透传真实 cursor/nextToken |
-| `minutes list all`    | 后端 noLimit 视图 | 不能仅凭该端点宣称等于完整 `mine + shared`      |
+| 原子命令 | 范围 | 分页事实 |
+|---|---|---|
+| `minutes list mine` | 我创建的 | 单页接口；继续读取必须透传真实 cursor/nextToken |
+| `minutes list shared` | 共享给我的 | 单页接口；继续读取必须透传真实 cursor/nextToken |
+| `minutes list all` | 后端 noLimit 视图 | 不能仅凭该端点宣称等于完整 `mine + shared` |
 
 完整检索优先用 `+search --page-all` 或 `+list-* --page-all`。这些 Shortcut 使用统一结果信封：业务集合与范围完整性位于 `data.scope/count/minutes/pages/complete`，端点耗尽与续页信息位于 `meta.pagination.endpoint_exhausted/next_token`。原子列表只有一页，必须解析真实 `itemList`，不能把未知响应形态当空数组。
 
@@ -85,15 +85,15 @@ python3 scripts/format_timestamp.py --unit ms --timezone Asia/Shanghai 0 1000
 
 ## 3. 读取内容
 
-| 原子命令                                    | 返回内容                              | 重要边界                                                                                                              |
-| ------------------------------------------- | ------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| `minutes get info --id <taskUuid>`          | 标题、创建/时间、组织、链接等基础信息 | 结果必须能归属于请求 ID                                                                                               |
-| `minutes get summary --id <taskUuid>`       | AI 摘要/纪要                          | 合法空摘要与调用失败分开                                                                                              |
-| `minutes get keywords --id <taskUuid>`      | 关键词                                | 不从空/未知字段编造关键词                                                                                             |
-| `minutes get transcription --id <taskUuid>` | 单页逐字稿                            | 这是单页原子入口；存在下一页时继续传 cursor。需要完整结果优先 `+transcript`                                           |
-| `minutes get todos --id <taskUuid>`         | 行动项                                | 原子响应可能使用 `actions` 或 `dingtalkTodoList`；优先通过 `+action-items` 读取 typed state，失败不能伪装成“暂无待办” |
-| `minutes get audio --id <taskUuid>`         | 临时媒体 URL                          | URL 敏感且会过期，不长期记录                                                                                          |
-| `minutes get batch --ids <uuid1,uuid2>`     | 多条基础详情                          | 批量结果逐项对应 ID，缺项不能算全成功                                                                                 |
+| 原子命令 | 返回内容 | 重要边界 |
+|---|---|---|
+| `minutes get info --id <taskUuid>` | 标题、创建/时间、组织、链接等基础信息 | 结果必须能归属于请求 ID |
+| `minutes get summary --id <taskUuid>` | AI 摘要/纪要 | 合法空摘要与调用失败分开 |
+| `minutes get keywords --id <taskUuid>` | 关键词 | 不从空/未知字段编造关键词 |
+| `minutes get transcription --id <taskUuid>` | 单页逐字稿 | 这是单页原子入口；存在下一页时继续传 cursor。需要完整结果优先 `+transcript` |
+| `minutes get todos --id <taskUuid>` | 行动项 | 原子响应可能使用 `actions` 或 `dingtalkTodoList`；优先通过 `+action-items` 读取 typed state，失败不能伪装成“暂无待办” |
+| `minutes get audio --id <taskUuid>` | 临时媒体 URL | URL 敏感且会过期，不长期记录 |
+| `minutes get batch --ids <uuid1,uuid2>` | 多条基础详情 | 批量结果逐项对应 ID，缺项不能算全成功 |
 
 完整逐字稿优先 `+transcript`；它跨页去重，业务完整性位于 `data.complete/data.pages`，续页状态位于 `meta.pagination`，分页中断返回失败信封。`+detail` 适合一次读取多种产物；任何所选产物失败都属于 partial，不把 bundle 说成完整。
 
@@ -113,14 +113,14 @@ dws minutes +detail --ids <uuid1,uuid2> --artifacts basic --format json
 
 ## 4. 更新与录音控制
 
-| 原子命令                 | 效果                  | 当前 confirmation                  |
-| ------------------------ | --------------------- | ---------------------------------- |
-| `minutes update title`   | 修改听记标题          | `not_required`（历史兼容原子入口） |
-| `minutes update summary` | 全量覆盖纪要正文      | `not_required`（历史兼容原子入口） |
-| `minutes record start`   | 发起实时录音          | `not_required`（历史兼容原子入口） |
-| `minutes record pause`   | 暂停指定 taskUuid     | `not_required`（历史兼容原子入口） |
-| `minutes record resume`  | 恢复指定 taskUuid     | `not_required`（历史兼容原子入口） |
-| `minutes record stop`    | 永久停止指定 taskUuid | `not_required`（历史兼容原子入口） |
+| 原子命令 | 效果 | 当前 confirmation |
+|---|---|---|
+| `minutes update title` | 修改听记标题 | `not_required`（历史兼容原子入口） |
+| `minutes update summary` | 全量覆盖纪要正文 | `not_required`（历史兼容原子入口） |
+| `minutes record start` | 发起实时录音 | `not_required`（历史兼容原子入口） |
+| `minutes record pause` | 暂停指定 taskUuid | `not_required`（历史兼容原子入口） |
+| `minutes record resume` | 恢复指定 taskUuid | `not_required`（历史兼容原子入口） |
+| `minutes record stop` | 永久停止指定 taskUuid | `not_required`（历史兼容原子入口） |
 
 标题与纪要推荐分别使用仍执行 `user_required` 门禁的 `+update`、`+summary`，因为它们包含预检/读回验证。原子入口不得作为绕过确认的降级路径。更新纪要时先读取当前完整正文，保留原有 Markdown 图片和用户未要求改变的内容，再写回完整目标内容。
 
@@ -139,35 +139,35 @@ dws minutes +update --id <taskUuid> --title "<目标标题>" --dry-run --format 
 
 ## 5. 思维导图与发言人
 
-| 原子命令                                     | 效果                 | 当前 confirmation                  |
-| -------------------------------------------- | -------------------- | ---------------------------------- |
-| `minutes mind-graph create --id <taskUuid>`  | 创建思维导图异步任务 | `not_required`                     |
-| `minutes mind-graph status --id <taskUuid>`  | 查询任务状态         | `not_required`                     |
-| `minutes speaker replace ...`                | 替换逐字稿发言人昵称 | `not_required`（历史兼容原子入口） |
-| `minutes speaker summary create --ids <IDs>` | 创建发言人段落总结   | `not_required`                     |
-| `minutes speaker summary get --ids <IDs>`    | 查询发言人总结       | `not_required`                     |
+| 原子命令 | 效果 | 当前 confirmation |
+|---|---|---|
+| `minutes mind-graph create --id <taskUuid>` | 创建思维导图异步任务 | `not_required` |
+| `minutes mind-graph status --id <taskUuid>` | 查询任务状态 | `not_required` |
+| `minutes speaker replace ...` | 替换逐字稿发言人昵称 | `not_required`（历史兼容原子入口） |
+| `minutes speaker summary create --ids <IDs>` | 创建发言人段落总结 | `not_required` |
+| `minutes speaker summary get --ids <IDs>` | 查询发言人总结 | `not_required` |
 
 异步 create 后有界轮询；pending/timeout 保留 taskUuid/taskId，恢复只做 status/get。发言人 replace 是昵称替换，不是身份系统中的 speaker_id 重绑；写前必须完整读取逐字稿，确认源昵称存在且目标唯一。
 
 ## 6. ASR 热词与文本替换
 
-| 原子命令                  | 效果                 | 当前 confirmation                                |
-| ------------------------- | -------------------- | ------------------------------------------------ |
-| `minutes hot-word list`   | 查看个人热词         | `not_required`                                   |
-| `minutes hot-word add`    | 新增热词             | `not_required`                                   |
-| `minutes hot-word delete` | 删除热词             | `not_required`，write/medium（历史兼容原子入口） |
-| `minutes replace-text`    | 替换一条听记中的文本 | `not_required`（历史兼容原子入口）               |
+| 原子命令 | 效果 | 当前 confirmation |
+|---|---|---|
+| `minutes hot-word list` | 查看个人热词 | `not_required` |
+| `minutes hot-word add` | 新增热词 | `not_required` |
+| `minutes hot-word delete` | 删除热词 | `not_required`，write/medium（历史兼容原子入口） |
+| `minutes replace-text` | 替换一条听记中的文本 | `not_required`（历史兼容原子入口） |
 
 普通“补充热词”优先需要确认的 `+prepare-asr`，它只新增缺失项。只有用户明确要求最终集合完全一致并接受删除多余项时使用 `+sync-asr`；旧 `+prepare-asr --sync` 保持公开以提供迁移提示，但不会调用 MCP。批量文本替换优先仍要求确认的 `+replace-batch`，保留逐项验证和失败 ledger；不得为了绕过确认改用原子 delete/replace。
 
 ## 7. Upload session
 
-| 原子命令                           | 效果                                       | 当前 confirmation |
-| ---------------------------------- | ------------------------------------------ | ----------------- |
-| `minutes upload create`            | 创建普通上传 session                       | `not_required`    |
-| `minutes upload create-and-notify` | 创建 session，并要求上传完成后发送闪记卡片 | `user_required`   |
-| `minutes upload complete`          | 完成已知 session 并生成听记                | `not_required`    |
-| `minutes upload cancel`            | 取消已知 session                           | `not_required`    |
+| 原子命令 | 效果 | 当前 confirmation |
+|---|---|---|
+| `minutes upload create` | 创建普通上传 session | `not_required` |
+| `minutes upload create-and-notify` | 创建 session，并要求上传完成后发送闪记卡片 | `user_required` |
+| `minutes upload complete` | 完成已知 session 并生成听记 | `not_required` |
+| `minutes upload cancel` | 取消已知 session | `not_required` |
 
 正常本地文件上传优先 `+upload` 或 `+upload-and-notify`，由 Shortcut 管理 create、PUT、complete、取消和读回。原子流程必须保存真实 sessionId/上传地址/taskUuid：
 
@@ -182,23 +182,23 @@ dws minutes +update --id <taskUuid> --title "<目标标题>" --dry-run --format 
 
 ### 8.1 当前能力边界
 
-| 用户要做的事                           | 当前公开入口                                     | 能否完成 | 边界                                                                                                       |
-| -------------------------------------- | ------------------------------------------------ | -------: | ---------------------------------------------------------------------------------------------------------- |
-| 当前登录用户为自己申请访问             | `minutes permission apply` / `+apply-permission` |       是 | 原子入口保留历史 `not_required`；推荐 `+apply-permission`，要求确认且只支持编辑、查看下载、仅查看          |
-| 所有者/管理员给稳定 member UID 授权    | `minutes permission add` / `+share`              |       是 | 原子入口保留历史 `not_required` 且支持 policy `0..4`；推荐 `+share`，要求确认且只支持 `edit/download/view` |
-| 所有者/管理员撤销稳定 member UID 权限  | `minutes permission remove` / `+unshare`         |       是 | 原子入口为历史 write/medium、`not_required`；推荐 `+unshare` 为 write/medium、`user_required`              |
-| 列出、读取或检查一条听记当前的成员权限 | 无公开 `permission list/get/inspect` 命令        |       否 | 不得用基本信息、写入回执或 dry-run 冒充权限读回                                                            |
-| 删除整条听记                           | 无公开 Minutes delete 命令                       |       否 | `permission remove` 只撤权；`hot-word delete` 只删除个人热词，都不能替代删除听记                           |
+| 用户要做的事 | 当前公开入口 | 能否完成 | 边界 |
+|---|---|---:|---|
+| 当前登录用户为自己申请访问 | `minutes permission apply` / `+apply-permission` | 是 | 原子入口保留历史 `not_required`；推荐 `+apply-permission`，要求确认且只支持编辑、查看下载、仅查看 |
+| 所有者/管理员给稳定 member UID 授权 | `minutes permission add` / `+share` | 是 | 原子入口保留历史 `not_required` 且支持 policy `0..4`；推荐 `+share`，要求确认且只支持 `edit/download/view` |
+| 所有者/管理员撤销稳定 member UID 权限 | `minutes permission remove` / `+unshare` | 是 | 原子入口为历史 write/medium、`not_required`；推荐 `+unshare` 为 write/medium、`user_required` |
+| 列出、读取或检查一条听记当前的成员权限 | 无公开 `permission list/get/inspect` 命令 | 否 | 不得用基本信息、写入回执或 dry-run 冒充权限读回 |
+| 删除整条听记 | 无公开 Minutes delete 命令 | 否 | `permission remove` 只撤权；`hot-word delete` 只删除个人热词，都不能替代删除听记 |
 
 ### 8.2 policy 映射
 
-| `--policy` | 权限        | `permission add` | `permission apply` | Shortcut 语义值        |
-| ---------: | ----------- | ---------------: | -----------------: | ---------------------- |
-|        `0` | 管理员      |             支持 |             不支持 | 无；需要时使用原子命令 |
-|        `1` | 所有者      |             支持 |             不支持 | 无；需要时使用原子命令 |
-|        `2` | 可编辑      |             支持 |               支持 | `edit`                 |
-|        `3` | 可查看/下载 |             支持 |               支持 | `download`             |
-|        `4` | 仅查看      |             支持 |               支持 | `view`                 |
+| `--policy` | 权限 | `permission add` | `permission apply` | Shortcut 语义值 |
+|---:|---|---:|---:|---|
+| `0` | 管理员 | 支持 | 不支持 | 无；需要时使用原子命令 |
+| `1` | 所有者 | 支持 | 不支持 | 无；需要时使用原子命令 |
+| `2` | 可编辑 | 支持 | 支持 | `edit` |
+| `3` | 可查看/下载 | 支持 | 支持 | `download` |
+| `4` | 仅查看 | 支持 | 支持 | `view` |
 
 `permission add` 的 `--policy` 是必填参数，没有默认值；`permission apply --policy` 也必须显式传入，只接受 `2..4`。用户未指定权限类型时先询问，不得把空值解释成 `0`，也不得擅自选择“仅查看”；即使确认选择“仅查看”，命令中仍必须显式传入 `--policy 4`。示例：
 
@@ -216,26 +216,26 @@ dws minutes permission apply --id <taskUuid> --policy 4
 
 以下均为原子命令，前缀为 `dws`；写入前确认用户意图和唯一目标，并遵循 leaf Schema 的 Runtime confirmation。
 
-| 模板命令                                                                                                         | 用途与参数                                                           |
-| ---------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| `minutes template list-system [--locale zh_CN] [--limit 20] [--cursor <token>]`                                  | 查询系统模板目录，每页1–50条，返回 templateId、标题和简介            |
-| `minutes template list-custom [--limit 5] [--cursor <token>]`                                                    | 查询当前用户个人模板，每页1–10条，返回 templateKey、完整提示词及版本 |
-| `minutes template create --title "<标题>" --prompt "<提示词>" [--brief-intro "<简介>"]`                          | 创建个人模板；提示词保留空格和换行，不自动设为默认                   |
-| `minutes template update --template-key <key> [--title "<标题>"] [--prompt "<提示词>"] [--brief-intro "<简介>"]` | 至少显式提供一个更新字段；省略保留旧值，空简介也保留旧简介           |
-| `minutes template delete --template-key <key>`                                                                   | 幂等删除本人个人模板；不删除已有听记，也不清除默认模板设置           |
-| `minutes template set-default --template-id <id>` 或 `--template-key <key>`                                      | 官方与个人模板二选一，不传空串，官方ID不能填 diy；可选 --locale      |
+| 模板命令 | 用途与参数 |
+|---|---|
+| `minutes template list-system [--locale zh_CN] [--limit 20] [--cursor <token>]` | 查询系统模板目录，每页1–50条，返回 templateId、标题和简介 |
+| `minutes template list-custom [--limit 5] [--cursor <token>]` | 查询当前用户个人模板，每页1–10条，返回 templateKey、完整提示词及版本 |
+| `minutes template create --title "<标题>" --prompt "<提示词>" [--brief-intro "<简介>"]` | 创建个人模板；提示词保留空格和换行，不自动设为默认 |
+| `minutes template update --template-key <key> [--title "<标题>"] [--prompt "<提示词>"] [--brief-intro "<简介>"]` | 至少显式提供一个更新字段；省略保留旧值，空简介也保留旧简介 |
+| `minutes template delete --template-key <key>` | 幂等删除本人个人模板；不删除已有听记，也不清除默认模板设置 |
+| `minutes template set-default --template-id <id>` 或 `--template-key <key>` | 官方与个人模板二选一，不传空串，官方ID不能填 diy；可选 --locale |
 
 模板列表每次只返回一页；依据 `meta.pagination.endpoint_exhausted` 判断续页，用 `meta.pagination.next_token` 原样传入 `--cursor`。即使 items 为空也可能有下一页；系统模板续页保持相同 locale。标题非空白且最多150个UTF-16单元，提示词非空白并原样传递，最大长度由服务端校验。创建结果不确定时先 list-custom 核对，不自动重复创建；`version=0` 有效。删除结果 `wasDefault=null` 表示原默认状态未知；设置官方默认时 `templateKey=null` 有效。模板维护和默认设置只影响后续听记，不修改已有听记内容。
 
-| 原子命令                                                                  | 用途                                                                                                                                                 |
-| ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `minutes tag list`                                                        | 列出当前用户的听记标签，取得真实 tagId                                                                                                               |
-| `minutes tag query --tag-id <tagId>`                                      | 查询标签下的听记并按真实 token 翻页                                                                                                                  |
-| `minutes tag create --display-name "<名称>"`                              | 创建本人自定义标签，名称非空白、最多50个UTF-16单元；返回真实 tagId，不自动关联听记                                                                   |
-| `minutes tag delete --tag-id <tagId>`                                     | 删除本人标签定义并异步清理全部关联；不撤回已同步的知识库文件                                                                                         |
-| `minutes tag add --id <taskUuid> --tag-ids <tagId1,tagId2> [--locale zh]` | 增量添加本人自定义标签，保留已有标签，可能触发已配置的知识库同步                                                                                     |
-| `minutes tag remove --id <taskUuid> --tag-ids <tagId1,tagId2>`            | 只移除这一条听记的标签关联，不删除标签定义                                                                                                           |
-| `minutes audio-memo list`                                                 | 读取当前用户的语音备忘、AI 通话、AI 对话记录；无需类型参数，可见范围取决于服务端和当前账号；列表 `text` 不是完整原话，范围和分页参数读取 leaf Schema |
+| 原子命令 | 用途 |
+|---|---|
+| `minutes tag list` | 列出当前用户的听记标签，取得真实 tagId |
+| `minutes tag query --tag-id <tagId>` | 查询标签下的听记并按真实 token 翻页 |
+| `minutes tag create --display-name "<名称>"` | 创建本人自定义标签，名称非空白、最多50个UTF-16单元；返回真实 tagId，不自动关联听记 |
+| `minutes tag delete --tag-id <tagId>` | 删除本人标签定义并异步清理全部关联；不撤回已同步的知识库文件 |
+| `minutes tag add --id <taskUuid> --tag-ids <tagId1,tagId2> [--locale zh]` | 增量添加本人自定义标签，保留已有标签，可能触发已配置的知识库同步 |
+| `minutes tag remove --id <taskUuid> --tag-ids <tagId1,tagId2>` | 只移除这一条听记的标签关联，不删除标签定义 |
+| `minutes audio-memo list` | 读取当前用户的语音备忘、AI 通话、AI 对话记录；无需类型参数，可见范围取决于服务端和当前账号；列表 `text` 不是完整原话，范围和分页参数读取 leaf Schema |
 
 tagId 必须来自真实 `tag list` 或 `tag create`，不能按标签名猜 ID。关联操作每次原始输入1–20项，首尾去空白后按首次出现顺序去重；添加后关联总数最多20个，只能操作本人自定义标签。创建同名推荐标签可能先删除原推荐标签，失败不恢复；系统或推荐标签不能通过 delete 删除。
 

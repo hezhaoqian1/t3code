@@ -47,14 +47,13 @@
 
 有效单位与命令参数对照：
 
-| 有效单位（interactMode）  | 起止条目 value 格式  | +calculate-approve-duration 参数                                                    |
-| ------------------------- | -------------------- | ----------------------------------------------------------------------------------- |
-| day（interactMode=1）     | yyyy-MM-dd           | --duration-mode 1 --start <日期> --end <日期>                                       |
+| 有效单位（interactMode） | 起止条目 value 格式 | +calculate-approve-duration 参数 |
+|---|---|---|
+| day（interactMode=1） | yyyy-MM-dd | --duration-mode 1 --start <日期> --end <日期> |
 | halfDay（interactMode=2） | yyyy-MM-dd 上午/下午 | --duration-mode 2 --start <日期> --end <日期> --half-start AM\|PM --half-end AM\|PM |
-| hour（interactMode=3）    | yyyy-MM-dd HH:mm     | --duration-mode 3 --start "<日期> HH:mm:00" --end "<日期> HH:mm:00"                 |
+| hour（interactMode=3） | yyyy-MM-dd HH:mm | --duration-mode 3 --start "<日期> HH:mm:00" --end "<日期> HH:mm:00" |
 
 > **IMPORTANT：**
->
 > - 加班套件为**容器包裹**形态（schema 无 extract）：容器条目 value=stringify(children)，与补卡/外出的展平形态相反，先例不可跨类型推用。
 > - 时长、detailList、compressedValue 一律以 `+calculate-approve-duration --biz-type 1 --new-overtime` 服务端计算为准，严禁本地估算/手改；**任何来源的时长结果都必须经用户手动确认（步骤 6 硬约束），未确认不得进入组装与发起**；服务端采信逐日提议值、不做裁决截断。
 

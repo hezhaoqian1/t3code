@@ -6,22 +6,22 @@
 
 ## 低频能力路由
 
-| 用户意图                                     | 推荐入口                                                                                                                        | 关键边界                                                                                                                 |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| “把发言人1改成张三”                          | `dws minutes +speaker-replace --id <taskUuid> --from "发言人1" --to "张三" [--target-uid <UID>]`                                | 这是逐字稿里的昵称替换，不是 speaker_id 与用户身份的系统级重绑；先完整预检源昵称，按 Runtime confirmation 执行并读回验证 |
-| “把这篇听记里的 A/B/C 批量替换”              | `dws minutes +replace-batch --id <taskUuid> --pair "旧词=>新词" --failure-policy stop --page-limit 100 --dry-run --format json` | dry-run 只预览本地规则，不检查远端命中；真实执行按 Runtime confirmation，逐项验证并保留失败项                            |
-| “下载这条听记的音频/视频”                    | `dws minutes +download --id <taskUuid> --output <相对路径>`                                                                     | 媒体 URL 是短期签名地址；默认直接安全下载。只有用户明确只要链接时使用 `--url-only`                                       |
-| “把多条听记媒体下载到目录”                   | `dws minutes +download --ids <uuid1,uuid2> --output-dir <相对目录>`                                                             | 最多 50 个，逐项保留成功与失败；禁止目录穿越和静默覆盖                                                                   |
-| “把摘要、关键词、完整逐字稿、待办归档成一包” | `dws minutes +export-pack --id <taskUuid> --output <新目录>`                                                                    | 逐字稿必须完整；所有必需产物验证后才原子发布目录；目标目录已存在时拒绝覆盖                                               |
-| “归档时也带媒体”                             | `dws minutes +export-pack --id <taskUuid> --output <新相对目录> --include-media --format json`                                  | manifest 不保存签名 URL；媒体未就绪导致归档不完整时必须明确失败                                                          |
-| “按标签找听记”                               | `dws minutes tag list --format json`，再用真实 `tagId` 执行 `dws minutes tag query --tag-id <tagId> --limit 10 --format json`   | 不按标签名猜 ID；空标签直接结束，有 `nextToken` 时续拉或明确结果不完整                                                   |
-| “新建或删除一个听记标签”                     | `dws minutes tag create --display-name "<名称>"` / `dws minutes tag delete --tag-id <真实tagId>`                                | 创建定义不自动关联听记；删除定义会异步清理所有听记关联，须锁定本人自定义标签                                             |
-| “给这条听记加标签或移除标签”                 | `dws minutes tag add --id <taskUuid> --tag-ids <真实tagIds>` / `dws minutes tag remove --id <taskUuid> --tag-ids <真实tagIds>`  | 增量操作单条听记，原始输入1–20项；失败后保留已成功项并核对未知写结果                                                     |
-| “看看可用纪要模板”                           | `dws minutes template list-system --format json` / `dws minutes template list-custom --format json`                             | 系统 templateId 与个人 templateKey 分开；空页仍按 meta.pagination 判断是否续页                                           |
-| “创建、修改或删除我的纪要模板”               | `template create` / `template update` / `template delete`（前缀 `dws minutes`）                                                 | 用户确认标题和提示词后创建；update/delete使用真实 templateKey，不重新生成已有听记                                        |
-| “以后听记默认用这个模板”                     | `dws minutes template set-default --template-id <真实id>` 或 `--template-key <真实key>`                                         | 必须二选一，不用空串占位；只影响后续听记                                                                                 |
-| “读取语音备忘数据”                           | `dws minutes audio-memo list --format json`                                                                                     | 与 AI 通话、AI 对话使用同一列表命令；需要时间范围或分页参数时读取该 compact leaf Schema                                  |
-| “读取AI通话数据 / 读取AI对话数据 / 对讲记录” | `dws minutes audio-memo list --format json`                                                                                     | 无需用户指定 type；可见范围取决于服务端和当前账号。未返回目标记录时按实际结果说明，不将备忘结果冒称全部记录              |
+| 用户意图 | 推荐入口 | 关键边界 |
+|---|---|---|
+| “把发言人1改成张三” | `dws minutes +speaker-replace --id <taskUuid> --from "发言人1" --to "张三" [--target-uid <UID>]` | 这是逐字稿里的昵称替换，不是 speaker_id 与用户身份的系统级重绑；先完整预检源昵称，按 Runtime confirmation 执行并读回验证 |
+| “把这篇听记里的 A/B/C 批量替换” | `dws minutes +replace-batch --id <taskUuid> --pair "旧词=>新词" --failure-policy stop --page-limit 100 --dry-run --format json` | dry-run 只预览本地规则，不检查远端命中；真实执行按 Runtime confirmation，逐项验证并保留失败项 |
+| “下载这条听记的音频/视频” | `dws minutes +download --id <taskUuid> --output <相对路径>` | 媒体 URL 是短期签名地址；默认直接安全下载。只有用户明确只要链接时使用 `--url-only` |
+| “把多条听记媒体下载到目录” | `dws minutes +download --ids <uuid1,uuid2> --output-dir <相对目录>` | 最多 50 个，逐项保留成功与失败；禁止目录穿越和静默覆盖 |
+| “把摘要、关键词、完整逐字稿、待办归档成一包” | `dws minutes +export-pack --id <taskUuid> --output <新目录>` | 逐字稿必须完整；所有必需产物验证后才原子发布目录；目标目录已存在时拒绝覆盖 |
+| “归档时也带媒体” | `dws minutes +export-pack --id <taskUuid> --output <新相对目录> --include-media --format json` | manifest 不保存签名 URL；媒体未就绪导致归档不完整时必须明确失败 |
+| “按标签找听记” | `dws minutes tag list --format json`，再用真实 `tagId` 执行 `dws minutes tag query --tag-id <tagId> --limit 10 --format json` | 不按标签名猜 ID；空标签直接结束，有 `nextToken` 时续拉或明确结果不完整 |
+| “新建或删除一个听记标签” | `dws minutes tag create --display-name "<名称>"` / `dws minutes tag delete --tag-id <真实tagId>` | 创建定义不自动关联听记；删除定义会异步清理所有听记关联，须锁定本人自定义标签 |
+| “给这条听记加标签或移除标签” | `dws minutes tag add --id <taskUuid> --tag-ids <真实tagIds>` / `dws minutes tag remove --id <taskUuid> --tag-ids <真实tagIds>` | 增量操作单条听记，原始输入1–20项；失败后保留已成功项并核对未知写结果 |
+| “看看可用纪要模板” | `dws minutes template list-system --format json` / `dws minutes template list-custom --format json` | 系统 templateId 与个人 templateKey 分开；空页仍按 meta.pagination 判断是否续页 |
+| “创建、修改或删除我的纪要模板” | `template create` / `template update` / `template delete`（前缀 `dws minutes`） | 用户确认标题和提示词后创建；update/delete使用真实 templateKey，不重新生成已有听记 |
+| “以后听记默认用这个模板” | `dws minutes template set-default --template-id <真实id>` 或 `--template-key <真实key>` | 必须二选一，不用空串占位；只影响后续听记 |
+| “读取语音备忘数据” | `dws minutes audio-memo list --format json` | 与 AI 通话、AI 对话使用同一列表命令；需要时间范围或分页参数时读取该 compact leaf Schema |
+| “读取AI通话数据 / 读取AI对话数据 / 对讲记录” | `dws minutes audio-memo list --format json` | 无需用户指定 type；可见范围取决于服务端和当前账号。未返回目标记录时按实际结果说明，不将备忘结果冒称全部记录 |
 
 需要根据逐字稿总结指定发言人的内容时读取 [发言人匹配流程](10-minutes-speaker-match.md)；用户已经确认“匿名发言人 → 姓名”的对应关系、准备执行标注替换时读取 [发言人纠正流程](11-minutes-speaker-correct.md)。两者都不能凭职位、语言风格或列表顺序自动认定身份。
 
@@ -99,14 +99,14 @@ dws minutes +export-pack --id <taskUuid> --output ./minutes-export --include-med
 
 ## 内容形态边界
 
-| 需要的结果                     | 使用                                                      |
-| ------------------------------ | --------------------------------------------------------- |
-| 只在对话里查看摘要/逐字稿/待办 | Minutes 读取命令                                          |
-| 形成可持续编辑的钉钉文档       | 先用 Minutes 读取真实内容，再切 `dingtalk-doc` 创建或编辑 |
-| 把行动项变成可分派任务         | 先用 `+action-items`，再切 `dingtalk-todo`                |
-| 给别人发摘要文本               | 切 `dingtalk-chat`；不要把授予听记权限误当成发送消息      |
-| 管理会议时间或会议室           | `dingtalk-calendar`                                       |
-| 管理普通云盘文件               | `dingtalk-drive`；听记媒体下载和听记上传仍由 Minutes 负责 |
+| 需要的结果 | 使用 |
+|---|---|
+| 只在对话里查看摘要/逐字稿/待办 | Minutes 读取命令 |
+| 形成可持续编辑的钉钉文档 | 先用 Minutes 读取真实内容，再切 `dingtalk-doc` 创建或编辑 |
+| 把行动项变成可分派任务 | 先用 `+action-items`，再切 `dingtalk-todo` |
+| 给别人发摘要文本 | 切 `dingtalk-chat`；不要把授予听记权限误当成发送消息 |
+| 管理会议时间或会议室 | `dingtalk-calendar` |
+| 管理普通云盘文件 | `dingtalk-drive`；听记媒体下载和听记上传仍由 Minutes 负责 |
 
 ## 写入与确认
 

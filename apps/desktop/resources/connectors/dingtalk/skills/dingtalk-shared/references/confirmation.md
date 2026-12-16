@@ -46,14 +46,14 @@ Step 3 → 在原始命令末尾追加 --yes 执行（不改动业务参数）
 
 完整命令与边界在对应产品 skill；此处只给冷启动索引：
 
-| 产品面                       | multi skill         | 危险/确认细节落点                    |
-| ---------------------------- | ------------------- | ------------------------------------ |
-| AI 表格删除类                | `dingtalk-aitable`  | 产品 `SKILL.md` / aitable references |
-| 日历删除/取消                | `dingtalk-calendar` | calendar references                  |
-| 群成员移除 / 机器人撤回      | `dingtalk-chat`     | chat references                      |
-| 文档删除 / 块删除 / 权限降权 | `dingtalk-doc`      | doc references                       |
-| 待办删除                     | `dingtalk-todo`     | todo references                      |
-| 听记全文替换                 | `dingtalk-minutes`  | minutes references                   |
-| DING 撤回 / OA 拒绝撤销等    | `dingtalk-misc`     | `ding` / `oa` 等 references          |
+| 产品面 | multi skill | 危险/确认细节落点 |
+|---|---|---|
+| AI 表格删除类 | `dingtalk-aitable` | 产品 `SKILL.md` / aitable references |
+| 日历删除/取消 | `dingtalk-calendar` | calendar references |
+| 群成员移除 / 机器人撤回 | `dingtalk-chat` | chat references |
+| 文档删除 / 块删除 / 权限降权 | `dingtalk-doc` | doc references |
+| 待办删除 | `dingtalk-todo` | todo references |
+| 听记全文替换 | `dingtalk-minutes` | minutes references |
+| DING 撤回 / OA 拒绝撤销等 | `dingtalk-misc` | `ding` / `oa` 等 references |
 
 不确定时：先 `dws schema --cli-path "<path>" --compact --format json` 看 `confirmation`，再按本协议执行。

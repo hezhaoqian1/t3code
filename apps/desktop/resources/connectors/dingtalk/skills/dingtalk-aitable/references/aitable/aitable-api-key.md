@@ -6,10 +6,10 @@
 
 ## 命令
 
-| 意图         | 命令                      | 关键参数                                   |
-| ------------ | ------------------------- | ------------------------------------------ |
-| 创建访问凭据 | `supabase api-key create` | `--base-id`；确认后再追加 `--yes`          |
-| 查询有效凭据 | `supabase api-key list`   | `--base-id`                                |
+| 意图 | 命令 | 关键参数 |
+|---|---|---|
+| 创建访问凭据 | `supabase api-key create` | `--base-id`；确认后再追加 `--yes` |
+| 查询有效凭据 | `supabase api-key list` | `--base-id` |
 | 撤销指定凭据 | `supabase api-key revoke` | `--base-id --key-id`；确认后再追加 `--yes` |
 
 三个命令均要求 Base 的管理权限（MANAGER），每次选择一个 profile。使用 `--dry-run` 预览请求；预览不调用远端服务。

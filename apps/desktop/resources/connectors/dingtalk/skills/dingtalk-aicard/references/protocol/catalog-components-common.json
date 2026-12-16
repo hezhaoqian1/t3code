@@ -21,7 +21,10 @@
         },
         "variant": {
           "type": "string",
-          "enum": ["caption", "body"],
+          "enum": [
+            "caption",
+            "body"
+          ],
           "description": "Text style preset; omitted means `body`. Metrics first use the host style tokens. If unavailable, font size/line height fall back to 14/21 on desktop and 17/21 on mobile for `body`, or 12/18 on desktop and 12/16 on mobile for `caption`. A successfully resolved explicit `sizeToken` takes precedence; these fallback metrics are not fixed values for every client."
         },
         "sizeToken": {
@@ -76,7 +79,9 @@
         },
         "textEffect": {
           "type": "string",
-          "enum": ["shimmer"],
+          "enum": [
+            "shimmer"
+          ],
           "description": "Text presentation effect. `shimmer` repeatedly sweeps a highlight across the text and is intended for streaming wait states such as \"Thinking...\". If omitted, no effect is applied. On `CollapsiblePanel`, it applies to the panel title. Supported on iOS, Android, HarmonyOS, Windows, macOS, and Web."
         },
         "onLinkClick": {
@@ -96,7 +101,10 @@
           "description": "Visibility control (boolean expression or literal)."
         }
       },
-      "required": ["component", "text"]
+      "required": [
+        "component",
+        "text"
+      ]
     },
     "Markdown": {
       "type": "object",
@@ -123,7 +131,10 @@
           "description": "Visibility control (boolean expression or literal)."
         }
       },
-      "required": ["component", "content"]
+      "required": [
+        "component",
+        "content"
+      ]
     },
     "Image": {
       "type": "object",
@@ -143,12 +154,25 @@
         },
         "fit": {
           "type": "string",
-          "enum": ["contain", "cover", "fill", "none", "scaleDown"],
+          "enum": [
+            "contain",
+            "cover",
+            "fill",
+            "none",
+            "scaleDown"
+          ],
           "description": "Image scaling within its container. When omitted, the current DingTalk implementation crops to fill, corresponding to `cover`; this differs from the official Basic Catalog default of `fill`. Specify a value from this field's vocabulary to control containment, cropping or stretching."
         },
         "variant": {
           "type": "string",
-          "enum": ["icon", "avatar", "smallFeature", "mediumFeature", "largeFeature", "header"],
+          "enum": [
+            "icon",
+            "avatar",
+            "smallFeature",
+            "mediumFeature",
+            "largeFeature",
+            "header"
+          ],
           "description": "Image size and style hint. Omitted means full-row width and height 200, rather than the official Basic Catalog default `mediumFeature`. Current DingTalk sizes are: `icon` 24×24, `avatar` 40×40, `smallFeature` 96×96, `mediumFeature` 160×120, and `largeFeature` 320×200; `header` uses full-row width and height 200. Available width is subject to parent constraints, and clients must integrate the corresponding Nest implementation."
         },
         "cornerRadius": {
@@ -172,7 +196,10 @@
           "description": "Visibility control (boolean expression or literal)."
         }
       },
-      "required": ["component", "url"]
+      "required": [
+        "component",
+        "url"
+      ]
     },
     "Icon": {
       "type": "object",
@@ -221,7 +248,10 @@
           "description": "Visibility control (boolean expression or literal)."
         }
       },
-      "required": ["component", "name"]
+      "required": [
+        "component",
+        "name"
+      ]
     },
     "Divider": {
       "type": "object",
@@ -233,7 +263,10 @@
         },
         "axis": {
           "type": "string",
-          "enum": ["horizontal", "vertical"],
+          "enum": [
+            "horizontal",
+            "vertical"
+          ],
           "description": "Divider direction, default is `horizontal`. `vertical` is used for vertical separation between elements within the same row (such as button dividers in the bottom action bar), rendered with a fixed line width and stretched to the height of the parent container, so **the parent container is required to be `Row` and the elements in that row must have consistent height**; for full-height vertical bars spanning multiple rows, it is also used, placed in the first position of `Row`. Line width and color are controlled by `borderWidth` / `borderColor`."
         },
         "borderWidth": {
@@ -261,7 +294,9 @@
           "description": "Visibility control (boolean expression or literal)."
         }
       },
-      "required": ["component"]
+      "required": [
+        "component"
+      ]
     },
     "Tag": {
       "type": "object",
@@ -277,12 +312,22 @@
         },
         "theme": {
           "type": "string",
-          "enum": ["black", "gray", "red", "orange", "green", "blue"],
+          "enum": [
+            "black",
+            "gray",
+            "red",
+            "orange",
+            "green",
+            "blue"
+          ],
           "description": "**Semantic theme: one value determines the text color, background color, border color, and border width together.** The design system fixes these relationships, so arbitrary hexadecimal colors are not accepted. Defaults to `gray`; unknown values fall back to `gray` without reporting an error. **This differs from the `color` field on `Text` and `Icon`**, which specifies a single foreground color. Here the field defines the entire tag color scheme, so it is named `theme`, consistent with `CardHeader.theme`."
         },
         "variant": {
           "type": "string",
-          "enum": ["filled", "hollow"],
+          "enum": [
+            "filled",
+            "hollow"
+          ],
           "description": "Tag style; default `filled`. **The two styles are mutually exclusive**: `filled` has a background from the 12%-opacity level of `theme` and no border; `hollow` has a transparent background and a 1px border from the 48%-opacity level of `theme`. Both use the same text color. **A tag cannot have both a filled background and a border**; compose that appearance with `Row` instead."
         },
         "maxWidth": {
@@ -302,7 +347,10 @@
           "description": "Visibility control (boolean expression or literal)."
         }
       },
-      "required": ["component", "text"]
+      "required": [
+        "component",
+        "text"
+      ]
     },
     "Card": {
       "type": "object",
@@ -365,7 +413,10 @@
           "description": "Visibility control (boolean expression or literal)."
         }
       },
-      "required": ["child", "component"]
+      "required": [
+        "child",
+        "component"
+      ]
     },
     "Row": {
       "type": "object",
@@ -394,7 +445,12 @@
         },
         "align": {
           "type": "string",
-          "enum": ["start", "center", "end", "stretch"],
+          "enum": [
+            "start",
+            "center",
+            "end",
+            "stretch"
+          ],
           "description": "Cross-axis alignment. `start`, `center` and `end` control the vertical position of children. `stretch`, the default, gives children equal height and matches the official `align-items: stretch` semantics: container children (`Row`, `Column`, `Card`, and a vertical `Divider`) stretch to the full row height, while leaf and composite components such as `Text`, `Image` and `Button` keep their intrinsic height and are top-aligned, with their `weight`, spacing and visibility unaffected. While equal height is in effect, `justify` values `center`, `end`, `spaceBetween`, `spaceAround` and `spaceEvenly` on a stretched child `Column` become visible. ⚠️ Component ids must not take the form `<Row id>__stretch.<n>`, which is reserved for layout; a collision makes the whole row give up equal height. Under `Column` and `List`, `stretch` decides whether a child fills the available width or sizes to its content."
         },
         "weight": {
@@ -448,7 +504,10 @@
           "description": "Visibility control (boolean expression or literal)."
         }
       },
-      "required": ["children", "component"]
+      "required": [
+        "children",
+        "component"
+      ]
     },
     "Column": {
       "type": "object",
@@ -477,7 +536,12 @@
         },
         "align": {
           "type": "string",
-          "enum": ["center", "end", "start", "stretch"],
+          "enum": [
+            "center",
+            "end",
+            "start",
+            "stretch"
+          ],
           "description": "Defines the alignment of children along the cross axis (horizontally). This is similar to the CSS 'align-items' property. Omitted means `stretch`; whether a child fills the available width also depends on its fixed dimensions and parent constraints."
         },
         "weight": {
@@ -531,7 +595,10 @@
           "description": "Visibility control (boolean expression or literal)."
         }
       },
-      "required": ["children", "component"]
+      "required": [
+        "children",
+        "component"
+      ]
     },
     "Button": {
       "type": "object",
@@ -554,7 +621,11 @@
         },
         "variant": {
           "type": "string",
-          "enum": ["default", "primary", "borderless"],
+          "enum": [
+            "default",
+            "primary",
+            "borderless"
+          ],
           "description": "Button style hint; omitted means `default`. `primary` marks the main action, and `borderless` removes the background and border. When disabled is true, disabled colors take precedence."
         },
         "action": {
@@ -578,7 +649,11 @@
           "description": "Visibility control (boolean expression or literal)."
         }
       },
-      "required": ["action", "child", "component"]
+      "required": [
+        "action",
+        "child",
+        "component"
+      ]
     }
   },
   "functions": {},

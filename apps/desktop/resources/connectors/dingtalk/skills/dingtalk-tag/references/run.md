@@ -26,19 +26,19 @@ Example:
 
 ## source-id 取法
 
-| source-type    | source-id 是什么           | 典型场景                                |
-| -------------- | -------------------------- | --------------------------------------- |
-| `im_message`   | 钉钉开放态 `openMessageId` | 单聊 / 群 @ 数字员工 / 群感知由消息发起 |
-| `trigger_rule` | 群感知规则 ID              | 群感知非消息发起（定时、状态变化等）    |
+| source-type | source-id 是什么 | 典型场景 |
+|---|---|---|
+| `im_message` | 钉钉开放态 `openMessageId` | 单聊 / 群 @ 数字员工 / 群感知由消息发起 |
+| `trigger_rule` | 群感知规则 ID | 群感知非消息发起（定时、状态变化等） |
 
 ### openMessageId ≠ openTaskId（最易踩的一处）
 
 两者都是 Base64、长度相近、形态相似，但完全不是一回事：
 
-|                 | 示例                                           | 谁产生         | 何时可得                       |
-| --------------- | ---------------------------------------------- | -------------- | ------------------------------ |
-| `openTaskId`    | `hADDJMrCIo5KbRvvj3/JDq/GHbTZUkV6P72//NGIQgw=` | 钉钉发送接口   | 发送请求返回时（消息还没落地） |
-| `openMessageId` | `msgeOkiAslxLfjM/fuYRe7C0A==`                  | 钉钉 IM 投递后 | 消息真正落地后                 |
+| | 示例 | 谁产生 | 何时可得 |
+|---|---|---|---|
+| `openTaskId` | `hADDJMrCIo5KbRvvj3/JDq/GHbTZUkV6P72//NGIQgw=` | 钉钉发送接口 | 发送请求返回时（消息还没落地） |
+| `openMessageId` | `msgeOkiAslxLfjM/fuYRe7C0A==` | 钉钉 IM 投递后 | 消息真正落地后 |
 
 **只有 `openMessageId` 在来源映射里有记录**，拿 `openTaskId` 查必然得到 `NOT_FOUND`。
 

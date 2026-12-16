@@ -16,22 +16,22 @@ dws auth login
 
 ## Event catalog
 
-| 事件码                           | 订阅规则 | 接收语义                                                                         | 必填参数 |
-| -------------------------------- | -------- | -------------------------------------------------------------------------------- | -------- |
-| `user_minutes_task_created`      | `all`    | 听记对象、必要关联及默认权限初始化成功；创建失败、仅受理请求、复用已有听记不通知 | 无       |
-| `user_minutes_summary_generated` | `all`    | 默认纪要首次生成成功、保存完成且可读取；成功后重新生成、切换模板、人工修改不通知 | 无       |
+| 事件码 | 订阅规则 | 接收语义 | 必填参数 |
+|---|---|---|---|
+| `user_minutes_task_created` | `all` | 听记对象、必要关联及默认权限初始化成功；创建失败、仅受理请求、复用已有听记不通知 | 无 |
+| `user_minutes_summary_generated` | `all` | 默认纪要首次生成成功、保存完成且可读取；成功后重新生成、切换模板、人工修改不通知 | 无 |
 
 只承认上表 2 个听记事件码。CLI 为每个事件发送 `ruleType=all`、`filterRule={}` 的独立订阅请求；不要添加 `--user`、`--open-dingtalk-id`、`--group`、`--query`、`--role-types` 或 `--filter-json`。
 
 ## Intent mapping
 
-| 用户说                                      | 下一步                                                                 |
-| ------------------------------------------- | ---------------------------------------------------------------------- |
-| “新建听记时通知我”                          | `dws event consume user_minutes_task_created --flatten -f ndjson`      |
+| 用户说 | 下一步 |
+|---|---|
+| “新建听记时通知我” | `dws event consume user_minutes_task_created --flatten -f ndjson` |
 | “纪要生成好了通知我” / “会议纪要出来后处理” | `dws event consume user_minutes_summary_generated --flatten -f ndjson` |
-| “同时监听全部听记事件”                      | 一个 consume 放入两个听记 event key，不加目标或过滤参数                |
-| “查看听记事件目录”                          | `dws event list --category minutes`                                    |
-| “查看听记事件输出字段”                      | 对对应事件运行 `dws event schema <event_key> --flatten`                |
+| “同时监听全部听记事件” | 一个 consume 放入两个听记 event key，不加目标或过滤参数 |
+| “查看听记事件目录” | `dws event list --category minutes` |
+| “查看听记事件输出字段” | 对对应事件运行 `dws event schema <event_key> --flatten` |
 
 ## Commands
 

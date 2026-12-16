@@ -21,16 +21,16 @@
 
 ## 命令选择
 
-| 目的                      | 命令                                          | 说明                                                                                                                     |
-| ------------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| 写入少量或中等范围公式    | `range update`                                | `--values` 必须是二维 cell object，维度与 `--range` 完全一致                                                             |
-| 从 CSV/表格文本批量写公式 | `csv-put`                                     | 首字符为 `=` 按公式；`--auto-convert=false` 只把其他字段固定为普通文本，不禁用公式；`'=...` 保留为文本；不支持富格式对象 |
-| 查看已写入的公式文本      | `range read --value-render-option formula`    | 确认公式本身是否落表、范围和引用是否正确                                                                                 |
-| 查看公式计算结果          | `range read --value-render-option raw_value`  | 用于数值对账、错误值检查                                                                                                 |
-| 查看格式化展示结果        | `range read` 或 `csv-get` 默认模式            | 用于用户肉眼看到的展示值检查                                                                                             |
-| 扫描整本表格公式错误      | `formula-verify --node <NODE_ID>`             | 不传目标时扫描全部工作表的非空范围                                                                                       |
-| 扫描单个工作表或范围      | `formula-verify --sheet-id ... [--range ...]` | `--range` 只传 A1 范围，不带工作表前缀                                                                                   |
-| 扫描多个目标              | `formula-verify --targets ...`                | 必须是非空数组；每项为 `{"sheetId":"...","range":"..."}`，`range` 可省略                                                 |
+| 目的 | 命令 | 说明 |
+|------|------|------|
+| 写入少量或中等范围公式 | `range update` | `--values` 必须是二维 cell object，维度与 `--range` 完全一致 |
+| 从 CSV/表格文本批量写公式 | `csv-put` | 首字符为 `=` 按公式；`--auto-convert=false` 只把其他字段固定为普通文本，不禁用公式；`'=...` 保留为文本；不支持富格式对象 |
+| 查看已写入的公式文本 | `range read --value-render-option formula` | 确认公式本身是否落表、范围和引用是否正确 |
+| 查看公式计算结果 | `range read --value-render-option raw_value` | 用于数值对账、错误值检查 |
+| 查看格式化展示结果 | `range read` 或 `csv-get` 默认模式 | 用于用户肉眼看到的展示值检查 |
+| 扫描整本表格公式错误 | `formula-verify --node <NODE_ID>` | 不传目标时扫描全部工作表的非空范围 |
+| 扫描单个工作表或范围 | `formula-verify --sheet-id ... [--range ...]` | `--range` 只传 A1 范围，不带工作表前缀 |
+| 扫描多个目标 | `formula-verify --targets ...` | 必须是非空数组；每项为 `{"sheetId":"...","range":"..."}`，`range` 可省略 |
 
 ## 推荐流程
 
@@ -91,15 +91,15 @@ dws sheet formula-verify --node <NODE_ID> --exit-on-error --format json
 
 ### 结果判定
 
-| 字段             | 含义                                               |
-| ---------------- | -------------------------------------------------- |
-| `status`         | `success` / `errors_found` / `partial`             |
-| `totalErrors`    | 实际扫描到的错误公式单元格总数                     |
-| `totalFormulas`  | 实际扫描到的公式单元格总数                         |
-| `scannedCells`   | 实际扫描的单元格数                                 |
-| `hasMore`        | `true` 表示结果不完整，不能据此声称目标范围零错误  |
-| `errorSummary`   | 按错误类型聚合的 `count`、`locations` 和 `samples` |
-| `warningMessage` | `partial` 等情况下的扫描限制提示                   |
+| 字段 | 含义 |
+|------|------|
+| `status` | `success` / `errors_found` / `partial` |
+| `totalErrors` | 实际扫描到的错误公式单元格总数 |
+| `totalFormulas` | 实际扫描到的公式单元格总数 |
+| `scannedCells` | 实际扫描的单元格数 |
+| `hasMore` | `true` 表示结果不完整，不能据此声称目标范围零错误 |
+| `errorSummary` | 按错误类型聚合的 `count`、`locations` 和 `samples` |
+| `warningMessage` | `partial` 等情况下的扫描限制提示 |
 
 判定规则：
 
@@ -152,7 +152,6 @@ dws sheet range read --node <NODE_ID> --sheet-id <SHEET_ID> --range "D2:D5" \
 ```
 
 检查点：
-
 - `value` 应返回以 `=` 开头的公式文本。
 - 行号、列号、相对引用、绝对引用应与写入计划一致。
 - 无公式的单元格在 `formula` 模式下可能回退为原始值，不能把这种回退误判为公式已写入。
@@ -165,7 +164,6 @@ dws sheet range read --node <NODE_ID> --sheet-id <SHEET_ID> --range "D2:D5" \
 ```
 
 检查点：
-
 - 数值结果应与样本手算或本地复算一致。
 - 检查结果中是否出现 `#REF!` / `#DIV/0!` / `#VALUE!` / `#NAME?` / `#NULL!` / `#NUM!` / `#N/A`。
 - 对大范围公式，至少抽样检查首行、末行、边界行和异常数据行；用户要求全量处理时，应分批回读并断言处理数量。

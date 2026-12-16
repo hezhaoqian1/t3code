@@ -5,23 +5,23 @@
 ## 映射结构
 
 ```json
-{ "type": "reference", "source": "$.node_start.city_name", "target": "$.Query.name" }
+{"type":"reference","source":"$.node_start.city_name","target":"$.Query.name"}
 ```
 
-| 类型        | 字段                                        | 用途                                   |
-| ----------- | ------------------------------------------- | -------------------------------------- |
-| `reference` | `source` + `target`                         | 引用工具输入、接口输出或系统变量       |
-| `fixed`     | `source` + `target`                         | 把固定常量写入接口参数，不暴露给 Agent |
-| `express`   | `expression` + `target`，可选 `displayText` | 对输入进行计算或格式转换               |
+| 类型 | 字段 | 用途 |
+|---|---|---|
+| `reference` | `source` + `target` | 引用工具输入、接口输出或系统变量 |
+| `fixed` | `source` + `target` | 把固定常量写入接口参数，不暴露给 Agent |
+| `express` | `expression` + `target`，可选 `displayText` | 对输入进行计算或格式转换 |
 
 `express` 的表达式必须写在 `expression`，不能写在 `source`。CLI 会拒绝缺少 `expression` 的 express 映射，防止平台静默存成无效规则。
 
 ```json
 {
-  "type": "express",
-  "expression": "GET('operateUserId',${@(\"system_node/$\")})",
-  "displayText": "读取当前调用用户",
-  "target": "$.Query.user_id"
+  "type":"express",
+  "expression":"GET('operateUserId',${@(\"system_node/$\")})",
+  "displayText":"读取当前调用用户",
+  "target":"$.Query.user_id"
 }
 ```
 
@@ -32,19 +32,19 @@
 `apiInputs` 的分组键是小写 `query/body/path/headers`，但映射 target 的位置名必须是 Pascal：
 
 | API 位置 | target 前缀 |
-| -------- | ----------- |
-| body     | `$.Body.`   |
-| query    | `$.Query.`  |
-| headers  | `$.Head.`   |
-| path     | `$.Path.`   |
+|---|---|
+| body | `$.Body.` |
+| query | `$.Query.` |
+| headers | `$.Head.` |
+| path | `$.Path.` |
 
 `$.query.name` 和 `$.QUERY.name` 都会在平台侧静默失效；必须使用 `$.Query.name`。
 
 ```json
 [
-  { "type": "reference", "source": "$.node_start.city_name", "target": "$.Query.name" },
-  { "type": "fixed", "source": "zh", "target": "$.Query.language" },
-  { "type": "reference", "source": "$.system_node.ddDataCorpId", "target": "$.Head.X-Corp-Id" }
+  {"type":"reference","source":"$.node_start.city_name","target":"$.Query.name"},
+  {"type":"fixed","source":"zh","target":"$.Query.language"},
+  {"type":"reference","source":"$.system_node.ddDataCorpId","target":"$.Head.X-Corp-Id"}
 ]
 ```
 
@@ -55,7 +55,7 @@
 整体透传：
 
 ```json
-[{ "type": "reference", "source": "$.node_service_activator.Body", "target": "$" }]
+[{"type":"reference","source":"$.node_service_activator.Body","target":"$"}]
 ```
 
 整体透传仍必须在同批 `--api-outputs` 中如实声明 Body 字段。映射只会读取声明 Schema 内的值；漏声明会导致字段被裁剪或管理台显示“变量已失效”。
@@ -65,9 +65,9 @@
 ```json
 [
   {
-    "type": "reference",
-    "source": "$.node_service_activator.Body.data.staff_id",
-    "target": "$.user.userId"
+    "type":"reference",
+    "source":"$.node_service_activator.Body.data.staff_id",
+    "target":"$.user.userId"
   }
 ]
 ```
@@ -80,9 +80,9 @@
 
 ```json
 {
-  "type": "reference",
-  "source": "$.node_service_activator.Body.items[*].staff_id",
-  "target": "$.members[*].userId"
+  "type":"reference",
+  "source":"$.node_service_activator.Body.items[*].staff_id",
+  "target":"$.members[*].userId"
 }
 ```
 
@@ -92,42 +92,34 @@
 
 常用安全系统变量：
 
-| source                                         | 含义                          |
-| ---------------------------------------------- | ----------------------------- |
-| `$.system_node.operateUserId`                  | 当前调用用户 userId           |
-| `$.system_node.ddDataCorpId`                   | 当前调用组织 corpId           |
-| `$.system_node.deapAgentCode`                  | Agent code                    |
-| `$.system_node.deapAgentName`                  | Agent name                    |
-| `$.system_node.deapRunId`                      | 当前运行 ID，debug 中可能为空 |
-| `$.system_node.deapClientSessionId`            | 当前会话 ID，debug 中可能为空 |
-| `$.system_node.deapScenarioCode`               | 场景 code                     |
-| `$.system_node.deapParentAbilityCallSessionId` | 父能力调用会话 ID             |
+| source | 含义 |
+|---|---|
+| `$.system_node.operateUserId` | 当前调用用户 userId |
+| `$.system_node.ddDataCorpId` | 当前调用组织 corpId |
+| `$.system_node.deapAgentCode` | Agent code |
+| `$.system_node.deapAgentName` | Agent name |
+| `$.system_node.deapRunId` | 当前运行 ID，debug 中可能为空 |
+| `$.system_node.deapClientSessionId` | 当前会话 ID，debug 中可能为空 |
+| `$.system_node.deapScenarioCode` | 场景 code |
+| `$.system_node.deapParentAbilityCallSessionId` | 父能力调用会话 ID |
 
 不要让 Agent 手工传 `corpId/userId` 冒充系统身份。服务配置鉴权后可能还提供 `$.system_node.AppKey/AppSecret`，这些值同样不得输出或写入仓库。
 
 ## HSF 差异
 
-| 项          | HTTP                               | HSF                                                                      |
-| ----------- | ---------------------------------- | ------------------------------------------------------------------------ |
-| 入参 target | `$.Body/Query/Head/Path.<字段>`    | `$.<DTO简名>.<字段>`                                                     |
+| 项 | HTTP | HSF |
+|---|---|---|
+| 入参 target | `$.Body/Query/Head/Path.<字段>` | `$.<DTO简名>.<字段>` |
 | 出参 source | `$.node_service_activator.Body...` | `$.node_service_activator.result...`，具体根以方法 Schema 和读回结果为准 |
-| 字段权威    | `apiInputs/apiOutputs`             | `hsf method-list` 返回的 input/output Schema                             |
-| 身份字段    | 按接口需要注入                     | DTO 需要 corpId/userId 时必须显式注入                                    |
+| 字段权威 | `apiInputs/apiOutputs` | `hsf method-list` 返回的 input/output Schema |
+| 身份字段 | 按接口需要注入 | DTO 需要 corpId/userId 时必须显式注入 |
 
 HSF 身份注入示例：
 
 ```json
 [
-  {
-    "type": "reference",
-    "source": "$.system_node.ddDataCorpId",
-    "target": "$.SearchRequest.corpId"
-  },
-  {
-    "type": "reference",
-    "source": "$.system_node.operateUserId",
-    "target": "$.SearchRequest.userId"
-  }
+  {"type":"reference","source":"$.system_node.ddDataCorpId","target":"$.SearchRequest.corpId"},
+  {"type":"reference","source":"$.system_node.operateUserId","target":"$.SearchRequest.userId"}
 ]
 ```
 

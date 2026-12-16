@@ -65,7 +65,10 @@
         {
           "id": "conclusions-row__0",
           "component": "Row",
-          "children": ["conclusions-marker__0", "conclusions-content__0"],
+          "children": [
+            "conclusions-marker__0",
+            "conclusions-content__0"
+          ],
           "gap": 12,
           "padding": 0,
           "align": "start"
@@ -90,7 +93,10 @@
         {
           "id": "conclusions-indented-details__0",
           "component": "Row",
-          "children": ["conclusions-indent__0", "conclusions-details__0"],
+          "children": [
+            "conclusions-indent__0",
+            "conclusions-details__0"
+          ],
           "gap": 0,
           "padding": 0,
           "align": "start",
@@ -106,7 +112,10 @@
         {
           "id": "conclusions-item__0",
           "component": "Column",
-          "children": ["conclusions-row__0", "conclusions-indented-details__0"],
+          "children": [
+            "conclusions-row__0",
+            "conclusions-indented-details__0"
+          ],
           "gap": 6,
           "padding": 0,
           "align": "stretch"
@@ -137,7 +146,10 @@
         {
           "id": "conclusions-row__1",
           "component": "Row",
-          "children": ["conclusions-marker__1", "conclusions-content__1"],
+          "children": [
+            "conclusions-marker__1",
+            "conclusions-content__1"
+          ],
           "gap": 12,
           "padding": 0,
           "align": "start"
@@ -162,7 +174,10 @@
         {
           "id": "conclusions-indented-details__1",
           "component": "Row",
-          "children": ["conclusions-indent__1", "conclusions-details__1"],
+          "children": [
+            "conclusions-indent__1",
+            "conclusions-details__1"
+          ],
           "gap": 0,
           "padding": 0,
           "align": "start",
@@ -178,7 +193,10 @@
         {
           "id": "conclusions-item__1",
           "component": "Column",
-          "children": ["conclusions-row__1", "conclusions-indented-details__1"],
+          "children": [
+            "conclusions-row__1",
+            "conclusions-indented-details__1"
+          ],
           "gap": 6,
           "padding": 0,
           "align": "stretch"
@@ -209,7 +227,10 @@
         {
           "id": "conclusions-row__2",
           "component": "Row",
-          "children": ["conclusions-marker__2", "conclusions-content__2"],
+          "children": [
+            "conclusions-marker__2",
+            "conclusions-content__2"
+          ],
           "gap": 12,
           "padding": 0,
           "align": "start"
@@ -248,7 +269,10 @@
         {
           "id": "conclusions-detail-row__2__0",
           "component": "Row",
-          "children": ["conclusions-detail-marker__2__0", "conclusions-detail-content__2__0"],
+          "children": [
+            "conclusions-detail-marker__2__0",
+            "conclusions-detail-content__2__0"
+          ],
           "gap": 12,
           "padding": 0,
           "align": "start"
@@ -279,7 +303,10 @@
         {
           "id": "conclusions-detail-row__2__1",
           "component": "Row",
-          "children": ["conclusions-detail-marker__2__1", "conclusions-detail-content__2__1"],
+          "children": [
+            "conclusions-detail-marker__2__1",
+            "conclusions-detail-content__2__1"
+          ],
           "gap": 12,
           "padding": 0,
           "align": "start"
@@ -310,7 +337,10 @@
         {
           "id": "conclusions-detail-row__2__2",
           "component": "Row",
-          "children": ["conclusions-detail-marker__2__2", "conclusions-detail-content__2__2"],
+          "children": [
+            "conclusions-detail-marker__2__2",
+            "conclusions-detail-content__2__2"
+          ],
           "gap": 12,
           "padding": 0,
           "align": "start"
@@ -331,7 +361,10 @@
         {
           "id": "conclusions-indented-details__2",
           "component": "Row",
-          "children": ["conclusions-indent__2", "conclusions-details__2"],
+          "children": [
+            "conclusions-indent__2",
+            "conclusions-details__2"
+          ],
           "gap": 0,
           "padding": 0,
           "align": "start",
@@ -347,7 +380,10 @@
         {
           "id": "conclusions-item__2",
           "component": "Column",
-          "children": ["conclusions-row__2", "conclusions-indented-details__2"],
+          "children": [
+            "conclusions-row__2",
+            "conclusions-indented-details__2"
+          ],
           "gap": 6,
           "padding": 0,
           "align": "stretch"
@@ -355,7 +391,11 @@
         {
           "id": "conclusions-list",
           "component": "Column",
-          "children": ["conclusions-item__0", "conclusions-item__1", "conclusions-item__2"],
+          "children": [
+            "conclusions-item__0",
+            "conclusions-item__1",
+            "conclusions-item__2"
+          ],
           "gap": 8,
           "padding": 0,
           "align": "stretch"
@@ -363,7 +403,10 @@
         {
           "id": "conclusions-section",
           "component": "Column",
-          "children": ["conclusions-title", "conclusions-list"],
+          "children": [
+            "conclusions-title",
+            "conclusions-list"
+          ],
           "gap": 12,
           "padding": 0,
           "align": "stretch"
@@ -405,7 +448,10 @@
         {
           "id": "todos-row__0",
           "component": "Row",
-          "children": ["todos-marker__0", "todos-content__0"],
+          "children": [
+            "todos-marker__0",
+            "todos-content__0"
+          ],
           "gap": 12,
           "padding": 0,
           "align": "start"
@@ -430,7 +476,10 @@
         {
           "id": "todos-indented-details__0",
           "component": "Row",
-          "children": ["todos-indent__0", "todos-details__0"],
+          "children": [
+            "todos-indent__0",
+            "todos-details__0"
+          ],
           "gap": 0,
           "padding": 0,
           "align": "start",
@@ -446,7 +495,10 @@
         {
           "id": "todos-item__0",
           "component": "Column",
-          "children": ["todos-row__0", "todos-indented-details__0"],
+          "children": [
+            "todos-row__0",
+            "todos-indented-details__0"
+          ],
           "gap": 6,
           "padding": 0,
           "align": "stretch"
@@ -477,7 +529,10 @@
         {
           "id": "todos-row__1",
           "component": "Row",
-          "children": ["todos-marker__1", "todos-content__1"],
+          "children": [
+            "todos-marker__1",
+            "todos-content__1"
+          ],
           "gap": 12,
           "padding": 0,
           "align": "start"
@@ -502,7 +557,10 @@
         {
           "id": "todos-indented-details__1",
           "component": "Row",
-          "children": ["todos-indent__1", "todos-details__1"],
+          "children": [
+            "todos-indent__1",
+            "todos-details__1"
+          ],
           "gap": 0,
           "padding": 0,
           "align": "start",
@@ -518,7 +576,10 @@
         {
           "id": "todos-item__1",
           "component": "Column",
-          "children": ["todos-row__1", "todos-indented-details__1"],
+          "children": [
+            "todos-row__1",
+            "todos-indented-details__1"
+          ],
           "gap": 6,
           "padding": 0,
           "align": "stretch"
@@ -549,7 +610,10 @@
         {
           "id": "todos-row__2",
           "component": "Row",
-          "children": ["todos-marker__2", "todos-content__2"],
+          "children": [
+            "todos-marker__2",
+            "todos-content__2"
+          ],
           "gap": 12,
           "padding": 0,
           "align": "start"
@@ -574,7 +638,10 @@
         {
           "id": "todos-indented-details__2",
           "component": "Row",
-          "children": ["todos-indent__2", "todos-details__2"],
+          "children": [
+            "todos-indent__2",
+            "todos-details__2"
+          ],
           "gap": 0,
           "padding": 0,
           "align": "start",
@@ -590,7 +657,10 @@
         {
           "id": "todos-item__2",
           "component": "Column",
-          "children": ["todos-row__2", "todos-indented-details__2"],
+          "children": [
+            "todos-row__2",
+            "todos-indented-details__2"
+          ],
           "gap": 6,
           "padding": 0,
           "align": "stretch"
@@ -598,7 +668,11 @@
         {
           "id": "todos-list",
           "component": "Column",
-          "children": ["todos-item__0", "todos-item__1", "todos-item__2"],
+          "children": [
+            "todos-item__0",
+            "todos-item__1",
+            "todos-item__2"
+          ],
           "gap": 8,
           "padding": 0,
           "align": "stretch"
@@ -606,7 +680,10 @@
         {
           "id": "todos-section",
           "component": "Column",
-          "children": ["todos-title", "todos-list"],
+          "children": [
+            "todos-title",
+            "todos-list"
+          ],
           "gap": 12,
           "padding": 0,
           "align": "stretch"
@@ -648,7 +725,10 @@
         {
           "id": "review-header",
           "component": "Row",
-          "children": ["review-title", "review-deadline"],
+          "children": [
+            "review-title",
+            "review-deadline"
+          ],
           "gap": 8,
           "padding": 0,
           "align": "center"
@@ -759,7 +839,10 @@
         {
           "id": "review-actions",
           "component": "Row",
-          "children": ["review-ignore", "review-primary"],
+          "children": [
+            "review-ignore",
+            "review-primary"
+          ],
           "gap": 8,
           "padding": 0,
           "align": "center",
@@ -831,7 +914,10 @@
         {
           "id": "closure-header",
           "component": "Row",
-          "children": ["closure-title", "closure-deadline"],
+          "children": [
+            "closure-title",
+            "closure-deadline"
+          ],
           "gap": 8,
           "padding": 0,
           "align": "center"
@@ -942,7 +1028,10 @@
         {
           "id": "closure-actions",
           "component": "Row",
-          "children": ["closure-ignore", "closure-primary"],
+          "children": [
+            "closure-ignore",
+            "closure-primary"
+          ],
           "gap": 8,
           "padding": 0,
           "align": "center",
@@ -987,7 +1076,11 @@
         {
           "id": "related-panel",
           "component": "Column",
-          "children": ["review-task", "related-divider", "closure-task"],
+          "children": [
+            "review-task",
+            "related-divider",
+            "closure-task"
+          ],
           "gap": 16,
           "padding": 12,
           "align": "stretch",
@@ -999,7 +1092,10 @@
         {
           "id": "related-section",
           "component": "Column",
-          "children": ["related-title", "related-panel"],
+          "children": [
+            "related-title",
+            "related-panel"
+          ],
           "gap": 10,
           "padding": 0,
           "align": "stretch"
@@ -1021,7 +1117,9 @@
         {
           "id": "root",
           "component": "Column",
-          "children": ["body"],
+          "children": [
+            "body"
+          ],
           "gap": 0,
           "padding": 0,
           "align": "stretch"

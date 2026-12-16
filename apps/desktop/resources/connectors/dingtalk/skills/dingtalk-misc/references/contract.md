@@ -16,16 +16,16 @@ Avoid when：
 
 ## 意图路由
 
-| 用户意图                             | 命令族                                                             |
-| ------------------------------------ | ------------------------------------------------------------------ |
-| 查合同列表、详情、状态数量、创建台账 | `dws contract record ...`                                          |
-| 从钉盘模板批量导入合同、查导入结果   | `dws contract import ...`                                          |
-| 查审批模板或台账分类                 | `dws contract process-templates` / `dws contract file-directories` |
-| 根据 AI 听记和模板起草合同           | `dws contract draft`                                               |
-| 管理合同项目、导入导出项目           | `dws contract project ...`                                         |
-| 管理相对方、工商信息、风险、导入导出 | `dws contract subject ...`                                         |
-| 管理合同收付款账款                   | `dws contract account ...`                                         |
-| 将合同文件归档                       | `dws contract archive`                                             |
+| 用户意图 | 命令族 |
+|---|---|
+| 查合同列表、详情、状态数量、创建台账 | `dws contract record ...` |
+| 从钉盘模板批量导入合同、查导入结果 | `dws contract import ...` |
+| 查审批模板或台账分类 | `dws contract process-templates` / `dws contract file-directories` |
+| 根据 AI 听记和模板起草合同 | `dws contract draft` |
+| 管理合同项目、导入导出项目 | `dws contract project ...` |
+| 管理相对方、工商信息、风险、导入导出 | `dws contract subject ...` |
+| 管理合同收付款账款 | `dws contract account ...` |
+| 将合同文件归档 | `dws contract archive` |
 
 ## 执行规则
 
@@ -70,12 +70,12 @@ Avoid when：
 
 ## 台账
 
-| 命令                                   | 必填参数        | 用途                                   |
-| -------------------------------------- | --------------- | -------------------------------------- |
-| `dws contract record list`             | 无              | 按创建时间、状态和查询维度筛选合同     |
-| `dws contract record get`              | `--contract-id` | 查询单份合同详情；别名 `record detail` |
-| `dws contract record quantity-by-type` | 无              | 按查询维度统计各状态合同数量           |
-| `dws contract record create`           | `--file`        | 从 JSON 创建合同台账                   |
+| 命令 | 必填参数 | 用途 |
+|---|---|---|
+| `dws contract record list` | 无 | 按创建时间、状态和查询维度筛选合同 |
+| `dws contract record get` | `--contract-id` | 查询单份合同详情；别名 `record detail` |
+| `dws contract record quantity-by-type` | 无 | 按查询维度统计各状态合同数量 |
+| `dws contract record create` | `--file` | 从 JSON 创建合同台账 |
 
 ### 查询与统计
 
@@ -112,10 +112,10 @@ dws contract record create --file ./contract.json --format json
 
 ## 批量导入
 
-| 命令                               | 必填参数                  | 用途                               |
-| ---------------------------------- | ------------------------- | ---------------------------------- |
-| `dws contract import batch`        | `--file-id`, `--space-id` | 从钉盘模板文件创建异步合同导入任务 |
-| `dws contract import batch-result` | `--task-id`               | 查询合同导入结果                   |
+| 命令 | 必填参数 | 用途 |
+|---|---|---|
+| `dws contract import batch` | `--file-id`, `--space-id` | 从钉盘模板文件创建异步合同导入任务 |
+| `dws contract import batch-result` | `--task-id` | 查询合同导入结果 |
 
 `--space-id` 可缩写为 `-s`；`--file-id` 不得缩写为 `-f`，因为 `-f` 是全局输出格式。
 
@@ -126,10 +126,10 @@ dws contract import batch-result --task-id <TASK_ID> --format json
 
 ## 基础资料
 
-| 命令                             | 用途                                     |
-| -------------------------------- | ---------------------------------------- |
-| `dws contract process-templates` | 查询当前用户可见的合同审批模板/流程内容  |
-| `dws contract file-directories`  | 查询全部合同台账目录；别名 `directories` |
+| 命令 | 用途 |
+|---|---|
+| `dws contract process-templates` | 查询当前用户可见的合同审批模板/流程内容 |
+| `dws contract file-directories` | 查询全部合同台账目录；别名 `directories` |
 
 两条命令都没有产品级必填参数。
 
@@ -148,19 +148,19 @@ dws contract draft --task-uuids <TASK_UUIDS> --template-url <TEMPLATE_URL> --for
 
 ## 项目管理
 
-| 命令                                   | 必填参数                                   | 用途                       |
-| -------------------------------------- | ------------------------------------------ | -------------------------- |
-| `dws contract project add`             | `--name`                                   | 创建合同项目               |
-| `dws contract project update`          | `--project-id`, `--name`                   | 更新项目                   |
-| `dws contract project set-status`      | `--project-id`, `--status`                 | 更新项目状态               |
-| `dws contract project list`            | `--current-page`, `--page-size`, `--scope` | 分页查询项目               |
-| `dws contract project digests`         | `--current-page`, `--page-size`, `--scope` | 分页查询项目摘要           |
-| `dws contract project detail`          | `--project-id`                             | 查询项目详情               |
-| `dws contract project delete`          | `--project-ids`                            | 删除一个或多个项目         |
-| `dws contract project export`          | `--project-ids`                            | 导出项目到 Excel           |
-| `dws contract project import-template` | 无                                         | 获取项目导入模板链接       |
-| `dws contract project import`          | `--file-id`                                | 从钉盘文件创建项目导入任务 |
-| `dws contract project import-result`   | `--task-id`                                | 查询项目导入结果           |
+| 命令 | 必填参数 | 用途 |
+|---|---|---|
+| `dws contract project add` | `--name` | 创建合同项目 |
+| `dws contract project update` | `--project-id`, `--name` | 更新项目 |
+| `dws contract project set-status` | `--project-id`, `--status` | 更新项目状态 |
+| `dws contract project list` | `--current-page`, `--page-size`, `--scope` | 分页查询项目 |
+| `dws contract project digests` | `--current-page`, `--page-size`, `--scope` | 分页查询项目摘要 |
+| `dws contract project detail` | `--project-id` | 查询项目详情 |
+| `dws contract project delete` | `--project-ids` | 删除一个或多个项目 |
+| `dws contract project export` | `--project-ids` | 导出项目到 Excel |
+| `dws contract project import-template` | 无 | 获取项目导入模板链接 |
+| `dws contract project import` | `--file-id` | 从钉盘文件创建项目导入任务 |
+| `dws contract project import-result` | `--task-id` | 查询项目导入结果 |
 
 ### 项目字段
 
@@ -180,22 +180,22 @@ dws contract project import-result --task-id <TASK_ID> --format json
 
 ## 相对方管理
 
-| 命令                                   | 必填参数                        | 用途                                    |
-| -------------------------------------- | ------------------------------- | --------------------------------------- |
-| `dws contract subject add`             | `--file`                        | 添加相对方                              |
-| `dws contract subject update`          | `--file`                        | 更新相对方                              |
-| `dws contract subject list`            | `--current-page`, `--page-size` | 分页查询相对方                          |
-| `dws contract subject detail`          | `--subject-id`                  | 查询相对方详情                          |
-| `dws contract subject delete`          | `--subject-id`                  | 删除单个相对方                          |
-| `dws contract subject batch-delete`    | `--subject-ids`                 | 批量删除相对方，最多 1000 个            |
-| `dws contract subject sort`            | `--subject-ids`                 | 按传入顺序排列己方主体                  |
-| `dws contract subject detect-risk`     | `--subject-name`                | 检测相对方风险；可选 `--subject-id`     |
-| `dws contract subject base-info`       | `--subject-name`                | 查询工商基本信息；可选 `--subject-id`   |
-| `dws contract subject auto-fill`       | `--subject-name`                | 智能填充相对方信息；可选 `--subject-id` |
-| `dws contract subject export`          | `--subject-ids`                 | 导出相对方到 Excel                      |
-| `dws contract subject import-template` | 无                              | 获取相对方导入模板；可选 `--type`       |
-| `dws contract subject import`          | `--file-id`                     | 从钉盘文件创建相对方导入任务            |
-| `dws contract subject import-result`   | `--task-id`                     | 查询相对方导入结果                      |
+| 命令 | 必填参数 | 用途 |
+|---|---|---|
+| `dws contract subject add` | `--file` | 添加相对方 |
+| `dws contract subject update` | `--file` | 更新相对方 |
+| `dws contract subject list` | `--current-page`, `--page-size` | 分页查询相对方 |
+| `dws contract subject detail` | `--subject-id` | 查询相对方详情 |
+| `dws contract subject delete` | `--subject-id` | 删除单个相对方 |
+| `dws contract subject batch-delete` | `--subject-ids` | 批量删除相对方，最多 1000 个 |
+| `dws contract subject sort` | `--subject-ids` | 按传入顺序排列己方主体 |
+| `dws contract subject detect-risk` | `--subject-name` | 检测相对方风险；可选 `--subject-id` |
+| `dws contract subject base-info` | `--subject-name` | 查询工商基本信息；可选 `--subject-id` |
+| `dws contract subject auto-fill` | `--subject-name` | 智能填充相对方信息；可选 `--subject-id` |
+| `dws contract subject export` | `--subject-ids` | 导出相对方到 Excel |
+| `dws contract subject import-template` | 无 | 获取相对方导入模板；可选 `--type` |
+| `dws contract subject import` | `--file-id` | 从钉盘文件创建相对方导入任务 |
+| `dws contract subject import-result` | `--task-id` | 查询相对方导入结果 |
 
 ### 相对方 JSON
 
@@ -223,13 +223,13 @@ dws contract subject import-result --task-id <TASK_ID> --format json
 
 ## 账款管理
 
-| 命令                          | 必填参数       | 用途               |
-| ----------------------------- | -------------- | ------------------ |
-| `dws contract account create` | `--file`       | 创建账款信息       |
-| `dws contract account update` | `--file`       | 更新账款信息       |
-| `dws contract account get`    | `--account-id` | 查询单条账款       |
-| `dws contract account list`   | 无             | 按条件分页查询账款 |
-| `dws contract account delete` | `--account-id` | 删除账款           |
+| 命令 | 必填参数 | 用途 |
+|---|---|---|
+| `dws contract account create` | `--file` | 创建账款信息 |
+| `dws contract account update` | `--file` | 更新账款信息 |
+| `dws contract account get` | `--account-id` | 查询单条账款 |
+| `dws contract account list` | 无 | 按条件分页查询账款 |
+| `dws contract account delete` | `--account-id` | 删除账款 |
 
 ### 账款 JSON
 
@@ -279,11 +279,11 @@ dws contract archive --file ./archive_request.json --format json
 
 仅用于诊断和维护，不应绕过 CLI 直接调用：
 
-| CLI 命令                                              | MCP 工具                                                                                                                                                                                                                                                                                |
-| ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `record list` / `get` / `quantity-by-type` / `create` | `queryContracts` / `queryContractDetails` / `queryContractQuantityByType` / `createContract`                                                                                                                                                                                            |
-| `import batch` / `batch-result`                       | `batchImportContractAsync` / `getBatchImportContractResult`                                                                                                                                                                                                                             |
-| `process-templates` / `file-directories` / `draft`    | `queryContractProcessContent` / `getAllFileDirectory` / `draft_contract_by_minutes`                                                                                                                                                                                                     |
-| `project ...`                                         | `addProject`, `deleteProject`, `updateProject`, `setProjectStatus`, `queryProjects`, `queryProjectDigests`, `queryProjectDetail`, `exportProject`, `getImportProjectTemplate`, `importProject`, `getImportProjectResult`                                                                |
-| `subject ...`                                         | `addSubject`, `querySubjects`, `querySubjectDetail`, `updateSubject`, `deleteSubject`, `batchDeleteSubject`, `sortSubjects`, `detectSubjectRisk`, `querySubjectBaseInfo`, `autoFillSubjectInfo`, `exportSubject`, `getImportSubjectTemplate`, `importSubject`, `getImportSubjectResult` |
-| `account ...` / `archive`                             | `createAccountInfo`, `updateAccountInfo`, `getAccountEntryInfo`, `listAccountInfo`, `deleteAccountEntryInfo`, `contractOpenArchive`                                                                                                                                                     |
+| CLI 命令 | MCP 工具 |
+|---|---|
+| `record list` / `get` / `quantity-by-type` / `create` | `queryContracts` / `queryContractDetails` / `queryContractQuantityByType` / `createContract` |
+| `import batch` / `batch-result` | `batchImportContractAsync` / `getBatchImportContractResult` |
+| `process-templates` / `file-directories` / `draft` | `queryContractProcessContent` / `getAllFileDirectory` / `draft_contract_by_minutes` |
+| `project ...` | `addProject`, `deleteProject`, `updateProject`, `setProjectStatus`, `queryProjects`, `queryProjectDigests`, `queryProjectDetail`, `exportProject`, `getImportProjectTemplate`, `importProject`, `getImportProjectResult` |
+| `subject ...` | `addSubject`, `querySubjects`, `querySubjectDetail`, `updateSubject`, `deleteSubject`, `batchDeleteSubject`, `sortSubjects`, `detectSubjectRisk`, `querySubjectBaseInfo`, `autoFillSubjectInfo`, `exportSubject`, `getImportSubjectTemplate`, `importSubject`, `getImportSubjectResult` |
+| `account ...` / `archive` | `createAccountInfo`, `updateAccountInfo`, `getAccountEntryInfo`, `listAccountInfo`, `deleteAccountEntryInfo`, `contractOpenArchive` |

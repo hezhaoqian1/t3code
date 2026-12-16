@@ -8,19 +8,19 @@
 
 以下是 MCP 仪表盘组件契约 `1.0.0` 的选型速查。列出可用于普通 Widget 写入的 52 种类型；实际可用范围、配置和字段要求以当前环境返回的契约和模板为准。
 
-| 用途             | 中文名与 `chartType`                                                                                                                                    |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 条形图（横向）   | 条形图 `BAR`、堆积条形图 `STACKED_BAR`、百分比堆积条形图 `PERCENT_STACKED_BAR`、对比条形图 `BUTTERFLY_BAR`                                              |
-| 柱状图（纵向）   | 柱状图 `HISTOGRAM`、堆积柱状图 `STACKED_HISTOGRAM`、百分比堆积柱状图 `PERCENT_STACKED_HISTOGRAM`                                                        |
-| 折线、面积与组合 | 折线图 `LINE`、堆积折线图 `STACKED_LINE`、面积图 `AREA`、堆积面积图 `STACKED_AREA`、百分比堆积面积图 `PERCENT_STACKED_AREA`、组合图 `COMPOSITION`       |
-| 占比、分布与关系 | 饼图 `PIE`、环形图 `DONUT`、玫瑰图 `ROSE`、雷达图 `RADAR`、散点图 `SCATTER`、气泡图 `BUBBLE`、矩形树图 `TREEMAP`                                        |
-| 流程、词频与地理 | 漏斗图 `FUNNEL`、桑基图 `SANKEY`、词云 `WORD_CLOUD`、地图 `PLOT_MAP`                                                                                    |
-| 指标与排行       | 统计数字 `SUMMARY`、指标卡 `STATISTICS`、进度图 `PROGRESS`、NPS 图 `NPS`、排行榜 `LEADERBOARD`                                                          |
-| 表格与视图组件   | 表格 `GRID_VIEW`、看板 `KANBAN_VIEW`、日历 `CALENDAR_VIEW`、甘特 `GANTT_VIEW`、画册 `GALLERY_VIEW`、透视表 `PIVOT`                                      |
-| 列表组件         | 标准列表 `STANDARD_LIST_VIEW`、卡片列表 `CARD_LIST_VIEW`、详情列表 `DETAIL_LIST_VIEW`、聚合列表 `AGGREGATE_LIST_VIEW`、折叠列表 `COLLAPSIBLE_LIST_VIEW` |
-| 布局与筛选       | 组合布局 `COMPOSITE_LAYOUT`、标签页 `TABS`、过滤器 `SLICER`                                                                                             |
-| 内容与交互       | 文本 `RICH_TEXT`、按钮 `BUTTON`、图片 `IMAGE`、内嵌网页 `EMBED_WEBPAGE`、滚动文字 `MARQUEE`、AI 分析图表 `AI_ANALYZE`                                   |
-| 计时与抽奖       | 时钟 `CLOCK`、倒计时 `COUNTDOWN`、抽奖 `LOTTERY`                                                                                                        |
+| 用途 | 中文名与 `chartType` |
+| --- | --- |
+| 条形图（横向） | 条形图 `BAR`、堆积条形图 `STACKED_BAR`、百分比堆积条形图 `PERCENT_STACKED_BAR`、对比条形图 `BUTTERFLY_BAR` |
+| 柱状图（纵向） | 柱状图 `HISTOGRAM`、堆积柱状图 `STACKED_HISTOGRAM`、百分比堆积柱状图 `PERCENT_STACKED_HISTOGRAM` |
+| 折线、面积与组合 | 折线图 `LINE`、堆积折线图 `STACKED_LINE`、面积图 `AREA`、堆积面积图 `STACKED_AREA`、百分比堆积面积图 `PERCENT_STACKED_AREA`、组合图 `COMPOSITION` |
+| 占比、分布与关系 | 饼图 `PIE`、环形图 `DONUT`、玫瑰图 `ROSE`、雷达图 `RADAR`、散点图 `SCATTER`、气泡图 `BUBBLE`、矩形树图 `TREEMAP` |
+| 流程、词频与地理 | 漏斗图 `FUNNEL`、桑基图 `SANKEY`、词云 `WORD_CLOUD`、地图 `PLOT_MAP` |
+| 指标与排行 | 统计数字 `SUMMARY`、指标卡 `STATISTICS`、进度图 `PROGRESS`、NPS 图 `NPS`、排行榜 `LEADERBOARD` |
+| 表格与视图组件 | 表格 `GRID_VIEW`、看板 `KANBAN_VIEW`、日历 `CALENDAR_VIEW`、甘特 `GANTT_VIEW`、画册 `GALLERY_VIEW`、透视表 `PIVOT` |
+| 列表组件 | 标准列表 `STANDARD_LIST_VIEW`、卡片列表 `CARD_LIST_VIEW`、详情列表 `DETAIL_LIST_VIEW`、聚合列表 `AGGREGATE_LIST_VIEW`、折叠列表 `COLLAPSIBLE_LIST_VIEW` |
+| 布局与筛选 | 组合布局 `COMPOSITE_LAYOUT`、标签页 `TABS`、过滤器 `SLICER` |
+| 内容与交互 | 文本 `RICH_TEXT`、按钮 `BUTTON`、图片 `IMAGE`、内嵌网页 `EMBED_WEBPAGE`、滚动文字 `MARQUEE`、AI 分析图表 `AI_ANALYZE` |
+| 计时与抽奖 | 时钟 `CLOCK`、倒计时 `COUNTDOWN`、抽奖 `LOTTERY` |
 
 查询页 `QUERY_PAGE` 也在组件契约中，用专用页面接口。表格、看板等视图组件属于仪表盘或 App 页面；用户要求在数据表里创建视图时，走数据表视图入口。
 
@@ -28,12 +28,12 @@
 
 同样是「按地区看各产品收入」，先确定用户要**并列比较金额、堆积金额总量，还是看地区内的占比**。明确的方向、分组和度量都需要保留。
 
-| 用户要求                                 | 应选类型                               | 写前及读回核对                                                                                                                                                                               |
-| ---------------------------------------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 横向并列比较产品收入                     | 条形图 `BAR`                           | 地区为类别、产品为系列，同一地区各系列并列。                                                                                                                                                 |
-| 横向堆积产品收入                         | 堆积条形图 `STACKED_BAR`               | 地区为类别、产品为系列，各段保留金额，每个地区的各段总和等于地区收入。纵向柱图用 `STACKED_HISTOGRAM`，面积图用 `STACKED_AREA`。                                                              |
+| 用户要求 | 应选类型 | 写前及读回核对 |
+| --- | --- | --- |
+| 横向并列比较产品收入 | 条形图 `BAR` | 地区为类别、产品为系列，同一地区各系列并列。 |
+| 横向堆积产品收入 | 堆积条形图 `STACKED_BAR` | 地区为类别、产品为系列，各段保留金额，每个地区的各段总和等于地区收入。纵向柱图用 `STACKED_HISTOGRAM`，面积图用 `STACKED_AREA`。 |
 | 横向百分比堆积，比较各地区内产品收入占比 | 百分比堆积条形图 `PERCENT_STACKED_BAR` | 每个地区分别以本地区收入总额为分母。对非负且总额大于零的类别，各段合计约 100%。纵向柱图用 `PERCENT_STACKED_HISTOGRAM`，面积图用 `PERCENT_STACKED_AREA`。百分号格式只改显示，不能实现归一化。 |
-| 同一图里收入用柱、成本用线               | 组合图 `COMPOSITION`                   | 核对两个度量分别绑定柱和折线。单来源字段度量在各自的 `measure[].composition.chartType` 设为 `HISTOGRAM`、`LINE`，按需求指定 `yAxisPosition`。多来源按所选契约绑定每个系列。                  |
+| 同一图里收入用柱、成本用线 | 组合图 `COMPOSITION` | 核对两个度量分别绑定柱和折线。单来源字段度量在各自的 `measure[].composition.chartType` 设为 `HISTOGRAM`、`LINE`，按需求指定 `yAxisPosition`。多来源按所选契约绑定每个系列。 |
 
 组合图的 `compositionStack` 只有不堆积和标准堆积两种模式，组合图与百分比堆积图是独立的能力。选定类型后按[获取与使用配置](#获取与使用配置)读取对应模板。提交前核对 `chartType` 和系列是否符合原请求，读回时再核对实际保存的类型和系列。当前环境无法表达用户明确要求时，说明缺口，不换成近似类型直接写入。
 
@@ -65,6 +65,7 @@ dws aitable +chart-templates --chart-types SUMMARY,HISTOGRAM,PIE --format json
 - 当前 CLI 支持时，用 `+chart-templates --chart-types <所需真实类型> --include-schema=true` 按需读取契约；`chart create/update` 或 `+charts-create` 提供 `--component-contract-version` 且 MCP 模板返回 `contracts.version`、对应类型 Schema 和 `validation.versionBinding=true` 时，使用真实版本显式绑定写入，启用字段/选项等服务端语义校验。该参数属于命令顶层，不写入 config。显式绑定失败不得去掉版本重放；成功回执的 `data.componentContractVersion` 须一致，缺失时保留真实 ID 只读核对，不重建。旧 CLI/旧 MCP 没有该能力时使用其已有入口，不能猜版本或发送不存在的参数。
 - 选项筛选先从真实字段元数据取得选项 ID，按所属字段使用；不能把显示名称、其他字段的 ID 或猜测 ID 作为筛选值。字段/元数据不可读时说明缺口，不通过改全局范围或放宽条件掩盖错误。
 
+
 ## 颜色配置
 
 - 普通图表和抽奖用 `colors` 选择色板，当前为 `COLOR_PALETTE_1..7`；1 跟随主题。各色板的颜色序列与视觉含义以模板 `documentation.common` 为准。精确配色使用 `colorValues="#E54C00&&#22B989"`，其优先级高于预设，切回预设时清空。
@@ -85,12 +86,7 @@ SUMMARY 展示单个聚合数字，HISTOGRAM 比较分类，PIE 展示分布占�
 下面仅示意单表字段均值的指标部分，不能当作完整 config 提交；平均值使用 `average`，不用 `avg`、`AVG` 或 sum：
 
 ```json
-{
-  "measureType": "field",
-  "measure": [
-    { "value": "<真实数值fieldId>", "externalValue": [{ "type": "formula", "value": "average" }] }
-  ]
-}
+{"measureType":"field","measure":[{"value":"<真实数值fieldId>","externalValue":[{"type":"formula","value":"average"}]}]}
 ```
 
 多表数据源按对应模板配置，不套用单表指标结构；已有合法公式与展示设置按用户意图保留。排序依据真实字段类型和业务顺序，不按标签字面猜测数值顺序。
@@ -116,19 +112,7 @@ SUMMARY 展示单个聚合数字，HISTOGRAM 比较分类，PIE 展示分布占�
 **年度日期筛选。** 用真实日期字段 ID。当前仪表盘支持 `DATE_BETWEEN` 时，用 `between` 对象和两个 `exact`、`precision:"day"` 端点，按统计时区传入首日和末日的零点。查询将右端点推进到末日的次日零点，再按左闭右开比较。组件 Schema 标注左闭右开。按当前 `day` 精度的查询行为，`right.timestamp` 填所选末日，传次年元旦会将当天也计入。以下是上海时区 2025 年全年统计的 `filter` 示例，包含 1 月 1 日和 12 月 31 日。
 
 ```json
-[
-  {
-    "fieldId": "<真实日期fieldId>",
-    "symbol": "DATE_BETWEEN",
-    "link": "AND",
-    "version": 1,
-    "value": {
-      "type": "between",
-      "left": { "type": "exact", "timestamp": 1735660800000, "precision": "day" },
-      "right": { "type": "exact", "timestamp": 1767110400000, "precision": "day" }
-    }
-  }
-]
+[{"fieldId":"<真实日期fieldId>","symbol":"DATE_BETWEEN","link":"AND","version":1,"value":{"type":"between","left":{"type":"exact","timestamp":1735660800000,"precision":"day"},"right":{"type":"exact","timestamp":1767110400000,"precision":"day"}}}]
 ```
 
 - 两个 `timestamp` 都用 JSON 毫秒整数。先用 `+chart-templates --chart-types <所需类型> --include-schema=true` 核对版本及 Schema；旧 CLI 不支持该快捷参数时，改用原子 `chart templates --include-schema=true` 查询，契约缺失时停止该写入。当前 CLI 和 MCP 支持显式版本时，单图用带版本的 `chart create/update`，多图用 `+charts-create --component-contract-version <实际版本>`。批建缺版本能力时，在写入前改选已支持显式版本的单图命令。旧环境无版本能力时只使用已核实能保留数字类型的入口。
@@ -154,11 +138,11 @@ SUMMARY 展示单个聚合数字，HISTOGRAM 比较分类，PIE 展示分布占�
 
 坐标/尺寸是网格单位。普通模式在原始类型已核准时，JSON number `2` 对应 V2 的 48 列，其他已验证值对应 V1 的 12 列；string `"2"` 不等于 number `2`。仅已确认应用模式时使用 48 列上下文；子容器有独立坐标系，不从现有布局的最大 x 推断列数。
 
-| 类型                      | V1 默认 / 最小 w×h | V2 默认 / 最小 w×h |
-| ------------------------- | ------------------ | ------------------ |
-| SUMMARY                   | 4×4 / 2×4          | 16×12 / 8×8        |
-| STATISTICS（单同环比）    | 4×4 / 2×1          | 16×12 / 8×4        |
-| HISTOGRAM、PIE、BAR、LINE | 4×5 / 3×4          | 16×15 / 12×12      |
+| 类型 | V1 默认 / 最小 w×h | V2 默认 / 最小 w×h |
+|---|---|---|
+| SUMMARY | 4×4 / 2×4 | 16×12 / 8×8 |
+| STATISTICS（单同环比） | 4×4 / 2×1 | 16×12 / 8×4 |
+| HISTOGRAM、PIE、BAR、LINE | 4×5 / 3×4 | 16×15 / 12×12 |
 
 其他类型参考对应模板与已核实规格，不猜统一最小值。按标题、分类数量、图例和视口调整尺寸；默认宽度不是固定占比，最小尺寸不保证页面可读。允许大小卡混排和纵向叠放，保留用户设计，不默认 arrange。
 
@@ -174,11 +158,11 @@ SUMMARY 展示单个聚合数字，HISTOGRAM 比较分类，PIE 展示分布占�
 
 ## 写入恢复
 
-| 逐项结果                 | 后续动作                                                                                               |
-| ------------------------ | ------------------------------------------------------------------------------------------------------ |
-| failed 且明确写前拒绝    | 仅修正失败项，不重发整批                                                                               |
-| accepted                 | 对原 chartId 只读回查，不重建                                                                          |
-| verified                 | 仅表示配置回读通过，继续数值和页面验收                                                                 |
+| 逐项结果 | 后续动作 |
+|---|---|
+| failed 且明确写前拒绝 | 仅修正失败项，不重发整批 |
+| accepted | 对原 chartId 只读回查，不重建 |
+| verified | 仅表示配置回读通过，继续数值和页面验收 |
 | unknown、超时或缺可靠 ID | 保留回执及已知 ID，只读对账；查询未找到或数量不足不证明未提交，不能据此补建；禁止切换批建/串行路径重放 |
 
 批量结果逐项判断，顶层 success 或受理数量不代表全部完成；另一项失败不能使已提交项被当作未提交。明确未提交的 avg 参数错误可按回执修正为 average；写入结果未知或复验预算耗尽时停止写入并保留证据。
@@ -197,20 +181,20 @@ SUMMARY 展示单个聚合数字，HISTOGRAM 比较分类，PIE 展示分布占�
 
 ## Dashboard 专项命令
 
-| 命令                       | 用途                   | 必填参数                     | 说明                                                                                                         |
-| -------------------------- | ---------------------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `dashboard config-example` | 查看完整仪表盘配置模板 | 无                           | 仅在完整 config 结构缺失时调用一次                                                                           |
-| `dashboard arrange`        | 自动重排图表布局       | `--base-id` `--dashboard-id` | 仅用户明确接受统一按行重排时使用；改变位置、宽高和叠放关系；返回 `{totalColumns, layout, alignedChartCount}` |
+| 命令 | 用途 | 必填参数 | 说明 |
+|------|------|----------|------|
+| `dashboard config-example` | 查看完整仪表盘配置模板 | 无 | 仅在完整 config 结构缺失时调用一次 |
+| `dashboard arrange` | 自动重排图表布局 | `--base-id` `--dashboard-id` | 仅用户明确接受统一按行重排时使用；改变位置、宽高和叠放关系；返回 `{totalColumns, layout, alignedChartCount}` |
 
 ## chart 子命令
 
-| 命令               | 用途                       | 必填参数                                                                                   |
-| ------------------ | -------------------------- | ------------------------------------------------------------------------------------------ | --------------------------------------------------------- |
-| `chart get`        | 获取图表详情               | `--base-id` `--dashboard-id` `--chart-id`                                                  |
-| `chart create`     | 创建图表                   | `--base-id` `--dashboard-id` `--config` `--layout`；根布局按 Dashboard 元信息选择 12/48 列 |
-| `chart update`     | 更新图表配置               | `--base-id` `--dashboard-id` `--chart-id` `--config`                                       |
-| `chart delete`     | 删除图表                   | `--base-id` `--dashboard-id` `--chart-id`                                                  | 不可逆；由 Runtime 请求确认，Reference 不携带确认绕过参数 |
-| `+chart-templates` | 读取请求类型配置与同级说明 | `--chart-types`                                                                            |
+| 命令 | 用途 | 必填参数 |
+|------|------|----------|
+| `chart get` | 获取图表详情 | `--base-id` `--dashboard-id` `--chart-id` |
+| `chart create` | 创建图表 | `--base-id` `--dashboard-id` `--config` `--layout`；根布局按 Dashboard 元信息选择 12/48 列 |
+| `chart update` | 更新图表配置 | `--base-id` `--dashboard-id` `--chart-id` `--config` |
+| `chart delete` | 删除图表 | `--base-id` `--dashboard-id` `--chart-id` | 不可逆；由 Runtime 请求确认，Reference 不携带确认绕过参数 |
+| `+chart-templates` | 读取请求类型配置与同级说明 | `--chart-types` |
 
 ## 配置获取流程
 

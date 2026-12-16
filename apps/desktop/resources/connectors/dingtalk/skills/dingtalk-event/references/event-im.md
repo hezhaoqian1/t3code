@@ -4,18 +4,17 @@
 [SKILL.md](../SKILL.md) 的 Golden Route；只加载当前任务对应的一份子 reference。
 
 <!-- dws-intent: event.listen.im -->消息、reaction、已读和撤回默认使用 `dws event +listen-im` 长连接；
-
 群生命周期、显式 EventKey、Filter DSL、原始 envelope 或底层订阅控制才使用
 `event consume`。不要写轮询脚本。
 
 ## 选择哪一页
 
-| 任务                                                            | Reference                                        |
-| --------------------------------------------------------------- | ------------------------------------------------ |
-| 选择 16 个 EventKey、区分 user/group/all 规则、组合底层 consume | [event-im-keys.md](event-im-keys.md)             |
-| 等待 ready、多事件回滚、bounded consume、退出清理               | [event-im-lifecycle.md](event-im-lifecycle.md)   |
-| 扁平字段、引用/转发、动作与群成员事件、事件驱动回复             | [event-im-output.md](event-im-output.md)         |
-| Filter、status/stop、重试预算、本地保护与排障                   | [event-im-operations.md](event-im-operations.md) |
+| 任务 | Reference |
+|---|---|
+| 选择 16 个 EventKey、区分 user/group/all 规则、组合底层 consume | [event-im-keys.md](event-im-keys.md) |
+| 等待 ready、多事件回滚、bounded consume、退出清理 | [event-im-lifecycle.md](event-im-lifecycle.md) |
+| 扁平字段、引用/转发、动作与群成员事件、事件驱动回复 | [event-im-output.md](event-im-output.md) |
+| Filter、status/stop、重试预算、本地保护与排障 | [event-im-operations.md](event-im-operations.md) |
 
 ## 共同硬规则
 

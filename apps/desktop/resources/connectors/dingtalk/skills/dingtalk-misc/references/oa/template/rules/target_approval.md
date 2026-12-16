@@ -6,14 +6,14 @@
 
 ## 字段说明
 
-| 字段                   | 类型    | 必填 | 说明                           |
-| ---------------------- | ------- | ---- | ------------------------------ |
-| `type`                 | string  | 是   | 固定值 `"target_approval"`     |
-| `approvals`            | array   | 是   | 人员列表                       |
-| `approvals[].userName` | string  | 是   | 姓名                           |
-| `approvals[].workNo`   | string  | 是   | 员工工号                       |
-| `isEmpty`              | boolean | 是   | 固定 `false`                   |
-| `actType`              | string  | 否   | `"and"`（会签）或 `""`（其他） |
+| 字段 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `type` | string | 是 | 固定值 `"target_approval"` |
+| `approvals` | array | 是 | 人员列表 |
+| `approvals[].userName` | string | 是 | 姓名 |
+| `approvals[].workNo` | string | 是 | 员工工号 |
+| `isEmpty` | boolean | 是 | 固定 `false` |
+| `actType` | string | 否 | `"and"`（会签）或 `""`（其他） |
 
 ## 使用场景
 
@@ -55,11 +55,11 @@
 
 ### 字段映射
 
-| 返回字段                            | 含义                             | 映射到规则               |
-| ----------------------------------- | -------------------------------- | ------------------------ |
-| `orgEmployeeModel.orgUserId`        | 员工 ID（即搜索返回的 `userId`） | → `approvals[].workNo`   |
-| `orgEmployeeModel.orgUserName`      | 员工姓名                         | → `approvals[].userName` |
-| `orgEmployeeModel.depts[].deptName` | 所属部门                         | 仅用于多人同名时消除歧义 |
+| 返回字段 | 含义 | 映射到规则 |
+|---------|------|-----------|
+| `orgEmployeeModel.orgUserId` | 员工 ID（即搜索返回的 `userId`） | → `approvals[].workNo` |
+| `orgEmployeeModel.orgUserName` | 员工姓名 | → `approvals[].userName` |
+| `orgEmployeeModel.depts[].deptName` | 所属部门 | 仅用于多人同名时消除歧义 |
 
 ### 步骤
 

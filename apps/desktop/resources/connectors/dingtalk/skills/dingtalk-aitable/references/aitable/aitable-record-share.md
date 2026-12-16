@@ -11,12 +11,12 @@ dws aitable record share-url \
   [--view-id VIEW_ID]
 ```
 
-| flag           | 说明                                                          |
-| -------------- | ------------------------------------------------------------- |
-| `--base-id`    | 所属 Base ID（必填，可用 `--base` 别名）                      |
-| `--table-id`   | 所属 Table ID（必填）                                         |
+| flag | 说明 |
+|------|------|
+| `--base-id` | 所属 Base ID（必填，可用 `--base` 别名） |
+| `--table-id` | 所属 Table ID（必填） |
 | `--record-ids` | 目标 Record ID 列表，CSV 逗号分隔，**单次最多 20 条**（必填） |
-| `--view-id`    | 视图 ID（可选）。带上后链接打开会落在该视图上下文里           |
+| `--view-id` | 视图 ID（可选）。带上后链接打开会落在该视图上下文里 |
 
 ## 返回结构
 
@@ -25,9 +25,9 @@ dws aitable record share-url \
   "data": {
     "items": [
       { "recordId": "rec1", "shareUrl": "https://..." },
-      { "recordId": "rec2", "shareUrl": "https://..." },
-    ],
-  },
+      { "recordId": "rec2", "shareUrl": "https://..." }
+    ]
+  }
 }
 ```
 

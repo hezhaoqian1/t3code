@@ -6,23 +6,23 @@
 
 ## JSON Schema
 
-| 字段                               | 类型    | 必填 | 说明                                          |
-| ---------------------------------- | ------- | ---- | --------------------------------------------- |
-| `componentName`                    | string  | 是   | 固定值 `"FormRelateField"`                    |
-| `props.id`                         | string  | 是   | 唯一标识，格式 `FormRelateField_{随机字符串}` |
-| `props.label`                      | string  | 是   | 控件标题                                      |
-| `props.title`                      | string  | 否   | 标题                                          |
-| `props.required`                   | boolean | 否   | 是否必填，默认 false                          |
-| `props.multi`                      | number  | 否   | 是否多选，`0` 单选，`1` 多选                  |
-| `props.quote`                      | number  | 否   | 是否引用，`1` 引用                            |
-| `props.extract`                    | boolean | 否   | 是否提取字段                                  |
-| `props.displayExtract`             | boolean | 否   | 是否展示提取字段                              |
-| `props.securityMode`               | number  | 否   | 安全模式                                      |
-| `props.procType`                   | string  | 否   | 流程类型，`"inner"` 内部                      |
-| `props.dataSource`                 | object  | 是   | 数据源配置                                    |
-| `props.dataSource.type`            | string  | 是   | 固定值 `"form"`                               |
-| `props.dataSource.target.formCode` | string  | 是   | 关联审批模板 processCode                      |
-| `props.fields`                     | array   | 否   | 关联字段列表                                  |
+| 字段 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `componentName` | string | 是 | 固定值 `"FormRelateField"` |
+| `props.id` | string | 是 | 唯一标识，格式 `FormRelateField_{随机字符串}` |
+| `props.label` | string | 是 | 控件标题 |
+| `props.title` | string | 否 | 标题 |
+| `props.required` | boolean | 否 | 是否必填，默认 false |
+| `props.multi` | number | 否 | 是否多选，`0` 单选，`1` 多选 |
+| `props.quote` | number | 否 | 是否引用，`1` 引用 |
+| `props.extract` | boolean | 否 | 是否提取字段 |
+| `props.displayExtract` | boolean | 否 | 是否展示提取字段 |
+| `props.securityMode` | number | 否 | 安全模式 |
+| `props.procType` | string | 否 | 流程类型，`"inner"` 内部 |
+| `props.dataSource` | object | 是 | 数据源配置 |
+| `props.dataSource.type` | string | 是 | 固定值 `"form"` |
+| `props.dataSource.target.formCode` | string | 是 | 关联审批模板 processCode |
+| `props.fields` | array | 否 | 关联字段列表 |
 
 ## 关键说明
 

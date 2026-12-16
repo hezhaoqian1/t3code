@@ -3,18 +3,18 @@
 > 适用对象：通过 `dws dev liteapp create` 创建的轻应用（H5 应用，创建即发放
 > OAuth 凭证：clientId = appKey；客户端内免登使用 `snsapi_base`，OAuth `users/me` 路径必须申请 `openid Contact.User.Read`。
 > 本文覆盖钉钉内 H5 与纯浏览器两种免登路径的完整实现，agent 可按此直接产出接入代码。
-
+>
 ## 应用模型：轻应用与标准企业内部应用平行
 
 轻应用（LiteApp）与标准企业内部应用是两个平行的应用类型，不能视为同一应用的不同配置，也不能交叉使用生命周期、回调地址或登录结论。
 
-| 维度       | 轻应用                                             | 标准企业内部应用                 |
-| ---------- | -------------------------------------------------- | -------------------------------- |
-| 生命周期   | `dws dev liteapp create/update/delete/list/detail` | 独立的标准应用命令域             |
-| OAuth 回调 | 通过轻应用专属的 set/update 入口设置               | 使用标准应用自己的回调配置       |
-| 回调配置   | 与标准应用不互通                                   | 与轻应用不互通                   |
-| 端内身份   | 以 `unionid` 为主，`userid` 不作为必填             | 通常以企业 `userid` 建立成员身份 |
-| 端外 OAuth | 使用轻应用自己的 `clientId/appKey` 和回调登记      | 使用标准应用自己的 OAuth 配置    |
+| 维度 | 轻应用 | 标准企业内部应用 |
+|---|---|---|
+| 生命周期 | `dws dev liteapp create/update/delete/list/detail` | 独立的标准应用命令域 |
+| OAuth 回调 | 通过轻应用专属的 set/update 入口设置 | 使用标准应用自己的回调配置 |
+| 回调配置 | 与标准应用不互通 | 与轻应用不互通 |
+| 端内身份 | 以 `unionid` 为主，`userid` 不作为必填 | 通常以企业 `userid` 建立成员身份 |
+| 端外 OAuth | 使用轻应用自己的 `clientId/appKey` 和回调登记 | 使用标准应用自己的 OAuth 配置 |
 
 排查轻应用 `900103 应用不存在`、OAuth 回调失败或网页登录失败时，第一优先级检查轻应用自己的回调登记。当前 DWS 中，“set 轻应用”对应：
 
@@ -48,10 +48,10 @@ dws dev liteapp update <unifiedAppId> \
 
 ## 原理与选型
 
-| 路径                          | 场景                      | 原理                                                                                                                                             |
-| ----------------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| A. 端内免登（官方标准，推荐） | H5 首页在钉钉客户端内打开 | 前端 `dd.requestAuthCode` 拿免登码 → 服务端用 appKey+secret 换轻应用用户身份，以 `unionid` 为必需主身份，`userid` 可空                           |
-| B. 端外网页登录（官方标准）   | 钉钉外浏览器扫码/授权     | 方式一构造链接 / 方式二 DTFrameLogin 内嵌二维码，scope 显式声明 `openid Contact.User.Read` → authCode → userAccessToken → users/me（unionId=me） |
+| 路径 | 场景 | 原理 |
+|---|---|---|
+| A. 端内免登（官方标准，推荐） | H5 首页在钉钉客户端内打开 | 前端 `dd.requestAuthCode` 拿免登码 → 服务端用 appKey+secret 换轻应用用户身份，以 `unionid` 为必需主身份，`userid` 可空 |
+| B. 端外网页登录（官方标准） | 钉钉外浏览器扫码/授权 | 方式一构造链接 / 方式二 DTFrameLogin 内嵌二维码，scope 显式声明 `openid Contact.User.Read` → authCode → userAccessToken → users/me（unionId=me） |
 
 两个路径都以 **appKey（=clientId）+ appSecret（=clientSecret）** 标识应用；
 凭证来自 `dws dev liteapp create` 或持续查询的 `dws dev liteapp credential <unifiedAppId>`，
@@ -61,10 +61,10 @@ dws dev liteapp update <unifiedAppId> \
 
 两套 code 属于不同签发体系，**通道由发起登录的入口 URL 决定：禁止按 code 长度/形态猜链路，禁止失败后自动降级到任何非官方旧接口**。
 
-| code 来源                                                                       | 唯一合法兑换链路                             | 错送后果（真实报文）                                                                                                                                                                     |
-| ------------------------------------------------------------------------------- | -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 路径 A `dd.requestAuthCode` 免登码                                              | `gettoken` → `topapi/v2/user/getuserinfo`    | 送 `users/me`：403 `Forbidden.AccessDenied.AccessTokenPermissionDenied`，`accessdenieddetail.requiredScopes=["Contact.User.Read"]`；送旧版 SNS 接口：errcode 40078「不存在的临时授权码」 |
-| 路径 B `oauth2/auth`（scope 声明 `openid Contact.User.Read`）回调 code/authCode | `userAccessToken` → `users/me`（unionId=me） | scope 未声明 Contact.User.Read：token 不带该 scope，`users/me` 403 `AccessTokenPermissionDenied`；送任何旧版接口：40078/authCode.notFound                                                |
+| code 来源 | 唯一合法兑换链路 | 错送后果（真实报文） |
+|---|---|---|
+| 路径 A `dd.requestAuthCode` 免登码 | `gettoken` → `topapi/v2/user/getuserinfo` | 送 `users/me`：403 `Forbidden.AccessDenied.AccessTokenPermissionDenied`，`accessdenieddetail.requiredScopes=["Contact.User.Read"]`；送旧版 SNS 接口：errcode 40078「不存在的临时授权码」 |
+| 路径 B `oauth2/auth`（scope 声明 `openid Contact.User.Read`）回调 code/authCode | `userAccessToken` → `users/me`（unionId=me） | scope 未声明 Contact.User.Read：token 不带该 scope，`users/me` 403 `AccessTokenPermissionDenied`；送任何旧版接口：40078/authCode.notFound |
 
 - errcode 40078「不存在的临时授权码」= code 被送进错误的签发体系（或已消费/过期）。任何「users/me 失败降级旧接口」式 fallback 都只会制造第二个噪音错误，掩盖真实根因——保持官方链路，不要换接口。
 - authCode/免登码均一次性：兑换失败由前端重新发起，服务端不重放旧 code。
@@ -89,25 +89,25 @@ dws dev liteapp update <unifiedAppId> \
 ```js
 // corpId 从首页地址的 ?corpid=$CORPID$ 模板注入（钉钉打开应用时自动替换）。
 // 必须从当前 URL 读取，不要硬编码任何组织 ID——复制到别的组织会免登失败。
-const corpId = new URLSearchParams(location.search).get("corpid");
-const clientId = "<appKey>"; // = create/credential 返回的 appKey；是标识非密钥，可入前端
+const corpId = new URLSearchParams(location.search).get('corpid')
+const clientId = '<appKey>' // = create/credential 返回的 appKey；是标识非密钥，可入前端
 if (!corpId) {
   // 提示：页面地址缺少 corpid 参数，请确认通过钉钉客户端工作台打开应用
-  throw new Error("missing corpid");
+  throw new Error('missing corpid')
 }
 dd.ready(() => {
   dd.requestAuthCode({
     corpId,
     clientId, // 企业内部应用传 AppKey；不是 AppSecret，也不是 unifiedAppId
-    onSuccess: (r) => {
-      fetch("/api/login?code=" + r.code); // 交给服务端换身份，code 不要落前端日志
+    onSuccess: r => {
+      fetch('/api/login?code=' + r.code) // 交给服务端换身份，code 不要落前端日志
     },
-    onFail: (err) => {
+    onFail: err => {
       // 必须处理失败回调并给出可见提示；不写 onFail 时 SDK 静默失败，
       // 表现为「点击登录无任何反应」
-    },
-  });
-});
+    }
+  })
+})
 ```
 
 ### 第 2 步：服务端换取用户身份
@@ -138,7 +138,7 @@ OAuth 客户端**，`getuserinfo` 对它只回个人身份（name + unionid + �
 
 ```js
 const result = json.result || {};
-if (!result.unionid) throw new Error("getuserinfo 无 unionid"); // 唯一真失败条件
+if (!result.unionid) throw new Error('getuserinfo 无 unionid'); // 唯一真失败条件
 createSession({ unionid: result.unionid, userid: result.userid || null, name: result.name });
 ```
 
@@ -193,22 +193,20 @@ https://login.dingtalk.com/oauth2/auth?
 
 ```js
 window.DTFrameLogin(
-  { id: "self_defined_element", width: 300, height: 300 },
+  { id: 'self_defined_element', width: 300, height: 300 },
   {
-    redirect_uri: encodeURIComponent("<回调地址>"),
-    client_id: "<appKey>",
-    scope: "openid Contact.User.Read",
-    response_type: "code",
-    state: "<随机>",
-    prompt: "consent",
+    redirect_uri: encodeURIComponent('<回调地址>'),
+    client_id: '<appKey>',
+    scope: 'openid Contact.User.Read',
+    response_type: 'code',
+    state: '<随机>',
+    prompt: 'consent',
   },
   (loginResult) => {
     const { redirectUrl, authCode, state } = loginResult;
-    window.location.href = redirectUrl; // 或不跳转，直接把 authCode 交后端
+    window.location.href = redirectUrl;  // 或不跳转，直接把 authCode 交后端
   },
-  (errorMsg) => {
-    /* 必须展示失败原因（toast 等），不允许静默 */
-  },
+  (errorMsg) => { /* 必须展示失败原因（toast 等），不允许静默 */ }
 );
 ```
 

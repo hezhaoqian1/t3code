@@ -18,17 +18,17 @@
 
 ## 常用原子路径（首轮直接执行）
 
-| 域         | 已知 leaf 与关键定位参数                                                                                                                                                                                                                          |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 应用       | `app create --name <name> --desc <用途说明>`；定位 `app list --name <name>`；详情 `app get --unified-app-id <id>`；改名 `app update --unified-app-id <id> --name <新名>`；删除 `app delete --unified-app-id <id> --confirm-name <当前名>`         |
-| 成员       | `app member list --unified-app-id <id>`；`app member add/remove --unified-app-id <id> --user-ids <真实ID,真实ID> --member-type DEVELOPER`（开发成员）                                                                                             |
-| 权限       | `app permission list/add/remove --unified-app-id <id>`                                                                                                                                                                                            |
-| 网页       | `app webapp get --unified-app-id <id>`；`app webapp config --unified-app-id <id>` 加用户指定的 `--homepage-url` / `--pc-homepage-url` / `--omp-url`，不猜 `--h5-page-type`                                                                        |
-| 机器人     | `app robot get --unified-app-id <id>`；`app robot config --unified-app-id <id> --name <名称> --brief <简介> --mode STREAM`（只传本次要求字段，明确 STREAM 时不可省略 mode）；启停 `app robot enable/disable --unified-app-id <id>`                |
-| 事件       | `app event list --unified-app-id <id> --keyword <词> --page-size 50`；从 `data.events[]` 取真实 eventCode；`app event subscribe/unsubscribe --unified-app-id <id> --event-codes <code1,code2>`                                                    |
-| 版本       | `app version create --unified-app-id <id> --desc <说明>`；`app version check-approval/publish/status --unified-app-id <id> --version-id <返回的versionId>`；普通无需审批且 publishable 才 publish，需选审批人时读取 version.md 对应规则，不猜人选 |
-| 安全/凭证  | 安全配置按需读 security.md（无 get）；凭证按需读 credentials.md，不在回答展示密钥                                                                                                                                                                 |
-| 本机连接器 | `connect list/status/restart`；list/status 另带 `--json`，不扫描系统进程                                                                                                                                                                          |
+| 域 | 已知 leaf 与关键定位参数 |
+|---|---|
+| 应用 | `app create --name <name> --desc <用途说明>`；定位 `app list --name <name>`；详情 `app get --unified-app-id <id>`；改名 `app update --unified-app-id <id> --name <新名>`；删除 `app delete --unified-app-id <id> --confirm-name <当前名>` |
+| 成员 | `app member list --unified-app-id <id>`；`app member add/remove --unified-app-id <id> --user-ids <真实ID,真实ID> --member-type DEVELOPER`（开发成员） |
+| 权限 | `app permission list/add/remove --unified-app-id <id>` |
+| 网页 | `app webapp get --unified-app-id <id>`；`app webapp config --unified-app-id <id>` 加用户指定的 `--homepage-url` / `--pc-homepage-url` / `--omp-url`，不猜 `--h5-page-type` |
+| 机器人 | `app robot get --unified-app-id <id>`；`app robot config --unified-app-id <id> --name <名称> --brief <简介> --mode STREAM`（只传本次要求字段，明确 STREAM 时不可省略 mode）；启停 `app robot enable/disable --unified-app-id <id>` |
+| 事件 | `app event list --unified-app-id <id> --keyword <词> --page-size 50`；从 `data.events[]` 取真实 eventCode；`app event subscribe/unsubscribe --unified-app-id <id> --event-codes <code1,code2>` |
+| 版本 | `app version create --unified-app-id <id> --desc <说明>`；`app version check-approval/publish/status --unified-app-id <id> --version-id <返回的versionId>`；普通无需审批且 publishable 才 publish，需选审批人时读取 version.md 对应规则，不猜人选 |
+| 安全/凭证 | 安全配置按需读 security.md（无 get）；凭证按需读 credentials.md，不在回答展示密钥 |
+| 本机连接器 | `connect list/status/restart`；list/status 另带 `--json`，不扫描系统进程 |
 
 所有命令补 `dws dev` 前缀和 `--format json`；写操作先 `--dry-run`。最初请求不等于预检后的确认，只有展示准确对象、动作、业务参数和影响并取得用户对该预览的明确确认后，才可把同一命令仅由 `--dry-run` 换成 `--yes`。已知路径不要用 help 探路。
 

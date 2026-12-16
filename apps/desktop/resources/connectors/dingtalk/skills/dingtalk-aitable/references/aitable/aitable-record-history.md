@@ -10,13 +10,13 @@ dws aitable record history-list \
   [--offset N] [--limit M]
 ```
 
-| flag          | 说明                                     |
-| ------------- | ---------------------------------------- |
-| `--base-id`   | 所属 Base ID（必填，可用 `--base` 别名） |
-| `--table-id`  | 所属 Table ID（必填）                    |
-| `--record-id` | 目标记录 ID（必填，单条；不支持批量）    |
-| `--offset`    | 分页偏移量，默认 0                       |
-| `--limit`     | 每页返回数量，范围 [1, 50]，默认 20      |
+| flag | 说明 |
+|------|------|
+| `--base-id` | 所属 Base ID（必填，可用 `--base` 别名） |
+| `--table-id` | 所属 Table ID（必填） |
+| `--record-id` | 目标记录 ID（必填，单条；不支持批量） |
+| `--offset` | 分页偏移量，默认 0 |
+| `--limit` | 每页返回数量，范围 [1, 50]，默认 20 |
 
 ## 返回结构
 
@@ -25,16 +25,16 @@ dws aitable record history-list \
   "data": {
     "histories": [
       {
-        "type": "field_change", // 变更类型
-        "action": "update", // 操作动作: create / update / delete
-        "newValue": "{\"...\":\"...\"}", // 变更后的值（JSON 字符串）
-        "oldValue": "{\"...\":\"...\"}", // 变更前的值（JSON 字符串）
-        "operateTime": 1733123456789, // 操作时间（毫秒级时间戳）
-        "typeChangedFields": "{...}", // 类型变更的字段信息（JSON 字符串）
-        "version": 7, // 版本号（单调递增）
-      },
-    ],
-  },
+        "type": "field_change",           // 变更类型
+        "action": "update",               // 操作动作: create / update / delete
+        "newValue": "{\"...\":\"...\"}",  // 变更后的值（JSON 字符串）
+        "oldValue": "{\"...\":\"...\"}",  // 变更前的值（JSON 字符串）
+        "operateTime": 1733123456789,     // 操作时间（毫秒级时间戳）
+        "typeChangedFields": "{...}",     // 类型变更的字段信息（JSON 字符串）
+        "version": 7                      // 版本号（单调递增）
+      }
+    ]
+  }
 }
 ```
 
@@ -42,12 +42,12 @@ dws aitable record history-list \
 
 ## 字段含义速查
 
-| 字段          | 用途                                                                                  |
-| ------------- | ------------------------------------------------------------------------------------- |
-| `type`        | 高层分类：`record_create` / `field_change` / `record_delete` 等。先按 type 过滤大类。 |
-| `action`      | 三态：`create` / `update` / `delete`。比 type 粗，但便于按"动作"统计。                |
-| `version`     | 单调递增整数；同一 record 越新值越大。**用作"上一条 vs 这一条"的稳定排序键**。        |
-| `operateTime` | 毫秒时间戳；可格式化成可读时间。多条同 version 的极端场景用 operateTime 兜底排序。    |
+| 字段 | 用途 |
+|------|------|
+| `type` | 高层分类：`record_create` / `field_change` / `record_delete` 等。先按 type 过滤大类。 |
+| `action` | 三态：`create` / `update` / `delete`。比 type 粗，但便于按"动作"统计。 |
+| `version` | 单调递增整数；同一 record 越新值越大。**用作"上一条 vs 这一条"的稳定排序键**。 |
+| `operateTime` | 毫秒时间戳；可格式化成可读时间。多条同 version 的极端场景用 operateTime 兜底排序。 |
 
 ## 典型用法
 

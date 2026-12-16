@@ -16,32 +16,32 @@ dws auth login
 
 ## Event catalog
 
-| 事件码                                 | 订阅规则 | 接收语义                             | 必填参数 |
-| -------------------------------------- | -------- | ------------------------------------ | -------- |
-| `user_oa_approval_task_created`        | `all`    | 审批任务创建，发送给审批人           | 无       |
-| `user_oa_approval_task_finished`       | `all`    | 审批任务已完成                       | 无       |
-| `user_oa_approval_task_redirected`     | `all`    | 审批任务已转交                       | 无       |
-| `user_oa_approval_instance_started`    | `all`    | 审批实例已发起                       | 无       |
-| `user_oa_approval_instance_cc`         | `all`    | 审批实例到达抄送节点，发送给被抄送人 | 无       |
-| `user_oa_approval_instance_terminated` | `all`    | 审批实例已终止                       | 无       |
-| `user_oa_approval_instance_finished`   | `all`    | 审批实例完成，发送给审批单发起人     | 无       |
+| 事件码 | 订阅规则 | 接收语义 | 必填参数 |
+|---|---|---|---|
+| `user_oa_approval_task_created` | `all` | 审批任务创建，发送给审批人 | 无 |
+| `user_oa_approval_task_finished` | `all` | 审批任务已完成 | 无 |
+| `user_oa_approval_task_redirected` | `all` | 审批任务已转交 | 无 |
+| `user_oa_approval_instance_started` | `all` | 审批实例已发起 | 无 |
+| `user_oa_approval_instance_cc` | `all` | 审批实例到达抄送节点，发送给被抄送人 | 无 |
+| `user_oa_approval_instance_terminated` | `all` | 审批实例已终止 | 无 |
+| `user_oa_approval_instance_finished` | `all` | 审批实例完成，发送给审批单发起人 | 无 |
 
 只承认上表 7 个 OA 事件码。CLI 为每个事件发送 `ruleType=all`、`filterRule={}` 的独立订阅请求；不要添加 `--user`、`--open-dingtalk-id`、`--group`、`--query` 或 `--filter-json`。
 
 ## Intent mapping
 
-| 用户说                                              | 下一步                                                                       |
-| --------------------------------------------------- | ---------------------------------------------------------------------------- |
-| “监听新的待我审批任务” / “有审批任务创建时通知我”   | `dws event consume user_oa_approval_task_created --flatten -f ndjson`        |
-| “审批任务完成时通知我”                              | `dws event consume user_oa_approval_task_finished --flatten -f ndjson`       |
-| “审批任务被转交时通知我”                            | `dws event consume user_oa_approval_task_redirected --flatten -f ndjson`     |
-| “有审批单发起时通知我”                              | `dws event consume user_oa_approval_instance_started --flatten -f ndjson`    |
-| “有审批抄送给我时通知我”                            | `dws event consume user_oa_approval_instance_cc --flatten -f ndjson`         |
-| “有审批单终止时通知我”                              | `dws event consume user_oa_approval_instance_terminated --flatten -f ndjson` |
-| “监听我发起的审批何时完成” / “审批实例完成时通知我” | `dws event consume user_oa_approval_instance_finished --flatten -f ndjson`   |
-| “同时监听全部已公开 OA 事件”                        | 一个 consume 放入七个 OA event key，不加目标或过滤参数                       |
-| “查看 OA 事件目录”                                  | `dws event list --category oa`                                               |
-| “查看 OA 事件输出字段”                              | 对对应事件运行 `dws event schema <event_key> --flatten`                      |
+| 用户说 | 下一步 |
+|---|---|
+| “监听新的待我审批任务” / “有审批任务创建时通知我” | `dws event consume user_oa_approval_task_created --flatten -f ndjson` |
+| “审批任务完成时通知我” | `dws event consume user_oa_approval_task_finished --flatten -f ndjson` |
+| “审批任务被转交时通知我” | `dws event consume user_oa_approval_task_redirected --flatten -f ndjson` |
+| “有审批单发起时通知我” | `dws event consume user_oa_approval_instance_started --flatten -f ndjson` |
+| “有审批抄送给我时通知我” | `dws event consume user_oa_approval_instance_cc --flatten -f ndjson` |
+| “有审批单终止时通知我” | `dws event consume user_oa_approval_instance_terminated --flatten -f ndjson` |
+| “监听我发起的审批何时完成” / “审批实例完成时通知我” | `dws event consume user_oa_approval_instance_finished --flatten -f ndjson` |
+| “同时监听全部已公开 OA 事件” | 一个 consume 放入七个 OA event key，不加目标或过滤参数 |
+| “查看 OA 事件目录” | `dws event list --category oa` |
+| “查看 OA 事件输出字段” | 对对应事件运行 `dws event schema <event_key> --flatten` |
 
 三个审批任务事件分别表达任务已创建、已完成和已转交；四个审批实例事件分别表达实例已发起、到达抄送节点、已终止和已完成。`status` 和 `result` 保留服务端原值，不把当前样本值推断为完整枚举。
 
@@ -116,15 +116,15 @@ dws event consume \
 - 抄送事件的 `cc_time` 来自原始 `payload.body.ccTime`，是毫秒时间戳；未提供或为 `null` 时省略，不用 `event_time` 替代。
 - 七类事件的额外字段如下；具体事件始终以 `dws event schema <event_key> --flatten` 为准。
 
-| 事件                                   | 额外顶层字段                       |
-| -------------------------------------- | ---------------------------------- |
-| `user_oa_approval_task_created`        | `task_id`                          |
-| `user_oa_approval_task_finished`       | `task_id`、`result`、`finish_time` |
-| `user_oa_approval_task_redirected`     | `task_id`、`result`、`finish_time` |
-| `user_oa_approval_instance_started`    | 无                                 |
-| `user_oa_approval_instance_cc`         | `cc_time`（服务端提供时）          |
-| `user_oa_approval_instance_terminated` | `finish_time`                      |
-| `user_oa_approval_instance_finished`   | `result`、`finish_time`            |
+| 事件 | 额外顶层字段 |
+|---|---|
+| `user_oa_approval_task_created` | `task_id` |
+| `user_oa_approval_task_finished` | `task_id`、`result`、`finish_time` |
+| `user_oa_approval_task_redirected` | `task_id`、`result`、`finish_time` |
+| `user_oa_approval_instance_started` | 无 |
+| `user_oa_approval_instance_cc` | `cc_time`（服务端提供时） |
+| `user_oa_approval_instance_terminated` | `finish_time` |
+| `user_oa_approval_instance_finished` | `result`、`finish_time` |
 
 任务完成事件示例：
 

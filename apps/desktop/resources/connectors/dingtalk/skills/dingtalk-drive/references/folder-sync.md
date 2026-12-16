@@ -4,12 +4,12 @@
 
 ## 选择入口
 
-| 目标                 | 唯一入口           |
-| -------------------- | ------------------ |
+| 目标 | 唯一入口 |
+|---|---|
 | 只比较，不写任何一侧 | `dws drive status` |
-| 钉盘 → 本地          | `dws drive pull`   |
-| 本地 → 钉盘          | `dws drive push`   |
-| 两侧互相补齐         | `dws drive sync`   |
+| 钉盘 → 本地 | `dws drive pull` |
+| 本地 → 钉盘 | `dws drive push` |
+| 两侧互相补齐 | `dws drive sync` |
 
 四个入口都要求 `--local-folder <绝对路径> --remote-folder <dentryUuid>`；`--space-id` 可选。动作已经明确时直接进入对应命令，不先重复执行 status。
 

@@ -98,7 +98,6 @@ dws aitable field create --base-id <BASE_ID> --table-id <TABLE_ID> \
 ```
 
 说明：
-
 - `outputType` 与字段类型需一致（如 `outputType=text` 配 `--type text`）
 - `prompt` 里通过 `fieldRef` 引用已有字段
 - `autoRecompute=true` 表示引用字段变化后自动重算
@@ -108,13 +107,13 @@ dws aitable field create --base-id <BASE_ID> --table-id <TABLE_ID> \
 
 字段编组作用于列，不是按记录值分组。入口须已在目标 MCP 部署：
 
-| 入口                      | 参数与行为                                                                                                     |
-| ------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `field-group list`        | `--base-id`、`--table-id`；查询组名、说明和组内字段 ID                                                         |
-| `field-group create`      | 加 `--name`、`--field-ids F1,F2`（1～100 项），可选 `--description`；清空旧组时须 `--confirm-empty-group=true` |
-| `field-group update`      | 加 `--group-id` 和 `--name` / `--description` 至少一项；显式空说明清除，未传配置保留                           |
-| `field-group ungroup`     | 加 `--group-id`；取消编组，保留字段与数据                                                                      |
-| `field-group move-fields` | 加 `--field-ids`；传 `--target-group-id` 移入目标组，省略则移出成为普通列                                      |
+| 入口 | 参数与行为 |
+|---|---|
+| `field-group list` | `--base-id`、`--table-id`；查询组名、说明和组内字段 ID |
+| `field-group create` | 加 `--name`、`--field-ids F1,F2`（1～100 项），可选 `--description`；清空旧组时须 `--confirm-empty-group=true` |
+| `field-group update` | 加 `--group-id` 和 `--name` / `--description` 至少一项；显式空说明清除，未传配置保留 |
+| `field-group ungroup` | 加 `--group-id`；取消编组，保留字段与数据 |
+| `field-group move-fields` | 加 `--field-ids`；传 `--target-group-id` 移入目标组，省略则移出成为普通列 |
 
 移空源组时必须显式 `--confirm-empty-group=true`，沿用页面自动取消空组的处理；`--yes` 只确认写操作，不替代这个业务确认。取消或移出后的普通列继续遵循当前视图列顺序与隐藏规则，不额外创建“未分组”组。变更 `verificationStatus=pending` 时保留回执，按 `meta.operation.next_command` 只读核对，不能重放写入。
 
@@ -143,7 +142,6 @@ dws aitable field create --base-id <BASE_ID> --table-id <TABLE_ID> \
 ```
 
 config 必填字段：
-
 - `associateField`：**本表中**已有的关联字段（bidirectionalLink/unidirectionalLink）的 fieldId
 - `valuesField`：**关联目标表中**要取值的字段 fieldId
 - `aggregator`：聚合方式，可选 `SUM`|`AVERAGE`|`COUNT`|`MAX`|`MIN`|`CONCATENATE`
@@ -165,7 +163,6 @@ dws aitable field create --base-id <BASE_ID> --table-id <TABLE_ID> \
 ```
 
 config 必填字段：
-
 - `targetSheet`：目标表的 tableId
 - `filters`：至少一条筛选规则
   - `fieldId`：目标表中用于匹配的字段 fieldId

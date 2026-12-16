@@ -31,13 +31,13 @@ dws sheet import get --task-id <TASK_ID> --format json
 
 公开参数：
 
-| 命令                  | 参数             | 说明                                                 |
-| --------------------- | ---------------- | ---------------------------------------------------- |
-| `sheet import create` | `--file`         | 本地 xlsx/xls 文件（必填）                           |
-| `sheet import create` | `--folder-token` | 目标文件夹 ID 或 URL，与 `--workspace` 至少传一个    |
-| `sheet import create` | `--workspace`    | 目标知识库 ID 或 URL，与 `--folder-token` 至少传一个 |
-| `sheet import create` | `--name`, `-n`   | 导入后的名称；默认取文件名并去掉扩展名               |
-| `sheet import get`    | `--task-id`      | 导入任务 ID                                          |
+| 命令 | 参数 | 说明 |
+|------|------|------|
+| `sheet import create` | `--file` | 本地 xlsx/xls 文件（必填） |
+| `sheet import create` | `--folder-token` | 目标文件夹 ID 或 URL，与 `--workspace` 至少传一个 |
+| `sheet import create` | `--workspace` | 目标知识库 ID 或 URL，与 `--folder-token` 至少传一个 |
+| `sheet import create` | `--name`, `-n` | 导入后的名称；默认取文件名并去掉扩展名 |
+| `sheet import get` | `--task-id` | 导入任务 ID |
 
 ## 返回与续查
 

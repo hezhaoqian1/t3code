@@ -20,7 +20,7 @@
     "type": "route",
     "prevId": "sid-startevent",
     "nodeId": "8ed3_3d58",
-    "conditionNodes": ["...条件节点..."],
+    "conditionNodes": [ "...条件节点..." ],
     "properties": {}
   }
 }
@@ -28,26 +28,26 @@
 
 ## 路由节点（`route`）
 
-| 字段             | 类型   | 必填 | 说明                                                                                                                                        |
-| ---------------- | ------ | ---- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `type`           | string | 是   | 固定值 `"route"`                                                                                                                            |
-| `nodeId`         | string | 是   | 路由节点唯一标识，格式 `{4位hex}_{4位hex}`                                                                                                  |
-| `prevId`         | string | 是   | 上一个节点的 `nodeId`                                                                                                                       |
-| `conditionNodes` | array  | 是   | 条件分支列表，**按优先级从高到低排列**（运行时按数组顺序依次匹配，命中即停）；**默认分支（`isdefault: true`）优先级最低，必须放在数组最后** |
-| `properties`     | object | 是   | 路由节点属性，固定为空对象 `{}`                                                                                                             |
-| `childNode`      | object | 否   | 所有分支汇合后的下一个节点；无后续时省略（禁止 `null`）                                                                                     |
+| 字段 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `type` | string | 是 | 固定值 `"route"` |
+| `nodeId` | string | 是 | 路由节点唯一标识，格式 `{4位hex}_{4位hex}` |
+| `prevId` | string | 是 | 上一个节点的 `nodeId` |
+| `conditionNodes` | array | 是 | 条件分支列表，**按优先级从高到低排列**（运行时按数组顺序依次匹配，命中即停）；**默认分支（`isdefault: true`）优先级最低，必须放在数组最后** |
+| `properties` | object | 是 | 路由节点属性，固定为空对象 `{}` |
+| `childNode` | object | 否 | 所有分支汇合后的下一个节点；无后续时省略（禁止 `null`） |
 
 ## 条件节点（`conditionNodes[]` 元素，`type: "condition"`）
 
-| 字段                    | 类型    | 必填 | 说明                                                |
-| ----------------------- | ------- | ---- | --------------------------------------------------- |
-| `name`                  | string  | 是   | 分支名称（如“条件1”“默认条件”）                     |
-| `type`                  | string  | 是   | 固定值 `"condition"`                                |
-| `nodeId`                | string  | 是   | 条件节点唯一标识，格式 `{4位hex}_{4位hex}`          |
-| `prevId`                | string  | 是   | 路由节点的 `nodeId`                                 |
-| `properties.conditions` | array   | 是   | 条件组（二维数组），见下文；默认分支为 `[[]]`       |
-| `isdefault`             | boolean | 否   | 默认分支为 `true`；普通分支不设置                   |
-| `childNode`             | object  | 否   | 该分支内的第一个节点；分支为空时省略（禁止 `null`） |
+| 字段 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `name` | string | 是 | 分支名称（如“条件1”“默认条件”） |
+| `type` | string | 是 | 固定值 `"condition"` |
+| `nodeId` | string | 是 | 条件节点唯一标识，格式 `{4位hex}_{4位hex}` |
+| `prevId` | string | 是 | 路由节点的 `nodeId` |
+| `properties.conditions` | array | 是 | 条件组（二维数组），见下文；默认分支为 `[[]]` |
+| `isdefault` | boolean | 否 | 默认分支为 `true`；普通分支不设置 |
+| `childNode` | object | 否 | 该分支内的第一个节点；分支为空时省略（禁止 `null`） |
 
 ## `conditions` 条件结构
 
@@ -58,13 +58,13 @@
 
 条件对象字段：
 
-| 字段         | 类型    | 说明                                                                                                                         |
-| ------------ | ------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `paramKey`   | string  | 参数键：发起人条件为固定值 `dingtalk_origin_dept`；表单控件条件为该控件的 `props.id`                                         |
-| `type`       | string  | 条件类型，决定判断依据与取值字段结构，见下文《条件类型与取值规则》                                                           |
-| `paramLabel` | string  | 参数显示名（如 `发起人` 或控件 label）                                                                                       |
-| `isEmpty`    | boolean | 是否尚未配置值（未配置为 `true`）                                                                                            |
-| （取值字段） | —       | **随 `type` 不同而不同**：选人类用 `conds[]`，数值区间类用 `lowerBound`/`upperBound` 等，单/多选类用 `paramValues`，详见下文 |
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| `paramKey` | string | 参数键：发起人条件为固定值 `dingtalk_origin_dept`；表单控件条件为该控件的 `props.id` |
+| `type` | string | 条件类型，决定判断依据与取值字段结构，见下文《条件类型与取值规则》 |
+| `paramLabel` | string | 参数显示名（如 `发起人` 或控件 label） |
+| `isEmpty` | boolean | 是否尚未配置值（未配置为 `true`） |
+| （取值字段） | — | **随 `type` 不同而不同**：选人类用 `conds[]`，数值区间类用 `lowerBound`/`upperBound` 等，单/多选类用 `paramValues`，详见下文 |
 
 > 选人类条件的 `conds[].value`（部门 / 人员 / 角色 ID）为环境数据，需通过钉钉通讯录 MCP 查询实际 ID，**不要编造**。
 
@@ -74,19 +74,19 @@
 
 #### 类型总览
 
-| `type`                                          | 判断依据                     | 触发来源                                                                                               | `paramKey`                                          | 取值字段                                                                              |
-| ----------------------------------------------- | ---------------------------- | ------------------------------------------------------------------------------------------------------ | --------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| `dingtalk_actioner_dept_condition`              | 发起人所属部门 / 人员 / 角色 | 发起人                                                                                                 | 固定 `dingtalk_origin_dept`                         | `conds[]`：`{ type: "dept"\|"user"\|"label", value, attrs }`                          |
-| `dingtalk_actioner_dept_component_condition`    | 表单部门控件的值             | `DepartmentField`（单选）                                                                              | 控件 `props.id`                                     | `conds[]`：`{ type: "dept", value, attrs }`                                           |
-| `dingtalk_actioner_range_condition`             | 数值 / 时长区间              | `NumberField`、`MoneyField`、`CalculateField`、`DDDateRangeField`(时长)、明细求和、假期/加班等套件时长 | 控件 `props.id`（时长字段可能带 `__duration` 后缀） | 见下文「数值区间取值」                                                                |
-| `dingtalk_actioner_value_condition`             | 单选值匹配                   | `DDSelectField`、假期/出差类型                                                                         | 控件 `props.id`（假期带 `__options`）               | `paramValues[]`（选项 key，旧数据用 `paramValue` 单值）、`oriValue`（全部选项）       |
-| `dingtalk_multi_value_condition`                | 多选值匹配                   | `DDMultiSelectField`                                                                                   | 控件 `props.id`                                     | `paramValues[]` + `matchType`（`1`=完全等于、`2`=同时选中、`3`=选中任一）、`oriValue` |
-| `dingtalk_actioner_cascade_component_condition` | 级联控件值                   | `CascadeField`                                                                                         | 控件 `props.id`                                     | `paramValues[]` + `displayValues[]`（+ `dataSource`）                                 |
-| `dingtalk_actioner_boolean_condition`           | 布尔值                       | 连接器布尔字段                                                                                         | paramKey                                            | `boundEqual`（`true`/`false`）                                                        |
-| `dingtalk_rule_template`                        | 日期是否含法定节假日         | `DDDateField` / 时间区间                                                                               | paramKey                                            | `template` + `outVars{ startTimeFieldId, endTimeFieldId, operator: ">"\|"="\|"<" }`   |
-| `dingtalk_formula`                              | 公式表达式                   | 公式条件                                                                                               | —                                                   | `formula` / `formulaDisplay`                                                          |
-| `dingtalk_biz_var_condition`                    | 业务变量                     | 连接器 / 办事节点关联数据源                                                                            | paramKey                                            | `dsKey` + `conds[]`：`{ dataKey, opType, opValue, fieldType, fieldName }`             |
-| `dingtalk_table_condition`                      | 明细表内字段                 | `TableField` 内 数字/单选/多选 字段                                                                    | 字段 id                                             | `parentFieldId` + `componentName` + `paramValue{ opType, opValue[] }`                 |
+| `type` | 判断依据 | 触发来源 | `paramKey` | 取值字段 |
+|--------|---------|---------|-----------|---------|
+| `dingtalk_actioner_dept_condition` | 发起人所属部门 / 人员 / 角色 | 发起人 | 固定 `dingtalk_origin_dept` | `conds[]`：`{ type: "dept"\|"user"\|"label", value, attrs }` |
+| `dingtalk_actioner_dept_component_condition` | 表单部门控件的值 | `DepartmentField`（单选） | 控件 `props.id` | `conds[]`：`{ type: "dept", value, attrs }` |
+| `dingtalk_actioner_range_condition` | 数值 / 时长区间 | `NumberField`、`MoneyField`、`CalculateField`、`DDDateRangeField`(时长)、明细求和、假期/加班等套件时长 | 控件 `props.id`（时长字段可能带 `__duration` 后缀） | 见下文「数值区间取值」 |
+| `dingtalk_actioner_value_condition` | 单选值匹配 | `DDSelectField`、假期/出差类型 | 控件 `props.id`（假期带 `__options`） | `paramValues[]`（选项 key，旧数据用 `paramValue` 单值）、`oriValue`（全部选项） |
+| `dingtalk_multi_value_condition` | 多选值匹配 | `DDMultiSelectField` | 控件 `props.id` | `paramValues[]` + `matchType`（`1`=完全等于、`2`=同时选中、`3`=选中任一）、`oriValue` |
+| `dingtalk_actioner_cascade_component_condition` | 级联控件值 | `CascadeField` | 控件 `props.id` | `paramValues[]` + `displayValues[]`（+ `dataSource`） |
+| `dingtalk_actioner_boolean_condition` | 布尔值 | 连接器布尔字段 | paramKey | `boundEqual`（`true`/`false`） |
+| `dingtalk_rule_template` | 日期是否含法定节假日 | `DDDateField` / 时间区间 | paramKey | `template` + `outVars{ startTimeFieldId, endTimeFieldId, operator: ">"\|"="\|"<" }` |
+| `dingtalk_formula` | 公式表达式 | 公式条件 | — | `formula` / `formulaDisplay` |
+| `dingtalk_biz_var_condition` | 业务变量 | 连接器 / 办事节点关联数据源 | paramKey | `dsKey` + `conds[]`：`{ dataKey, opType, opValue, fieldType, fieldName }` |
+| `dingtalk_table_condition` | 明细表内字段 | `TableField` 内 数字/单选/多选 字段 | 字段 id | `parentFieldId` + `componentName` + `paramValue{ opType, opValue[] }` |
 
 > 选人类 ID（部门 / 人员 / 角色）与业务数据 ID 均需通过钉钉通讯录 MCP 或真实环境获取，**不要编造**。
 
@@ -94,14 +94,14 @@
 
 数值条件**不使用运算符字符串**，而是通过上下界字段组合表达（可组合成区间）：
 
-| 字段                 | 含义                     |
-| -------------------- | ------------------------ |
-| `lowerBound`         | ≥（大于等于）            |
-| `lowerBoundNotEqual` | ＞（大于）               |
-| `upperBoundEqual`    | ≤（小于等于）            |
-| `upperBound`         | ＜（小于）               |
-| `boundEqual`         | ＝（等于）               |
-| `unit`               | 单位（可选，如“天”“元”） |
+| 字段 | 含义 |
+|------|------|
+| `lowerBound` | ≥（大于等于） |
+| `lowerBoundNotEqual` | ＞（大于） |
+| `upperBoundEqual` | ≤（小于等于） |
+| `upperBound` | ＜（小于） |
+| `boundEqual` | ＝（等于） |
+| `unit` | 单位（可选，如“天”“元”） |
 
 示例：“金额 ≥ 5000” → `{ "type": "dingtalk_actioner_range_condition", "paramKey": "MoneyField_XXX", "lowerBound": 5000 }`；“5000 ≤ 金额 ＜ 10000” → 同时设置 `lowerBound: 5000` 与 `upperBound: 10000`。
 
@@ -229,7 +229,9 @@
         "prevId": "8ed3_3d58",
         "nodeId": "4539_cde5",
         "properties": {
-          "conditions": [[]]
+          "conditions": [
+            []
+          ]
         },
         "isdefault": true
       }
