@@ -269,7 +269,7 @@ export const resolveServerConfig = (
     const desktopTelemetryControlFd = bootstrap?.desktopTelemetryControlFd;
     const fdRuntimeCredentialFd = bootstrap?.fdRuntimeCredentialFd;
     const resourceMonitorPath = bootstrap?.resourceMonitorPath;
-    const fdConnectors = bootstrap?.fdConnectors ?? [];
+    const fdConnectors = bootstrap?.fdConnectors;
     const fdPresentationSkillRoot = bootstrap?.fdPresentationSkillRoot;
     const autoBootstrapProjectFromCwd = Option.getOrElse(
       resolveOptionPrecedence(
