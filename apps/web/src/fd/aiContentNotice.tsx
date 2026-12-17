@@ -13,7 +13,7 @@ export function AiGeneratedNotice() {
   return (
     <p
       data-ai-generated-notice="true"
-      className="mt-1 flex items-center gap-1 text-[11px] leading-5 text-muted-foreground/80"
+      className="mt-1.5 flex items-center gap-1 text-xs leading-5 text-muted-foreground"
     >
       <SparklesIcon aria-hidden="true" className="size-3 shrink-0" />
       {AI_GENERATED_NOTICE}

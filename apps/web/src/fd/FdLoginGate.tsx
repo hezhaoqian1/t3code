@@ -146,7 +146,6 @@ function FdLoginScreen() {
           >
             {FD_PRIVACY_NOTICE_TITLE}
           </a>
-          ，AI 生成内容仅供参考。
         </p>
       </section>
     </main>
