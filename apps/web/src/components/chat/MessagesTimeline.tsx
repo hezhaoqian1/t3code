@@ -88,6 +88,7 @@ import { ChangedFilesCard } from "./ChangedFilesTree";
 import { shouldAutoExpandChangedFiles } from "./changedFilesPresentation";
 import { MessageCopyButton } from "./MessageCopyButton";
 import { MessageFeedbackControls } from "./MessageFeedbackControls";
+import { AiGeneratedNotice } from "../../fd/aiContentNotice";
 import {
   computeStableMessagesTimelineRows,
   deriveMessagesTimelineRowsWithState,
@@ -1486,6 +1487,9 @@ function AssistantTimelineRow({ row }: { row: Extract<TimelineRow, { kind: "mess
               </Tooltip>
             ) : null}
           </div>
+        ) : null}
+        {row.showAssistantMeta && !row.message.streaming && row.message.text ? (
+          <AiGeneratedNotice />
         ) : null}
       </div>
     </>

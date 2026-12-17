@@ -47,6 +47,8 @@ describe("FD login gate state", () => {
       </FdAccountContext>,
     );
     expect(markup).toContain("员工账号");
+    expect(markup).toContain('href="https://ai-api.fdsure.com/privacy"');
+    expect(markup).toContain("《方德 AI 工作台使用告知与隐私说明》");
     expect(markup).toContain('data-window-drag-strip="true"');
     expect(markup).toContain("fd-boot-purple");
     expect(markup).not.toContain("data-app-shell");
