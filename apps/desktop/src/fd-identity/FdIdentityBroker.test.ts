@@ -721,6 +721,202 @@ describe("FdIdentityBroker", () => {
     }
   });
 
+  it("refreshes once five minutes of the access token remain", async () => {
+    const soon = { ...credentials(), accessExpiresAt: nowSeconds() + 240 };
+    const later = { ...credentials(), accessExpiresAt: nowSeconds() + 400 };
+    for (const [active, expected] of [
+      [soon, 1],
+      [later, 0],
+    ] as const) {
+      const refresh = vi.fn(async (value: StoredFdCredentials) => ({
+        ...value,
+        accessExpiresAt: nowSeconds() + 900,
+      }));
+      const broker = new FdIdentityBroker({
+        vault: mockVault({ load: vi.fn(async () => ({ active, pendingRevocations: [] })) }),
+        client: mockClient({ refresh }),
+        publisher: mockPublisher(),
+        refreshIntervalMs: 0,
+      });
+      try {
+        await broker.initialize();
+        expect(refresh).toHaveBeenCalledTimes(expected);
+        expect(broker.getState().status).toBe("authenticated");
+      } finally {
+        await broker.dispose();
+      }
+    }
+  });
+
+  it("stores the rotated refresh cookie before any other request can fail", async () => {
+    const active = { ...credentials(), accessExpiresAt: nowSeconds() + 60 };
+    const rotated = {
+      ...active,
+      accessExpiresAt: nowSeconds() + 900,
+      refreshCookie: "new_api_refresh=rotated",
+    };
+    let storedState: StoredFdVaultState = { active, pendingRevocations: [] };
+    const refresh = vi.fn(async () => rotated);
+    const validate = vi
+      .fn<(value: StoredFdCredentials) => Promise<StoredFdCredentials>>()
+      // The refresh went through, then the account check hit a network drop.
+      .mockRejectedValueOnce(new NewApiClientError("service_unavailable", "企业 AI 服务暂时不可用"))
+      .mockImplementation(async (value) => value);
+    const broker = new FdIdentityBroker({
+      vault: mockVault({
+        load: vi.fn(async () => storedState),
+        save: vi.fn(async (state: StoredFdVaultState) => {
+          storedState = structuredClone(state);
+        }),
+      }),
+      client: mockClient({ refresh, validate }),
+      publisher: mockPublisher(),
+      refreshIntervalMs: 0,
+      retryDelaysMs: [],
+    });
+    try {
+      await broker.initialize();
+      expect(storedState.active?.refreshCookie).toBe("new_api_refresh=rotated");
+
+      // The next check uses the stored cookie and does not refresh again.
+      await broker.reload();
+      expect(refresh).toHaveBeenCalledOnce();
+      expect(validate).toHaveBeenLastCalledWith(rotated);
+      expect(broker.getState().status).toBe("authenticated");
+    } finally {
+      await broker.dispose();
+    }
+  });
+
+  it("keeps a signed-in employee signed in past token expiry while offline and retries soon", async () => {
+    vi.useFakeTimers();
+    const active = { ...credentials(), accessExpiresAt: nowSeconds() + 900 };
+    const expiring = { ...active, accessExpiresAt: nowSeconds() + 10 };
+    const validate = vi
+      .fn<(value: StoredFdCredentials) => Promise<StoredFdCredentials>>()
+      .mockResolvedValueOnce(expiring)
+      .mockImplementation(async (value) => value);
+    const refresh = vi
+      .fn<(value: StoredFdCredentials) => Promise<StoredFdCredentials>>()
+      .mockRejectedValueOnce(new NewApiClientError("service_unavailable", "企业 AI 服务暂时不可用"))
+      .mockResolvedValueOnce({ ...active, accessExpiresAt: nowSeconds() + 900 });
+    const publisher = mockPublisher();
+    const broker = new FdIdentityBroker({
+      vault: mockVault({ load: vi.fn(async () => ({ active, pendingRevocations: [] })) }),
+      client: mockClient({ refresh, validate }),
+      publisher,
+      refreshIntervalMs: 0,
+      retryDelaysMs: [100],
+    });
+    try {
+      await broker.initialize();
+      expect(broker.getState().status).toBe("authenticated");
+
+      // The laptop wakes with the token about to expire and no network yet.
+      await broker.reload();
+      expect(refresh).toHaveBeenCalledOnce();
+      expect(broker.getState().status).toBe("authenticated");
+      expect(publisher.clear).not.toHaveBeenCalled();
+
+      // A quick retry, not the 30-second interval, brings it back.
+      await vi.advanceTimersByTimeAsync(100);
+      expect(refresh).toHaveBeenCalledTimes(2);
+      expect(broker.getState().status).toBe("authenticated");
+      expect(publisher.set).toHaveBeenCalledTimes(2);
+    } finally {
+      await broker.dispose();
+      vi.useRealTimers();
+    }
+  });
+
+  it("shows reconnecting at startup while offline and enters by itself once a retry succeeds", async () => {
+    vi.useFakeTimers();
+    const active = credentials();
+    const validate = vi
+      .fn<(value: StoredFdCredentials) => Promise<StoredFdCredentials>>()
+      .mockRejectedValueOnce(new NewApiClientError("service_unavailable", "企业 AI 服务暂时不可用"))
+      .mockRejectedValueOnce(new NewApiClientError("service_unavailable", "企业 AI 服务暂时不可用"))
+      .mockImplementation(async (value) => value);
+    const publisher = mockPublisher();
+    const broker = new FdIdentityBroker({
+      vault: mockVault({ load: vi.fn(async () => ({ active, pendingRevocations: [] })) }),
+      client: mockClient({ validate }),
+      publisher,
+      refreshIntervalMs: 0,
+      retryDelaysMs: [100, 200],
+    });
+    try {
+      await broker.initialize();
+      expect(broker.getState()).toEqual({
+        status: "credentials_unavailable",
+        message: "正在连接企业账号，网络恢复后会自动进入，无需重新登录。",
+      });
+      expect(publisher.set).not.toHaveBeenCalled();
+
+      await vi.advanceTimersByTimeAsync(100);
+      expect(broker.getState().status).toBe("credentials_unavailable");
+      await vi.advanceTimersByTimeAsync(200);
+      expect(broker.getState().status).toBe("authenticated");
+      expect(publisher.set).toHaveBeenCalledOnce();
+      expect(validate).toHaveBeenCalledTimes(3);
+
+      // No more quick retries once a check succeeds.
+      await vi.advanceTimersByTimeAsync(1_000);
+      expect(validate).toHaveBeenCalledTimes(3);
+    } finally {
+      await broker.dispose();
+      vi.useRealTimers();
+    }
+  });
+
+  it("stops quick retries after the last delay and leaves the rest to the interval", async () => {
+    vi.useFakeTimers();
+    const validate = vi.fn(async () => {
+      throw new NewApiClientError("service_unavailable", "企业 AI 服务暂时不可用");
+    });
+    const broker = new FdIdentityBroker({
+      vault: mockVault({
+        load: vi.fn(async () => ({ active: credentials(), pendingRevocations: [] })),
+      }),
+      client: mockClient({ validate }),
+      publisher: mockPublisher(),
+      refreshIntervalMs: 0,
+      retryDelaysMs: [100, 100],
+    });
+    try {
+      await broker.initialize();
+      await vi.advanceTimersByTimeAsync(10_000);
+      expect(validate).toHaveBeenCalledTimes(3);
+    } finally {
+      await broker.dispose();
+      vi.useRealTimers();
+    }
+  });
+
+  it("signs out with the gateway's reason when it rejects the refresh", async () => {
+    const active = { ...credentials(), accessExpiresAt: nowSeconds() + 60 };
+    const broker = new FdIdentityBroker({
+      vault: mockVault({ load: vi.fn(async () => ({ active, pendingRevocations: [] })) }),
+      client: mockClient({
+        refresh: vi.fn(async () => {
+          throw new NewApiClientError("account_unavailable", "登录已失效，请重新登录");
+        }),
+      }),
+      publisher: mockPublisher(),
+      refreshIntervalMs: 0,
+    });
+    try {
+      await broker.initialize();
+      expect(broker.getState()).toEqual({
+        status: "revocation_pending",
+        message: "登录已失效，请重新登录",
+        retryAllowed: true,
+      });
+    } finally {
+      await broker.dispose();
+    }
+  });
+
   it("does not publish stored credentials when startup validation cannot reach the service", async () => {
     const publisher = mockPublisher();
     const broker = new FdIdentityBroker({
@@ -898,6 +1094,11 @@ describe("FdIdentityBroker", () => {
   });
 });
 
+function nowSeconds(): number {
+  // @effect-diagnostics globalDate:off
+  return Math.floor(Date.now() / 1_000);
+}
+
 function credentials(): StoredFdCredentials {
   return {
     user: { id: 31, username: "employee", displayName: "Employee" },
@@ -961,6 +1162,7 @@ function mockClient(overrides: Partial<Record<keyof NewApiClient, unknown>> = {}
     })),
     provisionRuntimeToken: vi.fn(async () => ({ id: 41, key: "sk-runtime-secret" })),
     validate: vi.fn(async (value: StoredFdCredentials) => value),
+    refresh: vi.fn(async (value: StoredFdCredentials) => value),
     revokeRuntimeTokens: vi.fn(async (_value: PendingFdRevocation) => undefined),
     refreshPendingRevocation: vi.fn(async (value: PendingFdRevocation) => value),
     logoutSession: vi.fn(async () => undefined),
