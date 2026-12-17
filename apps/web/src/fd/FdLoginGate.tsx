@@ -7,6 +7,7 @@ import { Button } from "../components/ui/button";
 import { WindowDragStrip } from "../components/WindowDragStrip";
 import { Input } from "../components/ui/input";
 import { Label } from "../components/ui/label";
+import { FD_PRIVACY_NOTICE_TITLE, FD_PRIVACY_NOTICE_URL } from "./aiContentNotice";
 import { useFdAccount } from "./FdAccountProvider";
 
 export function FdLoginGate({ children }: { readonly children: ReactNode }) {
@@ -135,6 +136,18 @@ function FdLoginScreen() {
             </Button>
           ) : null}
         </form>
+        <p className="mt-6 text-center text-xs leading-5 text-muted-foreground">
+          登录即表示你已阅读并同意
+          <a
+            className="font-medium text-foreground underline decoration-dotted underline-offset-4 hover:text-primary"
+            href={FD_PRIVACY_NOTICE_URL}
+            target="_blank"
+            rel="noreferrer"
+          >
+            {FD_PRIVACY_NOTICE_TITLE}
+          </a>
+          ，AI 生成内容仅供参考。
+        </p>
       </section>
     </main>
   );

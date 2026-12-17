@@ -568,6 +568,29 @@ describe("MessagesTimeline", () => {
     expect(markup).toContain("耗时");
   });
 
+  it("labels a completed assistant reply as AI generated", () => {
+    const markup = renderToStaticMarkup(
+      <MessagesTimeline
+        {...buildProps()}
+        timelineEntries={[buildAssistantTimelineEntry("A useful answer", false)]}
+      />,
+    );
+
+    expect(markup).toContain('data-ai-generated-notice="true"');
+    expect(markup).toContain("内容由AI生成，仅供参考，请核实后使用");
+  });
+
+  it("does not label an assistant reply while it is streaming", () => {
+    const markup = renderToStaticMarkup(
+      <MessagesTimeline
+        {...buildProps()}
+        timelineEntries={[buildAssistantTimelineEntry("Still writing", true)]}
+      />,
+    );
+
+    expect(markup).not.toContain('data-ai-generated-notice="true"');
+  });
+
   it("does not render feedback controls while an assistant reply is streaming", () => {
     const markup = renderToStaticMarkup(
       <MessagesTimeline

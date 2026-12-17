@@ -6,6 +6,7 @@ import {
   LogOutIcon,
   PlugZapIcon,
   SettingsIcon,
+  ShieldCheckIcon,
 } from "lucide-react";
 import type { FdAccountState } from "@t3tools/contracts";
 import { memo, useCallback, type ReactNode } from "react";
@@ -25,6 +26,7 @@ import { SidebarThreadUndoNotice } from "./SidebarThreadUndoNotice";
 import { SidebarUpdatePill } from "./SidebarUpdatePill";
 import { BrandMark } from "../BootSplash";
 import { useFdAccount } from "../../fd/FdAccountProvider";
+import { openFdPrivacyNotice } from "../../fd/aiContentNotice";
 import { Menu, MenuItem, MenuPopup, MenuSeparator, MenuTrigger } from "../ui/menu";
 
 export function getFdAccountDisplayName(state: FdAccountState): string {
@@ -146,6 +148,10 @@ export const SidebarChromeFooter = memo(function SidebarChromeFooter({
                 <MenuItem onClick={handleSettingsClick} closeOnClick>
                   <SettingsIcon />
                   设置
+                </MenuItem>
+                <MenuItem onClick={openFdPrivacyNotice} closeOnClick>
+                  <ShieldCheckIcon />
+                  使用告知与隐私说明
                 </MenuItem>
                 <MenuSeparator />
                 <MenuItem
