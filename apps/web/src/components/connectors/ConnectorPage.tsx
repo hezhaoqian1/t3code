@@ -3,12 +3,14 @@ import {
   ExternalLinkIcon,
   LoaderIcon,
   PlugZapIcon,
+  ReceiptTextIcon,
   SearchIcon,
 } from "lucide-react";
 import { useNavigate } from "@tanstack/react-router";
 import { useCallback, useState, type ReactNode } from "react";
 import type { FdConnectorId, FdConnectorState } from "@t3tools/contracts";
 
+import { useReimbursementLauncher } from "../../reimbursement/reimbursementLaunch";
 import { isConnectorConnected, useConnectorState } from "../../state/connectors";
 import { cn } from "../../lib/utils";
 import { Button } from "../ui/button";
@@ -200,6 +202,9 @@ function ConnectorControls({
         compact ? "justify-end" : "justify-start sm:justify-end",
       )}
     >
+      {descriptor.id === "dingtalk" && isConnectorConnected(state) && !busy ? (
+        <ReimbursementButton />
+      ) : null}
       <Switch
         checked={state.enabled}
         disabled={!desktopAvailable || busy}
@@ -235,6 +240,22 @@ function ConnectorControls({
         {state.busy ? "取消授权" : "断开"}
       </Button>
     </div>
+  );
+}
+
+/** 钉钉 only: opens a new 钉钉报销 task, the same flow as picking it in 「FD Skills」. */
+function ReimbursementButton() {
+  const launch = useReimbursementLauncher();
+  return (
+    <Button
+      size="xs"
+      variant="default"
+      title="新建一个报销任务：拖入发票，AI 帮你整理好再提交"
+      onClick={() => void launch(null)}
+    >
+      <ReceiptTextIcon className="size-3" />
+      报销
+    </Button>
   );
 }
 

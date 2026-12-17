@@ -153,6 +153,17 @@ import {
 } from "./resourceTelemetry.ts";
 import { UsageReadError, UsageSummary, UsageSummaryInput } from "./usage.ts";
 import {
+  ReimbursementAddFilesInput,
+  ReimbursementClaimEvent,
+  ReimbursementEditInput,
+  ReimbursementError,
+  ReimbursementListRelatedResult,
+  ReimbursementStartResult,
+  ReimbursementSubmitInput,
+  ReimbursementSubmitResult,
+  ReimbursementThreadInput,
+} from "./fd/reimbursement.ts";
+import {
   DesktopMessageFeedbackError,
   DesktopMessageFeedbackInput,
   DesktopMessageFeedbackResult,
@@ -253,6 +264,16 @@ export const WS_METHODS = {
   serverRefreshProviderSkills: "server.refreshProviderSkills",
   attachmentsCreateUploadUrl: "attachments.createUploadUrl",
   attachmentsDelete: "attachments.delete",
+
+  // FD 报销 (DingTalk expense claims, one 报销单 per task)
+  fdReimbursementStart: "fdReimbursement.start",
+  fdReimbursementDiscard: "fdReimbursement.discard",
+  fdReimbursementAddFiles: "fdReimbursement.addFiles",
+  fdReimbursementEdit: "fdReimbursement.edit",
+  fdReimbursementListRelated: "fdReimbursement.listRelated",
+  fdReimbursementReview: "fdReimbursement.review",
+  fdReimbursementSubmit: "fdReimbursement.submit",
+  subscribeFdReimbursementClaim: "subscribeFdReimbursementClaim",
 
   // Source control methods
   sourceControlLookupRepository: "sourceControl.lookupRepository",
@@ -390,6 +411,56 @@ export const WsAttachmentsDeleteRpc = Rpc.make(WS_METHODS.attachmentsDelete, {
   payload: AttachmentDeleteInput,
   error: EnvironmentAuthorizationError,
 });
+
+const ReimbursementRpcError = Schema.Union([EnvironmentAuthorizationError, ReimbursementError]);
+
+export const WsFdReimbursementStartRpc = Rpc.make(WS_METHODS.fdReimbursementStart, {
+  payload: ReimbursementThreadInput,
+  success: ReimbursementStartResult,
+  error: EnvironmentAuthorizationError,
+});
+
+export const WsFdReimbursementDiscardRpc = Rpc.make(WS_METHODS.fdReimbursementDiscard, {
+  payload: ReimbursementThreadInput,
+  error: ReimbursementRpcError,
+});
+
+export const WsFdReimbursementAddFilesRpc = Rpc.make(WS_METHODS.fdReimbursementAddFiles, {
+  payload: ReimbursementAddFilesInput,
+  error: ReimbursementRpcError,
+});
+
+export const WsFdReimbursementEditRpc = Rpc.make(WS_METHODS.fdReimbursementEdit, {
+  payload: ReimbursementEditInput,
+  error: ReimbursementRpcError,
+});
+
+export const WsFdReimbursementListRelatedRpc = Rpc.make(WS_METHODS.fdReimbursementListRelated, {
+  payload: ReimbursementThreadInput,
+  success: ReimbursementListRelatedResult,
+  error: ReimbursementRpcError,
+});
+
+export const WsFdReimbursementReviewRpc = Rpc.make(WS_METHODS.fdReimbursementReview, {
+  payload: ReimbursementThreadInput,
+  error: ReimbursementRpcError,
+});
+
+export const WsFdReimbursementSubmitRpc = Rpc.make(WS_METHODS.fdReimbursementSubmit, {
+  payload: ReimbursementSubmitInput,
+  success: ReimbursementSubmitResult,
+  error: ReimbursementRpcError,
+});
+
+export const WsSubscribeFdReimbursementClaimRpc = Rpc.make(
+  WS_METHODS.subscribeFdReimbursementClaim,
+  {
+    payload: ReimbursementThreadInput,
+    success: ReimbursementClaimEvent,
+    error: EnvironmentAuthorizationError,
+    stream: true,
+  },
+);
 
 export const WsServerRefreshProviderSkillsRpc = Rpc.make(WS_METHODS.serverRefreshProviderSkills, {
   payload: ServerRefreshProviderSkillsInput,
@@ -822,6 +893,14 @@ export const LocalWsRpcGroup = RpcGroup.make(
   WsServerRefreshProviderSkillsRpc,
   WsAttachmentsCreateUploadUrlRpc,
   WsAttachmentsDeleteRpc,
+  WsFdReimbursementStartRpc,
+  WsFdReimbursementDiscardRpc,
+  WsFdReimbursementAddFilesRpc,
+  WsFdReimbursementEditRpc,
+  WsFdReimbursementListRelatedRpc,
+  WsFdReimbursementReviewRpc,
+  WsFdReimbursementSubmitRpc,
+  WsSubscribeFdReimbursementClaimRpc,
   WsServerSignalProcessRpc,
   WsServerReportClientActivityRpc,
   WsServerReportHostPowerStateRpc,

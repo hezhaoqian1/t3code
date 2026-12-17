@@ -117,6 +117,7 @@ import * as ProcessDiagnostics from "./diagnostics/ProcessDiagnostics.ts";
 import * as ProcessResourceMonitor from "./diagnostics/ProcessResourceMonitor.ts";
 import * as ResourceTelemetry from "./resourceTelemetry/ResourceTelemetry.ts";
 import * as UsageService from "./usage/UsageService.ts";
+import * as ReimbursementService from "./fd-reimbursement/ReimbursementService.ts";
 import * as TraceDiagnostics from "./diagnostics/TraceDiagnostics.ts";
 import * as SourceControlDiscovery from "./sourceControl/SourceControlDiscovery.ts";
 import * as SourceControlRepositoryService from "./sourceControl/SourceControlRepositoryService.ts";
@@ -392,6 +393,7 @@ const makeWsRpcLayer = (
       const processResourceMonitor = yield* ProcessResourceMonitor.ProcessResourceMonitor;
       const resourceTelemetry = yield* ResourceTelemetry.ResourceTelemetry;
       const usage = yield* UsageService.UsageService;
+      const reimbursement = yield* ReimbursementService.ReimbursementService;
       const fdRuntimeCredentials = yield* Effect.serviceOption(
         FdRuntimeCredentialStore.FdRuntimeCredentialStore,
       );
@@ -1777,6 +1779,46 @@ const makeWsRpcLayer = (
             WS_METHODS.attachmentsDelete,
             deletePendingAttachment(input.attachmentId),
             { "rpc.aggregate": "workspace" },
+          ),
+        [WS_METHODS.fdReimbursementStart]: (input) =>
+          observeRpcEffect(WS_METHODS.fdReimbursementStart, reimbursement.start(input.threadId), {
+            "rpc.aggregate": "fd-reimbursement",
+          }),
+        [WS_METHODS.fdReimbursementDiscard]: (input) =>
+          observeRpcEffect(
+            WS_METHODS.fdReimbursementDiscard,
+            reimbursement.discard(input.threadId),
+            { "rpc.aggregate": "fd-reimbursement" },
+          ),
+        [WS_METHODS.fdReimbursementAddFiles]: (input) =>
+          observeRpcEffect(WS_METHODS.fdReimbursementAddFiles, reimbursement.addFiles(input), {
+            "rpc.aggregate": "fd-reimbursement",
+          }),
+        [WS_METHODS.fdReimbursementEdit]: (input) =>
+          observeRpcEffect(WS_METHODS.fdReimbursementEdit, reimbursement.edit(input), {
+            "rpc.aggregate": "fd-reimbursement",
+          }),
+        [WS_METHODS.fdReimbursementListRelated]: (input) =>
+          observeRpcEffect(
+            WS_METHODS.fdReimbursementListRelated,
+            reimbursement.listRelated(input.threadId),
+            { "rpc.aggregate": "fd-reimbursement" },
+          ),
+        [WS_METHODS.fdReimbursementReview]: (input) =>
+          observeRpcEffect(
+            WS_METHODS.fdReimbursementReview,
+            reimbursement.review(input.threadId, "employee"),
+            { "rpc.aggregate": "fd-reimbursement" },
+          ),
+        [WS_METHODS.fdReimbursementSubmit]: (input) =>
+          observeRpcEffect(WS_METHODS.fdReimbursementSubmit, reimbursement.submit(input), {
+            "rpc.aggregate": "fd-reimbursement",
+          }),
+        [WS_METHODS.subscribeFdReimbursementClaim]: (input) =>
+          observeRpcStream(
+            WS_METHODS.subscribeFdReimbursementClaim,
+            reimbursement.claimEvents(input.threadId),
+            { "rpc.aggregate": "fd-reimbursement" },
           ),
         [WS_METHODS.serverRefreshProviderSkills]: (input) =>
           observeRpcEffect(

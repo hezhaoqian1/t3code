@@ -136,6 +136,24 @@ import {
   useConnectorStates,
 } from "../../state/connectors";
 import { WorkspacePicker } from "./WorkspacePicker";
+import {
+  ReimbursementComposerCard,
+  ReimbursementStartingCard,
+} from "../reimbursement/ReimbursementComposerCard";
+import { useReimbursementClaim } from "../../state/reimbursement";
+import {
+  REIMBURSEMENT_SKILL_DESCRIPTION,
+  REIMBURSEMENT_SKILL_LABEL,
+  discardReimbursementClaim,
+  useReimbursementLaunchRequest,
+  useReimbursementStarting,
+  useReimbursementLauncher,
+} from "../../reimbursement/reimbursementLaunch";
+import {
+  addReimbursementFiles,
+  hasInvoicesInFlight,
+  usePendingInvoices,
+} from "../../reimbursement/reimbursementUploads";
 import { FdModelSelector } from "./FdModelSelector";
 import { isElectron } from "../../env";
 import {
@@ -442,6 +460,7 @@ const ComposerFooterPrimaryActions = memo(function ComposerFooterPrimaryActions(
   isConnecting: boolean;
   isEnvironmentUnavailable: boolean;
   hasSendableContent: boolean;
+  sendLabel?: string | null;
   preserveComposerFocusOnPointerDown?: boolean;
   onPreviousPendingQuestion: () => void;
   onInterrupt: () => void;
@@ -464,6 +483,7 @@ const ComposerFooterPrimaryActions = memo(function ComposerFooterPrimaryActions(
         isEnvironmentUnavailable={props.isEnvironmentUnavailable}
         isPreparingWorktree={props.isPreparingWorktree}
         hasSendableContent={props.hasSendableContent}
+        sendLabel={props.sendLabel ?? null}
         preserveComposerFocusOnPointerDown={props.preserveComposerFocusOnPointerDown ?? false}
         onPreviousPendingQuestion={props.onPreviousPendingQuestion}
         onInterrupt={props.onInterrupt}
@@ -662,7 +682,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
     activeThread,
     activeProjectRef,
     activeProjectTitle,
-    isServerThread: _isServerThread,
+    isServerThread,
     isLocalDraftThread: _isLocalDraftThread,
     officeMode,
     forceExpandedOnMobile,
@@ -901,8 +921,34 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
   const modelUnavailableMessage = selectedProviderEntry?.models.length
     ? "当前模型已不可用，请切换 Flash 重试。"
     : "暂无可用模型，请刷新模型列表或联系管理员。";
+  // 钉钉报销: a new task's 报销单 sits above the box until the first send.
+  const reimbursementClaim = useReimbursementClaim(environmentId, activeThreadId).claim;
+  const reimbursementDraft =
+    reimbursementClaim !== null && routeKind === "draft" && !isServerThread;
+  const reimbursementStarting =
+    useReimbursementStarting(activeThreadId) &&
+    reimbursementClaim === null &&
+    routeKind === "draft" &&
+    !isServerThread;
+  const invoicesInFlight = hasInvoicesInFlight(usePendingInvoices(activeThreadId));
+  const launchReimbursement = useReimbursementLauncher();
+  const reimbursementLaunchTarget = useMemo(
+    () =>
+      activeThreadId
+        ? {
+            environmentId,
+            threadId: activeThreadId,
+            fresh: routeKind === "draft" && !isServerThread,
+            hasClaim: reimbursementClaim !== null,
+          }
+        : null,
+    [activeThreadId, environmentId, isServerThread, reimbursementClaim, routeKind],
+  );
+  useReimbursementLaunchRequest(reimbursementLaunchTarget);
   const sendDisabledReason =
-    suppliedSendDisabledReason ?? (modelUnavailable ? modelUnavailableMessage : null);
+    suppliedSendDisabledReason ??
+    (invoicesInFlight ? "发票还在上传，稍等一下" : null) ??
+    (modelUnavailable ? modelUnavailableMessage : null);
   const isSendDisabled = sendDisabledReason !== null;
   const selectedProviderStatus = useMemo(
     () => selectedProviderEntry?.snapshot ?? null,
@@ -1044,28 +1090,29 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
   // ------------------------------------------------------------------
   // Derived: composer send state
   // ------------------------------------------------------------------
-  const composerSendState = useMemo(
-    () =>
-      deriveComposerSendState({
-        prompt,
-        imageCount: composerImages.length,
-        documentCount: composerDocuments.length,
-        terminalContexts: composerTerminalContexts,
-        elementContextCount:
-          composerElementContexts.length +
-          composerPreviewAnnotations.length +
-          composerReviewComments.length,
-      }),
-    [
-      composerElementContexts.length,
-      composerDocuments.length,
-      composerImages.length,
-      composerPreviewAnnotations.length,
-      composerReviewComments.length,
-      composerTerminalContexts,
+  const composerSendState = useMemo(() => {
+    const state = deriveComposerSendState({
       prompt,
-    ],
-  );
+      imageCount: composerImages.length,
+      documentCount: composerDocuments.length,
+      terminalContexts: composerTerminalContexts,
+      elementContextCount:
+        composerElementContexts.length +
+        composerPreviewAnnotations.length +
+        composerReviewComments.length,
+    });
+    // An empty box still hands the 报销单 to the AI with a default sentence.
+    return reimbursementDraft ? { ...state, hasSendableContent: true } : state;
+  }, [
+    reimbursementDraft,
+    composerElementContexts.length,
+    composerDocuments.length,
+    composerImages.length,
+    composerPreviewAnnotations.length,
+    composerReviewComments.length,
+    composerTerminalContexts,
+    prompt,
+  ]);
 
   // ------------------------------------------------------------------
   // Derived: composer trigger / menu
@@ -1130,17 +1177,36 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
       return searchSlashCommandItems(slashCommandItems, query);
     }
     if (composerTrigger.kind === "skill") {
-      return searchProviderSkills(businessCapabilitySkills, composerTrigger.query).map((skill) => ({
-        id: `skill:${selectedProvider}:${skill.name}`,
-        type: "skill" as const,
-        provider: selectedProvider,
-        skill,
-        label: formatProviderSkillDisplayName(skill),
-        description:
-          skill.shortDescription ??
-          skill.description ??
-          (skill.scope ? `${skill.scope} skill` : "Run provider skill"),
-      }));
+      const query = composerTrigger.query.trim().toLowerCase();
+      const builtIn: ComposerCommandItem[] =
+        isElectron &&
+        (query === "" ||
+          REIMBURSEMENT_SKILL_LABEL.includes(query) ||
+          "报销 baoxiao reimbursement dingtalk".includes(query))
+          ? [
+              {
+                id: "task:reimbursement",
+                type: "task",
+                task: "reimbursement",
+                label: REIMBURSEMENT_SKILL_LABEL,
+                description: REIMBURSEMENT_SKILL_DESCRIPTION,
+              },
+            ]
+          : [];
+      return [
+        ...builtIn,
+        ...searchProviderSkills(businessCapabilitySkills, composerTrigger.query).map((skill) => ({
+          id: `skill:${selectedProvider}:${skill.name}`,
+          type: "skill" as const,
+          provider: selectedProvider,
+          skill,
+          label: formatProviderSkillDisplayName(skill),
+          description:
+            skill.shortDescription ??
+            skill.description ??
+            (skill.scope ? `${skill.scope} skill` : "Run provider skill"),
+        })),
+      ];
     }
     return [];
   }, [
@@ -1753,6 +1819,19 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
         }
         return;
       }
+      if (item.type === "task") {
+        const replacementRangeEnd = extendReplacementRangeForTrailingSpace(
+          snapshot.value,
+          trigger.rangeEnd,
+          "",
+        );
+        const applied = applyPromptReplacement(trigger.rangeStart, replacementRangeEnd, "", {
+          expectedText: snapshot.value.slice(trigger.rangeStart, replacementRangeEnd),
+        });
+        if (applied) setComposerHighlightedItemId(null);
+        void launchReimbursement(reimbursementLaunchTarget);
+        return;
+      }
       if (item.type === "skill") {
         const replacement = `$${item.skill.name} `;
         const replacementRangeEnd = extendReplacementRangeForTrailingSpace(
@@ -1772,7 +1851,13 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
         return;
       }
     },
-    [applyPromptReplacement, handleInteractionModeChange, resolveActiveComposerTrigger],
+    [
+      applyPromptReplacement,
+      handleInteractionModeChange,
+      launchReimbursement,
+      reimbursementLaunchTarget,
+      resolveActiveComposerTrigger,
+    ],
   );
 
   const onComposerMenuItemHighlighted = useCallback(
@@ -2708,6 +2793,14 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
     dragDepthRef.current = 0;
     setIsDragOverComposer(false);
     const files = Array.from(event.dataTransfer.files);
+    if (reimbursementDraft && reimbursementClaim) {
+      void addReimbursementFiles({
+        environmentId,
+        threadId: reimbursementClaim.threadId,
+        files,
+      });
+      return;
+    }
     const imageFiles = files.filter(isComposerImageFile);
     const documentFiles = isElectron ? files.filter((file) => !isComposerImageFile(file)) : [];
     void addComposerImages(imageFiles);
@@ -3047,6 +3140,11 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
             scheduleComposerCollapseCheck();
           }}
         >
+          {!isComposerCollapsedMobile && reimbursementDraft && reimbursementClaim ? (
+            <ReimbursementComposerCard environmentId={environmentId} claim={reimbursementClaim} />
+          ) : !isComposerCollapsedMobile && reimbursementStarting ? (
+            <ReimbursementStartingCard />
+          ) : null}
           {!isComposerCollapsedMobile &&
             (activePendingApproval ? (
               <div className="rounded-t-[19px] border-b border-border/65 bg-muted/20">
@@ -3449,13 +3547,15 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
                           ? "请先在上方选择一个空间"
                           : noProviderAvailable
                             ? "请先在设置中启用模型服务"
-                            : phase === "disconnected"
-                              ? "继续提出修改，或添加图片"
-                              : phase === "running"
-                                ? settings.followUpBehavior === "steer"
-                                  ? "AI 正在工作，回车立即引导当前任务"
-                                  : "AI 正在工作，可继续输入，回车加入排队"
-                                : "输入任务，@ 引用文件，$ 使用 Skill，/ 使用命令"
+                            : reimbursementDraft
+                              ? "写一句说明就行，AI 会根据发票和这句话补全明细"
+                              : phase === "disconnected"
+                                ? "继续提出修改，或添加图片"
+                                : phase === "running"
+                                  ? settings.followUpBehavior === "steer"
+                                    ? "AI 正在工作，回车立即引导当前任务"
+                                    : "AI 正在工作，可继续输入，回车加入排队"
+                                  : "输入任务，@ 引用文件，$ 使用 Skill，/ 使用命令"
                 }
                 disabled={isConnecting || isComposerApprovalState || projectSelectionRequired}
               />
@@ -3544,6 +3644,11 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
                   onOpenLocalSkills={() => openComposerTrigger("$")}
                   onOpenConnectors={() => void navigate({ to: "/connectors" })}
                   onOpenPresentation={() => setPresentationOpen(true)}
+                  onStartReimbursement={
+                    isElectron
+                      ? () => void launchReimbursement(reimbursementLaunchTarget)
+                      : undefined
+                  }
                 />
 
                 <PresentationAction
@@ -3570,6 +3675,26 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
                 <FdSkillPicker
                   threadId={activeThreadId}
                   environmentId={environmentId}
+                  reimbursement={
+                    isElectron
+                      ? {
+                          active: reimbursementClaim !== null,
+                          onSelect: () => void launchReimbursement(reimbursementLaunchTarget),
+                          onRemove: () => {
+                            if (reimbursementClaim) {
+                              void discardReimbursementClaim({
+                                environmentId,
+                                claim: reimbursementClaim,
+                              });
+                            }
+                          },
+                          // Once the task is under way the 报销单 lives in the side panel.
+                          onShow: reimbursementDraft
+                            ? undefined
+                            : () => void launchReimbursement(reimbursementLaunchTarget),
+                        }
+                      : undefined
+                  }
                   skills={businessCapabilitySkills}
                   providerCatalogState={providerSkillCatalogState}
                   openRequest={fdSkillPickerOpenRequest}
@@ -3635,6 +3760,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
                   }
                   isPreparingWorktree={isPreparingWorktree}
                   hasSendableContent={composerSendState.hasSendableContent}
+                  sendLabel={reimbursementDraft ? "交给 AI 整理" : null}
                   preserveComposerFocusOnPointerDown={isMobileViewport}
                   onPreviousPendingQuestion={onPreviousActivePendingUserInputQuestion}
                   onInterrupt={handleInterruptPrimaryAction}

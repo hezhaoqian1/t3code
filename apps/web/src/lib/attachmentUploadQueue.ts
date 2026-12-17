@@ -348,6 +348,15 @@ export function releaseAttachmentUpload(id: string): void {
   clearUploadState(id);
 }
 
+/**
+ * Forgets an upload the local service has taken over: it moved the pending copy
+ * itself, so there is nothing left to delete.
+ */
+export function forgetAttachmentUpload(id: string): void {
+  jobsByAttachmentId.delete(id);
+  clearUploadState(id);
+}
+
 export function retryAttachmentUpload(input: {
   readonly environmentId: EnvironmentId;
   readonly attachment: UploadableAttachment;

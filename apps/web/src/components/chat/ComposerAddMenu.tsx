@@ -4,6 +4,7 @@ import {
   ImagePlusIcon,
   PlugZapIcon,
   PlusIcon,
+  ReceiptTextIcon,
   ShieldCheckIcon,
   SparklesIcon,
   SquareTerminalIcon,
@@ -36,6 +37,8 @@ export const ComposerAddMenu = memo(function ComposerAddMenu(props: {
   readonly onOpenLocalSkills: () => void;
   readonly onOpenConnectors: () => void;
   readonly onOpenPresentation: () => void;
+  /** 钉钉报销 (desktop only): opens a 报销单 in this new task, or a new task. */
+  readonly onStartReimbursement?: (() => void) | undefined;
 }) {
   const { available, connectedNames, checking } = props.connectorState;
   const connectorDescription = !available
@@ -108,6 +111,17 @@ export const ComposerAddMenu = memo(function ComposerAddMenu(props: {
             </span>
           </span>
         </MenuItem>
+        {props.onStartReimbursement ? (
+          <MenuItem onClick={props.onStartReimbursement}>
+            <ReceiptTextIcon />
+            <span className="min-w-0 flex-1">
+              <span className="block">钉钉报销</span>
+              <span className="block text-[11px] text-muted-foreground">
+                拖入发票，AI 整理好再提交到钉钉
+              </span>
+            </span>
+          </MenuItem>
+        ) : null}
         <MenuItem onClick={props.onOpenTerminal}>
           <SquareTerminalIcon />
           <span className="min-w-0 flex-1">

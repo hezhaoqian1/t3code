@@ -1,10 +1,14 @@
 // @effect-diagnostics nodeBuiltinImport:off,runEffectInsideEffect:off
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
+import type * as Schema from "effect/Schema";
 import {
   type DesktopBackendConnector,
+  type FdSkillSelectionFields,
   fdSkillVersionIdsOf,
   type ProviderInstanceId,
+  type ProviderSessionStartInput,
+  type ThreadId,
 } from "@t3tools/contracts";
 import type { FdServerRuntimeCredentialProjection } from "@t3tools/contracts/fd/runtime-credentials";
 import * as NodeFSP from "node:fs/promises";
@@ -29,6 +33,70 @@ import { enabledConnectors, withFdConnectorInstructions } from "./FdConnectorIns
 import { prepareFdManagedCodexHome } from "./FdManagedCodexHome.ts";
 import { FD_RESPONSES_PROVIDERS } from "./ResponsesModelCatalog.ts";
 import { findResponsesCodexModel } from "./ResponsesCodexConfig.ts";
+import type { CodexSessionRuntimeOptions } from "../provider/Layers/CodexSessionRuntime.ts";
+
+type SessionRuntime = Pick<
+  CodexSessionRuntimeOptions,
+  "developerInstructions" | "dynamicTools" | "dynamicToolExecutor"
+>;
+
+/**
+ * Instructions and local tools a task brings with it, such as a 钉钉报销 task's
+ * 报销单 tools. Calls run in this process against the calling task.
+ */
+export interface FdTaskRuntime {
+  readonly developerInstructions: string;
+  readonly tools: ReadonlyArray<{
+    readonly name: string;
+    readonly description: string;
+    readonly inputSchema: Schema.Json;
+  }>;
+  readonly handles: (tool: string) => boolean;
+  readonly execute: (
+    tool: string,
+    argumentsValue: unknown,
+  ) => Effect.Effect<{ readonly success: boolean; readonly text: string }>;
+}
+
+/** Adds a task's own instructions and tools to whatever runtime the session resolved. */
+export function withFdTaskRuntime(
+  runtime: SessionRuntime,
+  task: FdTaskRuntime | undefined,
+): SessionRuntime {
+  if (!task) return runtime;
+  const taskTools = task.tools.map((tool) => ({
+    type: "function" as const,
+    name: tool.name,
+    description: tool.description,
+    inputSchema: tool.inputSchema,
+  }));
+  const previous = runtime.dynamicToolExecutor;
+  return {
+    developerInstructions: runtime.developerInstructions
+      ? `${runtime.developerInstructions}\n\n${task.developerInstructions}`
+      : task.developerInstructions,
+    dynamicTools: [
+      ...(runtime.dynamicTools ?? []).filter((tool) => !task.handles(tool.name)),
+      ...taskTools,
+    ],
+    dynamicToolExecutor: (request) =>
+      task.handles(request.tool)
+        ? task.execute(request.tool, request.arguments).pipe(
+            Effect.map((result) => ({
+              success: result.success,
+              contentItems: [{ type: "inputText" as const, text: result.text }],
+            })),
+          )
+        : previous
+          ? previous(request)
+          : Effect.succeed({
+              success: false,
+              contentItems: [
+                { type: "inputText" as const, text: `没有 ${request.tool} 这个工具。` },
+              ],
+            }),
+  };
+}
 
 export async function resolveFdCodexTurnSkills(input: {
   readonly cwd: string;
@@ -137,6 +205,8 @@ export const makeFdCodexAdapter = Effect.fn("makeFdCodexAdapter")(function* (inp
   readonly binaryPath?: string;
   /** Local attachment tools offered to every session; FD Skill tools are added alongside. */
   readonly documentTools?: AttachmentToolSet;
+  /** A task's own instructions and tools, read when its session starts. */
+  readonly taskRuntime?: (threadId: ThreadId) => Effect.Effect<FdTaskRuntime | undefined>;
 }) {
   const credentials = yield* FdRuntimeCredentialStore;
   const serverConfig = yield* ServerConfig;
@@ -220,85 +290,92 @@ export const makeFdCodexAdapter = Effect.fn("makeFdCodexAdapter")(function* (inp
               detail: "Selected local Skill could not be loaded safely.",
             }),
         }),
-      resolveSessionRuntime: (session) => {
-        const documents = input.documentTools
-          ? fdDocumentToolRuntime(input.documentTools, session.threadId)
-          : undefined;
-        const skillVersionIds = fdSkillVersionIdsOf(session);
-        if (skillVersionIds.length === 0) {
-          return withFdConnectorInstructions(
-            Effect.succeed(documents ?? {}),
-            serverConfig.fdConnectors,
-          );
-        }
-        return withFdConnectorInstructions(
-          Effect.tryPromise({
-            try: () =>
-              Promise.all(
-                skillVersionIds.map((skillVersionId) =>
-                  enterpriseClient.getRuntimeContext({
-                    skillVersionId,
-                    clientThreadId: session.threadId,
-                  }),
-                ),
-              ),
-            catch: (cause) =>
-              new ProviderAdapterRequestError({
-                provider: FD_DEEPSEEK_DRIVER_KIND,
-                method: "session/start",
-                detail: "Authorized FD Skill runtime context is unavailable.",
-                cause,
-              }),
-          }).pipe(
-            Effect.map((runtimeContexts) => {
-              const skills = mergeFdSkillRuntimeContexts(runtimeContexts);
-              return {
-                developerInstructions: skills.developerInstructions,
-                dynamicTools: [
-                  ...skills.tools.map((tool) => ({
-                    type: "function" as const,
-                    name: tool.name,
-                    description: tool.description,
-                    inputSchema: tool.input_schema,
-                  })),
-                  // The gateway owns an FD Skill session's tool contract: if one
-                  // of its tools ever shares a name with a document tool, it wins.
-                  ...(documents?.dynamicTools ?? []).filter(
-                    (tool) => skills.ownerOf(tool.name) === undefined,
-                  ),
-                ],
-                dynamicToolExecutor: (request) => {
-                  const owner = skills.ownerOf(request.tool);
-                  if (!owner && documents && input.documentTools?.handles(request.tool)) {
-                    return documents.dynamicToolExecutor(request);
-                  }
-                  // A tool no selected Skill offers still goes to the gateway,
-                  // which refuses it and records the attempt.
-                  const target = owner ?? skills.fallbackOwner;
-                  return executeFdEnterpriseToolCall(
-                    enterpriseClient,
-                    {
-                      skillVersionId: target.skillVersionId,
-                      releaseDigest: target.releaseDigest,
-                      clientThreadId: session.threadId,
-                      providerThreadId: request.threadId,
-                      turnId: request.turnId,
-                      callId: request.callId,
-                      tool: request.tool,
-                      arguments: request.arguments,
-                      timeoutSeconds: owner?.timeoutSeconds,
-                    },
-                    { taskFolder: session.cwd },
-                  );
-                },
-              };
-            }),
-          ),
-          serverConfig.fdConnectors,
-        );
-      },
+      resolveSessionRuntime: (session) =>
+        Effect.zipWith(
+          resolveSkillRuntime(session),
+          input.taskRuntime ? input.taskRuntime(session.threadId) : Effect.succeed(undefined),
+          withFdTaskRuntime,
+        ),
     },
   );
+
+  function resolveSkillRuntime(session: ProviderSessionStartInput & FdSkillSelectionFields) {
+    const documents = input.documentTools
+      ? fdDocumentToolRuntime(input.documentTools, session.threadId)
+      : undefined;
+    const skillVersionIds = fdSkillVersionIdsOf(session);
+    if (skillVersionIds.length === 0) {
+      return withFdConnectorInstructions(
+        Effect.succeed(documents ?? {}),
+        serverConfig.fdConnectors,
+      );
+    }
+    return withFdConnectorInstructions(
+      Effect.tryPromise({
+        try: () =>
+          Promise.all(
+            skillVersionIds.map((skillVersionId) =>
+              enterpriseClient.getRuntimeContext({
+                skillVersionId,
+                clientThreadId: session.threadId,
+              }),
+            ),
+          ),
+        catch: (cause) =>
+          new ProviderAdapterRequestError({
+            provider: FD_DEEPSEEK_DRIVER_KIND,
+            method: "session/start",
+            detail: "Authorized FD Skill runtime context is unavailable.",
+            cause,
+          }),
+      }).pipe(
+        Effect.map((runtimeContexts) => {
+          const skills = mergeFdSkillRuntimeContexts(runtimeContexts);
+          return {
+            developerInstructions: skills.developerInstructions,
+            dynamicTools: [
+              ...skills.tools.map((tool) => ({
+                type: "function" as const,
+                name: tool.name,
+                description: tool.description,
+                inputSchema: tool.input_schema,
+              })),
+              // The gateway owns an FD Skill session's tool contract: if one
+              // of its tools ever shares a name with a document tool, it wins.
+              ...(documents?.dynamicTools ?? []).filter(
+                (tool) => skills.ownerOf(tool.name) === undefined,
+              ),
+            ],
+            dynamicToolExecutor: (request) => {
+              const owner = skills.ownerOf(request.tool);
+              if (!owner && documents && input.documentTools?.handles(request.tool)) {
+                return documents.dynamicToolExecutor(request);
+              }
+              // A tool no selected Skill offers still goes to the gateway,
+              // which refuses it and records the attempt.
+              const target = owner ?? skills.fallbackOwner;
+              return executeFdEnterpriseToolCall(
+                enterpriseClient,
+                {
+                  skillVersionId: target.skillVersionId,
+                  releaseDigest: target.releaseDigest,
+                  clientThreadId: session.threadId,
+                  providerThreadId: request.threadId,
+                  turnId: request.turnId,
+                  callId: request.callId,
+                  tool: request.tool,
+                  arguments: request.arguments,
+                  timeoutSeconds: owner?.timeoutSeconds,
+                },
+                { taskFolder: session.cwd },
+              );
+            },
+          };
+        }),
+      ),
+      serverConfig.fdConnectors,
+    );
+  }
 });
 
 interface FdSkillToolOwner {

@@ -2,6 +2,7 @@ import {
   Building2Icon,
   CheckIcon,
   ChevronDownIcon,
+  ReceiptTextIcon,
   RefreshCwIcon,
   ShieldCheckIcon,
   XIcon,
@@ -129,6 +130,22 @@ export function FdSkillPicker(props: {
   openRequest?: number;
   /** Environment whose catalog the refresh button rescans; omit to hide it. */
   environmentId?: EnvironmentId | null;
+  /**
+   * The built-in 钉钉报销 task (desktop only): it is not a gateway Skill but a
+   * flow of its own, so picking it opens the task's 报销单.
+   */
+  /**
+   * 钉钉报销, shown first. Like the Skills below, clicking it while it is picked removes it
+   * (the 报销单 goes); `onShow` reopens a picked one's 报销单 in the side panel.
+   */
+  reimbursement?:
+    | {
+        readonly active: boolean;
+        readonly onSelect: () => void;
+        readonly onRemove: () => void;
+        readonly onShow?: (() => void) | undefined;
+      }
+    | undefined;
 }) {
   const providerCatalogState = props.providerCatalogState ?? "ready";
   const [open, setOpen] = useState(false);
@@ -167,6 +184,10 @@ export function FdSkillPicker(props: {
     .filter((skill) => selectedVersionIds.includes(versionIdFromPath(skill.path)!))
     .map(formatProviderSkillDisplayName);
   const hasSelection = selectedVersionIds.length > 0;
+  // The button names the 报销 task too, so the employee sees what this task is for.
+  const shownNames = props.reimbursement?.active
+    ? ["钉钉报销", ...selectedSkillNames]
+    : selectedSkillNames;
   const limitReached = selectedVersionIds.length >= MAX_FD_SKILLS_PER_TURN;
 
   useEffect(() => {
@@ -267,14 +288,10 @@ export function FdSkillPicker(props: {
         type="button"
         aria-haspopup="listbox"
         aria-expanded={open}
-        aria-label={
-          selectedSkillNames.length > 0
-            ? `FD Skills：${selectedSkillNames.join("、")}`
-            : "FD Skills"
-        }
+        aria-label={shownNames.length > 0 ? `FD Skills：${shownNames.join("、")}` : "FD Skills"}
         title={
-          selectedSkillNames.length > 1
-            ? `已选 ${selectedSkillNames.length} 个：${selectedSkillNames.join("、")}`
+          shownNames.length > 1
+            ? `已选 ${shownNames.length} 个：${shownNames.join("、")}`
             : "选择 FD Skill（可多选）"
         }
         disabled={!props.threadId}
@@ -282,14 +299,14 @@ export function FdSkillPicker(props: {
         onClick={() => setOpen((value) => !value)}
         className={cn(
           "inline-flex h-8 max-w-48 items-center gap-1.5 rounded-lg border px-2.5 text-xs transition-colors",
-          hasSelection
+          shownNames.length > 0
             ? "border-primary/50 bg-primary/10 text-foreground"
             : "border-border/70 bg-background/40 text-muted-foreground hover:bg-background/80 hover:text-foreground",
           !props.threadId && "cursor-not-allowed opacity-50",
         )}
       >
         <ShieldCheckIcon className="size-3.5 shrink-0" aria-hidden="true" />
-        <span className="truncate">{fdSkillSelectionLabel(selectedSkillNames)}</span>
+        <span className="truncate">{fdSkillSelectionLabel(shownNames)}</span>
         <ChevronDownIcon className="size-3 shrink-0" aria-hidden="true" />
       </button>
 
@@ -339,6 +356,52 @@ export function FdSkillPicker(props: {
                 >
                   所选 FD Skill 权限已更新，已为你清除。
                 </p>
+              ) : null}
+              {props.reimbursement ? (
+                <div className="mb-1.5 flex items-stretch gap-1 border-b border-border/60 pb-1.5">
+                  <button
+                    type="button"
+                    role="option"
+                    aria-selected={props.reimbursement.active}
+                    title={
+                      props.reimbursement.active ? "再点一次取消，报销单会一起移除" : undefined
+                    }
+                    onClick={() => {
+                      setOpen(false);
+                      if (props.reimbursement?.active) props.reimbursement.onRemove();
+                      else props.reimbursement?.onSelect();
+                    }}
+                    className={cn(
+                      "flex min-h-9 min-w-0 flex-1 items-center gap-2.5 rounded-md border border-transparent px-2.5 py-2 text-left transition-colors hover:border-border/70 hover:bg-muted/70",
+                      props.reimbursement.active && "border-primary/25 bg-primary/8",
+                    )}
+                  >
+                    <ReceiptTextIcon className="size-4 shrink-0 text-primary" aria-hidden="true" />
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-sm">钉钉报销</span>
+                      <span className="block truncate text-[11px] text-muted-foreground">
+                        {props.reimbursement.active
+                          ? "已选 · 再点一次取消，报销单会一起移除"
+                          : "拖入发票，AI 帮你整理好再提交到钉钉"}
+                      </span>
+                    </span>
+                    {props.reimbursement.active ? (
+                      <CheckIcon className="size-4 shrink-0" aria-hidden="true" />
+                    ) : null}
+                  </button>
+                  {props.reimbursement.active && props.reimbursement.onShow ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setOpen(false);
+                        props.reimbursement?.onShow?.();
+                      }}
+                      className="shrink-0 rounded-md px-2.5 text-xs text-muted-foreground transition-colors hover:bg-muted/70 hover:text-foreground"
+                    >
+                      查看
+                    </button>
+                  ) : null}
+                </div>
               ) : null}
               {hasSelection ? (
                 <button

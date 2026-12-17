@@ -173,6 +173,8 @@ export interface FdDeepSeekAdapterOptions {
   readonly visionService?: FdVisionService;
   /** Called with each turn's model before it starts, for tools that run during the turn. */
   readonly observeTurnModel?: (threadId: ThreadId, model: string) => void;
+  /** Called with each turn's text before it starts, e.g. to note amounts an employee wrote. */
+  readonly observeTurnInput?: (threadId: ThreadId, text: string) => Effect.Effect<void>;
   readonly nativeSkillCatalogForSession?: (
     input: ProviderSessionStartInput,
   ) => Promise<NativeSkillCatalog>;
@@ -1098,6 +1100,9 @@ export const makeFdDeepSeekAdapter = Effect.fn("makeFdDeepSeekAdapter")(function
       });
     }
     options.observeTurnModel?.(input.threadId, selectedModel);
+    if (inputText && options.observeTurnInput) {
+      yield* options.observeTurnInput(input.threadId, inputText);
+    }
     if (
       !options.ordinaryAdapter &&
       (input.additionalFdSkillVersionIds?.length ?? 0) > 0 &&

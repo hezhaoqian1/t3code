@@ -130,6 +130,9 @@ import {
   type RightPanelSurface,
   useRightPanelStore,
 } from "../rightPanelStore";
+import { ReimbursementPanel } from "./reimbursement/ReimbursementPanel";
+import { DEFAULT_REIMBURSEMENT_PROMPT } from "../reimbursement/claimView";
+import { useReimbursementClaim } from "../state/reimbursement";
 import {
   isPreviewSupportedInRuntime,
   setActivePreviewTab,
@@ -442,6 +445,8 @@ const PreviewPanel = lazy(() =>
 const DiffPanel = lazy(() => import("./DiffPanel"));
 const FilePreviewPanel = lazy(() => import("./files/FilePreviewPanel"));
 const EMPTY_PENDING_FILE_SURFACE_IDS: ReadonlySet<string> = new Set();
+/** 钉钉报销 tasks whose 报销单 tab was opened for the employee this session. */
+const reimbursementPanelOpenedThreadKeys = new Set<string>();
 const TYPE_TO_FOCUS_EDITABLE_SELECTOR = [
   "input",
   "textarea",
@@ -1582,6 +1587,20 @@ function ChatViewContent(props: ChatViewProps) {
     [activeThreadEnvironmentId, activeThreadId],
   );
   const activeThreadKey = activeThreadRef ? scopedThreadKey(activeThreadRef) : null;
+  const reimbursementClaim = useReimbursementClaim(activeThreadEnvironmentId, activeThreadId).claim;
+  // A 钉钉报销 task shows its 报销单 beside the chat once the AI takes over,
+  // once per task: closing the tab keeps it closed.
+  useEffect(() => {
+    if (!activeThreadRef || !activeThreadKey || !isServerThread || !reimbursementClaim) return;
+    if (reimbursementPanelOpenedThreadKeys.has(activeThreadKey)) return;
+    reimbursementPanelOpenedThreadKeys.add(activeThreadKey);
+    const panel = selectThreadRightPanelState(
+      useRightPanelStore.getState().byThreadKey,
+      activeThreadRef,
+    );
+    if (panel.isOpen && panel.surfaces.some((surface) => surface.kind === "reimbursement")) return;
+    useRightPanelStore.getState().open(activeThreadRef, "reimbursement");
+  }, [activeThreadKey, activeThreadRef, isServerThread, reimbursementClaim]);
   const [timelineAnchor, setTimelineAnchor] = useState<{
     readonly threadKey: string | null;
     readonly messageId: MessageId | null;
@@ -4883,7 +4902,12 @@ function ChatViewContent(props: ChatViewProps) {
             },
           ]
         : sendContextPreviewAnnotations;
-    const promptForSend = regenerateText ?? promptRef.current;
+    // A new 钉钉报销 task can be handed to the AI with nothing typed.
+    const promptForSend =
+      regenerateText ??
+      (reimbursementClaim && !isServerThread && promptRef.current.trim().length === 0
+        ? DEFAULT_REIMBURSEMENT_PROMPT
+        : promptRef.current);
     const inferredPresentationIntent = detectPresentationIntent(promptForSend);
     const nativeSkillNames =
       selectedNativeSkillNames.length > 0
@@ -6171,6 +6195,11 @@ function ChatViewContent(props: ChatViewProps) {
           initialGitScope={initialDiffPanelGitScope}
         />
       </Suspense>
+    ) : activeRightPanelSurface?.kind === "reimbursement" ? (
+      <ReimbursementPanel
+        environmentId={activeThreadRef?.environmentId ?? null}
+        threadId={activeThreadRef?.threadId ?? null}
+      />
     ) : activeRightPanelSurface?.kind === "agents" ? (
       <AgentsPanel
         model={agentPanelModel}

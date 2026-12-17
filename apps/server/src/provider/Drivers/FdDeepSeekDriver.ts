@@ -44,6 +44,7 @@ import {
   FdSkillCatalog,
 } from "../../fd-skills/FdEnterpriseAgentClient.ts";
 import { FdEnterpriseThreadRuntime } from "../../fd-skills/FdEnterpriseThreadRuntime.ts";
+import { ReimbursementService } from "../../fd-reimbursement/ReimbursementService.ts";
 import { NativeSkillCatalog } from "../../fd-skills/NativeSkillCatalog.ts";
 import * as VcsProcess from "../../vcs/VcsProcess.ts";
 import * as WorkspaceEntries from "../../workspace/WorkspaceEntries.ts";
@@ -242,6 +243,8 @@ export const FdDeepSeekDriver: ProviderDriver<FdDeepSeekConfig, FdDeepSeekDriver
       const credentials = yield* FdRuntimeCredentialStore;
       const platform = yield* HostProcessPlatform;
       const enterpriseRuntime = yield* Effect.serviceOption(FdEnterpriseThreadRuntime);
+      // 钉钉报销 tasks bring their 报销单 tools; absent in builds without the service.
+      const reimbursement = yield* Effect.serviceOption(ReimbursementService);
       const workspaceFileSystem = yield* WorkspaceFileSystem.WorkspaceFileSystem;
       const workspaceEntries = yield* WorkspaceEntries.WorkspaceEntries;
       const processRunner = yield* ProcessRunner.ProcessRunner;
@@ -267,6 +270,12 @@ export const FdDeepSeekDriver: ProviderDriver<FdDeepSeekConfig, FdDeepSeekDriver
       const ordinaryAdapter = yield* makeFdCodexAdapter({
         instanceId,
         documentTools: attachmentTools,
+        ...(Option.isSome(reimbursement)
+          ? {
+              taskRuntime: (threadId) =>
+                reimbursement.value.agentRuntime(threadId).pipe(Effect.map(Option.getOrUndefined)),
+            }
+          : {}),
       });
       const enterpriseClient = new FdEnterpriseAgentClient({
         credentials: () => Effect.runPromise(credentials.current).then(Option.getOrUndefined),
@@ -351,6 +360,12 @@ export const FdDeepSeekDriver: ProviderDriver<FdDeepSeekConfig, FdDeepSeekDriver
         observeTurnModel: (threadId, model) => {
           threadModels.set(threadId, model);
         },
+        ...(Option.isSome(reimbursement)
+          ? {
+              observeTurnInput: (threadId, text) =>
+                reimbursement.value.observeEmployeeMessage(threadId, text),
+            }
+          : {}),
         prepareAttachments: (turn, model, signal, onProgress) =>
           prepareAttachments({
             platform,

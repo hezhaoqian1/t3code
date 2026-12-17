@@ -13,18 +13,23 @@ export interface FdCodexConnectorEnvironment {
 }
 
 /** Each vendor CLI reads its login from the directory named by this variable. */
-/** Where each vendor CLI keeps its login, pointed at FD's private connector folder. */
-const CONNECTOR_ENVIRONMENT: Record<FdConnectorId, (configDir: string) => Record<string, string>> =
-  {
-    feishu: (configDir) => ({ LARKSUITE_CLI_CONFIG_DIR: configDir }),
-    // Same values as the desktop's dws commands (apps/desktop/src/connectors/DingtalkConnector.ts):
-    // DWS_KEYCHAIN_DIR moves the login out of the machine-wide keychain namespace.
-    dingtalk: (configDir) => ({
-      DWS_CONFIG_DIR: configDir,
-      DWS_KEYCHAIN_DIR: NodePath.join(configDir, "keychain"),
-      DWS_NO_UPDATE_CHECK: "1",
-    }),
-  };
+/**
+ * Where each vendor CLI keeps its login, pointed at FD's private connector folder.
+ * Every process FD runs a vendor CLI in (the Agent, 钉钉报销) uses these values.
+ */
+export const CONNECTOR_ENVIRONMENT: Record<
+  FdConnectorId,
+  (configDir: string) => Record<string, string>
+> = {
+  feishu: (configDir) => ({ LARKSUITE_CLI_CONFIG_DIR: configDir }),
+  // Same values as the desktop's dws commands (apps/desktop/src/connectors/DingtalkConnector.ts):
+  // DWS_KEYCHAIN_DIR moves the login out of the machine-wide keychain namespace.
+  dingtalk: (configDir) => ({
+    DWS_CONFIG_DIR: configDir,
+    DWS_KEYCHAIN_DIR: NodePath.join(configDir, "keychain"),
+    DWS_NO_UPDATE_CHECK: "1",
+  }),
+};
 
 const INHERITED_ENV_KEYS = [
   "HOME",
